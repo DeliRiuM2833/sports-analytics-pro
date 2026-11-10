@@ -2,6 +2,7 @@
 import { initializeFollowing } from "./following.js";
 import { updateContextStatus } from "./context.js";
 import { updateStandingsStatus } from "./standings.js";
+import { initializeDataHealth } from "./health.js";
 
 const zone = "America/Caracas";
 const gamesList = document.getElementById("games-list");
@@ -157,6 +158,7 @@ async function loadSchedule() {
 
     updateContextStatus(data);
     updateStandingsStatus(data);
+    initializeDataHealth(data);
     const cards = data.games.map(gameCard);
     gamesList.replaceChildren(...cards);
     initializeFollowing(data);

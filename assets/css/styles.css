@@ -419,3 +419,8 @@ footer {
   color: var(--mint);
   text-decoration: none;
 }
+
+.health-line { padding-top: 10px; }
+.health-line span { display: block; }
+.health-line[data-state="ok"] > span:first-child { color: var(--mint); }
+.health-line[data-state="warning"] > span:first-child { color: #FBBF24; }

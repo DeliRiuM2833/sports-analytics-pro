@@ -1,6 +1,7 @@
 "use strict";
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
+import { initializeDataHealth } from "./health.js";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");
@@ -94,6 +95,7 @@ async function loadMatch() {
 
     const away = game.awayTeam;
     const home = game.homeTeam;
+    initializeDataHealth(data);
     document.title =
       `${away.abbrev} vs ${home.abbrev} | Sports Analytics Pro`;
 
