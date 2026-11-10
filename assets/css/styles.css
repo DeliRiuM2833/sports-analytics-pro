@@ -378,3 +378,44 @@ footer {
     font-size: 12px;
   }
 }
+
+.follow-button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.follow-button[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.follow-button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.follow-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.follow-entry:last-child {
+  border-bottom: 0;
+}
+
+.follow-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mint);
+  text-decoration: none;
+}

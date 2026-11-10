@@ -1,4 +1,5 @@
 "use strict";
+import { initializeFollowing } from "./following.js";
 import { updateContextStatus } from "./context.js";
 import { updateStandingsStatus } from "./standings.js";
 
@@ -76,6 +77,7 @@ function gameCard(game) {
     : live ? "En juego" : "Programado";
 
   const card = element("article", "game");
+  card.dataset.gameId = String(game.id);
   const header = element("div", "section-head");
   header.append(
     element("span", "badge", status),
@@ -157,6 +159,7 @@ async function loadSchedule() {
     updateStandingsStatus(data);
     const cards = data.games.map(gameCard);
     gamesList.replaceChildren(...cards);
+    initializeFollowing(data);
 
     if (!cards.length) {
       const empty = element("article", "game empty-state");
