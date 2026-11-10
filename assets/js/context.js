@@ -171,6 +171,15 @@ function renderForm(card, game, teams) {
 }
 
 
+
+function timezoneLabel(calendar) {
+  if (!calendar.previous_venue) return "Sin sede previa";
+  const hours = calendar.timezone_change?.hours;
+  if (!Number.isFinite(hours)) return "No disponible";
+  if (hours === 0) return "0 h · sin cambio";
+  return `${hours > 0 ? "+" : ""}${hours} h · ${hours > 0 ? "adelanta" : "atrasa"} el reloj`;
+}
+
 function renderCalendar(card, game, teams) {
   if (!teams.every(team => team.calendar)) return;
 
@@ -208,6 +217,7 @@ function renderCalendar(card, game, teams) {
       ...values(calendar => calendar.previous_venue || "Sin sede previa registrada")),
     row("Sede de este partido",
       ...values(calendar => calendar.current_venue)),
+    row("Cambio de huso entre sedes", ...values(timezoneLabel)),
     row("Secuencia en calendario",
       ...values(calendar =>
         `${calendar.sequence_position}.º de ${calendar.sequence_length} ${calendar.sequence_home ? "en casa" : "fuera"}`)),
@@ -216,7 +226,7 @@ function renderCalendar(card, game, teams) {
     row("Próxima sede",
       ...values(calendar => calendar.next_game?.venue || "—")),
     node("p", "context",
-      "Las sedes siguen el orden del calendario y no describen el itinerario real del equipo. La secuencia incluye los próximos encuentros programados.")
+      "Las sedes siguen el orden del calendario y no describen el itinerario real del equipo. La secuencia incluye los próximos encuentros programados. Los husos de ambas sedes se comparan a la hora de inicio de este partido, considerando el horario estacional.")
   );
 }
 
@@ -357,6 +367,28 @@ export async function updateContextStatus(schedule) {
         : "Pendientes de generar en Actions.")
     );
     panel.append(calendarEntry);
+
+    const timezoneEntry = node("div", "entry");
+    const calendars = schedule.games.flatMap(game => {
+      const pair = data.games[String(game.id)];
+      return [pair?.away?.calendar, pair?.home?.calendar];
+    });
+    const processed = calendars.every(calendar =>
+      calendar && Object.hasOwn(calendar, "timezone_change")
+    );
+    const available = calendars.filter(calendar =>
+      Number.isFinite(calendar?.timezone_change?.hours)
+    ).length;
+
+    timezoneEntry.append(
+      node("h3", "", "Husos horarios entre sedes"),
+      node("p", "muted", !calendars.length
+        ? "Sin partidos en esta jornada."
+        : processed
+          ? `${available}/${calendars.length} comparaciones disponibles.`
+          : "Pendientes de generar en Actions.")
+    );
+    panel.append(timezoneEntry);
   } catch (error) {
     status.textContent = error.message;
   }

@@ -4,6 +4,7 @@ import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "nhl"
@@ -99,6 +100,34 @@ def form_summary(target, team, schedule):
     }
 
 
+
+def timezone_change(previous, current):
+    result = {
+        "hours": None,
+        "reference_time_utc": current.get("startTimeUTC"),
+    }
+    if not previous:
+        return result
+
+    origin = previous.get("venueTimezone")
+    destination = current.get("venueTimezone")
+    if not origin or not destination:
+        return result
+
+    try:
+        reference = datetime.fromisoformat(
+            current["startTimeUTC"].replace("Z", "+00:00")
+        )
+        before = reference.astimezone(ZoneInfo(origin)).utcoffset()
+        after = reference.astimezone(ZoneInfo(destination)).utcoffset()
+    except (KeyError, ValueError, TypeError, ZoneInfoNotFoundError):
+        return result
+
+    if before is not None and after is not None:
+        result["hours"] = (after - before).total_seconds() / 3600
+
+    return result
+
 def calendar_context(target, team, schedule):
     games = sorted(
         (game for game in schedule if eligible(game)),
@@ -149,6 +178,7 @@ def calendar_context(target, team, schedule):
         }
 
     return {
+        "timezone_change": timezone_change(previous, current),
         "previous_venue": venue(previous),
         "current_venue": venue(current),
         "sequence_home": home,
