@@ -318,3 +318,63 @@ footer {
     font-size: 26px;
   }
 }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 16px;
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.context-panel {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.context-panel h2 {
+  margin-bottom: 12px;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.comparison > :not(:first-child) {
+  text-align: center;
+}
+
+.comparison img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.context-details {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.context-details summary {
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.context-details summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .comparison {
+    gap: 6px;
+    font-size: 12px;
+  }
+}

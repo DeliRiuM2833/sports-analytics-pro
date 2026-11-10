@@ -1,0 +1,156 @@
+import json
+import os
+import tempfile
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "nhl"
+FINAL_STATES = {"FINAL", "OFF"}
+
+
+def download(url):
+    request = Request(url, headers={
+        "User-Agent": "SportsAnalyticsPro/1.0",
+        "Accept": "application/json",
+    })
+    with urlopen(request, timeout=45) as response:
+        return json.load(response)
+
+
+def eligible(game):
+    return (
+        game.get("gameScheduleState") != "PPD"
+        and game.get("gameState") not in {"CNCL", "CANC"}
+    )
+
+
+def team_context(target, team, schedule):
+    target_date = date.fromisoformat(target["gameDate"])
+    prior = sorted(
+        (
+            game for game in schedule
+            if eligible(game)
+            and game["gameDate"] < target["gameDate"]
+            and game["startTimeUTC"] < target["startTimeUTC"]
+        ),
+        key=lambda game: game["startTimeUTC"],
+    )
+
+    previous = prior[-1] if prior else None
+    rest_days = None
+    previous_info = None
+
+    if previous is not None:
+        gap = (
+            target_date - date.fromisoformat(previous["gameDate"])
+        ).days
+        rest_days = max(0, gap - 1)
+
+        was_home = previous["homeTeam"]["id"] == team["id"]
+        own = previous["homeTeam"] if was_home else previous["awayTeam"]
+        rival = previous["awayTeam"] if was_home else previous["homeTeam"]
+
+        result = None
+        if previous.get("gameState") in FINAL_STATES:
+            own_score = own.get("score")
+            rival_score = rival.get("score")
+            if isinstance(own_score, int) and isinstance(rival_score, int):
+                outcome = "V" if own_score > rival_score else "D"
+                period = previous.get("periodDescriptor", {}).get("periodType")
+                suffix = f" ({period})" if period in {"OT", "SO"} else ""
+                result = f"{outcome} {own_score}–{rival_score}{suffix}"
+
+        previous_info = {
+            "id": previous["id"],
+            "date": previous["gameDate"],
+            "opponent": rival["abbrev"],
+            "venue": "local" if was_home else "visitante",
+            "result": result,
+            "state": previous.get("gameState"),
+        }
+
+    counts = {}
+    for window in (4, 6, 7, 14):
+        counts[str(window)] = sum(
+            1 for game in schedule
+            if eligible(game)
+            and 0 <= (
+                target_date - date.fromisoformat(game["gameDate"])
+            ).days < window
+        )
+
+    return {
+        "team_id": team["id"],
+        "abbrev": team["abbrev"],
+        "rest_days": rest_days,
+        "back_to_back": rest_days == 0 if rest_days is not None else None,
+        "previous_game": previous_info,
+        "games_in_days": counts,
+        "three_in_four": counts["4"] >= 3,
+        "four_in_six": counts["6"] >= 4,
+    }
+
+
+def main():
+    schedule = json.loads(
+        (DATA / "schedule.json").read_text(encoding="utf-8")
+    )
+    cache = {}
+    contexts = {}
+
+    for game in schedule["games"]:
+        pair = {}
+        for side in ("awayTeam", "homeTeam"):
+            team = game[side]
+            key = (team["abbrev"], game["season"])
+
+            if key not in cache:
+                url = (
+                    "https://api-web.nhle.com/v1/club-schedule-season/"
+                    f"{key[0]}/{key[1]}"
+                )
+                payload = download(url)
+                matches = payload.get("games")
+                if not isinstance(matches, list) or not matches:
+                    raise ValueError(f"Calendario de equipo no valido: {key[0]}")
+                if not any(item.get("id") == game["id"] for item in matches):
+                    raise ValueError(f"El calendario de {key[0]} no incluye el partido.")
+                cache[key] = matches
+
+            pair["away" if side == "awayTeam" else "home"] = team_context(
+                game, team, cache[key]
+            )
+
+        contexts[str(game["id"])] = pair
+
+    document = {
+        "schema_version": 1,
+        "date": schedule["date"],
+        "schedule_updated_at": schedule["updated_at"],
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "NHL",
+        "basis": "Calendario previo al encuentro; carga incluye el partido seleccionado",
+        "games": contexts,
+    }
+
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=DATA,
+            suffix=".tmp", delete=False
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+            json.dump(document, temporary, ensure_ascii=False, indent=2)
+            temporary.write("\n")
+        os.replace(temporary_path, DATA / "context.json")
+    finally:
+        if temporary_path:
+            temporary_path.unlink(missing_ok=True)
+
+    print(f"Contexto guardado: {len(contexts)} partidos")
+
+
+if __name__ == "__main__":
+    main()
