@@ -170,6 +170,56 @@ function renderForm(card, game, teams) {
   fill("Ultimos resultados y rivales", recent);
 }
 
+
+function renderCalendar(card, game, teams) {
+  if (!teams.every(team => team.calendar)) return;
+
+  const calendars = teams.map(team => team.calendar);
+  const section = [...card.querySelectorAll("details.context-details")]
+    .find(item =>
+      item.querySelector("summary")?.textContent === "Viajes y calendario proximo"
+    );
+  if (!section) return;
+
+  const summary = section.querySelector("summary");
+  const values = getter => calendars.map(getter);
+
+  function nextLabel(calendar) {
+    const next = calendar.next_game;
+    if (!next) return "Sin próximo en el calendario disponible";
+    const [, month, day] = next.date.split("-");
+    return `${day}/${month} · ${next.home ? "vs." : "en"} ${next.opponent}`;
+  }
+
+  function nextTime(calendar) {
+    if (!calendar.next_game) return "—";
+    return new Intl.DateTimeFormat("es-VE", {
+      timeZone: zone,
+      hour: "2-digit",
+      minute: "2-digit"
+    }).format(new Date(calendar.next_game.start_time_utc));
+  }
+
+  section.replaceChildren(
+    summary,
+    row("Contexto del encuentro",
+      teamName(game.awayTeam), teamName(game.homeTeam)),
+    row("Sede anterior",
+      ...values(calendar => calendar.previous_venue || "Sin sede previa registrada")),
+    row("Sede de este partido",
+      ...values(calendar => calendar.current_venue)),
+    row("Secuencia en calendario",
+      ...values(calendar =>
+        `${calendar.sequence_position}.º de ${calendar.sequence_length} ${calendar.sequence_home ? "en casa" : "fuera"}`)),
+    row("Próximo partido", ...values(nextLabel)),
+    row("Próximo horario · Caracas", ...values(nextTime)),
+    row("Próxima sede",
+      ...values(calendar => calendar.next_game?.venue || "—")),
+    node("p", "context",
+      "Las sedes siguen el orden del calendario y no describen el itinerario real del equipo. La secuencia incluye los próximos encuentros programados.")
+  );
+}
+
 export async function enhanceContext(schedule, game, rest, alerts) {
   try {
     const data = await readContext(schedule);
@@ -180,6 +230,7 @@ export async function enhanceContext(schedule, game, rest, alerts) {
 
     const teams = [pair.away, pair.home];
     renderForm(rest.parentElement, game, teams);
+    renderCalendar(rest.parentElement, game, teams);
     const header = node("div", "comparison");
     header.append(
       node("span", "small muted", "Al inicio del encuentro"),
@@ -242,7 +293,10 @@ export async function enhanceContext(schedule, game, rest, alerts) {
     }
 
     alerts.append(node("p", "small muted",
-      "Estos factores están relacionados: no deben contarse como ventajas independientes. Viajes y clasificación siguen pendientes."));
+      "Estos factores están relacionados: no deben contarse como ventajas independientes. " +
+      (teams.every(team => team.calendar)
+        ? "Clasificación pendiente de conectar."
+        : "Viajes y clasificación siguen pendientes.")));
 
     rest.append(node("p", "small muted",
       "Contexto actualizado: " + new Intl.DateTimeFormat("es-VE", {
@@ -290,6 +344,19 @@ export async function updateContextStatus(schedule) {
         : "Pendientes de generar en Actions.")
     );
     panel.append(formEntry);
+
+    const calendarEntry = node("div", "entry");
+    const hasCalendar = schedule.games.every(game => {
+      const pair = data.games[String(game.id)];
+      return pair?.away?.calendar && pair?.home?.calendar;
+    });
+    calendarEntry.append(
+      node("h3", "", "Sedes y calendario próximo"),
+      node("p", "muted", hasCalendar
+        ? "Datos disponibles y sincronizados."
+        : "Pendientes de generar en Actions.")
+    );
+    panel.append(calendarEntry);
   } catch (error) {
     status.textContent = error.message;
   }
