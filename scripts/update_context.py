@@ -91,6 +91,9 @@ def form_summary(target, team, schedule):
         }
 
     return {
+        "reference_game_id": target["id"],
+        "reference_start_time_utc": target["startTimeUTC"],
+        "game_ids": [game["id"] for game in results],
         "overall": summarize(results),
         "home": summarize([game for game in results if game["home"]]),
         "away": summarize([game for game in results if not game["home"]]),
