@@ -1,5 +1,6 @@
 "use strict";
 import { enhanceContext } from "./context.js";
+import { enhanceStandings } from "./standings.js";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");
@@ -172,6 +173,7 @@ async function loadMatch() {
 
     container.replaceChildren(card);
     await enhanceContext(data, game, rest, alerts);
+    await enhanceStandings(data, game, card, alerts);
     footer.textContent =
       `Ultima actualizacion de datos: ${formatDate(data.updated_at)} (Caracas) · Fuente: NHL`;
   } catch (error) {

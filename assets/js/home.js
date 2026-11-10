@@ -1,5 +1,6 @@
 "use strict";
 import { updateContextStatus } from "./context.js";
+import { updateStandingsStatus } from "./standings.js";
 
 const zone = "America/Caracas";
 const gamesList = document.getElementById("games-list");
@@ -153,6 +154,7 @@ async function loadSchedule() {
     }).format(day) + " · Caracas";
 
     updateContextStatus(data);
+    updateStandingsStatus(data);
     const cards = data.games.map(gameCard);
     gamesList.replaceChildren(...cards);
 
