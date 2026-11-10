@@ -49,3 +49,19 @@ jobs:
             git commit -m "Actualizar estadisticas y contexto NHL"
             git push
           fi
+
+      - name: Actualizar estadísticas avanzadas 5v5
+        run: python scripts/update_advanced.py
+
+      - name: Guardar estadísticas avanzadas
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/nhl/advanced.json
+
+          if git diff --cached --quiet -- data/nhl/advanced.json; then
+            echo "No hay cambios en las estadísticas avanzadas."
+          else
+            git commit -m "Actualizar estadísticas avanzadas NHL 5v5" -- data/nhl/advanced.json
+            git push
+          fi
