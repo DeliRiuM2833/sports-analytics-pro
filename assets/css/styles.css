@@ -1,0 +1,320 @@
+:root {
+  color-scheme: dark;
+  --bg: #0B1220;
+  --panel: #151F30;
+  --raised: #1D2A3D;
+  --line: #304057;
+  --text: #EDF2F7;
+  --sub: #A8B6CA;
+  --mint: #2DD4BF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.top {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+
+.private {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.main {
+  max-width: 1092px;
+  margin: auto;
+  padding: 26px;
+}
+
+.muted, .date {
+  color: var(--sub);
+}
+
+.date {
+  font-size: 12px;
+}
+
+.eyebrow {
+  color: var(--mint);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.intro {
+  margin-bottom: 22px;
+}
+
+.intro .muted {
+  margin-top: 6px;
+}
+
+.sports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.sports button {
+  min-height: 44px;
+  padding: 9px 17px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.sports button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--bg);
+  border-color: var(--mint);
+  font-weight: 500;
+}
+
+.sports button:disabled {
+  color: var(--sub);
+  opacity: .7;
+  cursor: default;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.layout > *, #games-list {
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.game, .side {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+.game + .game {
+  margin-top: 14px;
+}
+
+.empty-state {
+  padding: 32px 20px;
+}
+
+.empty-state .muted {
+  margin-top: 8px;
+}
+
+.side {
+  padding: 18px;
+}
+
+.side + .side {
+  margin-top: 14px;
+}
+
+.entry {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.entry h3 {
+  font-size: 14px;
+}
+
+.entry p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 16px;
+  background: #153C39;
+  color: var(--mint);
+  font-size: 12px;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.team img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.team-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.score {
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.fact-value {
+  display: block;
+  margin-top: 4px;
+}
+
+.context {
+  border-left: 3px solid #FBBF24;
+  padding: 4px 0 4px 12px;
+  margin: 17px 0;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--mint);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    padding: 18px;
+  }
+
+  .top {
+    padding: 16px 18px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .game {
+    padding: 16px;
+  }
+
+  .team-name {
+    font-size: 14px;
+  }
+
+  .team img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .score {
+    font-size: 26px;
+  }
+}
