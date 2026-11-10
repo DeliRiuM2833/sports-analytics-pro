@@ -26,6 +26,78 @@ def eligible(game):
     )
 
 
+
+def form_summary(target, team, schedule):
+    completed = sorted(
+        (
+            game for game in schedule
+            if eligible(game)
+            and game.get("gameState") in FINAL_STATES
+            and game.get("gameType") == target.get("gameType")
+            and game["gameDate"] < target["gameDate"]
+            and game["startTimeUTC"] < target["startTimeUTC"]
+        ),
+        key=lambda game: game["startTimeUTC"],
+    )
+
+    results = []
+    for game in completed:
+        at_home = game["homeTeam"]["id"] == team["id"]
+        own = game["homeTeam"] if at_home else game["awayTeam"]
+        rival = game["awayTeam"] if at_home else game["homeTeam"]
+        scored = own.get("score")
+        conceded = rival.get("score")
+
+        if not isinstance(scored, int) or not isinstance(conceded, int):
+            raise ValueError("Un partido finalizado no contiene marcador valido.")
+        if scored == conceded:
+            raise ValueError("Un partido finalizado tiene marcador empatado.")
+
+        period = game.get("periodDescriptor", {}).get("periodType")
+        result = (
+            "W" if scored > conceded
+            else "OT" if period in {"OT", "SO"}
+            else "L"
+        )
+
+        results.append({
+            "id": game["id"],
+            "date": game["gameDate"],
+            "opponent": rival["abbrev"],
+            "home": at_home,
+            "goals_for": scored,
+            "goals_against": conceded,
+            "result": result,
+            "finish": period,
+        })
+
+    def summarize(games):
+        wins = sum(game["result"] == "W" for game in games)
+        losses = sum(game["result"] == "L" for game in games)
+        overtime = sum(game["result"] == "OT" for game in games)
+        points = wins * 2 + overtime
+
+        return {
+            "played": len(games),
+            "wins": wins,
+            "losses": losses,
+            "ot_losses": overtime,
+            "points": points,
+            "points_pct": round(points / (2 * len(games)) * 100, 1)
+                if games else None,
+            "goals_for": sum(game["goals_for"] for game in games),
+            "goals_against": sum(game["goals_against"] for game in games),
+        }
+
+    return {
+        "overall": summarize(results),
+        "home": summarize([game for game in results if game["home"]]),
+        "away": summarize([game for game in results if not game["home"]]),
+        "last5": summarize(results[-5:]),
+        "last10": summarize(results[-10:]),
+        "recent_games": list(reversed(results[-10:])),
+    }
+
 def team_context(target, team, schedule):
     target_date = date.fromisoformat(target["gameDate"])
     prior = sorted(
@@ -82,6 +154,7 @@ def team_context(target, team, schedule):
         )
 
     return {
+        "form": form_summary(target, team, schedule),
         "team_id": team["id"],
         "abbrev": team["abbrev"],
         "rest_days": rest_days,
