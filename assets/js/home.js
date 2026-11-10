@@ -189,7 +189,7 @@ async function loadSchedule() {
     }
     if (statusEntries[1]) {
       statusEntries[1].textContent =
-        "Programada cada 2 horas en GitHub Actions.";
+        "Calendario: cada 2 h. Estadísticas: diario a las 06:00 (Caracas).";
     }
   } catch (error) {
     const empty = element("article", "game empty-state");

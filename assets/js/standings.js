@@ -31,7 +31,7 @@ async function readStandings(schedule) {
     !Array.isArray(data.standings) || !data.standings.length ||
     !data.as_of_date ||
     data.date !== schedule.date ||
-    data.schedule_updated_at !== schedule.updated_at
+    !Number.isFinite(new Date(data.updated_at).getTime())
   ) {
     throw new Error("Clasificación pendiente de sincronizar.");
   }

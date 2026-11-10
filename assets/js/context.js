@@ -17,7 +17,7 @@ async function readContext(schedule) {
   if (
     !data.games ||
     data.date !== schedule.date ||
-    data.schedule_updated_at !== schedule.updated_at
+    !Number.isFinite(new Date(data.updated_at).getTime())
   ) {
     throw new Error("Calendario y contexto pendientes de sincronizar.");
   }
@@ -234,7 +234,9 @@ export async function enhanceContext(schedule, game, rest, alerts) {
   try {
     const data = await readContext(schedule);
     const pair = data.games[String(game.id)];
-    if (!pair?.away || !pair?.home) {
+    if (!pair?.away || !pair?.home ||
+        pair.away.team_id !== game.awayTeam.id ||
+        pair.home.team_id !== game.homeTeam.id) {
       throw new Error("Todavía no hay contexto para este encuentro.");
     }
 
