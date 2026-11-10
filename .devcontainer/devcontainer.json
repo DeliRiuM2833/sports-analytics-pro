@@ -1,0 +1,21 @@
+{
+  "name": "Sports Analytics Pro",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [
+    8001
+  ],
+  "portsAttributes": {
+    "8001": {
+      "label": "Sports Analytics Pro",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": [
+    "python3",
+    "scripts/start_preview.py"
+  ],
+  "postAttachCommand": [
+    "python3",
+    "scripts/start_preview.py"
+  ]
+}
