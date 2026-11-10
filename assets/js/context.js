@@ -72,6 +72,104 @@ function crest(team) {
   return box;
 }
 
+
+function renderForm(card, game, teams) {
+  if (!teams.every(team => team.form)) return;
+
+  const forms = teams.map(team => team.form);
+  const names = [teamName(game.awayTeam), teamName(game.homeTeam)];
+
+  const record = stats =>
+    `${stats.wins}–${stats.losses}–${stats.ot_losses}`;
+
+  const percentage = stats =>
+    stats.points_pct === null ? "Sin muestra" : `${stats.points_pct}%`;
+
+  const values = getter => forms.map(getter);
+  const heading = () => row("Antes del encuentro", ...names);
+
+  function fill(title, items) {
+    const section = [...card.querySelectorAll("details.context-details")]
+      .find(item => item.querySelector("summary")?.textContent === title);
+    if (!section) return;
+    const summary = section.querySelector("summary");
+    section.replaceChildren(summary, ...items);
+  }
+
+  const overall = [
+    heading(),
+    row("Partidos jugados", ...values(form => form.overall.played)),
+    row("Récord · V–D–OT", ...values(form => record(form.overall)))
+  ];
+
+  if (game.gameType === 2) {
+    overall.push(
+      row("Puntos", ...values(form => form.overall.points)),
+      row("Porcentaje de puntos",
+        ...values(form => percentage(form.overall)))
+    );
+  }
+
+  overall.push(
+    row("Posición y distancia a playoffs", "Pendiente", "Pendiente"),
+    node("p", "context",
+      "Balance calculado con partidos finalizados antes de este encuentro. La clasificación de la liga todavía no está conectada.")
+  );
+
+  fill("Clasificacion y situacion competitiva", overall);
+
+  const splits = [forms[0].away, forms[1].home];
+  fill("Rendimiento local y visitante", [
+    row("Condición", `${names[0]} · visita`, `${names[1]} · local`),
+    row("Partidos jugados", ...splits.map(stats => stats.played)),
+    row("Récord · V–D–OT", ...splits.map(record)),
+    ...(game.gameType === 2
+      ? [row("Porcentaje de puntos", ...splits.map(percentage))]
+      : []),
+    row("Goles a favor", ...splits.map(stats => stats.goals_for)),
+    row("Goles en contra", ...splits.map(stats => stats.goals_against)),
+    node("p", "context",
+      "V: victorias · D: derrotas en tiempo reglamentario · OT: derrotas en prórroga o shootout.")
+  ]);
+
+  const recent = [
+    heading(),
+    row("Muestra · últimos 5", ...values(form => form.last5.played)),
+    row("Récord · últimos 5", ...values(form => record(form.last5))),
+    row("GF–GC · últimos 5",
+      ...values(form =>
+        `${form.last5.goals_for}–${form.last5.goals_against}`)),
+    row("Muestra · últimos 10", ...values(form => form.last10.played)),
+    row("Récord · últimos 10", ...values(form => record(form.last10))),
+    row("GF–GC · últimos 10",
+      ...values(form =>
+        `${form.last10.goals_for}–${form.last10.goals_against}`))
+  ];
+
+  function resultLabel(match) {
+    if (!match) return "—";
+    const [, month, day] = match.date.split("-");
+    const condition = match.home ? "vs." : "en";
+    const result = match.result === "W" ? "V" : "D";
+    const extra = ["OT", "SO"].includes(match.finish)
+      ? ` (${match.finish})` : "";
+    return `${day}/${month} · ${condition} ${match.opponent} · ${result} ${match.goals_for}–${match.goals_against}${extra}`;
+  }
+
+  const count = Math.max(...forms.map(form => form.recent_games.length));
+  for (let index = 0; index < count; index++) {
+    recent.push(row(
+      `Reciente ${index + 1}`,
+      ...forms.map(form => resultLabel(form.recent_games[index]))
+    ));
+  }
+
+  recent.push(node("p", "context",
+    "Resultados ordenados del más reciente al más antiguo para cada equipo. GF–GC son goles a favor y en contra; las muestras pueden ser menores de 5 o 10 partidos."));
+
+  fill("Ultimos resultados y rivales", recent);
+}
+
 export async function enhanceContext(schedule, game, rest, alerts) {
   try {
     const data = await readContext(schedule);
@@ -81,6 +179,7 @@ export async function enhanceContext(schedule, game, rest, alerts) {
     }
 
     const teams = [pair.away, pair.home];
+    renderForm(rest.parentElement, game, teams);
     const header = node("div", "comparison");
     header.append(
       node("span", "small muted", "Al inicio del encuentro"),
@@ -90,7 +189,7 @@ export async function enhanceContext(schedule, game, rest, alerts) {
 
     const values = getter => teams.map(getter);
     const restValues = values(team =>
-      Number.isInteger(team.rest_days) ? `${team.rest_days} días` : "Sin previo"
+      Number.isInteger(team.rest_days) ? `${team.rest_days} ${team.rest_days === 1 ? "día" : "días"}` : "Sin previo"
     );
     const b2bValues = values(team =>
       team.back_to_back === null ? "Sin previo"
@@ -178,6 +277,19 @@ export async function updateContextStatus(schedule) {
 
     status.textContent =
       "Contexto disponible y sincronizado con el calendario.";
+
+    const formEntry = node("div", "entry");
+    const hasForm = schedule.games.every(game => {
+      const pair = data.games[String(game.id)];
+      return pair?.away?.form && pair?.home?.form;
+    });
+    formEntry.append(
+      node("h3", "", "Forma y resultados NHL"),
+      node("p", "muted", hasForm
+        ? "Récords y últimos resultados disponibles."
+        : "Pendientes de generar en Actions.")
+    );
+    panel.append(formEntry);
   } catch (error) {
     status.textContent = error.message;
   }

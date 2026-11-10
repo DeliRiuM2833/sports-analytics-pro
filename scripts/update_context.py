@@ -98,6 +98,65 @@ def form_summary(target, team, schedule):
         "recent_games": list(reversed(results[-10:])),
     }
 
+
+def calendar_context(target, team, schedule):
+    games = sorted(
+        (game for game in schedule if eligible(game)),
+        key=lambda game: game["startTimeUTC"],
+    )
+    index = next(
+        i for i, game in enumerate(games)
+        if game["id"] == target["id"]
+    )
+
+    current = games[index]
+    previous = games[index - 1] if index > 0 else None
+    following = games[index + 1] if index + 1 < len(games) else None
+
+    def at_home(game):
+        return game["homeTeam"]["id"] == team["id"]
+
+    def translated(value):
+        return value if isinstance(value, str) else (value or {}).get("default")
+
+    def venue(game):
+        if not game:
+            return None
+        name = translated(game.get("venue"))
+        host = game["homeTeam"]["abbrev"]
+        return f"{host} · {name}" if name else host
+
+    home = at_home(current)
+    first = index
+    last = index
+
+    while first > 0 and at_home(games[first - 1]) == home:
+        first -= 1
+    while last + 1 < len(games) and at_home(games[last + 1]) == home:
+        last += 1
+
+    next_game = None
+    if following:
+        next_home = at_home(following)
+        opponent = following["awayTeam"] if next_home else following["homeTeam"]
+        next_game = {
+            "id": following["id"],
+            "date": following["gameDate"],
+            "start_time_utc": following["startTimeUTC"],
+            "opponent": opponent["abbrev"],
+            "home": next_home,
+            "venue": venue(following),
+        }
+
+    return {
+        "previous_venue": venue(previous),
+        "current_venue": venue(current),
+        "sequence_home": home,
+        "sequence_position": index - first + 1,
+        "sequence_length": last - first + 1,
+        "next_game": next_game,
+    }
+
 def team_context(target, team, schedule):
     target_date = date.fromisoformat(target["gameDate"])
     prior = sorted(
@@ -154,6 +213,7 @@ def team_context(target, team, schedule):
         )
 
     return {
+        "calendar": calendar_context(target, team, schedule),
         "form": form_summary(target, team, schedule),
         "team_id": team["id"],
         "abbrev": team["abbrev"],
