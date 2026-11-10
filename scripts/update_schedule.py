@@ -48,6 +48,7 @@ def main():
         ):
             raise ValueError("Se recibio un partido incompleto.")
 
+    games = [{**game, "gameDate": today} for game in games]
     games.sort(key=lambda game: game["startTimeUTC"])
 
     document = {
