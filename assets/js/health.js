@@ -1,10 +1,13 @@
+import { inspectSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
+// special-teams-health-v1
 // advanced-data-health-v1
 const zone = "America/Caracas";
 const limits = {
   Calendario: 3,
   Contexto: 26,
   Clasificación: 26,
-  "Estadísticas avanzadas": 26
+  "Estadísticas avanzadas": 26,
+  "Equipos especiales": 26
 };
 
 function node(tag, className, text) {
@@ -145,6 +148,15 @@ function inspect(name, data, schedule) {
     }
   }
 
+  if (name === "Equipos especiales") {
+    const issue = inspectSpecialTeams(data, schedule);
+    if (issue) return issue;
+    if (schedule.games.some(game => ["away", "home"].some(side =>
+        data.games[String(game.id)][side].periods.season.sample_games === 0))) {
+      return "Algún equipo aún no tiene muestra previa";
+    }
+  }
+
   if (Date.now() - timestamp > limits[name] * 3600000) {
     return `Más de ${limits[name]} horas sin renovar`;
   }
@@ -187,7 +199,8 @@ export async function initializeDataHealth(schedule) {
   const results = await Promise.allSettled([
     readFile("context"),
     readFile("standings"),
-    readFile("advanced")
+    readFile("advanced"),
+    readFile("special_teams"),
   ]);
 
   const records = [
@@ -197,7 +210,9 @@ export async function initializeDataHealth(schedule) {
     ["Clasificación", results[1].status === "fulfilled"
       ? results[1].value : null],
     ["Estadísticas avanzadas", results[2].status === "fulfilled"
-      ? results[2].value : null]
+      ? results[2].value : null],
+    ["Equipos especiales", results[3].status === "fulfilled"
+      ? results[3].value : null],
   ];
 
   function render() {
@@ -216,6 +231,12 @@ export async function initializeDataHealth(schedule) {
         const detail = node("span", "small muted",
           "advanced.json · 5v5 · xGF/60, xGA/60, xGD/60, xGF%, Corsi% y Fenwick%." +
           (data?.metric_groups?.offense ? " Incluye ataque, defensa y ritmo." : ""));
+        detail.style.display = "block";
+        line.firstElementChild.append(detail);
+      }
+      if (name === "Equipos especiales") {
+        const detail = node("span", "small muted",
+          "NHL y MoneyPuck · PP%, PK%, disciplina y tasas 5v4/4v5.");
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

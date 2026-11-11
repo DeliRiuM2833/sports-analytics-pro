@@ -2,7 +2,7 @@
 import { initializeFollowing } from "./following.js";
 import { updateContextStatus } from "./context.js";
 import { updateStandingsStatus } from "./standings.js";
-import { initializeDataHealth } from "./health.js?v=health-5v5-1794356178";
+import { initializeDataHealth } from "./health.js?v=special-teams-1794360748";
 
 const zone = "America/Caracas";
 const gamesList = document.getElementById("games-list");

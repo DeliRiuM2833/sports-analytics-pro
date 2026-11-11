@@ -1,8 +1,8 @@
 "use strict";
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
-import { enhanceAdvanced } from "./advanced.js?v=team-details-1794357247";
-import { initializeDataHealth } from "./health.js?v=health-5v5-1794356178";
+import { enhanceAdvanced } from "./advanced.js?v=special-teams-1794360748";
+import { initializeDataHealth } from "./health.js?v=special-teams-1794360748";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");

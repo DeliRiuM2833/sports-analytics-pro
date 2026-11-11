@@ -1,3 +1,5 @@
+import { createSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
+// special-teams-ui-v1
 const PERIODS = {
   season: "Temporada",
   last10: "Últimos 10",
@@ -281,6 +283,9 @@ export async function enhanceAdvanced(schedule, game, container) {
       return section;
     });
 
+    const specialTeams = createSpecialTeams(schedule, game, {
+      node, name, format, dateLabel, metricRow,
+    });
     const details = node("details", "adv-quality");
     details.append(
       node("summary", "", "Calidad y fiabilidad de los datos")
@@ -294,7 +299,7 @@ export async function enhanceAdvanced(schedule, game, container) {
     );
 
     content.append(
-      teams, controls, panel, reading, ...extraSections, details, updated
+      teams, controls, panel, reading, ...extraSections, specialTeams.element, details, updated
     );
 
     function render(period) {
@@ -309,6 +314,7 @@ export async function enhanceAdvanced(schedule, game, container) {
       }
 
       sample.textContent = PERIODS[period];
+      specialTeams.render(period);
       for (const group of DETAIL_GROUPS) {
         const box = detailRows.get(group.key);
         const declared = data.metric_groups?.[group.key] || [];
