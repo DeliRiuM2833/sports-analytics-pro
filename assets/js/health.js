@@ -82,6 +82,15 @@ function inspect(name, data, schedule) {
 
     const keys = ["xgf_per60", "xga_per60", "xgd_per60",
       "xgf_pct", "corsi_pct", "fenwick_pct"];
+    // extended-team-health-v1
+    const groups = Object.values(data.metric_groups || {});
+    if (groups.some(group => !Array.isArray(group) ||
+        group.some(key => typeof key !== "string"))) {
+      return "Grupos de métricas inválidos";
+    }
+    for (const key of groups.flat()) {
+      if (!keys.includes(key)) keys.push(key);
+    }
 
     for (const game of schedule.games) {
       const pair = data.games?.[String(game.id)];
@@ -205,7 +214,8 @@ export async function initializeDataHealth(schedule) {
       );
       if (name === "Estadísticas avanzadas") {
         const detail = node("span", "small muted",
-          "advanced.json · 5v5 · xGF/60, xGA/60, xGD/60, xGF%, Corsi% y Fenwick%.");
+          "advanced.json · 5v5 · xGF/60, xGA/60, xGD/60, xGF%, Corsi% y Fenwick%." +
+          (data?.metric_groups?.offense ? " Incluye ataque, defensa y ritmo." : ""));
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

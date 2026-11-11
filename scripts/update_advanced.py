@@ -11,6 +11,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from advanced_coverage import verify_coverage
+from team_metrics import (
+    EXTRA_FIELDS, METRIC_GROUPS,
+    calculate_team_metrics, validate_team_counts,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (
@@ -22,6 +26,8 @@ FIELDS = (
     "shotAttemptsFor", "shotAttemptsAgainst",
     "unblockedShotAttemptsFor", "unblockedShotAttemptsAgainst",
 )
+FIELDS = tuple(dict.fromkeys(FIELDS + EXTRA_FIELDS))
+
 METRICS = (
     "xgf_per60", "xga_per60", "xgd_per60",
     "xgf_pct", "corsi_pct", "fenwick_pct",
@@ -84,6 +90,7 @@ def download(wanted):
                 ):
                     raise ValueError(f"Fenwick supera Corsi: {key}")
 
+            validate_team_counts(values)
             records[key] = {
                 "game_id": gid, "date": date, **values
             }
@@ -117,6 +124,9 @@ def aggregate(rows, requested):
         ratio(cf, cf + ca, 100),
         ratio(ff, ff + fa, 100),
     )))
+
+    # extended-team-metrics-v1
+    values.update(calculate_team_metrics(totals))
 
     warnings = []
     if not selected:
@@ -164,6 +174,11 @@ def build(schedule, records, modified):
         "time_unit": "seconds",
         "adjustment": "unadjusted",
         "periods": list(PERIODS),
+        "metric_groups": METRIC_GROUPS,
+        "definitions": {
+            "high_danger": "MoneyPuck: unblocked attempts with xG >= 0.20",
+            "xg_per_attempt": "xG divided by all shot attempts, including blocked shots",
+        },
         "coverage_verified": False,
         "coverage_note": (
             "Pendiente de contrastar con el calendario oficial NHL."
