@@ -9,7 +9,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
 
     steps:
       - name: Descargar repositorio
@@ -34,6 +34,14 @@ jobs:
           SEASON_START: "2026"
           GOALIE_ID: "8475683"
         run: python scripts/probe_goalie_games.py
+
+      - name: Verificar NHL para porteros
+        if: always()
+        run: python scripts/probe_goalie_context.py nhl
+
+      - name: Verificar Daily Faceoff
+        if: always()
+        run: python scripts/probe_goalie_context.py dailyfaceoff
 
       - name: Guardar informe de diagnóstico
         if: always()
