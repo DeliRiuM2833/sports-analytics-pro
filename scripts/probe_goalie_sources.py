@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import os
+import urllib.request
 import zipfile
 from collections import Counter
 from datetime import datetime, timezone
@@ -30,7 +31,16 @@ out = Path("diagnostics/goalie-sources.json")
 out.parent.mkdir(parents=True, exist_ok=True)
 
 try:
-    with open_moneypuck(url, timeout=90) as response:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "SportsAnalyticsPro/0.1 "
+                "(private non-commercial research)"
+            )
+        },
+    )
+    with open_moneypuck(request, timeout=90) as response:
         report["last_modified"] = response.headers.get("Last-Modified")
         payload = response.read()
 
