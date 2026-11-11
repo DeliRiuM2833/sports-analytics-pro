@@ -8,6 +8,7 @@ import os
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from moneypuck_download import open_moneypuck
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -107,7 +108,7 @@ def official(team_id, prefix):
 
 def situational(wanted):
     records = {}
-    with urlopen(MONEYPUCK, timeout=90) as response:
+    with open_moneypuck(MONEYPUCK, timeout=90) as response:
         modified = response.headers.get("Last-Modified")
         reader = csv.DictReader(
             io.TextIOWrapper(response, encoding="utf-8-sig")

@@ -9,6 +9,7 @@ import tempfile
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from moneypuck_download import open_moneypuck
 from zoneinfo import ZoneInfo
 from advanced_coverage import verify_coverage
 from team_metrics import (
@@ -48,7 +49,7 @@ def number(value):
 
 def download(wanted):
     records = {}
-    with urllib.request.urlopen(SOURCE, timeout=90) as response:
+    with open_moneypuck(SOURCE, timeout=90) as response:
         modified = response.headers.get("Last-Modified")
         reader = csv.DictReader(
             io.TextIOWrapper(response, encoding="utf-8-sig")
