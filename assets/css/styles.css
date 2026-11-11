@@ -424,3 +424,32 @@ footer {
 .health-line span { display: block; }
 .health-line[data-state="ok"] > span:first-child { color: var(--mint); }
 .health-line[data-state="warning"] > span:first-child { color: #FBBF24; }
+
+/* NHL advanced team statistics */
+.advanced-block{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text)}
+.advanced-block .adv-sub{font-size:12px;color:var(--sub)}
+.advanced-block .adv-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:22px 0;text-align:center}
+.advanced-block .adv-team{min-width:0;overflow-wrap:anywhere}
+.advanced-block .adv-team img{display:block;margin:0 auto 7px;object-fit:contain}
+.advanced-block .adv-controls{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.advanced-block .adv-controls button{min-height:44px;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer}
+.advanced-block .adv-controls button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,var(--panel))}
+.advanced-block .adv-panel{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.advanced-block .adv-metric{padding:12px 0 7px}
+.advanced-block .adv-values{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:8px;margin-bottom:7px;font-size:18px;font-variant-numeric:tabular-nums}
+.advanced-block .adv-values>:last-child{text-align:right}
+.advanced-block .adv-stat-name{text-align:center;font-size:12px;color:var(--sub)}
+.advanced-block .adv-best{color:var(--mint)}
+.advanced-block .adv-track{display:flex;gap:4px;height:7px}
+.advanced-block .adv-track span{display:block;min-width:0;border-radius:5px}
+.advanced-block .adv-away{background:#1688bb}
+.advanced-block .adv-home{background:#c87136}
+.advanced-block .adv-reading{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--mint) 10%,var(--panel))}
+.advanced-block .adv-reading p{margin-top:8px}
+.advanced-block .adv-quality{margin-top:10px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.advanced-block .adv-quality summary{min-height:48px;padding:14px 0;cursor:pointer}
+.advanced-block .adv-quality-body{display:grid;gap:9px;padding-bottom:14px}
+.advanced-block .adv-quality a{color:var(--mint)}
+.advanced-block .adv-note{margin-top:12px}
+.advanced-block .adv-warning{color:#ffd08a;margin-top:10px}
+@media(max-width:450px){.advanced-block{padding:14px}.advanced-block .adv-teams{gap:6px}.advanced-block .adv-controls button{flex:1;padding:10px 6px}.advanced-block .adv-values{font-size:16px}}
