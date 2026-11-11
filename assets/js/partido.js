@@ -1,7 +1,7 @@
 "use strict";
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
-import { enhanceAdvanced } from "./advanced.js?v=1794354073";
+import { enhanceAdvanced } from "./advanced.js?v=team-details-1794357247";
 import { initializeDataHealth } from "./health.js?v=health-5v5-1794356178";
 
 const container = document.getElementById("match-content");

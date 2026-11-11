@@ -4,6 +4,48 @@ const PERIODS = {
   last5: "Últimos 5",
 };
 
+// team-detail-sections-v1
+const DETAIL_GROUPS = [
+  {
+    key: "offense",
+    title: "Producción ofensiva y calidad de ocasiones",
+    note: "Peligro alto: intentos sin bloqueo con xG ≥20% según MoneyPuck. xG por intento incluye los intentos bloqueados.",
+    rows: [
+      ["sog_for_per60", "Tiros a puerta /60", false, false],
+      ["attempts_for_per60", "Intentos /60", false, false],
+      ["xg_per_attempt_for", "xG por intento", false, false, 3],
+      ["hd_for_per60", "Peligro alto /60", false, false],
+      ["hd_xgf_per60", "xG de peligro alto /60", false, false],
+      ["gf_per60", "Goles reales /60", false, false],
+      ["xgf_per60", "Goles esperados /60", false, false],
+    ],
+  },
+  {
+    key: "defense",
+    title: "Solidez defensiva y ocasiones concedidas",
+    note: "Datos 5v5. Los goles encajados reflejan también el rendimiento del portero.",
+    rows: [
+      ["sog_against_per60", "Tiros permitidos /60", true, false],
+      ["attempts_against_per60", "Intentos permitidos /60", true, false],
+      ["xga_per60", "xGA/60", true, false],
+      ["hd_against_per60", "Peligro alto permitido /60", true, false],
+      ["xg_per_attempt_against", "xGA por intento rival", true, false, 3],
+      ["ga_per60", "Goles encajados /60", true, false],
+    ],
+  },
+  {
+    key: "pace",
+    title: "Ritmo y volumen de juego",
+    note: "Totales = a favor + en contra, por 60 minutos de juego 5v5. Describen los partidos previos de cada equipo.",
+    rows: [
+      ["attempts_total_per60", "Intentos totales /60", null, false],
+      ["sog_total_per60", "Tiros a puerta totales /60", null, false],
+      ["xg_total_per60", "xG totales /60", null, false],
+      ["hd_total_per60", "Peligro alto total /60", null, false],
+    ],
+  },
+];
+
 const STATS = [
   ["xgf_per60", "xGF/60", false, false],
   ["xga_per60", "xGA/60", true, false],
@@ -72,7 +114,7 @@ function teamBox(team, side) {
   return box;
 }
 
-function metricRow(key, title, lower, percent, away, home) {
+function metricRow(key, title, lower, percent, away, home, digits = percent ? 1 : 2) {
   const row = node("div", "adv-metric");
   const values = node("div", "adv-values");
   const a = away.metrics[key];
@@ -86,16 +128,16 @@ function metricRow(key, title, lower, percent, away, home) {
 
   const left = node(
     "span", "",
-    format(a, percent ? 1 : 2) +
+    format(a, digits) +
       (percent && Number.isFinite(a) ? "%" : "")
   );
   const right = node(
     "span", "",
-    format(b, percent ? 1 : 2) +
+    format(b, digits) +
       (percent && Number.isFinite(b) ? "%" : "")
   );
 
-  if (valid && a !== b) {
+  if (valid && a !== b && lower !== null) {
     const best = (lower ? a < b : a > b) ? left : right;
     best.classList.add("adv-best");
   }
@@ -216,6 +258,29 @@ export async function enhanceAdvanced(schedule, game, container) {
       readingText
     );
 
+    const detailRows = new Map();
+    const extraSections = DETAIL_GROUPS.map(group => {
+      const section = node("details", "adv-quality adv-detail");
+      section.open = group.key === "offense";
+      section.append(node("summary", "", group.title));
+
+      const body = node("div", "adv-detail-body");
+      const headings = node("div", "adv-detail-teams adv-sub");
+      headings.append(
+        node("span", "", name(game.awayTeam)),
+        node("span", "", name(game.homeTeam))
+      );
+
+      const box = node("div");
+      detailRows.set(group.key, box);
+      body.append(
+        headings, box,
+        node("p", "adv-sub adv-note", group.note)
+      );
+      section.append(body);
+      return section;
+    });
+
     const details = node("details", "adv-quality");
     details.append(
       node("summary", "", "Calidad y fiabilidad de los datos")
@@ -229,7 +294,7 @@ export async function enhanceAdvanced(schedule, game, container) {
     );
 
     content.append(
-      teams, controls, panel, reading, details, updated
+      teams, controls, panel, reading, ...extraSections, details, updated
     );
 
     function render(period) {
@@ -244,6 +309,26 @@ export async function enhanceAdvanced(schedule, game, container) {
       }
 
       sample.textContent = PERIODS[period];
+      for (const group of DETAIL_GROUPS) {
+        const box = detailRows.get(group.key);
+        const declared = data.metric_groups?.[group.key] || [];
+
+        if (!group.rows.every(([key]) => declared.includes(key))) {
+          box.replaceChildren(node(
+            "p", "adv-warning",
+            "Datos de este apartado pendientes de actualización."
+          ));
+          continue;
+        }
+
+        box.replaceChildren(...group.rows.map(
+          ([key, title, lower, percent, digits]) =>
+            metricRow(
+              key, title, lower, percent, away, home, digits
+            )
+        ));
+      }
+
       rows.replaceChildren(
         ...STATS.map(stat =>
           metricRow(...stat, away, home)
