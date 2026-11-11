@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Probar cálculos de porteros
+        run: python -m unittest discover -s tests -p test_goalie_metrics.py -v
+
       - name: Verificar MoneyPuck de porteros
         env:
           SEASON_START: "2026"
