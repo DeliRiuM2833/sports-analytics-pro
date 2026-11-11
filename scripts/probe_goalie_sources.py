@@ -1,10 +1,9 @@
-"""Diagnóstico de MoneyPuck; no actualiza los datos de la página."""
+"""Comprobar el resumen de porteros sin actualizar la página."""
 import csv
 import io
 import json
 import os
 import urllib.request
-import zipfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,14 +16,14 @@ if len(season) != 4 or not season.isdigit() or not player.isdigit():
     raise ValueError("Temporada o identificador inválido")
 
 url = (
-    "https://peter-tanner.com/moneypuck/downloads/"
-    f"seasonPlayersSummary/goalies/{season}.zip"
+    "https://moneypuck.com/moneypuck/playerData/"
+    f"seasonSummary/{season}/regular/goalies.csv"
 )
 report = {
     "checked_at": datetime.now(timezone.utc).isoformat(),
     "source": url,
+    "dataset": "season_summary",
     "season_start": season,
-    "sample_player_id": player,
     "status": "error",
 }
 out = Path("diagnostics/goalie-sources.json")
@@ -32,92 +31,46 @@ out.parent.mkdir(parents=True, exist_ok=True)
 
 try:
     request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "SportsAnalyticsPro/0.1 "
-                "(private non-commercial research)"
-            )
-        },
+        url, headers={"User-Agent": "SportsAnalyticsPro/1.0"}
     )
     with open_moneypuck(request, timeout=90) as response:
         report["last_modified"] = response.headers.get("Last-Modified")
-        payload = response.read()
-
-    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-        files = sorted(
-            name for name in archive.namelist()
-            if name.lower().endswith(".csv")
-            and not name.startswith("__MACOSX/")
+        reader = csv.DictReader(
+            io.TextIOWrapper(response, encoding="utf-8-sig")
         )
-        report["csv_file_count"] = len(files)
-        report["csv_files"] = files
-        print("Archivos CSV en el ZIP:", len(files), flush=True)
-        print("Primeros archivos:", files[:10], flush=True)
-
-        if not files:
-            raise ValueError("El ZIP no contiene archivos CSV")
-
-        matches = [
-            name for name in files
-            if Path(name).stem == player
-        ]
-        selected = matches[0] if matches else files[0]
-        report["selected_csv"] = selected
-        print("CSV examinado:", selected, flush=True)
-
-        with archive.open(selected) as source:
-            reader = csv.DictReader(
-                io.TextIOWrapper(source, encoding="utf-8-sig")
-            )
-            report["columns"] = reader.fieldnames or []
-            missing = {
-                "gameId", "gameDate", "situation"
-            } - set(report["columns"])
-            if missing:
-                raise ValueError(
-                    f"Faltan columnas: {sorted(missing)}"
-                )
-            rows = [
-                row for row in reader
-                if row["gameId"].startswith(season)
-                and row.get("playerId", player) == player
-            ]
-
-    report["rows"] = len(rows)
-    report["situations"] = dict(
-        Counter(r["situation"] for r in rows)
-    )
-    report["distinct_games"] = len(
-        {r["gameId"] for r in rows}
-    )
-    report["sample_by_situation"] = {}
-    for row in sorted(
-        rows,
-        key=lambda r: (r["gameDate"], r["gameId"]),
-        reverse=True,
-    ):
-        report["sample_by_situation"].setdefault(
-            row["situation"], row
-        )
+        report["columns"] = reader.fieldnames or []
+        required = {
+            "playerId", "name", "team", "situation",
+            "xGoals", "goals", "ongoal", "icetime", "games_played",
+        }
+        missing = required - set(report["columns"])
+        if missing:
+            raise ValueError(f"Faltan columnas: {sorted(missing)}")
+        rows = list(reader)
 
     if not rows:
-        raise ValueError(
-            "No hay registros para la temporada indicada"
-        )
+        raise ValueError("El CSV no contiene registros")
 
+    counts = Counter(row["situation"] for row in rows)
+    missing = {"all", "5on5", "4on5"} - set(counts)
+    if missing:
+        raise ValueError(f"Faltan situaciones: {sorted(missing)}")
+
+    report["rows"] = len(rows)
+    report["situations"] = dict(counts)
+    report["distinct_goalies"] = len({
+        row["playerId"] for row in rows
+    })
+    report["sample_rows"] = [
+        row for row in rows if row["playerId"] == player
+    ]
     report["status"] = "ok"
-    print(
-        "Columnas disponibles:",
-        ", ".join(report["columns"]),
-        flush=True,
-    )
-    print(
-        "Partidos distintos del archivo:",
-        report["distinct_games"],
-        flush=True,
-    )
-    print("Situaciones:", report["situations"], flush=True)
+
+    print("Columnas:", ", ".join(report["columns"]), flush=True)
+    print("Registros:", len(rows), flush=True)
+    print("Porteros distintos:", report["distinct_goalies"], flush=True)
+    print("Situaciones:", dict(counts), flush=True)
+    print("Last-Modified:", report["last_modified"], flush=True)
 
 except Exception as error:
     report["error"] = f"{type(error).__name__}: {error}"
