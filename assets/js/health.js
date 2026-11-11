@@ -1,8 +1,10 @@
+// advanced-data-health-v1
 const zone = "America/Caracas";
 const limits = {
   Calendario: 3,
   Contexto: 26,
-  Clasificación: 26
+  Clasificación: 26,
+  "Estadísticas avanzadas": 26
 };
 
 function node(tag, className, text) {
@@ -71,6 +73,69 @@ function inspect(name, data, schedule) {
     }
   }
 
+  if (name === "Estadísticas avanzadas") {
+    if (data.schema_version !== 1 || data.situation !== "5on5" ||
+        data.time_unit !== "seconds" || data.source?.name !== "MoneyPuck") {
+      return "Formato o situación de juego inesperados";
+    }
+    if (data.coverage_verified !== true) return "Hay muestras incompletas";
+
+    const keys = ["xgf_per60", "xga_per60", "xgd_per60",
+      "xgf_pct", "corsi_pct", "fenwick_pct"];
+
+    for (const game of schedule.games) {
+      const pair = data.games?.[String(game.id)];
+
+      for (const side of ["away", "home"]) {
+        const team = pair?.[side];
+        if (team?.team_id !== game[`${side}Team`].id) {
+          return "Faltan estadísticas de algún equipo";
+        }
+
+        for (const window of ["season", "last10", "last5"]) {
+          const period = team.periods?.[window];
+          if (!period || period.coverage_verified !== true) {
+            return "Hay ventanas sin cobertura completa";
+          }
+          if (!Number.isInteger(period.sample_games) ||
+              period.sample_games < 0 ||
+              !Array.isArray(period.game_ids) ||
+              !Array.isArray(period.expected_game_ids)) {
+            return "Muestra inválida";
+          }
+
+          const actual = new Set(period.game_ids.map(String));
+          const expected = new Set(period.expected_game_ids.map(String));
+
+          if (actual.has(String(game.id))) {
+            return "El corte incluye el partido analizado";
+          }
+          if (actual.size !== period.sample_games ||
+              expected.size !== period.expected_games ||
+              actual.size !== expected.size ||
+              [...expected].some(id => !actual.has(id))) {
+            return "Muestra incompleta";
+          }
+          if (period.sample_games === 0) {
+            return "Algún equipo aún no tiene muestra previa";
+          }
+          if (!Number.isFinite(period.sample_minutes) ||
+              period.sample_minutes <= 0 ||
+              keys.some(key => !Number.isFinite(period.metrics?.[key]))) {
+            return "Faltan minutos o métricas 5v5";
+          }
+
+          const metrics = period.metrics;
+          if (metrics.xgf_per60 < 0 || metrics.xga_per60 < 0 ||
+              ["xgf_pct", "corsi_pct", "fenwick_pct"].some(
+                key => metrics[key] < 0 || metrics[key] > 100)) {
+            return "Métricas fuera de rango";
+          }
+        }
+      }
+    }
+  }
+
   if (Date.now() - timestamp > limits[name] * 3600000) {
     return `Más de ${limits[name]} horas sin renovar`;
   }
@@ -112,7 +177,8 @@ export async function initializeDataHealth(schedule) {
 
   const results = await Promise.allSettled([
     readFile("context"),
-    readFile("standings")
+    readFile("standings"),
+    readFile("advanced")
   ]);
 
   const records = [
@@ -120,7 +186,9 @@ export async function initializeDataHealth(schedule) {
     ["Contexto", results[0].status === "fulfilled"
       ? results[0].value : null],
     ["Clasificación", results[1].status === "fulfilled"
-      ? results[1].value : null]
+      ? results[1].value : null],
+    ["Estadísticas avanzadas", results[2].status === "fulfilled"
+      ? results[2].value : null]
   ];
 
   function render() {
@@ -135,6 +203,12 @@ export async function initializeDataHealth(schedule) {
         node("span", "", `${name}: ${problem || "Vigente"}`),
         node("span", "small muted", updatedLabel(data))
       );
+      if (name === "Estadísticas avanzadas") {
+        const detail = node("span", "small muted",
+          "advanced.json · 5v5 · xGF/60, xGA/60, xGD/60, xGF%, Corsi% y Fenwick%.");
+        detail.style.display = "block";
+        line.firstElementChild.append(detail);
+      }
       lines.append(line);
       if (problem) problems.push(`${name}: ${problem}`);
     }

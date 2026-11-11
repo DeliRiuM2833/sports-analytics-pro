@@ -2,7 +2,7 @@
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
 import { enhanceAdvanced } from "./advanced.js?v=1794354073";
-import { initializeDataHealth } from "./health.js";
+import { initializeDataHealth } from "./health.js?v=health-5v5-1794356178";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");
