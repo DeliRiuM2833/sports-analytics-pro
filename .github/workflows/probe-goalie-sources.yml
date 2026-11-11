@@ -26,11 +26,17 @@ jobs:
           GOALIE_ID: "8475683"
         run: python scripts/probe_goalie_sources.py
 
+      - name: Verificar apariciones de porteros
+        env:
+          SEASON_START: "2026"
+          GOALIE_ID: "8475683"
+        run: python scripts/probe_goalie_games.py
+
       - name: Guardar informe de diagnóstico
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: diagnostico-porteros
-          path: diagnostics/goalie-sources.json
+          path: diagnostics/*.json
           if-no-files-found: warn
           retention-days: 7
