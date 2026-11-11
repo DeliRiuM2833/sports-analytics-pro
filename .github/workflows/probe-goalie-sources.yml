@@ -1,0 +1,36 @@
+name: Diagnosticar fuentes del Bloque 3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar MoneyPuck de porteros
+        env:
+          SEASON_START: "2026"
+          GOALIE_ID: "8475683"
+        run: python scripts/probe_goalie_sources.py
+
+      - name: Guardar informe de diagnóstico
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-porteros
+          path: diagnostics/goalie-sources.json
+          if-no-files-found: warn
+          retention-days: 7
