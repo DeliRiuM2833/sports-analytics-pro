@@ -1,9 +1,17 @@
 import { inspectGoalies } from "./goalie-health.js?v=goalies-v2";
-import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-starters-v1";
+import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-consensus-v2";
 
 const PERIODS = { season: "Temporada", last10: "Últimos 10", last5: "Últimos 5" };
 const SITUATIONS = { all: "General", "5on5": "5v5", "4on5": "4v5" };
 const STATUS = { confirmed: "Confirmado", projected: "Proyectado", pending: "Pendiente" };
+function statusLabel(row) {
+  if (row?.verification === "disputed") return "En disputa";
+  if (row?.verification === "consensus") return `Confirmado · respaldo ${row.support_count}/3`;
+  if (row?.verification === "consensus_projected") return `Previsto · consenso ${row.support_count}/3`;
+  if (row?.verification === "single_source") return "Confirmado · un anuncio";
+  if (row?.verification === "projected_single") return "Proyectado · un anuncio";
+  return STATUS[row?.status] || "Pendiente";
+}
 const SIDES = ["away", "home"];
 const number = (value, digits = 2) => Number.isFinite(value)
   ? value.toLocaleString("es-VE", { minimumFractionDigits: digits, maximumFractionDigits: digits }) : "—";
@@ -82,7 +90,7 @@ export async function enhanceGoalies(schedule, game, container) {
     let pair = matchingPair(stats, schedule, game);
     if (stats?.time_unit !== "seconds" || stats.metric_source !== "MoneyPuck") pair = null;
     let announcements = matchingPair(starters, schedule, game);
-    if (starters?.source?.name !== "Daily Faceoff") announcements = null;
+    if (!["Daily Faceoff", "ESPN / Daily Faceoff / NHL"].includes(starters?.source?.name)) announcements = null;
     const start = Date.parse(game.startTimeUTC);
     const cutoffParts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York",
       year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(game.startTimeUTC));
@@ -144,10 +152,11 @@ export async function enhanceGoalies(schedule, game, container) {
       const status = node("span", "pill pending"); status.dataset.starterStatus = side;
       const source = node("p", "source"); const checked = node("p", "source");
       const published = node("p", "source");
+      const consensus = node("p", "source"); consensus.dataset.consensus = side;
       card.append(portrait, name, node("p", "sub", `${teamName(team)} · ${side === "away" ? "Visitante" : "Local"}`),
-        choose, select, consulting, starterLabel, status, source, checked, published);
+        choose, select, consulting, starterLabel, status, consensus, source, checked, published);
       select.addEventListener("change", () => { state[side] = select.value; state[`manual_${side}`] = true; persist(); render(); });
-      cards[side] = { photo, fallback, name, select, consulting, starterLabel, status, source, checked, published };
+      cards[side] = { photo, fallback, name, select, consulting, starterLabel, status, consensus, source, checked, published };
       if (side === "home") match.append(node("div", "vs", "VS"));
       match.append(card);
     }
@@ -186,7 +195,8 @@ export async function enhanceGoalies(schedule, game, container) {
     const credit = node("p", "sub");
     credit.append("Fuentes: ", linked("MoneyPuck", "https://moneypuck.com/data.htm"), " · ",
       linked("NHL", "https://www.nhl.com/stats/goalies"), " · ",
-      linked("Daily Faceoff", starters?.source?.url || "https://www.dailyfaceoff.com/starting-goalies"));
+      linked("Daily Faceoff", `https://www.dailyfaceoff.com/starting-goalies/${schedule.date}`), " · ",
+      linked("ESPN", "https://www.espn.com/nhl/scoreboard"));
     footer.append(credit);
     content.append(warning, match, filters("Periodo del portero", PERIODS, "period"),
       filters("Situación de juego", SITUATIONS, "situation"), panel, reading,
@@ -255,17 +265,23 @@ export async function enhanceGoalies(schedule, game, container) {
         card.photo.alt = item.goalie ? `Foto de ${item.goalie.name}` : "";
         if (url) { if (card.photo.getAttribute("src") !== url) { card.photo.hidden = true; card.fallback.hidden = false; card.photo.src = url; } }
         else { card.photo.removeAttribute("src"); card.photo.hidden = true; card.fallback.hidden = false; }
-        const status = STATUS[row?.status] || "Pendiente";
+        const status = statusLabel(row);
         card.starterLabel.textContent = row?.status === "confirmed" || row?.status === "projected"
           ? `Titular anunciado: ${row.goalie_name || "Por identificar"}`
           : row?.goalie_name ? `Titular pendiente · candidato listado: ${row.goalie_name}` : "Titular del partido: pendiente";
         card.status.textContent = announcements?.status === "no_pregame_snapshot" ? "Sin captura prepartido" : status;
         card.status.className = `pill ${row?.status === "confirmed" ? "" : row?.status === "projected" ? "projected" : "pending"}`;
-        card.source.replaceChildren("Fuente: ", linked(row?.source_name || "Daily Faceoff", row?.source_url));
-        card.checked.textContent = `Consulta: ${dateLabel(row?.checked_at)} · Caracas`;
+        card.consensus.textContent = !row?.sources ? "" : row.verification === "disputed"
+          ? "Confirmaciones o proyecciones contradictorias. Revisar las fuentes."
+          : row.support_count >= 2 ? row.evidence_group_count < 2
+            ? "Varias páginas repiten el mismo anuncio; se cuenta una evidencia."
+            : "Fuentes coincidentes; independencia de los anuncios sin verificar."
+          : "Sin consenso entre dos fuentes. Detalle al final del bloque.";
+        card.source.replaceChildren("Fuente principal: ", linked(row?.source_name || "Daily Faceoff", row?.source_url));
+        card.checked.textContent = `Consulta: ${dateLabel(row?.primary_checked_at || row?.checked_at)} · Caracas`;
         card.published.textContent = `Publicación: ${dateLabel(row?.reported_at)}`;
         card.consulting.textContent = !item.goalie ? "Estadísticas previas no disponibles"
-          : row?.player_id === item.goalie.id && row.status !== "pending" ? `Consultando al ${status.toLowerCase()}`
+          : row?.player_id === item.goalie.id && row.status !== "pending" ? `Consultando al ${STATUS[row.status].toLowerCase()}`
           : "Consulta individual · titular anunciado arriba";
       }
       caption.textContent = `${PERIODS[state.period]} · ${SITUATIONS[state.situation]}`;
@@ -355,13 +371,30 @@ export async function enhanceGoalies(schedule, game, container) {
       }
       danger.body.append(node("p", "note", "Las categorías de peligro describen intentos sin bloqueo, no solo tiros a puerta. Peligro alto: xG ≥20%."),
         node("p", "comparison-warning", "Porcentajes de paradas por peligro pendientes de verificar; no se calculan con estos contadores."));
-      header(reliability.body, "Las selecciones de consulta no cambian los anuncios de Daily Faceoff.");
+      header(reliability.body, "Las selecciones de consulta no cambian los anuncios de titular. Dos proyecciones coincidentes no equivalen a una confirmación.");
       addRow(reliability.body, "Cobertura de la ventana", item => !item.period ? "Sin datos" : item.period.coverage_verified ? "Completa" : "Incompleta", "coverage");
       addRow(reliability.body, "Ventana solicitada", item => !item.period ? "—" : item.period.requested_games === null ? "Temporada" : `${item.period.sample_games} de ${item.period.requested_games}`, "window");
       reliability.body.append(node("p", "note", `Corte exclusivo: fechas NHL anteriores a ${pair?.cutoff_date || "—"}. El encuentro analizado queda fuera de las muestras.`),
         node("p", "note", `Plantilla y estadísticas observadas: ${dateLabel(pair?.observed_at)} · Caracas.`));
       if (start <= Date.now()) reliability.body.append(node("p", "note", "Se conserva la última captura prepartido disponible; los anuncios posteriores al inicio no la reemplazan."));
       for (const side of SIDES) {
+        const announcement = currentAnnouncement(side);
+        if (announcement?.sources) {
+          const group = node("section"); group.dataset.starterSources = side;
+          group.append(node("h4", "", `${teamName(game[`${side}Team`])} · ${statusLabel(announcement)}`));
+          for (const source of announcement.sources) {
+            const line = node("p", "source"); line.dataset.provider = source.provider;
+            const state = source.counted ? STATUS[source.status] : source.reason_text || "Sin anuncio verificable";
+            line.append(linked(source.provider, source.source_url),
+              ` · ${source.goalie_name || "Sin titular anunciado"} · ${state}`,
+              node("span", "recentmetric", `Consulta: ${dateLabel(source.checked_at)} · Caracas · ${source.counted ? "aporta al contraste" : "no vota"}`));
+            if (source.reported_at) line.append(node("span", "recentmetric", `Publicación: ${dateLabel(source.reported_at)}`));
+            if (source.origin_url) line.append(node("span", "recentmetric", "Anuncio: "), linked(source.source_name || "Fuente original", source.origin_url));
+            group.append(line);
+          }
+          group.append(node("p", "note", "NHL verifica las identidades del encuentro; su comparación estadística no anuncia un titular. ESPN no proporciona aquí el origen de su confirmación."));
+          reliability.body.append(group);
+        }
         const item = selected(side); const period = item.period;
         for (const [gid, fields] of Object.entries(period?.counter_mismatches || {})) {
           const values = period.counter_differences?.[gid];

@@ -1,4 +1,4 @@
-import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-starters-v1";
+import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-consensus-v2";
 import { inspectGoalies } from "./goalie-health.js?v=goalies-v2";
 import { inspectSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
 // special-teams-health-v1
@@ -272,8 +272,8 @@ export async function initializeDataHealth(schedule) {
       }
       if (name === "Titulares de porteros") {
         const detail = node("span", "small muted",
-          "goalie_starters.json · Daily Faceoff · consulta programada cada 15 min; " +
-          "Confirmado, Proyectado o Pendiente. Se conserva la captura anterior al inicio.");
+          "goalie_starters.json · ESPN, Daily Faceoff y NHL · contraste cada 15 min; " +
+          "Consenso, confirmación explícita y avisos de discrepancia; captura anterior al inicio.");
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

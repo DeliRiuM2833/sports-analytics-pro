@@ -15,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -28,9 +28,10 @@ jobs:
       - name: Probar estados, identidades y corte prepartido
         run: |
           python -m unittest discover -s tests -p test_goalie_starters.py -v
+          python -m unittest discover -s tests -p test_goalie_consensus.py -v
           node tests/test_goalie_starters_health.mjs
 
-      - name: Actualizar titulares desde Daily Faceoff
+      - name: Contrastar titulares ESPN Daily Faceoff y NHL
         run: python scripts/update_goalie_starters.py
 
       - name: Guardar informe manual

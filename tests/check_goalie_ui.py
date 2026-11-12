@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from goalie_consensus import observation, resolve, SOURCE_NAME
 from goalie_sources import index_moneypuck
 from update_goalies import build, build_goalie
 from playwright.sync_api import sync_playwright
@@ -64,6 +65,29 @@ def fixture():
                     "checked_at": "2026-11-11T23:30:00Z", "away": starter("away", MAIN, "confirmed"),
                     "home": starter("home", HOME, "projected"), "frozen": False}}}
     return {"schedule": schedule, "stats": stats, "starters": starters}
+
+
+def consensus_fixture(base, disputed=False):
+    data = copy.deepcopy(base)
+    game = data["schedule"]["games"][0]
+    document = data["starters"]
+    document.update(verification_version=2, providers=["ESPN", "Daily Faceoff", "NHL"],
+                    source={"name": SOURCE_NAME, "checked_at": "2026-11-11T23:30:00Z"})
+    pair = document["games"][GAME_ID]; pair["verification_version"] = 2
+    for side, pid in (("away", MAIN), ("home", HOME)):
+        team = game[f"{side}Team"]
+        sources = []
+        for provider in ("ESPN", "Daily Faceoff", "NHL"):
+            source = observation(provider, team, pair["checked_at"], True,
+                                 "no_starting_goalie_field" if provider == "NHL" else None)
+            if provider != "NHL":
+                chosen = BACKUP if disputed and side == "away" and provider == "Daily Faceoff" else pid
+                source.update(can_vote=True, status="confirmed" if side == "away" and (provider == "ESPN" or disputed) else "projected",
+                              player_id=chosen, goalie_name=data["stats"]["games"][GAME_ID][side]["goalies"][chosen]["name"],
+                              identity_status="matched", source_url="https://example.com/" + provider.replace(" ", ""))
+            sources.append(source)
+        pair[side] = resolve(team, sources, game["startTimeUTC"], pair["checked_at"])
+    return data
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -184,13 +208,40 @@ def main():
                 Handler.current["starters"]["games"][GAME_ID]["checked_at"] = "2026-11-12T00:01:00Z"
                 load()
                 assert root.locator('[data-starter-status="away"]').inner_text() == "Pendiente"
+                # El consenso distingue dos proyecciones de una confirmación explícita.
+                Handler.current = consensus_fixture(base)
+                page.evaluate("sessionStorage.clear()")
+                load()
+                assert root.locator('[data-starter-status="away"]').inner_text() == "Confirmado · respaldo 2/3"
+                assert root.locator('[data-starter-status="home"]').inner_text() == "Previsto · consenso 2/3"
+                root.locator('[data-detail="reliability"] summary').click()
+                for side in ("away", "home"):
+                    sources = root.locator(f'[data-starter-sources="{side}"]')
+                    assert sources.locator('[data-provider]').count() == 3
+                    assert "no vota" in sources.locator('[data-provider="NHL"]').inner_text()
+                    assert "Sin anuncio verificable" in sources.locator('[data-provider="NHL"]').inner_text()
+                announced = root.locator('[data-announced="away"]').inner_text()
+                page.select_option("#goalie-away", BACKUP)
+                assert root.locator('[data-announced="away"]').inner_text() == announced
+                assert root.locator('[data-starter-status="away"]').inner_text() == "Confirmado · respaldo 2/3"
+                page.set_viewport_size({"width": 390, "height": 844})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                page.screenshot(path=str(OUTPUT / "consenso-prueba-movil.png"), full_page=True)
+                page.set_viewport_size({"width": 1100, "height": 1000})
+                page.screenshot(path=str(OUTPUT / "consenso-prueba-escritorio.png"), full_page=True)
+                Handler.current = consensus_fixture(base, disputed=True)
+                page.evaluate("sessionStorage.clear()")
+                load()
+                assert root.locator('[data-starter-status="away"]').inner_text() == "En disputa"
+                assert "discrepan" in root.locator('.alert').first.inner_text()
+                assert "Titular del partido: pendiente" in root.locator('[data-announced="away"]').inner_text()
                 assert not errors, errors
             except BaseException:
                 page.screenshot(path=str(OUTPUT / "fallo-interfaz.png"), full_page=True)
                 (OUTPUT / "fallo-interfaz.txt").write_text(page.locator("body").inner_text(), encoding="utf-8")
                 raise
             browser.close()
-            print("Interfaz comprobada: selección independiente, persistencia, filtros, estados ausentes, corte prepartido y vista móvil.")
+            print("Interfaz comprobada: selección independiente, persistencia, filtros, estados ausentes, corte prepartido, consenso, fuentes, discrepancias y vista móvil.")
     finally:
         server.shutdown(); server.server_close()
 
