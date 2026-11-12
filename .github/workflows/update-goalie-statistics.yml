@@ -34,6 +34,9 @@ jobs:
       - name: Generar estadísticas reales de porteros
         run: python scripts/update_goalies.py
 
+      - name: Comparar contadores NHL y MoneyPuck
+        run: python scripts/probe_goalie_discrepancies.py
+
       - name: Guardar informe para revisión
         if: always()
         uses: actions/upload-artifact@v4
