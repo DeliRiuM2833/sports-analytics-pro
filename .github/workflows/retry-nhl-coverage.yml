@@ -1,0 +1,65 @@
+name: Reintentar cobertura estadística NHL
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 09:23 a 18:23 de Caracas. No descarga si la cobertura está completa.
+    - cron: "23 13-22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar selección de reintentos y conservación prepartido
+        run: python -m unittest discover -s tests -p test_nhl_coverage_retry.py -v
+
+      - name: Reintentar solo estadísticas con cobertura incompleta
+        id: coverage_retry
+        run: python scripts/retry_nhl_coverage.py
+
+      - name: Guardar estadísticas verificadas disponibles
+        if: always() && steps.coverage_retry.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          retry_paths=()
+          for path in data/nhl/advanced.json data/nhl/special_teams.json data/nhl/goalies.json; do
+            if test -f "$path"; then
+              retry_paths+=("$path")
+            fi
+          done
+          if ((${#retry_paths[@]})); then
+            git add -- "${retry_paths[@]}"
+            if ! git diff --cached --quiet -- "${retry_paths[@]}"; then
+              git commit -m "Reintentar cobertura estadística NHL incompleta" -- "${retry_paths[@]}"
+              git push origin HEAD:main
+            fi
+          fi
+
+      - name: Guardar diagnóstico del reintento manual
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reintento-cobertura-nhl
+          path: diagnostics/nhl-coverage-retry.json
+          if-no-files-found: warn
+          retention-days: 7
