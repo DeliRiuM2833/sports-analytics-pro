@@ -29,7 +29,9 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_goalie*.py' -v
 
       - name: Probar Estado de los datos
-        run: node tests/test_goalie_health.mjs
+        run: |
+          node tests/test_goalie_health.mjs
+          node tests/test_goalie_danger_health.mjs
 
       - name: Generar estadísticas reales de porteros
         run: python scripts/update_goalies.py

@@ -28,7 +28,10 @@ jobs:
           python-version: "3.12"
 
       - name: Probar selección de reintentos y conservación prepartido
-        run: python -m unittest discover -s tests -p test_nhl_coverage_retry.py -v
+        run: |
+          python -m unittest discover -s tests -p test_nhl_coverage_retry.py -v
+          python -m unittest discover -s tests -p test_goalie_danger.py -v
+          node tests/test_goalie_danger_health.mjs
 
       - name: Reintentar solo estadísticas con cobertura incompleta
         id: coverage_retry

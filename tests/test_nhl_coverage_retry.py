@@ -33,7 +33,7 @@ def fixture():
                     'cutoff_start_time_utc': game['startTimeUTC'], 'observed_at': data['updated_at']}
             for side in ('away', 'home'):
                 periods = {p: {'coverage_verified': True, 'sample_games': 4, 'requested_games': 5,
-                               'situations': {s: {'coverage_verified': True} for s in ('all', '5on5', '4on5')}}
+                               'situations': {s: {'coverage_verified': True, 'quality': {'danger': {'version': 1, 'coverage_verified': True}}} for s in ('all', '5on5', '4on5')}}
                            for p in PERIODS}
                 pair[side] = {'team_id': game[f'{side}Team']['id'], 'periods': periods,
                               'goalies': {'77': {'name': 'Portero sintético', 'periods': copy.deepcopy(periods)}}}
@@ -89,6 +89,16 @@ class CoverageRetryTests(unittest.TestCase):
         for replacement in (None, {'date': '2026-11-11'}, {}):
             schedule, docs = fixture(); docs['advanced'] = replacement
             self.assertTrue(plan(schedule, docs, NOW)['advanced']['needed'])
+
+    def test_danger_incomplete_triggers_retry_without_masking_core_coverage(self):
+        schedule, docs = fixture()
+        sample = docs['goalies']['games']['2026020301']['away']['goalies']['77']['periods']['last5']['situations']['all']
+        sample['quality']['danger']['coverage_verified'] = False
+        self.assertTrue(docs['goalies']['coverage_verified'])
+        self.assertTrue(plan(schedule, docs, NOW)['goalies']['needed'])
+        merged = preserve_started('goalies', docs['goalies'], docs['goalies'], schedule, NOW)
+        self.assertTrue(merged['coverage_verified'])
+        self.assertFalse(merged['danger_coverage_verified'])
 
     def test_wrong_fixture_identity_or_cutoff_is_not_complete(self):
         for name in FILES:

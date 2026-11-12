@@ -6,7 +6,9 @@ import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from zipfile import BadZipFile
 
+from goalie_danger import VERSION as DANGER_VERSION, download_shots, summarize_danger
 from goalie_metrics import FIELDS, PERIODS, SITUATIONS, aggregate, number
 from goalie_sources import (
     index_moneypuck, instant, moneypuck_games, official_appearances, roster, stamp,
@@ -79,7 +81,7 @@ def comparison_details(source, official, fields):
     return result
 
 
-def build_goalie(player, official, indexed, cutoff, target):
+def build_goalie(player, official, indexed, cutoff, target, shot_index=None):
     pid = player["id"]
     history = selected_history(official, pid, cutoff, target)
     official_ids = {row["game_id"] for row in history}
@@ -116,6 +118,9 @@ def build_goalie(player, official, indexed, cutoff, target):
                 item["metrics"] = dict.fromkeys(item["metrics"])
                 item["status"] = "coverage_mismatch"
             item["quality"] = quality([source_index.get((gid, situation)) for gid in ids])
+            danger = summarize_danger(pid, ids, situation, source_index, shot_index)
+            item["quality"].update(danger=danger, shot_denominator_verified=danger["coverage_verified"],
+                                   note="Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.")
             situations[situation] = item
         periods[key] = {
             "sample_games": len(ids), "requested_games": requested,
@@ -174,12 +179,12 @@ def same_fixture(pair, game):
             and pair.get("home", {}).get("team_id") == game["homeTeam"]["id"])
 
 
-def build(schedule, official, indexed, rosters, sources, previous=None, now=None):
+def build(schedule, official, indexed, rosters, sources, previous=None, now=None, shot_index=None):
     now = now or datetime.now(timezone.utc)
     result = {
         "schema_version": 1, "date": schedule["date"], "updated_at": now.isoformat(),
         "timezone": "America/Caracas", "time_unit": "seconds",
-        "calculation_version": 2, "metric_source": "MoneyPuck",
+        "calculation_version": 2, "danger_version": DANGER_VERSION, "metric_source": "MoneyPuck",
         "comparison_policy": "Las apariciones se contrastan con NHL. Los contadores "
                              "de cada fuente se conservan por separado; las métricas "
                              "usan exclusivamente MoneyPuck. Las diferencias no prueban "
@@ -201,7 +206,7 @@ def build(schedule, official, indexed, rosters, sources, previous=None, now=None
             "game_id": gid, "reference_start_time_utc": game["startTimeUTC"],
             "cutoff_date": cutoff, "cutoff_exclusive": True,
             "observed_at": now.isoformat(), "frozen": False, "status": "ok",
-            "sources": sources,
+            "danger_version": DANGER_VERSION, "sources": sources,
         }
         for side in ("away", "home"):
             team = game[f"{side}Team"]
@@ -215,11 +220,16 @@ def build(schedule, official, indexed, rosters, sources, previous=None, now=None
             if not players:
                 raise ValueError(f"Plantilla previa no disponible para {team['abbrev']}")
             for player in players:
-                pair[side]["goalies"][player["id"]] = build_goalie(player, official, indexed, cutoff, gid)
+                pair[side]["goalies"][player["id"]] = build_goalie(player, official, indexed, cutoff, gid, shot_index)
         pair["coverage_verified"] = pair["status"] == "ok" and all(
             period["coverage_verified"] for side in ("away", "home")
             for goalie in pair[side]["goalies"].values() for period in goalie["periods"].values())
+        pair["danger_coverage_verified"] = pair["status"] == "ok" and all(
+            sample.get("quality", {}).get("danger", {}).get("coverage_verified") is True
+            for side in ("away", "home") for goalie in pair[side]["goalies"].values()
+            for period in goalie["periods"].values() for sample in period["situations"].values())
         result["games"][gid] = pair
+    result["danger_coverage_verified"] = all(p.get("danger_coverage_verified") is True for p in result["games"].values())
     result["coverage_verified"] = all(p["coverage_verified"] for p in result["games"].values())
     discrepancies = {}
     for pair in result["games"].values():
@@ -276,7 +286,27 @@ def main():
             key = (game[f"{side}Team"]["abbrev"], game["season"])
             if key not in rosters:
                 rosters[key] = roster(*key)
-    result = build(schedule, official, index_moneypuck(mp_rows), rosters, sources, previous)
+    needed = set()
+    for game in upcoming:
+        cutoff = instant(game["startTimeUTC"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        for side in ("away", "home"):
+            for player in rosters[(game[f"{side}Team"]["abbrev"], game["season"])][0]:
+                needed.update((player["id"], row["game_id"]) for row in
+                              selected_history(official, player["id"], cutoff, str(game["id"])))
+    shot_index = {}
+    sources["moneypuck_shots"] = []
+    for year in sorted({gid[:4] for _, gid in needed}):
+        try:
+            current, metadata = download_shots(year, {(pid, gid) for pid, gid in needed if gid[:4] == year})
+            shot_index.update(current)
+            sources["moneypuck_shots"].append(metadata)
+        except (OSError, ValueError, KeyError, BadZipFile) as error:
+            sources["moneypuck_shots"].append({"url": f"https://peter-tanner.com/moneypuck/downloads/shots_{year}.zip",
+                                              "checked_at": stamp(), "available": False, "error": str(error)[:200]})
+            shot_index = None
+            print(f"::warning::SV% por peligro: archivo de disparos no disponible: {error}", flush=True)
+            break
+    result = build(schedule, official, index_moneypuck(mp_rows), rosters, sources, previous, shot_index=shot_index)
     write_atomic(DESTINATION, result)
     available = sum(pair["status"] == "ok" for pair in result["games"].values())
     print(f"goalies.json: {len(games)} encuentros; {available} con plantilla prepartido; "
@@ -298,6 +328,21 @@ def main():
             print(f"{item['name']} | {item['game_id']} | {item['values']}")
     if not result["coverage_verified"]:
         print("::warning::Porteros con cobertura incompleta o sin captura prepartido; revisar goalies.json")
+    print(f"SV% por peligro: cobertura completa={result['danger_coverage_verified']}")
+    for gid, pair in result["games"].items():
+        if pair.get("frozen") and pair.get("danger_version") != DANGER_VERSION:
+            print(f"{gid}: captura anterior sin SV% por peligro; no se completa después del inicio")
+        for side in ("away", "home"):
+            for goalie in pair[side]["goalies"].values():
+                for window, period in goalie["periods"].items():
+                    for situation, sample in period["situations"].items():
+                        danger = sample.get("quality", {}).get("danger", {})
+                        if window != "last5" and danger.get("coverage_verified") is True:
+                            continue
+                        print(f"{gid}/{pair[side]['abbrev']}/{goalie['name']}/{window}/{situation}: "
+                              f"SV% peligro={danger.get('status', 'captura anterior')}; "
+                              f"alto={danger.get('tiers', {}).get('high', {}).get('sv_pct')}; "
+                              f"incidencias={dict(list(danger.get('issues', {}).items())[:5])}")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from goalie_consensus import observation, resolve, SOURCE_NAME
+from goalie_danger import empty_bucket
 from goalie_sources import index_moneypuck
 from update_goalies import build, build_goalie
 from playwright.sync_api import sync_playwright
@@ -36,7 +37,7 @@ def fixture():
                for pid, name in names.items()}
     rosters = {("TBL", 20262027): ([players[MAIN], players[BACKUP]], {}),
                ("BUF", 20262027): ([players[HOME]], {})}
-    official, mp_rows = [], []
+    official, mp_rows, shot_index = [], [], {}
     for pid, days in ((MAIN, [1, 3, 5, 7, 9]), (BACKUP, [2, 4, 6]), (HOME, [1, 3, 5, 7, 9])):
         for day in days:
             gid = f"202602{day + (100 if pid == HOME else 0):04d}"
@@ -48,11 +49,25 @@ def fixture():
             for sit in ("all", "5on5", "4on5"):
                 seconds = 3600 if sit == "all" else 3000 if sit == "5on5" else 0 if pid == MAIN else 300
                 row = {"playerId": pid, "gameId": gid, "gameDate": f"202611{day:02d}", "situation": sit,
-                       "icetime": seconds, "xGoals": xga if sit == "all" else .5 if seconds else 0,
+                       "icetime": seconds, "xGoals": xga if sit == "all" else 1 if seconds else 0,
                        "goals": goals if sit == "all" else 0, "ongoal": shots if sit == "all" else 4 if seconds else 0}
+                sog, conceded = row["ongoal"], row["goals"]
+                high_sog = 2 if sog else 0
+                high_goals = min(conceded, 1)
+                low_sog = sog - high_sog
+                bucket = empty_bucket()
+                bucket["low"].update(attempts=low_sog, shots_on_goal=low_sog, goals_against=conceded - high_goals)
+                bucket["high"].update(attempts=high_sog + int(bool(seconds)), shots_on_goal=high_sog, goals_against=high_goals)
+                low_xg = min(low_sog * .04, max(0, row["xGoals"] - .6))
+                for tier in ("low", "medium", "high"):
+                    row[tier + "DangerShots"] = bucket[tier]["attempts"]
+                    row[tier + "DangerGoals"] = bucket[tier]["goals_against"]
+                    row[tier + "DangerxGoals"] = low_xg if tier == "low" else row["xGoals"] - low_xg if tier == "high" else 0
+                row["flurryAdjustedxGoals"] = row["xGoals"] * .98
+                shot_index[(pid, gid, sit)] = bucket
                 mp_rows.append(row)
     stats = build(schedule, official, index_moneypuck(mp_rows), rosters, {},
-                  now=datetime(2026, 11, 11, 23, 0, tzinfo=timezone.utc))
+                  now=datetime(2026, 11, 11, 23, 0, tzinfo=timezone.utc), shot_index=shot_index)
     def starter(side, pid, state):
         return {"team_id": game[f"{side}Team"]["id"], "status": state, "goalie_name": names[pid],
                 "player_id": pid, "identity_status": "matched", "status_reason": None,
@@ -235,13 +250,37 @@ def main():
                 assert root.locator('[data-starter-status="away"]').inner_text() == "En disputa"
                 assert "discrepan" in root.locator('.alert').first.inner_text()
                 assert "Titular del partido: pendiente" in root.locator('[data-announced="away"]').inner_text()
+                # SV% por peligro respeta los filtros y muestra el denominador.
+                Handler.current = copy.deepcopy(base)
+                page.evaluate("sessionStorage.clear()")
+                load()
+                root.locator('[data-detail="danger"] summary').click()
+                assert root.locator('[data-row="danger-high-sv_pct"] > span').nth(1).inner_text() == "50,00%"
+                assert root.locator('[data-row="danger-high-sample"] > span').nth(1).inner_text() == "5 / 10"
+                root.locator('[data-period="last5"]').click()
+                root.locator('[data-situation="4on5"]').click()
+                assert root.locator('[data-row="danger-high-sv_pct"] > span').nth(1).inner_text() == "—"
+                assert root.locator('[data-row="danger-high-sample"] > span').nth(1).inner_text() == "0 / 0"
+                root.locator('[data-situation="all"]').click()
+                page.set_viewport_size({"width": 390, "height": 844})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                page.screenshot(path=str(OUTPUT / "peligro-prueba-movil.png"), full_page=True)
+                page.set_viewport_size({"width": 1100, "height": 1000})
+                page.screenshot(path=str(OUTPUT / "peligro-prueba-escritorio.png"), full_page=True)
+                Handler.current = copy.deepcopy(base)
+                for period in Handler.current["stats"]["games"][GAME_ID]["away"]["goalies"][MAIN]["periods"].values():
+                    period["situations"]["all"]["quality"]["danger"]["coverage_verified"] = False
+                load()
+                root.locator('[data-detail="danger"] summary').click()
+                assert root.locator('[data-row="danger-high-sv_pct"] > span').nth(1).inner_text() == "—"
+                assert "SV% por peligro no disponible" in root.locator('[data-detail="danger"]').inner_text()
                 assert not errors, errors
             except BaseException:
                 page.screenshot(path=str(OUTPUT / "fallo-interfaz.png"), full_page=True)
                 (OUTPUT / "fallo-interfaz.txt").write_text(page.locator("body").inner_text(), encoding="utf-8")
                 raise
             browser.close()
-            print("Interfaz comprobada: selección independiente, persistencia, filtros, estados ausentes, corte prepartido, consenso, fuentes, discrepancias y vista móvil.")
+            print("Interfaz comprobada: selección independiente, persistencia, filtros, estados ausentes, corte prepartido, consenso, fuentes, discrepancias, SV% por peligro y vista móvil.")
     finally:
         server.shutdown(); server.server_close()
 

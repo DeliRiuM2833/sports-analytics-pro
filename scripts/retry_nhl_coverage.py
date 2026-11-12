@@ -80,7 +80,7 @@ def matches(name, pair, game):
     return name != 'goalies' or pair.get('reference_start_time_utc') == game['startTimeUTC']
 
 
-def periods_complete(periods, goalie=False):
+def periods_complete(periods, goalie=False, require_danger=True):
     if not isinstance(periods, dict):
         return False
     for name in PERIODS:
@@ -91,10 +91,15 @@ def periods_complete(periods, goalie=False):
                           period['situations'][sit].get('coverage_verified') is not True
                           for sit in ('all', '5on5', '4on5')):
             return False
+        if goalie and require_danger and any(
+                period['situations'][sit].get('quality', {}).get('danger', {}).get('version') != 1 or
+                period['situations'][sit].get('quality', {}).get('danger', {}).get('coverage_verified') is not True
+                for sit in ('all', '5on5', '4on5')):
+            return False
     return True
 
 
-def complete(name, pair, game):
+def complete(name, pair, game, require_danger=True):
     if not matches(name, pair, game):
         return False
     if name != 'goalies':
@@ -105,7 +110,7 @@ def complete(name, pair, game):
         goalies = pair[side].get('goalies')
         if not isinstance(goalies, dict) or not goalies:
             return False
-        if any(not isinstance(g, dict) or not periods_complete(g.get('periods'), goalie=True) for g in goalies.values()):
+        if any(not isinstance(g, dict) or not periods_complete(g.get('periods'), goalie=True, require_danger=require_danger) for g in goalies.values()):
             return False
     return True
 
@@ -152,7 +157,9 @@ def preserve_started(name, old, new, schedule, finished):
         else:
             # Una descarga posterior al inicio no reconstruye una captura ausente.
             new['games'].pop(gid, None)
-    new['coverage_verified'] = all(complete(name, new['games'].get(str(g['id'])), g) for g in schedule['games'])
+    new['coverage_verified'] = all(complete(name, new['games'].get(str(g['id'])), g, require_danger=False) for g in schedule['games'])
+    if name == 'goalies':
+        new['danger_coverage_verified'] = all(complete(name, new['games'].get(str(g['id'])), g) for g in schedule['games'])
     if preserved:
         new['coverage_retry_preserved'] = preserved
     new['coverage_retry_checked_at'] = finished.isoformat()

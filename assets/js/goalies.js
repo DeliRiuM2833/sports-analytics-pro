@@ -1,4 +1,4 @@
-import { inspectGoalies } from "./goalie-health.js?v=goalies-v2";
+import { inspectGoalies, inspectDanger } from "./goalie-health.js?v=goalies-danger-v1";
 import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-consensus-v2";
 
 const PERIODS = { season: "Temporada", last10: "Últimos 10", last5: "Últimos 5" };
@@ -239,7 +239,8 @@ export async function enhanceGoalies(schedule, game, container) {
       if (!pair) issues.push("Estadísticas de esta jornada o encuentro no disponibles.");
       else if (pair.status !== "ok") issues.push("No hay una captura de plantilla anterior al inicio de este encuentro.");
       else {
-        const issue = inspectGoalies({ ...stats, games: { [String(game.id)]: pair }, coverage_verified: pair.coverage_verified }, { ...schedule, games: [game] });
+        const issue = inspectGoalies({ ...stats, games: { [String(game.id)]: pair }, coverage_verified: pair.coverage_verified,
+          danger_coverage_verified: pair.danger_coverage_verified }, { ...schedule, games: [game] });
         if (issue) issues.push(issue + ".");
       }
       if (!announcements) issues.push("No se pudo validar la consulta de titulares de este encuentro.");
@@ -369,8 +370,24 @@ export async function enhanceGoalies(schedule, game, container) {
         ["highDangerGoals", "Goles de peligro alto", 0], ["flurryAdjustedxGoals", "xGA ajustado por secuencias", 2]]) {
         addRow(danger.body, title, item => item.available && item.period.sample_games > 0 ? item.sample.quality?.totals?.[key] : null, key, digits);
       }
-      danger.body.append(node("p", "note", "Las categorías de peligro describen intentos sin bloqueo, no solo tiros a puerta. Peligro alto: xG ≥20%."),
-        node("p", "comparison-warning", "Porcentajes de paradas por peligro pendientes de verificar; no se calculan con estos contadores."));
+      danger.body.append(node("p", "note", "Los contadores anteriores describen intentos sin bloqueo. Peligro MoneyPuck por xG: bajo <8%; medio ≥8% y <20%; alto ≥20%."),
+        node("h4", "", "Paradas ante tiros a puerta por nivel de peligro"));
+      for (const [tier, title] of [["low", "bajo"], ["medium", "medio"], ["high", "alto"]]) {
+        const getDanger = side => {
+          const item = selected(side);
+          return item.available && !inspectDanger(item.sample) ? item.sample.quality.danger.tiers[tier] : null;
+        };
+        danger.body.append(comparisonRow(`SV% · peligro ${title}`, ...SIDES.map(side => {
+          const v = getDanger(side)?.sv_pct; return Number.isFinite(v) ? `${number(v)}%` : "—";
+        }), `danger-${tier}-sv_pct`));
+        danger.body.append(comparisonRow(`Paradas / tiros a puerta · peligro ${title}`, ...SIDES.map(side => {
+          const v = getDanger(side); return v ? `${v.saves} / ${v.shots_on_goal}` : "—";
+        }), `danger-${tier}-sample`));
+      }
+      const missingDanger = SIDES.some(side => { const item = selected(side); return !item.available || inspectDanger(item.sample); });
+      danger.body.append(node("p", missingDanger ? "comparison-warning" : "note", missingDanger
+        ? "SV% por peligro no disponible en alguna muestra: el detalle de disparos debe coincidir con el resumen del portero. No se sustituye por porcentajes de intentos."
+        : "SV% = paradas / tiros a puerta × 100. Se excluyen tiros fallados, portería vacía y shootout. Sin tiros a puerta, el porcentaje se muestra como —. Clasificación MoneyPuck; no equivale a las zonas NHL EDGE ni a Natural Stat Trick."));
       header(reliability.body, "Las selecciones de consulta no cambian los anuncios de titular. Dos proyecciones coincidentes no equivalen a una confirmación.");
       addRow(reliability.body, "Cobertura de la ventana", item => !item.period ? "Sin datos" : item.period.coverage_verified ? "Completa" : "Incompleta", "coverage");
       addRow(reliability.body, "Ventana solicitada", item => !item.period ? "—" : item.period.requested_games === null ? "Temporada" : `${item.period.sample_games} de ${item.period.requested_games}`, "window");
