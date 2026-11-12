@@ -1,0 +1,37 @@
+name: Probar interfaz de porteros
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preparar navegador de prueba
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+
+      - name: Probar selectores filtros y vista móvil
+        run: python tests/check_goalie_ui.py
+
+      - name: Guardar capturas de prueba con datos sintéticos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-interfaz-porteros
+          path: diagnostics/goalies-ui/
+          if-no-files-found: warn
+          retention-days: 7

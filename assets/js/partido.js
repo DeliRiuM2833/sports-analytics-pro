@@ -1,4 +1,5 @@
 "use strict";
+import { enhanceGoalies } from "./goalies.js?v=goalies-ui-v1";
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
 import { enhanceAdvanced } from "./advanced.js?v=special-teams-1794360748";
@@ -178,6 +179,7 @@ async function loadMatch() {
     await enhanceContext(data, game, rest, alerts);
     await enhanceStandings(data, game, card, alerts);
     await enhanceAdvanced(data, game, container);
+    await enhanceGoalies(data, game, container);
     footer.textContent =
       `Ultima actualizacion de datos: ${formatDate(data.updated_at)} (Caracas) · Fuente: NHL`;
   } catch (error) {

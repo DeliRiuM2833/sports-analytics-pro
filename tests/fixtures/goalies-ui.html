@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de porteros · datos sintéticos</title>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/goalies.css">
+</head>
+<body>
+<main class="main">
+<p id="existing-block">Prueba de interfaz · datos sintéticos · contexto conservado</p>
+<div id="fixture-content"></div>
+</main>
+<script type="module">
+import { enhanceGoalies } from "/assets/js/goalies.js";
+const fixture = await (await fetch("/__goalie_fixture")).json();
+await enhanceGoalies(fixture.schedule, fixture.schedule.games[0], document.getElementById("fixture-content"));
+</script>
+</body>
+</html>
