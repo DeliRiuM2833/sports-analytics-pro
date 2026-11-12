@@ -80,3 +80,21 @@ jobs:
             git commit -m "Actualizar PP PK y disciplina NHL" -- data/nhl/special_teams.json
             git push
           fi
+
+      - name: Probar métricas y cobertura de porteros
+        run: |
+          python -m unittest discover -s tests -p 'test_goalie*.py' -v
+          node tests/test_goalie_health.mjs
+
+      - name: Actualizar estadísticas de porteros
+        run: python scripts/update_goalies.py
+
+      - name: Guardar estadísticas de porteros
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/nhl/goalies.json
+          if ! git diff --cached --quiet -- data/nhl/goalies.json; then
+            git commit -m "Actualizar estadísticas verificadas de porteros NHL" -- data/nhl/goalies.json
+            git push
+          fi

@@ -1,3 +1,4 @@
+import { inspectGoalies } from "./goalie-health.js?v=goalies-v1";
 import { inspectSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
 // special-teams-health-v1
 // advanced-data-health-v1
@@ -7,7 +8,8 @@ const limits = {
   Contexto: 26,
   Clasificación: 26,
   "Estadísticas avanzadas": 26,
-  "Equipos especiales": 26
+  "Equipos especiales": 26,
+  "Porteros": 26
 };
 
 function node(tag, className, text) {
@@ -157,6 +159,11 @@ function inspect(name, data, schedule) {
     }
   }
 
+  if (name === "Porteros") {
+    const issue = inspectGoalies(data, schedule);
+    if (issue) return issue;
+  }
+
   if (Date.now() - timestamp > limits[name] * 3600000) {
     return `Más de ${limits[name]} horas sin renovar`;
   }
@@ -201,6 +208,7 @@ export async function initializeDataHealth(schedule) {
     readFile("standings"),
     readFile("advanced"),
     readFile("special_teams"),
+    readFile("goalies"),
   ]);
 
   const records = [
@@ -213,6 +221,8 @@ export async function initializeDataHealth(schedule) {
       ? results[2].value : null],
     ["Equipos especiales", results[3].status === "fulfilled"
       ? results[3].value : null],
+    ["Porteros", results[4].status === "fulfilled"
+      ? results[4].value : null],
   ];
 
   function render() {
@@ -237,6 +247,12 @@ export async function initializeDataHealth(schedule) {
       if (name === "Equipos especiales") {
         const detail = node("span", "small muted",
           "NHL y MoneyPuck · PP%, PK%, disciplina y tasas 5v4/4v5.");
+        detail.style.display = "block";
+        line.firstElementChild.append(detail);
+      }
+      if (name === "Porteros") {
+        const detail = node("span", "small muted",
+          "goalies.json · MoneyPuck y NHL · temporada, últimas 10/5 apariciones y carga 7/14 días.");
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

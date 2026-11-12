@@ -1,0 +1,240 @@
+"""Estadísticas prepartido: ventanas NHL verificadas contra MoneyPuck."""
+import json
+import math
+import os
+import tempfile
+from datetime import date, datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from goalie_metrics import FIELDS, PERIODS, SITUATIONS, aggregate, number
+from goalie_sources import (
+    index_moneypuck, instant, moneypuck_games, official_appearances, roster, stamp,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+DESTINATION = ROOT / "data/nhl/goalies.json"
+QUALITY_FIELDS = (
+    "lowDangerShots", "mediumDangerShots", "highDangerShots",
+    "lowDangerxGoals", "mediumDangerxGoals", "highDangerxGoals",
+    "lowDangerGoals", "mediumDangerGoals", "highDangerGoals", "flurryAdjustedxGoals",
+)
+
+
+def selected_history(official, player_id, cutoff, target):
+    return sorted((row for row in official
+                   if row["player_id"] == str(player_id)
+                   and row["game_id"][:6] == target[:6]
+                   and row["game_id"] != target and row["date"] < cutoff),
+                  key=lambda row: (row["date"], row["game_id"]), reverse=True)
+
+
+def quality(rows):
+    totals = {}
+    for field in QUALITY_FIELDS:
+        values = [number(row, field) for row in rows]
+        totals[field] = (math.fsum(values) if rows and all(v is not None for v in values) else None)
+    return {
+        "totals": totals,
+        "shot_denominator_verified": False,
+        "note": "No se calcula SV% ni reparto porcentual por peligro: "
+                "el denominador de esas categorías aún no está verificado.",
+    }
+
+
+def verify_general(row, official):
+    if row is None:
+        return ["missing_row"]
+    problems = []
+    if row["gameDate"] != official["date"]:
+        problems.append("date")
+    for field, expected in (("icetime", official["seconds"]),
+                            ("goals", official["goals_against"]),
+                            ("ongoal", official["shots_against"])):
+        value = number(row, field)
+        tolerance = 1 if field == "icetime" else 0
+        if value is None or abs(value - expected) > tolerance:
+            problems.append(field)
+    return problems
+
+
+def build_goalie(player, official, indexed, cutoff, target):
+    pid = player["id"]
+    history = selected_history(official, pid, cutoff, target)
+    official_ids = {row["game_id"] for row in history}
+    extras = sorted(gid for (who, gid, situation), row in indexed.items()
+                    if who == pid and situation == "all" and gid[:6] == target[:6]
+                    and gid != target and row["gameDate"] < cutoff
+                    and (number(row, "icetime") or 0) > 0 and gid not in official_ids)
+    source_index = {(gid, sit): row for (who, gid, sit), row in indexed.items() if who == pid}
+    periods = {}
+    for key, requested in PERIODS.items():
+        selected = history[:requested] if requested else history
+        ids = [row["game_id"] for row in selected]
+        mismatches = {row["game_id"]: issues for row in selected
+                      if (issues := verify_general(source_index.get((row["game_id"], "all")), row))}
+        same_games = not mismatches and not extras
+        situations = {}
+        for situation in SITUATIONS:
+            item = aggregate(ids, source_index, situation)
+            item["coverage_verified"] = same_games and item["status"] not in ("missing", "partial")
+            # Las métricas no se publican si las apariciones o contadores
+            # generales discrepan con NHL. No se sustituye por otra ventana.
+            if not same_games:
+                item["metrics"] = dict.fromkeys(item["metrics"])
+                item["status"] = "coverage_mismatch"
+            item["quality"] = quality([source_index.get((gid, situation)) for gid in ids])
+            situations[situation] = item
+        periods[key] = {
+            "sample_games": len(ids), "requested_games": requested,
+            "small_sample": len(ids) < 10,
+            "window_satisfied": requested is None or len(ids) >= requested,
+            "game_ids": ids, "expected_game_ids": ids,
+            "source_game_ids": [gid for gid in ids if (gid, "all") in source_index],
+            "unexpected_game_ids": extras, "counter_mismatches": mismatches,
+            "coverage_verified": all(item["coverage_verified"] for item in situations.values()),
+            "starts": sum(row["started"] for row in selected),
+            "relief_appearances": sum(not row["started"] for row in selected),
+            "first_game_date": selected[-1]["date"] if selected else None,
+            "last_game_date": selected[0]["date"] if selected else None,
+            "situations": situations,
+        }
+    cutoff_day = date.fromisoformat(cutoff)
+    workload = {}
+    for days in (7, 14):
+        selected = [row for row in history
+                    if 0 < (cutoff_day - date.fromisoformat(row["date"])).days <= days]
+        workload[f"last{days}"] = {
+            "appearances": len(selected), "starts": sum(row["started"] for row in selected),
+            "relief_appearances": sum(not row["started"] for row in selected),
+            "seconds": sum(row["seconds"] for row in selected),
+            "shots_against": sum(row["shots_against"] for row in selected),
+            "game_ids": [row["game_id"] for row in selected],
+        }
+    latest = history[0]["date"] if history else None
+    gap = (cutoff_day - date.fromisoformat(latest)).days if latest else None
+    workload.update(last_appearance_date=latest, full_rest_days=max(0, gap - 1) if gap else None,
+                    appeared_previous_day=gap == 1,
+                    note="Carga NHL por fechas anteriores al corte; no incluye el partido analizado.")
+    recent = []
+    for row in history[:5]:
+        source = source_index.get((row["game_id"], "all"))
+        xga = number(source, "xGoals")
+        valid = not verify_general(source, row)
+        recent.append({**row, "xga": xga if valid else None,
+                       "gsax": xga - row["goals_against"] if valid and xga is not None else None,
+                       "moneypuck_verified": valid})
+    return {**player, "periods": periods, "workload": workload, "recent_games": recent}
+
+
+def same_fixture(pair, game):
+    return (isinstance(pair, dict) and pair.get("reference_start_time_utc") == game["startTimeUTC"]
+            and pair.get("away", {}).get("team_id") == game["awayTeam"]["id"]
+            and pair.get("home", {}).get("team_id") == game["homeTeam"]["id"])
+
+
+def build(schedule, official, indexed, rosters, sources, previous=None, now=None):
+    now = now or datetime.now(timezone.utc)
+    result = {
+        "schema_version": 1, "date": schedule["date"], "updated_at": now.isoformat(),
+        "timezone": "America/Caracas", "time_unit": "seconds",
+        "sources": sources, "coverage_reference": "NHL goalie/summary: todas las páginas",
+        "cutoff_policy": "Fechas NHL anteriores al día de inicio en America/New_York; "
+                         "temporada y fase del encuentro; incluye apariciones como suplente.",
+        "periods": list(PERIODS), "situations": list(SITUATIONS), "games": {},
+    }
+    for game in schedule["games"]:
+        gid = str(game["id"])
+        start = instant(game["startTimeUTC"])
+        cutoff = start.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        old = (previous or {}).get("games", {}).get(gid)
+        if start <= now and same_fixture(old, game) and old.get("status") == "ok":
+            result["games"][gid] = dict(old, frozen=True)
+            continue
+        pair = {
+            "game_id": gid, "reference_start_time_utc": game["startTimeUTC"],
+            "cutoff_date": cutoff, "cutoff_exclusive": True,
+            "observed_at": now.isoformat(), "frozen": False, "status": "ok",
+            "sources": sources,
+        }
+        for side in ("away", "home"):
+            team = game[f"{side}Team"]
+            players, metadata = rosters.get((team["abbrev"], game["season"]), ([], {}))
+            pair[side] = {"team_id": team["id"], "abbrev": team["abbrev"],
+                          "roster_source": metadata, "goalies": {}}
+            # Una consulta posterior al inicio no prueba la plantilla prepartido.
+            if start <= now:
+                pair["status"] = "no_pregame_snapshot"
+                continue
+            if not players:
+                raise ValueError(f"Plantilla previa no disponible para {team['abbrev']}")
+            for player in players:
+                pair[side]["goalies"][player["id"]] = build_goalie(player, official, indexed, cutoff, gid)
+        pair["coverage_verified"] = pair["status"] == "ok" and all(
+            period["coverage_verified"] for side in ("away", "home")
+            for goalie in pair[side]["goalies"].values() for period in goalie["periods"].values())
+        result["games"][gid] = pair
+    result["coverage_verified"] = all(p["coverage_verified"] for p in result["games"].values())
+    return result
+
+
+def write_atomic(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         suffix=".tmp", delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(value, handle, ensure_ascii=False, indent=2, allow_nan=False)
+            handle.write("\n")
+        os.replace(temporary, path)
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+
+
+def main():
+    schedule = json.loads((ROOT / "data/nhl/schedule.json").read_text())
+    today = datetime.now(ZoneInfo("America/Caracas")).date().isoformat()
+    if schedule["date"] != today:
+        raise ValueError("Actualizar primero el calendario de hoy")
+    games = schedule["games"]
+    if any(game["gameType"] != 2 for game in games):
+        raise ValueError("Esta versión valida temporada regular; falta verificar la fuente de otras fases")
+    previous = json.loads(DESTINATION.read_text()) if DESTINATION.exists() else None
+    official, mp_rows, sources, rosters = [], [], {"nhl": [], "moneypuck": []}, {}
+    now = datetime.now(timezone.utc)
+    upcoming = [game for game in games if instant(game["startTimeUTC"]) > now]
+    for season in sorted({game["season"] for game in upcoming}):
+        rows, meta = official_appearances(season)
+        official.extend(rows)
+        sources["nhl"].append(meta)
+        rows, meta = moneypuck_games(str(season)[:4])
+        mp_rows.extend(rows)
+        sources["moneypuck"].append(meta)
+    for game in upcoming:
+        for side in ("away", "home"):
+            key = (game[f"{side}Team"]["abbrev"], game["season"])
+            if key not in rosters:
+                rosters[key] = roster(*key)
+    result = build(schedule, official, index_moneypuck(mp_rows), rosters, sources, previous)
+    write_atomic(DESTINATION, result)
+    available = sum(pair["status"] == "ok" for pair in result["games"].values())
+    print(f"goalies.json: {len(games)} encuentros; {available} con plantilla prepartido; "
+          f"cobertura completa: {result['coverage_verified']}", flush=True)
+    for gid, pair in result["games"].items():
+        if pair["status"] != "ok":
+            print(f"{gid}: sin captura previa al inicio; no se reconstruye el titular ni la plantilla")
+        for side in ("away", "home"):
+            for goalie in pair[side]["goalies"].values():
+                period = goalie["periods"]["last5"]
+                print(f"{gid}/{pair[side]['abbrev']}/{goalie['name']}: "
+                      f"{period['sample_games']} apariciones, {period['starts']} inicios, "
+                      f"{period['relief_appearances']} relevos; "
+                      f"cobertura={period['coverage_verified']}")
+    if not result["coverage_verified"]:
+        print("::warning::Porteros con cobertura incompleta o sin captura prepartido; revisar goalies.json")
+
+
+if __name__ == "__main__":
+    main()
