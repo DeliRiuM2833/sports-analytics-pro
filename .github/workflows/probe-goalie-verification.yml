@@ -1,0 +1,44 @@
+name: Comprobar fuentes de titulares ESPN y NHL
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Fecha YYYY-MM-DD; vacío usa el calendario guardado"
+        required: false
+        type: string
+      game_id:
+        description: "ID NHL opcional; vacío selecciona un encuentro aún no iniciado"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Consultar ESPN y NHL para verificar campos de titulares
+        env:
+          PROBE_DATE: ${{ inputs.date }}
+          PROBE_GAME_ID: ${{ inputs.game_id }}
+        run: python scripts/probe_goalie_verification.py
+
+      - name: Guardar diagnóstico de fuentes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-confirmacion-porteros
+          path: diagnostics/goalie-verification-sources.json
+          if-no-files-found: warn
+          retention-days: 7
