@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "date": "2026-11-12",
-  "updated_at": "2026-11-12T10:52:51.825487Z",
+  "updated_at": "2026-11-12T21:40:49.934280Z",
   "source": {
     "name": "MoneyPuck",
     "url": "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv",
-    "last_modified": "Wed, 11 Nov 2026 11:41:12 GMT"
+    "last_modified": "Thu, 12 Nov 2026 11:41:11 GMT"
   },
   "situation": "5on5",
   "time_unit": "seconds",
@@ -52,8 +52,8 @@
     "high_danger": "MoneyPuck: unblocked attempts with xG >= 0.20",
     "xg_per_attempt": "xG divided by all shot attempts, including blocked shots"
   },
-  "coverage_verified": false,
-  "coverage_note": "Hay ventanas incompletas; sus métricas no están disponibles.",
+  "coverage_verified": true,
+  "coverage_note": "Muestras contrastadas con el historial prepartido NHL.",
   "games": {
     "2026020309": {
       "game_id": "2026020309",
@@ -2529,11 +2529,11 @@
         "abbrev": "TBL",
         "periods": {
           "season": {
-            "sample_games": 17,
+            "sample_games": 18,
             "requested_games": null,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 860.65,
+            "first_game_date": "2026-10-01",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020010",
               "2026020024",
@@ -2551,36 +2551,51 @@
               "2026020238",
               "2026020253",
               "2026020273",
-              "2026020280"
+              "2026020280",
+              "2026020293"
             ],
-            "totals": null,
-            "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+            "totals": {
+              "iceTime": 51639.0,
+              "xGoalsFor": 41.765,
+              "xGoalsAgainst": 33.304,
+              "shotAttemptsFor": 874.0,
+              "shotAttemptsAgainst": 713.0,
+              "unblockedShotAttemptsFor": 615.0,
+              "unblockedShotAttemptsAgainst": 519.0,
+              "shotsOnGoalFor": 403.0,
+              "shotsOnGoalAgainst": 335.0,
+              "highDangerShotsFor": 35.0,
+              "highDangerShotsAgainst": 18.0,
+              "highDangerxGoalsFor": 9.772,
+              "highDangerxGoalsAgainst": 4.482,
+              "goalsFor": 51.0,
+              "goalsAgainst": 35.0
             },
-            "warnings": [
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 0 fuera de la ventana."
-            ],
-            "coverage_verified": false,
+            "metrics": {
+              "xgf_per60": 2.911637,
+              "xga_per60": 2.32178,
+              "xgd_per60": 0.589857,
+              "xgf_pct": 55.635482,
+              "corsi_pct": 55.072464,
+              "fenwick_pct": 54.232804,
+              "sog_for_per60": 28.095044,
+              "attempts_for_per60": 60.930692,
+              "xg_per_attempt_for": 0.047786,
+              "hd_for_per60": 2.440016,
+              "hd_xgf_per60": 0.681253,
+              "gf_per60": 3.555452,
+              "sog_against_per60": 23.354441,
+              "attempts_against_per60": 49.706617,
+              "xg_per_attempt_against": 0.04671,
+              "hd_against_per60": 1.254866,
+              "ga_per60": 2.440016,
+              "attempts_total_per60": 110.637309,
+              "sog_total_per60": 51.449486,
+              "xg_total_per60": 5.233417,
+              "hd_total_per60": 3.694882
+            },
+            "warnings": [],
+            "coverage_verified": true,
             "expected_games": 18,
             "expected_game_ids": [
               "2026020010",
@@ -2602,36 +2617,15 @@
               "2026020280",
               "2026020293"
             ],
-            "missing_game_ids": [
-              "2026020293"
-            ],
-            "unexpected_game_ids": [],
-            "source_game_ids": [
-              "2026020010",
-              "2026020024",
-              "2026020040",
-              "2026020060",
-              "2026020081",
-              "2026020095",
-              "2026020111",
-              "2026020123",
-              "2026020151",
-              "2026020167",
-              "2026020177",
-              "2026020204",
-              "2026020219",
-              "2026020238",
-              "2026020253",
-              "2026020273",
-              "2026020280"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           },
           "last10": {
-            "sample_games": 9,
+            "sample_games": 10,
             "requested_games": 10,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 484.633333,
+            "first_game_date": "2026-10-20",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020151",
               "2026020167",
@@ -2641,36 +2635,51 @@
               "2026020238",
               "2026020253",
               "2026020273",
-              "2026020280"
+              "2026020280",
+              "2026020293"
             ],
-            "totals": null,
-            "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+            "totals": {
+              "iceTime": 29078.0,
+              "xGoalsFor": 23.122,
+              "xGoalsAgainst": 20.344,
+              "shotAttemptsFor": 477.0,
+              "shotAttemptsAgainst": 405.0,
+              "unblockedShotAttemptsFor": 332.0,
+              "unblockedShotAttemptsAgainst": 306.0,
+              "shotsOnGoalFor": 215.0,
+              "shotsOnGoalAgainst": 195.0,
+              "highDangerShotsFor": 25.0,
+              "highDangerShotsAgainst": 11.0,
+              "highDangerxGoalsFor": 7.021,
+              "highDangerxGoalsAgainst": 2.955,
+              "goalsFor": 33.0,
+              "goalsAgainst": 21.0
             },
-            "warnings": [
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 1 fuera de la ventana."
-            ],
-            "coverage_verified": false,
+            "metrics": {
+              "xgf_per60": 2.862618,
+              "xga_per60": 2.518688,
+              "xgd_per60": 0.34393,
+              "xgf_pct": 53.195601,
+              "corsi_pct": 54.081633,
+              "fenwick_pct": 52.037618,
+              "sog_for_per60": 26.618062,
+              "attempts_for_per60": 59.054956,
+              "xg_per_attempt_for": 0.048474,
+              "hd_for_per60": 3.095123,
+              "hd_xgf_per60": 0.869234,
+              "gf_per60": 4.085563,
+              "sog_against_per60": 24.141963,
+              "attempts_against_per60": 50.141,
+              "xg_per_attempt_against": 0.050232,
+              "hd_against_per60": 1.361854,
+              "ga_per60": 2.599904,
+              "attempts_total_per60": 109.195956,
+              "sog_total_per60": 50.760025,
+              "xg_total_per60": 5.381305,
+              "hd_total_per60": 4.456978
+            },
+            "warnings": [],
+            "coverage_verified": true,
             "expected_games": 10,
             "expected_game_ids": [
               "2026020151",
@@ -2684,66 +2693,66 @@
               "2026020280",
               "2026020293"
             ],
-            "missing_game_ids": [
-              "2026020293"
-            ],
-            "unexpected_game_ids": [
-              "2026020123"
-            ],
-            "source_game_ids": [
-              "2026020123",
-              "2026020151",
-              "2026020167",
-              "2026020177",
-              "2026020204",
-              "2026020219",
-              "2026020238",
-              "2026020253",
-              "2026020273",
-              "2026020280"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           },
           "last5": {
-            "sample_games": 4,
+            "sample_games": 5,
             "requested_games": 5,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 236.983333,
+            "first_game_date": "2026-11-03",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020238",
               "2026020253",
               "2026020273",
-              "2026020280"
+              "2026020280",
+              "2026020293"
             ],
-            "totals": null,
+            "totals": {
+              "iceTime": 14219.0,
+              "xGoalsFor": 11.469,
+              "xGoalsAgainst": 8.597,
+              "shotAttemptsFor": 231.0,
+              "shotAttemptsAgainst": 172.0,
+              "unblockedShotAttemptsFor": 158.0,
+              "unblockedShotAttemptsAgainst": 137.0,
+              "shotsOnGoalFor": 106.0,
+              "shotsOnGoalAgainst": 90.0,
+              "highDangerShotsFor": 12.0,
+              "highDangerShotsAgainst": 3.0,
+              "highDangerxGoalsFor": 3.48,
+              "highDangerxGoalsAgainst": 0.906,
+              "goalsFor": 15.0,
+              "goalsAgainst": 7.0
+            },
             "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+              "xgf_per60": 2.903749,
+              "xga_per60": 2.176609,
+              "xgd_per60": 0.72714,
+              "xgf_pct": 57.156384,
+              "corsi_pct": 57.320099,
+              "fenwick_pct": 53.559322,
+              "sog_for_per60": 26.83733,
+              "attempts_for_per60": 58.485126,
+              "xg_per_attempt_for": 0.049649,
+              "hd_for_per60": 3.038188,
+              "hd_xgf_per60": 0.881075,
+              "gf_per60": 3.797735,
+              "sog_against_per60": 22.786413,
+              "attempts_against_per60": 43.547366,
+              "xg_per_attempt_against": 0.049983,
+              "hd_against_per60": 0.759547,
+              "ga_per60": 1.772277,
+              "attempts_total_per60": 102.032492,
+              "sog_total_per60": 49.623743,
+              "xg_total_per60": 5.080357,
+              "hd_total_per60": 3.797735
             },
             "warnings": [
-              "Muestra pequeña: menos de 10 partidos.",
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 1 fuera de la ventana."
+              "Muestra pequeña: menos de 10 partidos."
             ],
-            "coverage_verified": false,
+            "coverage_verified": true,
             "expected_games": 5,
             "expected_game_ids": [
               "2026020238",
@@ -2752,19 +2761,8 @@
               "2026020280",
               "2026020293"
             ],
-            "missing_game_ids": [
-              "2026020293"
-            ],
-            "unexpected_game_ids": [
-              "2026020219"
-            ],
-            "source_game_ids": [
-              "2026020219",
-              "2026020238",
-              "2026020253",
-              "2026020273",
-              "2026020280"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           }
         }
       },
@@ -3513,11 +3511,11 @@
         "abbrev": "BUF",
         "periods": {
           "season": {
-            "sample_games": 17,
+            "sample_games": 18,
             "requested_games": null,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 876.983333,
+            "first_game_date": "2026-10-01",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020011",
               "2026020022",
@@ -3535,36 +3533,51 @@
               "2026020221",
               "2026020247",
               "2026020262",
-              "2026020278"
+              "2026020278",
+              "2026020293"
             ],
-            "totals": null,
-            "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+            "totals": {
+              "iceTime": 52619.0,
+              "xGoalsFor": 39.229,
+              "xGoalsAgainst": 37.739000000000004,
+              "shotAttemptsFor": 838.0,
+              "shotAttemptsAgainst": 730.0,
+              "unblockedShotAttemptsFor": 599.0,
+              "unblockedShotAttemptsAgainst": 542.0,
+              "shotsOnGoalFor": 393.0,
+              "shotsOnGoalAgainst": 337.0,
+              "highDangerShotsFor": 31.0,
+              "highDangerShotsAgainst": 30.0,
+              "highDangerxGoalsFor": 8.217,
+              "highDangerxGoalsAgainst": 8.331,
+              "goalsFor": 37.0,
+              "goalsAgainst": 39.0
             },
-            "warnings": [
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 0 fuera de la ventana."
-            ],
-            "coverage_verified": false,
+            "metrics": {
+              "xgf_per60": 2.683905,
+              "xga_per60": 2.581965,
+              "xgd_per60": 0.10194,
+              "xgf_pct": 50.967935,
+              "corsi_pct": 53.443878,
+              "fenwick_pct": 52.497809,
+              "sog_for_per60": 26.887626,
+              "attempts_for_per60": 57.332903,
+              "xg_per_attempt_for": 0.046813,
+              "hd_for_per60": 2.120907,
+              "hd_xgf_per60": 0.562177,
+              "gf_per60": 2.531405,
+              "sog_against_per60": 23.05631,
+              "attempts_against_per60": 49.943937,
+              "xg_per_attempt_against": 0.051697,
+              "hd_against_per60": 2.052491,
+              "ga_per60": 2.668238,
+              "attempts_total_per60": 107.276839,
+              "sog_total_per60": 49.943937,
+              "xg_total_per60": 5.26587,
+              "hd_total_per60": 4.173397
+            },
+            "warnings": [],
+            "coverage_verified": true,
             "expected_games": 18,
             "expected_game_ids": [
               "2026020011",
@@ -3586,36 +3599,15 @@
               "2026020278",
               "2026020293"
             ],
-            "missing_game_ids": [
-              "2026020293"
-            ],
-            "unexpected_game_ids": [],
-            "source_game_ids": [
-              "2026020011",
-              "2026020022",
-              "2026020049",
-              "2026020057",
-              "2026020074",
-              "2026020087",
-              "2026020092",
-              "2026020108",
-              "2026020126",
-              "2026020152",
-              "2026020173",
-              "2026020198",
-              "2026020211",
-              "2026020221",
-              "2026020247",
-              "2026020262",
-              "2026020278"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           },
           "last10": {
-            "sample_games": 9,
+            "sample_games": 10,
             "requested_games": 10,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 473.416667,
+            "first_game_date": "2026-10-17",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020126",
               "2026020152",
@@ -3625,36 +3617,51 @@
               "2026020221",
               "2026020247",
               "2026020262",
-              "2026020278"
+              "2026020278",
+              "2026020293"
             ],
-            "totals": null,
-            "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+            "totals": {
+              "iceTime": 28405.0,
+              "xGoalsFor": 21.847,
+              "xGoalsAgainst": 22.668,
+              "shotAttemptsFor": 468.0,
+              "shotAttemptsAgainst": 422.0,
+              "unblockedShotAttemptsFor": 334.0,
+              "unblockedShotAttemptsAgainst": 308.0,
+              "shotsOnGoalFor": 226.0,
+              "shotsOnGoalAgainst": 198.0,
+              "highDangerShotsFor": 17.0,
+              "highDangerShotsAgainst": 22.0,
+              "highDangerxGoalsFor": 4.75,
+              "highDangerxGoalsAgainst": 5.959,
+              "goalsFor": 20.0,
+              "goalsAgainst": 21.0
             },
-            "warnings": [
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 1 fuera de la ventana."
-            ],
-            "coverage_verified": false,
+            "metrics": {
+              "xgf_per60": 2.768851,
+              "xga_per60": 2.872903,
+              "xgd_per60": -0.104052,
+              "xgf_pct": 49.077839,
+              "corsi_pct": 52.58427,
+              "fenwick_pct": 52.024922,
+              "sog_for_per60": 28.642845,
+              "attempts_for_per60": 59.313501,
+              "xg_per_attempt_for": 0.046682,
+              "hd_for_per60": 2.15455,
+              "hd_xgf_per60": 0.602007,
+              "gf_per60": 2.534765,
+              "sog_against_per60": 25.094174,
+              "attempts_against_per60": 53.483542,
+              "xg_per_attempt_against": 0.053716,
+              "hd_against_per60": 2.788242,
+              "ga_per60": 2.661503,
+              "attempts_total_per60": 112.797043,
+              "sog_total_per60": 53.737018,
+              "xg_total_per60": 5.641753,
+              "hd_total_per60": 4.942792
+            },
+            "warnings": [],
+            "coverage_verified": true,
             "expected_games": 10,
             "expected_game_ids": [
               "2026020126",
@@ -3668,66 +3675,66 @@
               "2026020278",
               "2026020293"
             ],
-            "missing_game_ids": [
-              "2026020293"
-            ],
-            "unexpected_game_ids": [
-              "2026020108"
-            ],
-            "source_game_ids": [
-              "2026020108",
-              "2026020126",
-              "2026020152",
-              "2026020173",
-              "2026020198",
-              "2026020211",
-              "2026020221",
-              "2026020247",
-              "2026020262",
-              "2026020278"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           },
           "last5": {
-            "sample_games": 4,
+            "sample_games": 5,
             "requested_games": 5,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 235.366667,
+            "first_game_date": "2026-10-31",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020221",
               "2026020247",
               "2026020262",
-              "2026020278"
+              "2026020278",
+              "2026020293"
             ],
-            "totals": null,
+            "totals": {
+              "iceTime": 14122.0,
+              "xGoalsFor": 11.292,
+              "xGoalsAgainst": 11.279,
+              "shotAttemptsFor": 247.0,
+              "shotAttemptsAgainst": 216.0,
+              "unblockedShotAttemptsFor": 174.0,
+              "unblockedShotAttemptsAgainst": 156.0,
+              "shotsOnGoalFor": 116.0,
+              "shotsOnGoalAgainst": 99.0,
+              "highDangerShotsFor": 9.0,
+              "highDangerShotsAgainst": 11.0,
+              "highDangerxGoalsFor": 2.693,
+              "highDangerxGoalsAgainst": 3.229,
+              "goalsFor": 9.0,
+              "goalsAgainst": 13.0
+            },
             "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+              "xgf_per60": 2.878572,
+              "xga_per60": 2.875258,
+              "xgd_per60": 0.003314,
+              "xgf_pct": 50.028798,
+              "corsi_pct": 53.347732,
+              "fenwick_pct": 52.727273,
+              "sog_for_per60": 29.570882,
+              "attempts_for_per60": 62.965586,
+              "xg_per_attempt_for": 0.045717,
+              "hd_for_per60": 2.294293,
+              "hd_xgf_per60": 0.686503,
+              "gf_per60": 2.294293,
+              "sog_against_per60": 25.237219,
+              "attempts_against_per60": 55.063022,
+              "xg_per_attempt_against": 0.052218,
+              "hd_against_per60": 2.804135,
+              "ga_per60": 3.313978,
+              "attempts_total_per60": 118.028608,
+              "sog_total_per60": 54.808101,
+              "xg_total_per60": 5.753831,
+              "hd_total_per60": 5.098428
             },
             "warnings": [
-              "Muestra pequeña: menos de 10 partidos.",
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 1 fuera de la ventana."
+              "Muestra pequeña: menos de 10 partidos."
             ],
-            "coverage_verified": false,
+            "coverage_verified": true,
             "expected_games": 5,
             "expected_game_ids": [
               "2026020221",
@@ -3736,19 +3743,8 @@
               "2026020278",
               "2026020293"
             ],
-            "missing_game_ids": [
-              "2026020293"
-            ],
-            "unexpected_game_ids": [
-              "2026020211"
-            ],
-            "source_game_ids": [
-              "2026020211",
-              "2026020221",
-              "2026020247",
-              "2026020262",
-              "2026020278"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           }
         }
       },
@@ -4739,11 +4735,11 @@
         "abbrev": "UTA",
         "periods": {
           "season": {
-            "sample_games": 18,
+            "sample_games": 19,
             "requested_games": null,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 934.933333,
+            "first_game_date": "2026-10-01",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020013",
               "2026020027",
@@ -4762,36 +4758,51 @@
               "2026020229",
               "2026020236",
               "2026020251",
-              "2026020269"
+              "2026020269",
+              "2026020296"
             ],
-            "totals": null,
-            "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+            "totals": {
+              "iceTime": 56096.0,
+              "xGoalsFor": 44.596000000000004,
+              "xGoalsAgainst": 34.057,
+              "shotAttemptsFor": 961.0,
+              "shotAttemptsAgainst": 812.0,
+              "unblockedShotAttemptsFor": 689.0,
+              "unblockedShotAttemptsAgainst": 575.0,
+              "shotsOnGoalFor": 425.0,
+              "shotsOnGoalAgainst": 370.0,
+              "highDangerShotsFor": 32.0,
+              "highDangerShotsAgainst": 15.0,
+              "highDangerxGoalsFor": 8.731,
+              "highDangerxGoalsAgainst": 3.858,
+              "goalsFor": 37.0,
+              "goalsAgainst": 41.0
             },
-            "warnings": [
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 0 fuera de la ventana."
-            ],
-            "coverage_verified": false,
+            "metrics": {
+              "xgf_per60": 2.861979,
+              "xga_per60": 2.185632,
+              "xgd_per60": 0.676348,
+              "xgf_pct": 56.699681,
+              "corsi_pct": 54.201918,
+              "fenwick_pct": 54.509494,
+              "sog_for_per60": 27.274672,
+              "attempts_for_per60": 61.672847,
+              "xg_per_attempt_for": 0.046406,
+              "hd_for_per60": 2.053622,
+              "hd_xgf_per60": 0.560318,
+              "gf_per60": 2.374501,
+              "sog_against_per60": 23.745009,
+              "attempts_against_per60": 52.110667,
+              "xg_per_attempt_against": 0.041942,
+              "hd_against_per60": 0.962635,
+              "ga_per60": 2.631204,
+              "attempts_total_per60": 113.783514,
+              "sog_total_per60": 51.019681,
+              "xg_total_per60": 5.047611,
+              "hd_total_per60": 3.016258
+            },
+            "warnings": [],
+            "coverage_verified": true,
             "expected_games": 19,
             "expected_game_ids": [
               "2026020013",
@@ -4814,37 +4825,15 @@
               "2026020269",
               "2026020296"
             ],
-            "missing_game_ids": [
-              "2026020296"
-            ],
-            "unexpected_game_ids": [],
-            "source_game_ids": [
-              "2026020013",
-              "2026020027",
-              "2026020036",
-              "2026020047",
-              "2026020056",
-              "2026020074",
-              "2026020102",
-              "2026020117",
-              "2026020133",
-              "2026020140",
-              "2026020164",
-              "2026020177",
-              "2026020195",
-              "2026020205",
-              "2026020229",
-              "2026020236",
-              "2026020251",
-              "2026020269"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           },
           "last10": {
-            "sample_games": 9,
+            "sample_games": 10,
             "requested_games": 10,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 497.5,
+            "first_game_date": "2026-10-19",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020140",
               "2026020164",
@@ -4854,36 +4843,51 @@
               "2026020229",
               "2026020236",
               "2026020251",
-              "2026020269"
+              "2026020269",
+              "2026020296"
             ],
-            "totals": null,
-            "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+            "totals": {
+              "iceTime": 29850.0,
+              "xGoalsFor": 22.396,
+              "xGoalsAgainst": 17.209,
+              "shotAttemptsFor": 485.0,
+              "shotAttemptsAgainst": 445.0,
+              "unblockedShotAttemptsFor": 356.0,
+              "unblockedShotAttemptsAgainst": 321.0,
+              "shotsOnGoalFor": 218.0,
+              "shotsOnGoalAgainst": 213.0,
+              "highDangerShotsFor": 16.0,
+              "highDangerShotsAgainst": 5.0,
+              "highDangerxGoalsFor": 4.052,
+              "highDangerxGoalsAgainst": 1.234,
+              "goalsFor": 18.0,
+              "goalsAgainst": 25.0
             },
-            "warnings": [
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 1 fuera de la ventana."
-            ],
-            "coverage_verified": false,
+            "metrics": {
+              "xgf_per60": 2.701025,
+              "xga_per60": 2.075457,
+              "xgd_per60": 0.625568,
+              "xgf_pct": 56.548416,
+              "corsi_pct": 52.150538,
+              "fenwick_pct": 52.584934,
+              "sog_for_per60": 26.291457,
+              "attempts_for_per60": 58.492462,
+              "xg_per_attempt_for": 0.046177,
+              "hd_for_per60": 1.929648,
+              "hd_xgf_per60": 0.488683,
+              "gf_per60": 2.170854,
+              "sog_against_per60": 25.688442,
+              "attempts_against_per60": 53.668342,
+              "xg_per_attempt_against": 0.038672,
+              "hd_against_per60": 0.603015,
+              "ga_per60": 3.015075,
+              "attempts_total_per60": 112.160804,
+              "sog_total_per60": 51.979899,
+              "xg_total_per60": 4.776482,
+              "hd_total_per60": 2.532663
+            },
+            "warnings": [],
+            "coverage_verified": true,
             "expected_games": 10,
             "expected_game_ids": [
               "2026020140",
@@ -4897,66 +4901,66 @@
               "2026020269",
               "2026020296"
             ],
-            "missing_game_ids": [
-              "2026020296"
-            ],
-            "unexpected_game_ids": [
-              "2026020133"
-            ],
-            "source_game_ids": [
-              "2026020133",
-              "2026020140",
-              "2026020164",
-              "2026020177",
-              "2026020195",
-              "2026020205",
-              "2026020229",
-              "2026020236",
-              "2026020251",
-              "2026020269"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           },
           "last5": {
-            "sample_games": 4,
+            "sample_games": 5,
             "requested_games": 5,
-            "sample_minutes": null,
-            "first_game_date": null,
-            "last_game_date": null,
+            "sample_minutes": 245.833333,
+            "first_game_date": "2026-11-01",
+            "last_game_date": "2026-11-11",
             "game_ids": [
               "2026020229",
               "2026020236",
               "2026020251",
-              "2026020269"
+              "2026020269",
+              "2026020296"
             ],
-            "totals": null,
+            "totals": {
+              "iceTime": 14750.0,
+              "xGoalsFor": 10.138,
+              "xGoalsAgainst": 8.963,
+              "shotAttemptsFor": 239.0,
+              "shotAttemptsAgainst": 232.0,
+              "unblockedShotAttemptsFor": 169.0,
+              "unblockedShotAttemptsAgainst": 172.0,
+              "shotsOnGoalFor": 95.0,
+              "shotsOnGoalAgainst": 104.0,
+              "highDangerShotsFor": 8.0,
+              "highDangerShotsAgainst": 2.0,
+              "highDangerxGoalsFor": 2.118,
+              "highDangerxGoalsAgainst": 0.515,
+              "goalsFor": 8.0,
+              "goalsAgainst": 15.0
+            },
             "metrics": {
-              "xgf_per60": null,
-              "xga_per60": null,
-              "xgd_per60": null,
-              "xgf_pct": null,
-              "corsi_pct": null,
-              "fenwick_pct": null,
-              "sog_for_per60": null,
-              "attempts_for_per60": null,
-              "xg_per_attempt_for": null,
-              "hd_for_per60": null,
-              "hd_xgf_per60": null,
-              "gf_per60": null,
-              "sog_against_per60": null,
-              "attempts_against_per60": null,
-              "xg_per_attempt_against": null,
-              "hd_against_per60": null,
-              "ga_per60": null,
-              "attempts_total_per60": null,
-              "sog_total_per60": null,
-              "xg_total_per60": null,
-              "hd_total_per60": null
+              "xgf_per60": 2.474359,
+              "xga_per60": 2.18758,
+              "xgd_per60": 0.28678,
+              "xgf_pct": 53.075755,
+              "corsi_pct": 50.7431,
+              "fenwick_pct": 49.560117,
+              "sog_for_per60": 23.186441,
+              "attempts_for_per60": 58.332203,
+              "xg_per_attempt_for": 0.042418,
+              "hd_for_per60": 1.952542,
+              "hd_xgf_per60": 0.516936,
+              "gf_per60": 1.952542,
+              "sog_against_per60": 25.383051,
+              "attempts_against_per60": 56.623729,
+              "xg_per_attempt_against": 0.038634,
+              "hd_against_per60": 0.488136,
+              "ga_per60": 3.661017,
+              "attempts_total_per60": 114.955932,
+              "sog_total_per60": 48.569492,
+              "xg_total_per60": 4.661939,
+              "hd_total_per60": 2.440678
             },
             "warnings": [
-              "Muestra pequeña: menos de 10 partidos.",
-              "La muestra no coincide con el historial NHL: 1 partidos faltantes y 1 fuera de la ventana."
+              "Muestra pequeña: menos de 10 partidos."
             ],
-            "coverage_verified": false,
+            "coverage_verified": true,
             "expected_games": 5,
             "expected_game_ids": [
               "2026020229",
@@ -4965,19 +4969,8 @@
               "2026020269",
               "2026020296"
             ],
-            "missing_game_ids": [
-              "2026020296"
-            ],
-            "unexpected_game_ids": [
-              "2026020205"
-            ],
-            "source_game_ids": [
-              "2026020205",
-              "2026020229",
-              "2026020236",
-              "2026020251",
-              "2026020269"
-            ]
+            "missing_game_ids": [],
+            "unexpected_game_ids": []
           }
         }
       }
@@ -5469,5 +5462,5 @@
     }
   },
   "coverage_reference": "Historial NHL de context.json",
-  "coverage_reference_updated_at": "2026-11-12T10:52:39.747023+00:00"
+  "coverage_reference_updated_at": "2026-11-12T21:40:38.436406+00:00"
 }
