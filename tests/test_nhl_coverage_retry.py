@@ -1,5 +1,7 @@
 """Pruebas sintéticas del reintento, sin consultas a proveedores."""
 import copy
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import subprocess
 import sys
@@ -58,6 +60,12 @@ def save(root, schedule, documents):
 
 
 class CoverageRetryTests(unittest.TestCase):
+    def setUp(self):
+        self.simulated_output = StringIO()
+        capture = redirect_stdout(self.simulated_output)
+        capture.__enter__()
+        self.addCleanup(capture.__exit__, None, None, None)
+
     def test_complete_coverage_avoids_all_downloads_despite_small_sample(self):
         schedule, docs = fixture()
         self.assertFalse(any(item['needed'] for item in plan(schedule, docs, NOW).values()))
