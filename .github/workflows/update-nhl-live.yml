@@ -1,0 +1,55 @@
+name: Actualizar titulares NHL cada 15 minutos
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar estados, identidades y corte prepartido
+        run: |
+          python -m unittest discover -s tests -p test_goalie_starters.py -v
+          node tests/test_goalie_starters_health.mjs
+
+      - name: Actualizar titulares desde Daily Faceoff
+        run: python scripts/update_goalie_starters.py
+
+      - name: Guardar informe manual
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: titulares-porteros
+          path: data/nhl/goalie_starters.json
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Guardar titulares de porteros
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl/goalie_starters.json
+          if ! git diff --cached --quiet -- data/nhl/goalie_starters.json; then
+            git commit -m "Actualizar titulares de porteros NHL" -- data/nhl/goalie_starters.json
+            git push
+          fi

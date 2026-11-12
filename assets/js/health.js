@@ -1,3 +1,4 @@
+import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-starters-v1";
 import { inspectGoalies } from "./goalie-health.js?v=goalies-v2";
 import { inspectSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
 // special-teams-health-v1
@@ -48,6 +49,10 @@ function inspect(name, data, schedule) {
   }
   if (data.date !== schedule.date) return "Corresponde a otra jornada";
   if (data.date !== today()) return "La jornada guardada es de otra fecha";
+
+  if (name === "Titulares de porteros") {
+    return inspectGoalieStarters(data, schedule);
+  }
 
   if (name === "Contexto") {
     const complete = schedule.games.every(game => {
@@ -209,6 +214,7 @@ export async function initializeDataHealth(schedule) {
     readFile("advanced"),
     readFile("special_teams"),
     readFile("goalies"),
+    readFile("goalie_starters"),
   ]);
 
   const records = [
@@ -223,6 +229,8 @@ export async function initializeDataHealth(schedule) {
       ? results[3].value : null],
     ["Porteros", results[4].status === "fulfilled"
       ? results[4].value : null],
+    ["Titulares de porteros", results[5].status === "fulfilled"
+      ? results[5].value : null],
   ];
 
   function render() {
@@ -233,9 +241,14 @@ export async function initializeDataHealth(schedule) {
       const problem = inspect(name, data, schedule);
       const line = node("p", "health-line");
       line.dataset.state = problem ? "warning" : "ok";
+      const queried = Object.values(data?.games || {}).map(pair => Date.parse(pair.checked_at))
+        .filter(Number.isFinite);
+      const labelData = name === "Titulares de porteros"
+        ? { updated_at: data?.source?.checked_at || (queried.length ? Math.max(...queried) : undefined) }
+        : data;
       line.append(
         node("span", "", `${name}: ${problem || "Vigente"}`),
-        node("span", "small muted", updatedLabel(data))
+        node("span", "small muted", updatedLabel(labelData))
       );
       if (name === "Estadísticas avanzadas") {
         const detail = node("span", "small muted",
@@ -254,6 +267,13 @@ export async function initializeDataHealth(schedule) {
         const detail = node("span", "small muted",
           "goalies.json · Métricas: MoneyPuck. Apariciones y carga: NHL. " +
           `Diferencias entre fuentes: ${data?.source_discrepancy_count ?? "pendiente"}.`);
+        detail.style.display = "block";
+        line.firstElementChild.append(detail);
+      }
+      if (name === "Titulares de porteros") {
+        const detail = node("span", "small muted",
+          "goalie_starters.json · Daily Faceoff · consulta programada cada 15 min; " +
+          "Confirmado, Proyectado o Pendiente. Se conserva la captura anterior al inicio.");
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }
