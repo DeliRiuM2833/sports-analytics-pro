@@ -72,13 +72,78 @@ class GoaliePipelineTests(unittest.TestCase):
         self.assertTrue(all(v is None for v in window["situations"]["all"]["metrics"].values()))
         self.assertEqual(window["situations"]["4on5"]["game_ids"], window["game_ids"])
 
-    def test_counter_mismatch_masks_metrics(self):
+    def test_counter_disagreement_preserves_source_metrics_and_audit(self):
         source = [mp(situation=s) for s in ("all", "5on5", "4on5")]
         source[0]["ongoal"] = "21"
         nhl = [normalize_official(official())]
         result = build_goalie(player(), nhl, index_moneypuck(source), "2026-11-11", "2026020011")
-        self.assertFalse(result["periods"]["season"]["coverage_verified"])
-        self.assertIsNone(result["periods"]["last5"]["situations"]["all"]["metrics"]["sv_pct"])
+        period = result["periods"]["last5"]
+        self.assertTrue(period["coverage_verified"])
+        self.assertFalse(period["counter_agreement"])
+        self.assertEqual(period["metric_source"], "MoneyPuck")
+        self.assertAlmostEqual(period["situations"]["all"]["metrics"]["sv_pct"], 20/21*100)
+        self.assertEqual(period["situations"]["all"]["metrics"]["gsax"], 1)
+        self.assertEqual(period["counter_differences"]["2026020001"]["ongoal"],
+                         {"moneypuck": 21, "nhl": 20, "difference": 1, "unit": "tiros"})
+        self.assertFalse(result["recent_games"][0]["moneypuck_verified"])
+        self.assertTrue(result["recent_games"][0]["moneypuck_appearance_matched"])
+
+    def test_time_disagreement_keeps_each_source_denominator(self):
+        official_row = official(seconds=958)
+        official_row.update(shotsAgainst=2, goalsAgainst=0)
+        source = []
+        for sit, seconds, xga, shots in (("all", 985, .533, 2),
+                                         ("5on5", 698, .13, 1),
+                                         ("4on5", 119, .402, 1)):
+            item = mp(situation=sit, seconds=seconds)
+            item.update(xGoals=str(xga), goals="0", ongoal=str(shots))
+            source.append(item)
+        result = build_goalie(player(), [normalize_official(official_row)],
+                              index_moneypuck(source), "2026-11-11", "2026020011")
+        period = result["periods"]["season"]
+        self.assertTrue(period["coverage_verified"])
+        self.assertFalse(period["counter_agreement"])
+        self.assertAlmostEqual(period["situations"]["all"]["metrics"]["gsax_per60"], .533*3600/985)
+        self.assertEqual(result["workload"]["last14"]["seconds"], 958)
+        self.assertEqual(result["recent_games"][0]["moneypuck"]["icetime"], 985)
+        self.assertEqual(period["counter_differences"]["2026020001"]["icetime"]["difference"], 27)
+
+    def test_wrong_source_date_still_blocks_all_situations(self):
+        source = [mp(situation=s) for s in ("all", "5on5", "4on5")]
+        source[0]["gameDate"] = "20261102"
+        result = build_goalie(player(), [normalize_official(official())],
+                              index_moneypuck(source), "2026-11-11", "2026020011")
+        period = result["periods"]["last5"]
+        self.assertFalse(period["coverage_verified"])
+        self.assertIn("date", period["counter_mismatches"]["2026020001"])
+        for sample in period["situations"].values():
+            self.assertTrue(all(value is None for value in sample["metrics"].values()))
+
+    def test_goal_disagreement_never_mixes_nhl_goals_with_moneypuck_xga(self):
+        source = [mp(situation=s) for s in ("all", "5on5", "4on5")]
+        source[0]["goals"] = "2"
+        result = build_goalie(player(), [normalize_official(official())],
+                              index_moneypuck(source), "2026-11-11", "2026020011")
+        period = result["periods"]["season"]
+        self.assertFalse(period["counter_agreement"])
+        self.assertEqual(period["situations"]["all"]["metrics"]["gsax"], 0)
+        self.assertEqual(result["recent_games"][0]["gsax"], 0)
+        self.assertEqual(result["recent_games"][0]["goals_against"], 1)
+        self.assertEqual(result["recent_games"][0]["moneypuck"]["goals"], 2)
+
+    def test_source_warning_count_is_not_tripled_by_periods(self):
+        game = {"id": 2026020011, "season": 20262027, "startTimeUTC": "2026-11-12T00:00:00Z",
+                "awayTeam": {"id": 14, "abbrev": "TBL"}, "homeTeam": {"id": 7, "abbrev": "BUF"}}
+        schedule = {"date": "2026-11-11", "games": [game]}
+        other = dict(player(), id="8", name="Otro portero de prueba")
+        rosters = {("TBL", 20262027): ([player()], {}), ("BUF", 20262027): ([other], {})}
+        source = [mp(situation=s) for s in ("all", "5on5", "4on5")]
+        source[0]["ongoal"] = "21"
+        result = build(schedule, [normalize_official(official())], index_moneypuck(source),
+                       rosters, {}, now=datetime(2026, 11, 11, 10, tzinfo=timezone.utc))
+        self.assertTrue(result["coverage_verified"])
+        self.assertEqual(result["source_discrepancy_count"], 1)
+        self.assertEqual(result["source_discrepancies"][0]["values"]["ongoal"]["difference"], 1)
 
     def test_missing_situation_is_not_replaced_with_zero(self):
         source = index_moneypuck([mp()])

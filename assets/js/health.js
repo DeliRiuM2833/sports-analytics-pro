@@ -1,4 +1,4 @@
-import { inspectGoalies } from "./goalie-health.js?v=goalies-v1";
+import { inspectGoalies } from "./goalie-health.js?v=goalies-v2";
 import { inspectSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
 // special-teams-health-v1
 // advanced-data-health-v1
@@ -252,7 +252,8 @@ export async function initializeDataHealth(schedule) {
       }
       if (name === "Porteros") {
         const detail = node("span", "small muted",
-          "goalies.json · MoneyPuck y NHL · temporada, últimas 10/5 apariciones y carga 7/14 días.");
+          "goalies.json · Métricas: MoneyPuck. Apariciones y carga: NHL. " +
+          `Diferencias entre fuentes: ${data?.source_discrepancy_count ?? "pendiente"}.`);
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

@@ -55,4 +55,22 @@ missing.metrics = Object.fromEntries(Object.keys(missing.metrics).map(k => [k, n
 assert.equal(inspectGoalies(noMinutes, schedule), null, '0 minutos no equivale a datos ausentes');
 missing.metrics.gsax = 0;
 assert.ok(inspectGoalies(noMinutes, schedule), 'Sin minutos no se publica rendimiento cero');
-console.log('Estado de los datos: 12 comprobaciones correctas');
+const discrepancy = structuredClone(valid);
+const affected = discrepancy.games[gid].away.goalies['7'].periods.last5;
+affected.metric_source = 'MoneyPuck';
+affected.counter_mismatches = { '2026020001': ['ongoal'] };
+affected.counter_differences = { '2026020001': {
+  ongoal: { moneypuck: 21, nhl: 20, difference: 1, unit: 'tiros' },
+} };
+assert.match(inspectGoalies(discrepancy, schedule), /Cobertura completa; diferencias NHL\/MoneyPuck/,
+  'Una diferencia documentada conserva el aviso amarillo');
+const unexplained = structuredClone(discrepancy);
+delete unexplained.games[gid].away.goalies['7'].periods.last5.counter_differences;
+assert.match(inspectGoalies(unexplained, schedule), /sin trazabilidad/);
+const badDate = structuredClone(discrepancy);
+badDate.games[gid].away.goalies['7'].periods.last5.counter_mismatches = { '2026020001': ['date'] };
+assert.match(inspectGoalies(badDate, schedule), /sin verificar/);
+const badDelta = structuredClone(discrepancy);
+badDelta.games[gid].away.goalies['7'].periods.last5.counter_differences['2026020001'].ongoal.difference = 99;
+assert.match(inspectGoalies(badDelta, schedule), /incompleta/);
+console.log('Estado de los datos: 16 comprobaciones correctas');

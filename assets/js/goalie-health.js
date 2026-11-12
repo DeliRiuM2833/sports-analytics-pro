@@ -5,6 +5,7 @@ const situations = ["all", "5on5", "4on5"];
 export function inspectGoalies(data, schedule) {
   if (data.schema_version !== 1 || data.time_unit !== "seconds" ||
       !data.games || !Array.isArray(schedule.games)) return "Formato de porteros inesperado";
+  const disagreements = new Set();
   for (const game of schedule.games) {
     const pair = data.games[String(game.id)];
     if (!pair || pair.reference_start_time_utc !== game.startTimeUTC ||
@@ -44,8 +45,25 @@ export function inspectGoalies(data, schedule) {
           if (!Array.isArray(window.source_game_ids) ||
               new Set(window.source_game_ids.map(String)).size !== actual.size ||
               window.source_game_ids.some(id => !actual.has(String(id))) ||
-              window.unexpected_game_ids?.length || Object.keys(window.counter_mismatches || {}).length) {
+              window.unexpected_game_ids?.length) {
             return "Las apariciones de MoneyPuck no coinciden con NHL";
+          }
+          for (const [gid, fields] of Object.entries(window.counter_mismatches || {})) {
+            if (!Array.isArray(fields) || fields.some(k => !["ongoal", "icetime", "goals"].includes(k))) {
+              return "Identidad, fecha o aparición de portero sin verificar";
+            }
+            if (window.metric_source !== "MoneyPuck" || !window.counter_differences?.[gid]) {
+              return "Diferencias entre fuentes sin trazabilidad";
+            }
+            for (const field of fields) {
+              const values = window.counter_differences[gid][field];
+              if (!Number.isFinite(values?.moneypuck) || !Number.isFinite(values?.nhl) ||
+                  !Number.isFinite(values?.difference) ||
+                  Math.abs(values.difference - (values.moneypuck - values.nhl)) > 1e-8) {
+                return "Comparación de contadores incompleta";
+              }
+            }
+            disagreements.add(`${id}/${gid}`);
           }
           if (!window.coverage_verified) return "Faltan apariciones, situaciones o contadores de porteros";
           for (const sit of situations) {
@@ -77,5 +95,8 @@ export function inspectGoalies(data, schedule) {
       }
     }
   }
-  return data.coverage_verified === true ? null : "Hay datos de porteros sin verificar";
+  if (data.coverage_verified !== true) return "Hay datos de porteros sin verificar";
+  return disagreements.size
+    ? `Cobertura completa; diferencias NHL/MoneyPuck en ${disagreements.size} apariciones (métricas MoneyPuck)`
+    : null;
 }

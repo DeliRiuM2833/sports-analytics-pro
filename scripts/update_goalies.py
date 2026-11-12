@@ -58,6 +58,27 @@ def verify_general(row, official):
     return problems
 
 
+
+def comparison_details(source, official, fields):
+    mapping = {"icetime": ("seconds", "segundos"),
+               "ongoal": ("shots_against", "tiros"),
+               "goals": ("goals_against", "goles")}
+    result = {}
+    for field in fields:
+        if field in mapping:
+            key, unit = mapping[field]
+            value = number(source, field)
+            expected = official[key]
+            result[field] = {"moneypuck": value, "nhl": expected,
+                             "difference": value - expected if value is not None else None,
+                             "unit": unit}
+        elif field == "date":
+            result[field] = {"moneypuck": source["gameDate"], "nhl": official["date"]}
+        else:
+            result[field] = {"moneypuck": None, "nhl": "aparición registrada"}
+    return result
+
+
 def build_goalie(player, official, indexed, cutoff, target):
     pid = player["id"]
     history = selected_history(official, pid, cutoff, target)
@@ -73,13 +94,24 @@ def build_goalie(player, official, indexed, cutoff, target):
         ids = [row["game_id"] for row in selected]
         mismatches = {row["game_id"]: issues for row in selected
                       if (issues := verify_general(source_index.get((row["game_id"], "all")), row))}
-        same_games = not mismatches and not extras
+        # Cobertura e igualdad de contadores son comprobaciones distintas.
+        # Las métricas usan únicamente contadores MoneyPuck, nunca mezclas.
+        same_games = not extras and not any(
+            "missing_row" in fields or "date" in fields
+            for fields in mismatches.values())
+        differences = {
+            row["game_id"]: comparison_details(
+                source_index.get((row["game_id"], "all")), row,
+                mismatches[row["game_id"]])
+            for row in selected if row["game_id"] in mismatches
+        }
         situations = {}
         for situation in SITUATIONS:
             item = aggregate(ids, source_index, situation)
             item["coverage_verified"] = same_games and item["status"] not in ("missing", "partial")
-            # Las métricas no se publican si las apariciones o contadores
-            # generales discrepan con NHL. No se sustituye por otra ventana.
+            item["metric_source"] = "MoneyPuck"
+            # Una identidad/fecha incorrecta o una aparición ausente sí bloquea
+            # la ventana. Los desacuerdos numéricos se conservan como avisos.
             if not same_games:
                 item["metrics"] = dict.fromkeys(item["metrics"])
                 item["status"] = "coverage_mismatch"
@@ -92,6 +124,8 @@ def build_goalie(player, official, indexed, cutoff, target):
             "game_ids": ids, "expected_game_ids": ids,
             "source_game_ids": [gid for gid in ids if (gid, "all") in source_index],
             "unexpected_game_ids": extras, "counter_mismatches": mismatches,
+            "counter_differences": differences, "counter_agreement": not mismatches,
+            "metric_source": "MoneyPuck",
             "coverage_verified": all(item["coverage_verified"] for item in situations.values()),
             "starts": sum(row["started"] for row in selected),
             "relief_appearances": sum(not row["started"] for row in selected),
@@ -120,11 +154,18 @@ def build_goalie(player, official, indexed, cutoff, target):
     for row in history[:5]:
         source = source_index.get((row["game_id"], "all"))
         xga = number(source, "xGoals")
-        valid = not verify_general(source, row)
-        recent.append({**row, "xga": xga if valid else None,
-                       "gsax": xga - row["goals_against"] if valid and xga is not None else None,
-                       "moneypuck_verified": valid})
-    return {**player, "periods": periods, "workload": workload, "recent_games": recent}
+        fields = verify_general(source, row)
+        matched = source is not None and "date" not in fields
+        goals = number(source, "goals")
+        counters = {field: number(source, field) for field in FIELDS}
+        recent.append({**row, "xga": xga if matched else None,
+                       "gsax": xga - goals if matched and xga is not None and goals is not None else None,
+                       "moneypuck": counters, "metric_source": "MoneyPuck",
+                       "moneypuck_appearance_matched": matched,
+                       "moneypuck_verified": matched and not fields,
+                       "counter_differences": comparison_details(source, row, fields)})
+    return {**player, "metric_source": "MoneyPuck", "workload_source": "NHL",
+            "periods": periods, "workload": workload, "recent_games": recent}
 
 
 def same_fixture(pair, game):
@@ -138,6 +179,11 @@ def build(schedule, official, indexed, rosters, sources, previous=None, now=None
     result = {
         "schema_version": 1, "date": schedule["date"], "updated_at": now.isoformat(),
         "timezone": "America/Caracas", "time_unit": "seconds",
+        "calculation_version": 2, "metric_source": "MoneyPuck",
+        "comparison_policy": "Las apariciones se contrastan con NHL. Los contadores "
+                             "de cada fuente se conservan por separado; las métricas "
+                             "usan exclusivamente MoneyPuck. Las diferencias no prueban "
+                             "por sí solas cuál fuente es correcta.",
         "sources": sources, "coverage_reference": "NHL goalie/summary: todas las páginas",
         "cutoff_policy": "Fechas NHL anteriores al día de inicio en America/New_York; "
                          "temporada y fase del encuentro; incluye apariciones como suplente.",
@@ -175,6 +221,19 @@ def build(schedule, official, indexed, rosters, sources, previous=None, now=None
             for goalie in pair[side]["goalies"].values() for period in goalie["periods"].values())
         result["games"][gid] = pair
     result["coverage_verified"] = all(p["coverage_verified"] for p in result["games"].values())
+    discrepancies = {}
+    for pair in result["games"].values():
+        for side in ("away", "home"):
+            for goalie in pair[side]["goalies"].values():
+                period = goalie["periods"]["season"]
+                for gid, fields in period["counter_mismatches"].items():
+                    if any(field in ("ongoal", "icetime", "goals") for field in fields):
+                        discrepancies[(goalie["id"], gid)] = {
+                            "player_id": goalie["id"], "name": goalie["name"], "game_id": gid,
+                            "fields": fields, "values": period.get("counter_differences", {}).get(gid),
+                        }
+    result["source_discrepancies"] = list(discrepancies.values())
+    result["source_discrepancy_count"] = len(discrepancies)
     return result
 
 
@@ -231,7 +290,12 @@ def main():
                 print(f"{gid}/{pair[side]['abbrev']}/{goalie['name']}: "
                       f"{period['sample_games']} apariciones, {period['starts']} inicios, "
                       f"{period['relief_appearances']} relevos; "
-                      f"cobertura={period['coverage_verified']}")
+                      f"cobertura={period['coverage_verified']}; "
+                      f"concordancia de contadores={not period['counter_mismatches']}")
+    if result["source_discrepancy_count"]:
+        print("::warning::Hay diferencias NHL/MoneyPuck; las métricas usan MoneyPuck y el detalle queda en goalies.json")
+        for item in result["source_discrepancies"]:
+            print(f"{item['name']} | {item['game_id']} | {item['values']}")
     if not result["coverage_verified"]:
         print("::warning::Porteros con cobertura incompleta o sin captura prepartido; revisar goalies.json")
 
