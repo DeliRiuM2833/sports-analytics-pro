@@ -1,0 +1,93 @@
+name: Revisar datos para Matchup tactico
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Revisar columnas y ejemplos MoneyPuck
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          import csv
+          import io
+          import json
+          from pathlib import Path
+          from moneypuck_download import open_moneypuck
+          from update_advanced import SOURCE
+
+          data = json.loads(Path("data/nhl/advanced.json").read_text())
+          team = next(iter(data["games"].values()))["away"]
+          ids = team["periods"]["last5"]["game_ids"]
+          if not ids:
+              raise SystemExit("El equipo seleccionado no tiene muestra previa.")
+          target = str(ids[-1])
+          wanted = {"5on5", "5on4", "4on5"}
+          examples = {}
+
+          with open_moneypuck(SOURCE, timeout=90) as response:
+              reader = csv.DictReader(
+                  io.TextIOWrapper(response, encoding="utf-8-sig")
+              )
+              columns = reader.fieldnames or []
+              selected = [
+                  key for key in columns
+                  if any(term in key.lower() for term in (
+                      "goal", "flurry", "rebound", "danger", "icetime"
+                  ))
+              ]
+              for row in reader:
+                  situation = row.get("situation")
+                  if (
+                      row.get("team") == team["abbrev"]
+                      and str(row.get("gameId")) == target
+                      and situation in wanted
+                  ):
+                      if situation in examples:
+                          raise ValueError("Fila duplicada: " + situation)
+                      examples[situation] = {
+                          key: row.get(key) for key in selected
+                      }
+                      if set(examples) == wanted:
+                          break
+
+          report = {
+              "team": team["abbrev"],
+              "historical_game_id": target,
+              "columns": columns,
+              "selected_columns": selected,
+              "examples": examples,
+              "missing_situations": sorted(wanted - set(examples)),
+          }
+          destination = Path("diagnostics/matchup-source.json")
+          destination.parent.mkdir(exist_ok=True)
+          destination.write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+          )
+          print("Equipo:", team["abbrev"])
+          print("Partido previo:", target)
+          print("Columnas relevantes:", ", ".join(selected))
+          print("Situaciones encontradas:", ", ".join(examples))
+          print("Informe:", destination)
+          PY
+
+      - name: Guardar informe
+        uses: actions/upload-artifact@v4
+        with:
+          name: matchup-source
+          path: diagnostics/matchup-source.json
+          if-no-files-found: error
+          retention-days: 7
