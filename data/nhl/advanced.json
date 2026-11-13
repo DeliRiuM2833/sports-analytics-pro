@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "date": "2026-11-13",
-  "updated_at": "2026-11-13T10:50:45.370190Z",
+  "updated_at": "2026-11-13T21:21:36.182822Z",
   "source": {
     "name": "MoneyPuck",
     "url": "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv",
-    "last_modified": "Thu, 12 Nov 2026 11:41:11 GMT"
+    "last_modified": "Fri, 13 Nov 2026 11:41:37 GMT"
   },
   "situation": "5on5",
   "time_unit": "seconds",
@@ -46,10 +46,24 @@
       "sog_total_per60",
       "xg_total_per60",
       "hd_total_per60"
+    ],
+    "matchup": [
+      "flurry_xgf_per60",
+      "flurry_xga_per60",
+      "rebounds_for_per60",
+      "rebounds_against_per60",
+      "low_danger_for_per60",
+      "low_danger_against_per60",
+      "medium_danger_for_per60",
+      "medium_danger_against_per60",
+      "gf_minus_xgf",
+      "ga_minus_xga"
     ]
   },
   "definitions": {
     "high_danger": "MoneyPuck: unblocked attempts with xG >= 0.20",
+    "flurry": "flurryAdjustedxGoals; sin combinar ajustes por marcador o sede",
+    "goal_xg_difference": "Goles menos xG de la misma situación y muestra; señal descriptiva",
     "xg_per_attempt": "xG divided by all shot attempts, including blocked shots"
   },
   "coverage_verified": true,
@@ -108,7 +122,15 @@
               "highDangerxGoalsFor": 9.918,
               "highDangerxGoalsAgainst": 5.412,
               "goalsFor": 36.0,
-              "goalsAgainst": 38.0
+              "goalsAgainst": 38.0,
+              "flurryAdjustedxGoalsFor": 41.053,
+              "flurryAdjustedxGoalsAgainst": 38.205999999999996,
+              "reboundsFor": 43.0,
+              "reboundsAgainst": 55.0,
+              "lowDangerShotsFor": 394.0,
+              "lowDangerShotsAgainst": 468.0,
+              "mediumDangerShotsFor": 165.0,
+              "mediumDangerShotsAgainst": 166.0
             },
             "metrics": {
               "xgf_per60": 2.607286,
@@ -131,7 +153,17 @@
               "attempts_total_per60": 108.143657,
               "sog_total_per60": 50.12588,
               "xg_total_per60": 5.014993,
-              "hd_total_per60": 3.514361
+              "hd_total_per60": 3.514361,
+              "flurry_xgf_per60": 2.531141,
+              "flurry_xga_per60": 2.355608,
+              "rebounds_for_per60": 2.651184,
+              "rebounds_against_per60": 3.39105,
+              "low_danger_for_per60": 24.292247,
+              "low_danger_against_per60": 28.85475,
+              "medium_danger_for_per60": 10.173149,
+              "medium_danger_against_per60": 10.234805,
+              "gf_minus_xgf": -6.288,
+              "ga_minus_xga": -1.051
             },
             "warnings": [],
             "coverage_verified": true,
@@ -194,7 +226,15 @@
               "highDangerxGoalsFor": 6.7909999999999995,
               "highDangerxGoalsAgainst": 3.669,
               "goalsFor": 20.0,
-              "goalsAgainst": 23.0
+              "goalsAgainst": 23.0,
+              "flurryAdjustedxGoalsFor": 22.512,
+              "flurryAdjustedxGoalsAgainst": 19.259999999999998,
+              "reboundsFor": 27.0,
+              "reboundsAgainst": 23.0,
+              "lowDangerShotsFor": 227.0,
+              "lowDangerShotsAgainst": 244.0,
+              "mediumDangerShotsFor": 82.0,
+              "mediumDangerShotsAgainst": 77.0
             },
             "metrics": {
               "xgf_per60": 2.852453,
@@ -217,7 +257,17 @@
               "attempts_total_per60": 111.978741,
               "sog_total_per60": 53.475061,
               "xg_total_per60": 5.272077,
-              "hd_total_per60": 4.538021
+              "hd_total_per60": 4.538021,
+              "flurry_xgf_per60": 2.761079,
+              "flurry_xga_per60": 2.362224,
+              "rebounds_for_per60": 3.311529,
+              "rebounds_against_per60": 2.820932,
+              "low_danger_for_per60": 27.841374,
+              "low_danger_against_per60": 29.92641,
+              "medium_danger_for_per60": 10.057236,
+              "medium_danger_against_per60": 9.44399,
+              "gf_minus_xgf": -3.257,
+              "ga_minus_xga": 3.272
             },
             "warnings": [],
             "coverage_verified": true,
@@ -265,7 +315,15 @@
               "highDangerxGoalsFor": 4.108,
               "highDangerxGoalsAgainst": 1.224,
               "goalsFor": 8.0,
-              "goalsAgainst": 7.0
+              "goalsAgainst": 7.0,
+              "flurryAdjustedxGoalsFor": 10.864,
+              "flurryAdjustedxGoalsAgainst": 8.939,
+              "reboundsFor": 12.0,
+              "reboundsAgainst": 8.0,
+              "lowDangerShotsFor": 104.0,
+              "lowDangerShotsAgainst": 127.0,
+              "mediumDangerShotsFor": 35.0,
+              "mediumDangerShotsAgainst": 39.0
             },
             "metrics": {
               "xgf_per60": 2.829683,
@@ -288,7 +346,17 @@
               "attempts_total_per60": 109.220254,
               "sog_total_per60": 53.982424,
               "xg_total_per60": 5.138122,
-              "hd_total_per60": 4.519459
+              "hd_total_per60": 4.519459,
+              "flurry_xgf_per60": 2.727744,
+              "flurry_xga_per60": 2.244413,
+              "rebounds_for_per60": 3.012973,
+              "rebounds_against_per60": 2.008648,
+              "low_danger_for_per60": 26.112429,
+              "low_danger_against_per60": 31.887293,
+              "medium_danger_for_per60": 8.787837,
+              "medium_danger_against_per60": 9.792161,
+              "gf_minus_xgf": -3.27,
+              "ga_minus_xga": -2.194
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -354,7 +422,15 @@
               "highDangerxGoalsFor": 6.169,
               "highDangerxGoalsAgainst": 9.434,
               "goalsFor": 34.0,
-              "goalsAgainst": 56.0
+              "goalsAgainst": 56.0,
+              "flurryAdjustedxGoalsFor": 31.38,
+              "flurryAdjustedxGoalsAgainst": 46.494,
+              "reboundsFor": 44.0,
+              "reboundsAgainst": 67.0,
+              "lowDangerShotsFor": 374.0,
+              "lowDangerShotsAgainst": 467.0,
+              "mediumDangerShotsFor": 124.0,
+              "mediumDangerShotsAgainst": 197.0
             },
             "metrics": {
               "xgf_per60": 1.982557,
@@ -377,7 +453,17 @@
               "attempts_total_per60": 103.570084,
               "sog_total_per60": 49.289748,
               "xg_total_per60": 4.951278,
-              "hd_total_per60": 3.265446
+              "hd_total_per60": 3.265446,
+              "flurry_xgf_per60": 1.93339,
+              "flurry_xga_per60": 2.864597,
+              "rebounds_for_per60": 2.710936,
+              "rebounds_against_per60": 4.128016,
+              "low_danger_for_per60": 23.042957,
+              "low_danger_against_per60": 28.772891,
+              "medium_danger_for_per60": 7.639911,
+              "medium_danger_against_per60": 12.137601,
+              "gf_minus_xgf": 1.822,
+              "ga_minus_xga": 7.816
             },
             "warnings": [],
             "coverage_verified": true,
@@ -440,7 +526,15 @@
               "highDangerxGoalsFor": 2.868,
               "highDangerxGoalsAgainst": 4.121,
               "goalsFor": 16.0,
-              "goalsAgainst": 29.0
+              "goalsAgainst": 29.0,
+              "flurryAdjustedxGoalsFor": 15.235,
+              "flurryAdjustedxGoalsAgainst": 21.602,
+              "reboundsFor": 25.0,
+              "reboundsAgainst": 30.0,
+              "lowDangerShotsFor": 190.0,
+              "lowDangerShotsAgainst": 225.0,
+              "mediumDangerShotsFor": 61.0,
+              "mediumDangerShotsAgainst": 95.0
             },
             "metrics": {
               "xgf_per60": 1.940546,
@@ -463,7 +557,17 @@
               "attempts_total_per60": 101.446973,
               "sog_total_per60": 47.242463,
               "xg_total_per60": 4.721636,
-              "hd_total_per60": 2.73509
+              "hd_total_per60": 2.73509,
+              "flurry_xgf_per60": 1.89405,
+              "flurry_xga_per60": 2.68561,
+              "rebounds_for_per60": 3.108057,
+              "rebounds_against_per60": 3.729668,
+              "low_danger_for_per60": 23.621231,
+              "low_danger_against_per60": 27.972511,
+              "medium_danger_for_per60": 7.583659,
+              "medium_danger_against_per60": 11.810616,
+              "gf_minus_xgf": 0.391,
+              "ga_minus_xga": 6.63
             },
             "warnings": [],
             "coverage_verified": true,
@@ -511,7 +615,15 @@
               "highDangerxGoalsFor": 0.753,
               "highDangerxGoalsAgainst": 1.196,
               "goalsFor": 6.0,
-              "goalsAgainst": 12.0
+              "goalsAgainst": 12.0,
+              "flurryAdjustedxGoalsFor": 7.042,
+              "flurryAdjustedxGoalsAgainst": 9.535,
+              "reboundsFor": 13.0,
+              "reboundsAgainst": 15.0,
+              "lowDangerShotsFor": 115.0,
+              "lowDangerShotsAgainst": 114.0,
+              "mediumDangerShotsFor": 28.0,
+              "mediumDangerShotsAgainst": 43.0
             },
             "metrics": {
               "xgf_per60": 1.746556,
@@ -534,7 +646,17 @@
               "attempts_total_per60": 103.494244,
               "sog_total_per60": 46.536053,
               "xg_total_per60": 4.130075,
-              "hd_total_per60": 1.696627
+              "hd_total_per60": 1.696627,
+              "flurry_xgf_per60": 1.706807,
+              "flurry_xga_per60": 2.311048,
+              "rebounds_for_per60": 3.150879,
+              "rebounds_against_per60": 3.635629,
+              "low_danger_for_per60": 27.873157,
+              "low_danger_against_per60": 27.630782,
+              "medium_danger_for_per60": 6.786508,
+              "medium_danger_against_per60": 10.422137,
+              "gf_minus_xgf": -1.206,
+              "ga_minus_xga": 2.166
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -606,7 +728,15 @@
               "highDangerxGoalsFor": 10.087,
               "highDangerxGoalsAgainst": 5.52,
               "goalsFor": 34.0,
-              "goalsAgainst": 37.0
+              "goalsAgainst": 37.0,
+              "flurryAdjustedxGoalsFor": 38.002,
+              "flurryAdjustedxGoalsAgainst": 41.678000000000004,
+              "reboundsFor": 49.0,
+              "reboundsAgainst": 43.0,
+              "lowDangerShotsFor": 411.0,
+              "lowDangerShotsAgainst": 475.0,
+              "mediumDangerShotsFor": 146.0,
+              "mediumDangerShotsAgainst": 184.0
             },
             "metrics": {
               "xgf_per60": 2.509907,
@@ -629,7 +759,17 @@
               "attempts_total_per60": 113.152312,
               "sog_total_per60": 51.103097,
               "xg_total_per60": 5.225689,
-              "hd_total_per60": 3.245651
+              "hd_total_per60": 3.245651,
+              "flurry_xgf_per60": 2.418456,
+              "flurry_xga_per60": 2.652397,
+              "rebounds_for_per60": 3.118371,
+              "rebounds_against_per60": 2.736529,
+              "low_danger_for_per60": 26.156131,
+              "low_danger_against_per60": 30.229105,
+              "medium_danger_for_per60": 9.291472,
+              "medium_danger_against_per60": 11.709801,
+              "gf_minus_xgf": -5.439,
+              "ga_minus_xga": -5.674
             },
             "warnings": [],
             "coverage_verified": true,
@@ -691,7 +831,15 @@
               "highDangerxGoalsFor": 5.132,
               "highDangerxGoalsAgainst": 2.59,
               "goalsFor": 23.0,
-              "goalsAgainst": 17.0
+              "goalsAgainst": 17.0,
+              "flurryAdjustedxGoalsFor": 21.852,
+              "flurryAdjustedxGoalsAgainst": 21.907,
+              "reboundsFor": 26.0,
+              "reboundsAgainst": 24.0,
+              "lowDangerShotsFor": 207.0,
+              "lowDangerShotsAgainst": 245.0,
+              "mediumDangerShotsFor": 92.0,
+              "mediumDangerShotsAgainst": 101.0
             },
             "metrics": {
               "xgf_per60": 2.739968,
@@ -714,7 +862,17 @@
               "attempts_total_per60": 116.491558,
               "sog_total_per60": 53.291262,
               "xg_total_per60": 5.450572,
-              "hd_total_per60": 3.383572
+              "hd_total_per60": 3.383572,
+              "flurry_xgf_per60": 2.640636,
+              "flurry_xga_per60": 2.647283,
+              "rebounds_for_per60": 3.141888,
+              "rebounds_against_per60": 2.900205,
+              "low_danger_for_per60": 25.014266,
+              "low_danger_against_per60": 29.606257,
+              "medium_danger_for_per60": 11.117452,
+              "medium_danger_against_per60": 12.205028,
+              "gf_minus_xgf": 0.326,
+              "ga_minus_xga": -5.431
             },
             "warnings": [],
             "coverage_verified": true,
@@ -762,7 +920,15 @@
               "highDangerxGoalsFor": 0.9490000000000001,
               "highDangerxGoalsAgainst": 1.115,
               "goalsFor": 12.0,
-              "goalsAgainst": 5.0
+              "goalsAgainst": 5.0,
+              "flurryAdjustedxGoalsFor": 9.931000000000001,
+              "flurryAdjustedxGoalsAgainst": 10.072000000000001,
+              "reboundsFor": 13.0,
+              "reboundsAgainst": 14.0,
+              "lowDangerShotsFor": 96.0,
+              "lowDangerShotsAgainst": 120.0,
+              "mediumDangerShotsFor": 51.0,
+              "mediumDangerShotsAgainst": 46.0
             },
             "metrics": {
               "xgf_per60": 2.509389,
@@ -785,7 +951,17 @@
               "attempts_total_per60": 118.416194,
               "sog_total_per60": 52.930315,
               "xg_total_per60": 5.034535,
-              "hd_total_per60": 2.215688
+              "hd_total_per60": 2.215688,
+              "flurry_xgf_per60": 2.444888,
+              "flurry_xga_per60": 2.479601,
+              "rebounds_for_per60": 3.200438,
+              "rebounds_against_per60": 3.446625,
+              "low_danger_for_per60": 23.634001,
+              "low_danger_against_per60": 29.542502,
+              "medium_danger_for_per60": 12.555563,
+              "medium_danger_against_per60": 11.324626,
+              "gf_minus_xgf": 1.807,
+              "ga_minus_xga": -5.257
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -851,7 +1027,15 @@
               "highDangerxGoalsFor": 6.618,
               "highDangerxGoalsAgainst": 9.41,
               "goalsFor": 43.0,
-              "goalsAgainst": 37.0
+              "goalsAgainst": 37.0,
+              "flurryAdjustedxGoalsFor": 42.168,
+              "flurryAdjustedxGoalsAgainst": 37.769,
+              "reboundsFor": 58.0,
+              "reboundsAgainst": 57.0,
+              "lowDangerShotsFor": 467.0,
+              "lowDangerShotsAgainst": 475.0,
+              "mediumDangerShotsFor": 185.0,
+              "mediumDangerShotsAgainst": 133.0
             },
             "metrics": {
               "xgf_per60": 2.574584,
@@ -874,7 +1058,17 @@
               "attempts_total_per60": 107.93232,
               "sog_total_per60": 49.691613,
               "xg_total_per60": 4.888479,
-              "hd_total_per60": 3.324648
+              "hd_total_per60": 3.324648,
+              "flurry_xgf_per60": 2.50346,
+              "flurry_xga_per60": 2.242297,
+              "rebounds_for_per60": 3.443385,
+              "rebounds_against_per60": 3.384017,
+              "low_danger_for_per60": 27.725189,
+              "low_danger_against_per60": 28.200139,
+              "medium_danger_for_per60": 10.983212,
+              "medium_danger_against_per60": 7.896039,
+              "gf_minus_xgf": -0.366,
+              "ga_minus_xga": -1.975
             },
             "warnings": [],
             "coverage_verified": true,
@@ -937,7 +1131,15 @@
               "highDangerxGoalsFor": 2.974,
               "highDangerxGoalsAgainst": 4.019,
               "goalsFor": 16.0,
-              "goalsAgainst": 22.0
+              "goalsAgainst": 22.0,
+              "flurryAdjustedxGoalsFor": 19.842,
+              "flurryAdjustedxGoalsAgainst": 19.068,
+              "reboundsFor": 33.0,
+              "reboundsAgainst": 23.0,
+              "lowDangerShotsFor": 229.0,
+              "lowDangerShotsAgainst": 243.0,
+              "mediumDangerShotsFor": 89.0,
+              "mediumDangerShotsAgainst": 71.0
             },
             "metrics": {
               "xgf_per60": 2.416672,
@@ -960,7 +1162,17 @@
               "attempts_total_per60": 106.505394,
               "sog_total_per60": 47.78032,
               "xg_total_per60": 4.719895,
-              "hd_total_per60": 2.942138
+              "hd_total_per60": 2.942138,
+              "flurry_xgf_per60": 2.335116,
+              "flurry_xga_per60": 2.244027,
+              "rebounds_for_per60": 3.883622,
+              "rebounds_against_per60": 2.706767,
+              "low_danger_for_per60": 26.949984,
+              "low_danger_against_per60": 28.597581,
+              "medium_danger_for_per60": 10.474011,
+              "medium_danger_against_per60": 8.355672,
+              "gf_minus_xgf": -4.535,
+              "ga_minus_xga": 2.429
             },
             "warnings": [],
             "coverage_verified": true,
@@ -1008,7 +1220,15 @@
               "highDangerxGoalsFor": 0.658,
               "highDangerxGoalsAgainst": 2.173,
               "goalsFor": 10.0,
-              "goalsAgainst": 8.0
+              "goalsAgainst": 8.0,
+              "flurryAdjustedxGoalsFor": 8.214,
+              "flurryAdjustedxGoalsAgainst": 9.865,
+              "reboundsFor": 13.0,
+              "reboundsAgainst": 15.0,
+              "lowDangerShotsFor": 95.0,
+              "lowDangerShotsAgainst": 126.0,
+              "mediumDangerShotsFor": 43.0,
+              "mediumDangerShotsAgainst": 36.0
             },
             "metrics": {
               "xgf_per60": 2.06239,
@@ -1031,7 +1251,17 @@
               "attempts_total_per60": 105.054078,
               "sog_total_per60": 45.547922,
               "xg_total_per60": 4.569975,
-              "hd_total_per60": 2.448813
+              "hd_total_per60": 2.448813,
+              "flurry_xgf_per60": 2.011455,
+              "flurry_xga_per60": 2.415754,
+              "rebounds_for_per60": 3.183457,
+              "rebounds_against_per60": 3.67322,
+              "low_danger_for_per60": 23.263724,
+              "low_danger_against_per60": 30.855044,
+              "medium_danger_for_per60": 10.529896,
+              "medium_danger_against_per60": 8.815727,
+              "gf_minus_xgf": 1.578,
+              "ga_minus_xga": -2.24
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -1053,5 +1283,7 @@
     }
   },
   "coverage_reference": "Historial NHL de context.json",
-  "coverage_reference_updated_at": "2026-11-13T10:50:33.797976+00:00"
+  "coverage_reference_updated_at": "2026-11-13T10:50:33.797976+00:00",
+  "coverage_retry_checked_at": "2026-11-13T21:21:36.184417+00:00",
+  "matchup_data_version": 1
 }

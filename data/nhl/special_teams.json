@@ -1,8 +1,22 @@
 {
   "schema_version": 1,
   "date": "2026-11-13",
-  "updated_at": "2026-11-13T10:50:56.155354Z",
+  "updated_at": "2026-11-13T21:21:46.071572Z",
   "scope": "special_teams",
+  "matchup_metrics": [
+    "gf_5on4_per60",
+    "ga_4on5_per60",
+    "sog_for_5on4_per60",
+    "sog_against_4on5_per60",
+    "flurry_xgf_5on4_per60",
+    "flurry_xga_4on5_per60",
+    "rebounds_for_5on4_per60",
+    "rebounds_against_4on5_per60",
+    "gf_minus_xgf_5on4",
+    "ga_minus_xga_4on5",
+    "pk_opportunities_per_game",
+    "penalty_differential_per_game"
+  ],
   "time_unit": "seconds",
   "periods": [
     "season",
@@ -22,13 +36,15 @@
     {
       "name": "MoneyPuck",
       "url": "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv",
-      "last_modified": "Thu, 12 Nov 2026 11:41:11 GMT"
+      "last_modified": "Fri, 13 Nov 2026 11:41:37 GMT"
     }
   ],
   "definitions": {
     "official": "PP% y PK%: todas las superioridades e inferioridades; porcentajes calculados con los recuentos acumulados.",
     "situational": "MoneyPuck: xGF y peligro generado en 5on4; xGA y peligro permitido en 4on5. Tasas por 60 minutos en esa situación.",
     "high_danger": "MoneyPuck: intentos no bloqueados con xG >= 0.20.",
+    "flurry": "flurryAdjustedxGoals; sin ajuste por marcador/sede",
+    "real_rates": "Goles, tiros y xG MoneyPuck de la misma situación y los mismos minutos; distintos de los PP/PK oficiales globales",
     "discipline": "Sanciones cometidas y provocadas por partido; no equivalen a oportunidades de PP."
   },
   "coverage_reference": "Historial NHL de context.json",
@@ -109,9 +125,17 @@
               "5on4_seconds": 5266.0,
               "5on4_xg": 13.531,
               "5on4_high_danger": 9.0,
+              "5on4_goals": 11.0,
+              "5on4_sog": 88.0,
+              "5on4_flurry_xg": 12.297,
+              "5on4_rebounds": 14.0,
               "4on5_seconds": 5497.0,
               "4on5_xg": 9.695,
-              "4on5_high_danger": 5.0
+              "4on5_high_danger": 5.0,
+              "4on5_goals": 7.0,
+              "4on5_sog": 62.0,
+              "4on5_flurry_xg": 9.256,
+              "4on5_rebounds": 5.0
             },
             "metrics": {
               "pp_pct": 19.642857,
@@ -122,7 +146,19 @@
               "xgf_5on4_per60": 9.250209,
               "xga_4on5_per60": 6.349281,
               "hd_for_5on4_per60": 6.152678,
-              "hd_against_4on5_per60": 3.274513
+              "hd_against_4on5_per60": 3.274513,
+              "gf_5on4_per60": 7.519939,
+              "sog_for_5on4_per60": 60.159514,
+              "flurry_xgf_5on4_per60": 8.406608,
+              "rebounds_for_5on4_per60": 9.570832,
+              "gf_minus_xgf_5on4": -2.531,
+              "ga_4on5_per60": 4.584319,
+              "sog_against_4on5_per60": 40.603966,
+              "flurry_xga_4on5_per60": 6.061779,
+              "rebounds_against_4on5_per60": 3.274513,
+              "ga_minus_xga_4on5": -2.695,
+              "pk_opportunities_per_game": 3.0,
+              "penalty_differential_per_game": -0.35
             },
             "warnings": []
           },
@@ -172,9 +208,17 @@
               "5on4_seconds": 2388.0,
               "5on4_xg": 6.227,
               "5on4_high_danger": 3.0,
+              "5on4_goals": 5.0,
+              "5on4_sog": 47.0,
+              "5on4_flurry_xg": 5.701,
+              "5on4_rebounds": 10.0,
               "4on5_seconds": 2598.0,
               "4on5_xg": 5.414,
-              "4on5_high_danger": 5.0
+              "4on5_high_danger": 5.0,
+              "4on5_goals": 5.0,
+              "4on5_sog": 32.0,
+              "4on5_flurry_xg": 5.19,
+              "4on5_rebounds": 4.0
             },
             "metrics": {
               "pp_pct": 19.230769,
@@ -185,7 +229,19 @@
               "xgf_5on4_per60": 9.387437,
               "xga_4on5_per60": 7.502079,
               "hd_for_5on4_per60": 4.522613,
-              "hd_against_4on5_per60": 6.928406
+              "hd_against_4on5_per60": 6.928406,
+              "gf_5on4_per60": 7.537688,
+              "sog_for_5on4_per60": 70.854271,
+              "flurry_xgf_5on4_per60": 8.594472,
+              "rebounds_for_5on4_per60": 15.075377,
+              "gf_minus_xgf_5on4": -1.227,
+              "ga_4on5_per60": 6.928406,
+              "sog_against_4on5_per60": 44.341801,
+              "flurry_xga_4on5_per60": 7.191686,
+              "rebounds_against_4on5_per60": 5.542725,
+              "ga_minus_xga_4on5": -0.414,
+              "pk_opportunities_per_game": 2.9,
+              "penalty_differential_per_game": -0.5
             },
             "warnings": []
           },
@@ -225,9 +281,17 @@
               "5on4_seconds": 1606.0,
               "5on4_xg": 4.42,
               "5on4_high_danger": 1.0,
+              "5on4_goals": 3.0,
+              "5on4_sog": 34.0,
+              "5on4_flurry_xg": 3.973,
+              "5on4_rebounds": 8.0,
               "4on5_seconds": 1430.0,
               "4on5_xg": 2.596,
-              "4on5_high_danger": 4.0
+              "4on5_high_danger": 4.0,
+              "4on5_goals": 2.0,
+              "4on5_sog": 14.0,
+              "4on5_flurry_xg": 2.459,
+              "4on5_rebounds": 0.0
             },
             "metrics": {
               "pp_pct": 18.75,
@@ -238,7 +302,19 @@
               "xgf_5on4_per60": 9.907846,
               "xga_4on5_per60": 6.535385,
               "hd_for_5on4_per60": 2.241594,
-              "hd_against_4on5_per60": 10.06993
+              "hd_against_4on5_per60": 10.06993,
+              "gf_5on4_per60": 6.724782,
+              "sog_for_5on4_per60": 76.214197,
+              "flurry_xgf_5on4_per60": 8.905853,
+              "rebounds_for_5on4_per60": 17.932752,
+              "gf_minus_xgf_5on4": -1.42,
+              "ga_4on5_per60": 5.034965,
+              "sog_against_4on5_per60": 35.244755,
+              "flurry_xga_4on5_per60": 6.19049,
+              "rebounds_against_4on5_per60": 0.0,
+              "ga_minus_xga_4on5": -0.596,
+              "pk_opportunities_per_game": 2.8,
+              "penalty_differential_per_game": 0.0
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -316,9 +392,17 @@
               "5on4_seconds": 5864.0,
               "5on4_xg": 11.048,
               "5on4_high_danger": 9.0,
+              "5on4_goals": 12.0,
+              "5on4_sog": 67.0,
+              "5on4_flurry_xg": 10.151,
+              "5on4_rebounds": 5.0,
               "4on5_seconds": 5356.0,
               "4on5_xg": 16.905,
-              "4on5_high_danger": 17.0
+              "4on5_high_danger": 17.0,
+              "4on5_goals": 23.0,
+              "4on5_sog": 100.0,
+              "4on5_flurry_xg": 15.751,
+              "4on5_rebounds": 11.0
             },
             "metrics": {
               "pp_pct": 20.634921,
@@ -329,7 +413,19 @@
               "xgf_5on4_per60": 6.782538,
               "xga_4on5_per60": 11.362584,
               "hd_for_5on4_per60": 5.525239,
-              "hd_against_4on5_per60": 11.426438
+              "hd_against_4on5_per60": 11.426438,
+              "gf_5on4_per60": 7.366985,
+              "sog_for_5on4_per60": 41.132333,
+              "flurry_xgf_5on4_per60": 6.231855,
+              "rebounds_for_5on4_per60": 3.069577,
+              "gf_minus_xgf_5on4": 0.952,
+              "ga_4on5_per60": 15.459298,
+              "sog_against_4on5_per60": 67.214339,
+              "flurry_xga_4on5_per60": 10.586931,
+              "rebounds_against_4on5_per60": 7.393577,
+              "ga_minus_xga_4on5": 6.095,
+              "pk_opportunities_per_game": 3.25,
+              "penalty_differential_per_game": 0.0
             },
             "warnings": []
           },
@@ -379,9 +475,17 @@
               "5on4_seconds": 2902.0,
               "5on4_xg": 6.546,
               "5on4_high_danger": 7.0,
+              "5on4_goals": 6.0,
+              "5on4_sog": 38.0,
+              "5on4_flurry_xg": 5.829,
+              "5on4_rebounds": 4.0,
               "4on5_seconds": 2718.0,
               "4on5_xg": 7.716,
-              "4on5_high_danger": 8.0
+              "4on5_high_danger": 8.0,
+              "4on5_goals": 11.0,
+              "4on5_sog": 46.0,
+              "4on5_flurry_xg": 7.140000000000001,
+              "4on5_rebounds": 6.0
             },
             "metrics": {
               "pp_pct": 21.212121,
@@ -392,7 +496,19 @@
               "xgf_5on4_per60": 8.120469,
               "xga_4on5_per60": 10.219868,
               "hd_for_5on4_per60": 8.683666,
-              "hd_against_4on5_per60": 10.596026
+              "hd_against_4on5_per60": 10.596026,
+              "gf_5on4_per60": 7.443143,
+              "sog_for_5on4_per60": 47.139904,
+              "flurry_xgf_5on4_per60": 7.231013,
+              "rebounds_for_5on4_per60": 4.962095,
+              "gf_minus_xgf_5on4": -0.546,
+              "ga_4on5_per60": 14.569536,
+              "sog_against_4on5_per60": 60.927152,
+              "flurry_xga_4on5_per60": 9.456954,
+              "rebounds_against_4on5_per60": 7.94702,
+              "ga_minus_xga_4on5": 3.284,
+              "pk_opportunities_per_game": 3.4,
+              "penalty_differential_per_game": 0.0
             },
             "warnings": []
           },
@@ -432,9 +548,17 @@
               "5on4_seconds": 1437.0,
               "5on4_xg": 3.823,
               "5on4_high_danger": 4.0,
+              "5on4_goals": 4.0,
+              "5on4_sog": 21.0,
+              "5on4_flurry_xg": 3.45,
+              "5on4_rebounds": 2.0,
               "4on5_seconds": 943.0,
               "4on5_xg": 2.825,
-              "4on5_high_danger": 4.0
+              "4on5_high_danger": 4.0,
+              "4on5_goals": 6.0,
+              "4on5_sog": 17.0,
+              "4on5_flurry_xg": 2.712,
+              "4on5_rebounds": 0.0
             },
             "metrics": {
               "pp_pct": 25.0,
@@ -445,7 +569,19 @@
               "xgf_5on4_per60": 9.577453,
               "xga_4on5_per60": 10.78473,
               "hd_for_5on4_per60": 10.020877,
-              "hd_against_4on5_per60": 15.270414
+              "hd_against_4on5_per60": 15.270414,
+              "gf_5on4_per60": 10.020877,
+              "sog_for_5on4_per60": 52.609603,
+              "flurry_xgf_5on4_per60": 8.643006,
+              "rebounds_for_5on4_per60": 5.010438,
+              "gf_minus_xgf_5on4": 0.177,
+              "ga_4on5_per60": 22.90562,
+              "sog_against_4on5_per60": 64.899258,
+              "flurry_xga_4on5_per60": 10.35334,
+              "rebounds_against_4on5_per60": 0.0,
+              "ga_minus_xga_4on5": 3.175,
+              "pk_opportunities_per_game": 2.6,
+              "penalty_differential_per_game": 0.6
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -526,9 +662,17 @@
               "5on4_seconds": 5814.0,
               "5on4_xg": 12.519,
               "5on4_high_danger": 11.0,
+              "5on4_goals": 13.0,
+              "5on4_sog": 77.0,
+              "5on4_flurry_xg": 11.33,
+              "5on4_rebounds": 13.0,
               "4on5_seconds": 5685.0,
               "4on5_xg": 10.211,
-              "4on5_high_danger": 11.0
+              "4on5_high_danger": 11.0,
+              "4on5_goals": 6.0,
+              "4on5_sog": 57.0,
+              "4on5_flurry_xg": 9.595,
+              "4on5_rebounds": 6.0
             },
             "metrics": {
               "pp_pct": 26.5625,
@@ -539,7 +683,19 @@
               "xgf_5on4_per60": 7.751703,
               "xga_4on5_per60": 6.466069,
               "hd_for_5on4_per60": 6.811146,
-              "hd_against_4on5_per60": 6.965699
+              "hd_against_4on5_per60": 6.965699,
+              "gf_5on4_per60": 8.049536,
+              "sog_for_5on4_per60": 47.678019,
+              "flurry_xgf_5on4_per60": 7.01548,
+              "rebounds_for_5on4_per60": 8.049536,
+              "gf_minus_xgf_5on4": 0.481,
+              "ga_4on5_per60": 3.799472,
+              "sog_against_4on5_per60": 36.094987,
+              "flurry_xga_4on5_per60": 6.075989,
+              "rebounds_against_4on5_per60": 3.799472,
+              "ga_minus_xga_4on5": -4.211,
+              "pk_opportunities_per_game": 3.0,
+              "penalty_differential_per_game": 0.315789
             },
             "warnings": []
           },
@@ -589,9 +745,17 @@
               "5on4_seconds": 3053.0,
               "5on4_xg": 6.906,
               "5on4_high_danger": 7.0,
+              "5on4_goals": 6.0,
+              "5on4_sog": 43.0,
+              "5on4_flurry_xg": 6.282,
+              "5on4_rebounds": 7.0,
               "4on5_seconds": 2857.0,
               "4on5_xg": 5.652,
-              "4on5_high_danger": 6.0
+              "4on5_high_danger": 6.0,
+              "4on5_goals": 1.0,
+              "4on5_sog": 27.0,
+              "4on5_flurry_xg": 5.406,
+              "4on5_rebounds": 2.0
             },
             "metrics": {
               "pp_pct": 25.0,
@@ -602,7 +766,19 @@
               "xgf_5on4_per60": 8.143334,
               "xga_4on5_per60": 7.121876,
               "hd_for_5on4_per60": 8.254176,
-              "hd_against_4on5_per60": 7.560378
+              "hd_against_4on5_per60": 7.560378,
+              "gf_5on4_per60": 7.075008,
+              "sog_for_5on4_per60": 50.704225,
+              "flurry_xgf_5on4_per60": 7.407534,
+              "rebounds_for_5on4_per60": 8.254176,
+              "gf_minus_xgf_5on4": -0.906,
+              "ga_4on5_per60": 1.260063,
+              "sog_against_4on5_per60": 34.021701,
+              "flurry_xga_4on5_per60": 6.811901,
+              "rebounds_against_4on5_per60": 2.520126,
+              "ga_minus_xga_4on5": -4.652,
+              "pk_opportunities_per_game": 2.7,
+              "penalty_differential_per_game": 0.6
             },
             "warnings": []
           },
@@ -642,9 +818,17 @@
               "5on4_seconds": 1738.0,
               "5on4_xg": 4.178,
               "5on4_high_danger": 6.0,
+              "5on4_goals": 1.0,
+              "5on4_sog": 23.0,
+              "5on4_flurry_xg": 3.683,
+              "5on4_rebounds": 5.0,
               "4on5_seconds": 1241.0,
               "4on5_xg": 3.822,
-              "4on5_high_danger": 5.0
+              "4on5_high_danger": 5.0,
+              "4on5_goals": 1.0,
+              "4on5_sog": 16.0,
+              "4on5_flurry_xg": 3.633,
+              "4on5_rebounds": 1.0
             },
             "metrics": {
               "pp_pct": 11.764706,
@@ -655,7 +839,19 @@
               "xgf_5on4_per60": 8.654085,
               "xga_4on5_per60": 11.087188,
               "hd_for_5on4_per60": 12.428078,
-              "hd_against_4on5_per60": 14.504432
+              "hd_against_4on5_per60": 14.504432,
+              "gf_5on4_per60": 2.071346,
+              "sog_for_5on4_per60": 47.640967,
+              "flurry_xgf_5on4_per60": 7.628769,
+              "rebounds_for_5on4_per60": 10.356732,
+              "gf_minus_xgf_5on4": -3.178,
+              "ga_4on5_per60": 2.900886,
+              "sog_against_4on5_per60": 46.414182,
+              "flurry_xga_4on5_per60": 10.53892,
+              "rebounds_against_4on5_per60": 2.900886,
+              "ga_minus_xga_4on5": -2.822,
+              "pk_opportunities_per_game": 2.4,
+              "penalty_differential_per_game": 0.4
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -733,9 +929,17 @@
               "5on4_seconds": 5444.0,
               "5on4_xg": 14.136,
               "5on4_high_danger": 13.0,
+              "5on4_goals": 16.0,
+              "5on4_sog": 87.0,
+              "5on4_flurry_xg": 13.109,
+              "5on4_rebounds": 18.0,
               "4on5_seconds": 4658.0,
               "4on5_xg": 8.529,
-              "4on5_high_danger": 4.0
+              "4on5_high_danger": 4.0,
+              "4on5_goals": 11.0,
+              "4on5_sog": 64.0,
+              "4on5_flurry_xg": 8.228,
+              "4on5_rebounds": 4.0
             },
             "metrics": {
               "pp_pct": 27.868852,
@@ -746,7 +950,19 @@
               "xgf_5on4_per60": 9.347832,
               "xga_4on5_per60": 6.591756,
               "hd_for_5on4_per60": 8.59662,
-              "hd_against_4on5_per60": 3.091456
+              "hd_against_4on5_per60": 3.091456,
+              "gf_5on4_per60": 10.580456,
+              "sog_for_5on4_per60": 57.531227,
+              "flurry_xgf_5on4_per60": 8.668699,
+              "rebounds_for_5on4_per60": 11.903012,
+              "gf_minus_xgf_5on4": 1.864,
+              "ga_4on5_per60": 8.501503,
+              "sog_against_4on5_per60": 49.463289,
+              "flurry_xga_4on5_per60": 6.359124,
+              "rebounds_against_4on5_per60": 3.091456,
+              "ga_minus_xga_4on5": 2.471,
+              "pk_opportunities_per_game": 2.6,
+              "penalty_differential_per_game": 0.55
             },
             "warnings": []
           },
@@ -796,9 +1012,17 @@
               "5on4_seconds": 2065.0,
               "5on4_xg": 5.879,
               "5on4_high_danger": 6.0,
+              "5on4_goals": 7.0,
+              "5on4_sog": 40.0,
+              "5on4_flurry_xg": 5.224,
+              "5on4_rebounds": 10.0,
               "4on5_seconds": 2850.0,
               "4on5_xg": 6.021,
-              "4on5_high_danger": 4.0
+              "4on5_high_danger": 4.0,
+              "4on5_goals": 5.0,
+              "4on5_sog": 39.0,
+              "4on5_flurry_xg": 5.776,
+              "4on5_rebounds": 2.0
             },
             "metrics": {
               "pp_pct": 28.0,
@@ -809,7 +1033,19 @@
               "xgf_5on4_per60": 10.249104,
               "xga_4on5_per60": 7.605474,
               "hd_for_5on4_per60": 10.460048,
-              "hd_against_4on5_per60": 5.052632
+              "hd_against_4on5_per60": 5.052632,
+              "gf_5on4_per60": 12.20339,
+              "sog_for_5on4_per60": 69.733656,
+              "flurry_xgf_5on4_per60": 9.107215,
+              "rebounds_for_5on4_per60": 17.433414,
+              "gf_minus_xgf_5on4": 1.121,
+              "ga_4on5_per60": 6.315789,
+              "sog_against_4on5_per60": 49.263158,
+              "flurry_xga_4on5_per60": 7.296,
+              "rebounds_against_4on5_per60": 2.526316,
+              "ga_minus_xga_4on5": -1.021,
+              "pk_opportunities_per_game": 2.9,
+              "penalty_differential_per_game": -0.4
             },
             "warnings": []
           },
@@ -849,9 +1085,17 @@
               "5on4_seconds": 1338.0,
               "5on4_xg": 4.343,
               "5on4_high_danger": 4.0,
+              "5on4_goals": 5.0,
+              "5on4_sog": 28.0,
+              "5on4_flurry_xg": 3.774,
+              "5on4_rebounds": 6.0,
               "4on5_seconds": 1742.0,
               "4on5_xg": 3.468,
-              "4on5_high_danger": 3.0
+              "4on5_high_danger": 3.0,
+              "4on5_goals": 1.0,
+              "4on5_sog": 21.0,
+              "4on5_flurry_xg": 3.324,
+              "4on5_rebounds": 2.0
             },
             "metrics": {
               "pp_pct": 29.411765,
@@ -862,7 +1106,19 @@
               "xgf_5on4_per60": 11.685202,
               "xga_4on5_per60": 7.166935,
               "hd_for_5on4_per60": 10.762332,
-              "hd_against_4on5_per60": 6.19977
+              "hd_against_4on5_per60": 6.19977,
+              "gf_5on4_per60": 13.452915,
+              "sog_for_5on4_per60": 75.336323,
+              "flurry_xgf_5on4_per60": 10.15426,
+              "rebounds_for_5on4_per60": 16.143498,
+              "gf_minus_xgf_5on4": 0.657,
+              "ga_4on5_per60": 2.06659,
+              "sog_against_4on5_per60": 43.398393,
+              "flurry_xga_4on5_per60": 6.869346,
+              "rebounds_against_4on5_per60": 4.13318,
+              "ga_minus_xga_4on5": -2.468,
+              "pk_opportunities_per_game": 3.2,
+              "penalty_differential_per_game": 0.2
             },
             "warnings": [
               "Muestra pequeña: menos de 10 partidos."
@@ -871,5 +1127,7 @@
         }
       }
     }
-  }
+  },
+  "coverage_retry_checked_at": "2026-11-13T21:21:47.255477+00:00",
+  "matchup_data_version": 1
 }
