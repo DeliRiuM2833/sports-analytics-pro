@@ -1,0 +1,43 @@
+name: Revisar fuentes de jugadores NHL
+
+on:
+  workflow_dispatch:
+    inputs:
+      game_id:
+        description: "ID NHL del calendario guardado; vacío usa su primer partido"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar sintaxis del diagnóstico
+        run: python -m py_compile scripts/probe_player_sources.py
+
+      - name: Inspeccionar acceso, campos y muestras sin cambiar datos
+        env:
+          PLAYER_PROBE_GAME_ID: ${{ inputs.game_id }}
+        run: python scripts/probe_player_sources.py
+
+      - name: Guardar informe y respuestas de muestra
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuentes-jugadores-b5
+          path: diagnostics/player-sources/
+          if-no-files-found: warn
+          retention-days: 7
