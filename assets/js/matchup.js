@@ -250,11 +250,12 @@ export async function enhanceMatchup(schedule,game,container){
       quality.body.append(node('h4','',label));
       quality.body.append(note(`${WINDOWS[period]} · ${x?.sample_games??'—'} PJ · ${fmt(x?.sample_minutes,1)} min 5v5.`));
       quality.body.append(note(`${fmt(finite(y?.totals?.['5on4_seconds'])?y.totals['5on4_seconds']/60:null,1)} min 5v4 · ${fmt(finite(y?.totals?.['4on5_seconds'])?y.totals['4on5_seconds']/60:null,1)} min 4v5 · ${fmt(y?.totals?.pp_opportunities,0)} oportunidades PP · ${fmt(y?.totals?.times_shorthanded,0)} inferioridades.`));
+      const shownWarnings=new Set();
       for(const [doc,sample] of [[advanced,x],[special,y]]){
         const frozen=doc?.coverage_retry_preserved?.[String(game.id)];
         if(frozen)quality.body.append(note('Captura conservada tras el inicio. Observada: '+clock(frozen.observed_at)+' · Caracas.'));
         const raw=doc?.games?.[String(game.id)]?.[side]?.periods?.[period];
-        for(const warning of raw?.warnings||[])quality.body.append(note(warning,true));
+        for(const warning of raw?.warnings||[])if(!shownWarnings.has(warning)){shownWarnings.add(warning);quality.body.append(note(warning,true));}
         if(!sample)quality.body.append(note('Falta una muestra completa de esta fuente para la ventana seleccionada.',true));
       }
     }
@@ -264,7 +265,7 @@ export async function enhanceMatchup(schedule,game,container){
       if(i)links.append(' · ');const link=node('a','',title);link.href=url;link.target='_blank';link.rel='noopener noreferrer';links.append(link);
     }
     quality.body.append(links,note('Corte exclusivo: antes del '+clock(game.startTimeUTC)+' · Caracas.'),note('5v5 actualizado: '+clock(advanced?.updated_at)+' · PP/PK actualizado: '+clock(special?.updated_at)+' · Caracas.'));
-    for(const doc of [advanced,special])if(doc&&(!finite(Date.parse(doc.updated_at))||Date.parse(doc.updated_at)>Date.now()+300000||Date.now()-Date.parse(doc.updated_at)>26*3600000))quality.body.append(note('Revisar vigencia: fecha inválida, futura o más de 26 horas sin renovar.',true));
+    for(const [label,doc] of [['5v5',advanced],['PP/PK',special]])if(doc&&(!finite(Date.parse(doc.updated_at))||Date.parse(doc.updated_at)>Date.now()+300000||Date.now()-Date.parse(doc.updated_at)>26*3600000))quality.body.append(note(label+': revisar vigencia; fecha inválida, futura o más de 26 horas sin renovar.',true));
     quality.body.append(note('— significa dato ausente, cobertura incompleta o denominador inexistente; un cero con muestra es un cero real.'));
     footer.replaceChildren(note('Archivos actualizados: 5v5 '+clock(advanced?.updated_at)+' · PP/PK '+clock(special?.updated_at)+' · Caracas.'),
       note('Probabilidades y cuota mínima para jugar: apartados posteriores.'));

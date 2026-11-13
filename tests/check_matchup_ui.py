@@ -68,7 +68,7 @@ class Handler(SimpleHTTPRequestHandler):
         elif path in ['/__matchup_fixture','/data/nhl/advanced.json','/data/nhl/special_teams.json']:
             if path.endswith('special_teams.json') and self.missing_special:
                 self.send_error(404);return
-            value={'schedule':self.current['schedule']} if path=='/__matchup_fixture' else self.current['advanced' if path.endswith('advanced.json') else 'special']
+            value={'schedule':self.current['schedule'],'clock':self.current.get('clock',CLOCK),'real':self.current.get('real',False)} if path=='/__matchup_fixture' else self.current['advanced' if path.endswith('advanced.json') else 'special']
             body=json.dumps(value).encode();mime='application/json'
         else: return super().do_GET()
         self.send_response(200);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
@@ -83,7 +83,6 @@ def main():
         browser=p.chromium.launch()
         page=browser.new_page(viewport={'width':1100,'height':1000})
         errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
-        page.add_init_script(f'Date.now=()=>Date.parse("{CLOCK}")')
         page.route('https://assets.nhle.com/**',lambda route:route.abort())
         url=f'http://127.0.0.1:{server.server_port}/__matchup_ui'
         root=page.locator('#sap-matchup')
@@ -112,6 +111,12 @@ def main():
             for width in [1100,736,390,320]:
                 page.set_viewport_size({'width':width,'height':1000})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Overflow a {width}px'
+                assert root.locator('.mt-controls button').evaluate_all('(buttons)=>buttons.every(b=>b.scrollWidth<=b.clientWidth)'),f'Control cortado a {width}px'
+                assert root.locator('.mt-left,.mt-right').evaluate_all('''(nodes)=>nodes.filter(el=>el.getClientRects().length).every(el=>{
+                    const range=document.createRange();range.selectNodeContents(el);
+                    const lines=new Set([...range.getClientRects()].filter(r=>r.width&&r.height).map(r=>Math.round(r.top)));
+                    return lines.size<=1;
+                })'''),f'Numero o porcentaje partido a {width}px'
                 page.screenshot(path=str(OUT/f'sintetico-{width}.png'),full_page=True)
             Handler.current['special']['games'][GID]['home']['periods']['last5']['coverage_verified']=False
             load();assert value('pp-xg')=='—';assert value('xg')!='—'
@@ -135,6 +140,7 @@ def main():
             files={key:ROOT/'data/nhl'/filename for key,filename in [
                 ('schedule','schedule.json'),('advanced','advanced.json'),('special','special_teams.json')]}
             Handler.current={key:json.loads(path.read_text()) for key,path in files.items()}
+            Handler.current.update(real=True,clock=datetime.now(timezone.utc).isoformat())
             real_games=Handler.current['schedule'].get('games',[])
             for i,game in enumerate(real_games[:2]):
                 Handler.current['schedule']['games']=[game]

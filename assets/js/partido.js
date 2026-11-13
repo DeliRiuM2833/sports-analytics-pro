@@ -1,4 +1,4 @@
-import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v1";
+import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v2";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
 import { enhanceContext } from "./context.js";

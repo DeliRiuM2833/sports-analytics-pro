@@ -29,6 +29,7 @@
 #sap-matchup .mt-values{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);gap:8px;align-items:center;font-size:18px;font-variant-numeric:tabular-nums;margin-bottom:7px}
 #sap-matchup .mt-values>span{overflow-wrap:anywhere}
 #sap-matchup .mt-right{text-align:right}
+#sap-matchup .mt-left,#sap-matchup .mt-right{white-space:nowrap}
 #sap-matchup .mt-label{text-align:center;font-size:12px;color:var(--sub,#a8b6ca)}
 #sap-matchup .mt-track{display:flex;gap:4px;height:7px}
 #sap-matchup .mt-track span{display:block;border-radius:5px}
@@ -44,3 +45,4 @@
 #sap-matchup a{color:var(--mint,#2dd4bf)}
 #sap-matchup li{padding:7px 0}
 @media(max-width:450px){#sap-matchup{padding:14px}#sap-matchup .mt-teams{gap:6px}#sap-matchup .mt-team h3{font-size:15px}#sap-matchup .mt-controls button{flex:1;padding:10px 7px}#sap-matchup .mt-values{font-size:17px}#sap-matchup .mt-summaryrow{grid-template-columns:1fr;gap:5px}#sap-matchup .mt-pill{max-width:72px}}
+@media(max-width:450px){#sap-matchup .mt-controls button{flex:1 1 auto;white-space:nowrap;padding:10px 6px}#sap-matchup .mt-values{grid-template-columns:max-content minmax(0,1fr) max-content;font-size:16px}}
