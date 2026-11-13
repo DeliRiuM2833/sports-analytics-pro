@@ -42,6 +42,7 @@ def build():
                   "on_off": "Rendimiento colectivo con este jugador en hielo o en el banco. No equivale a con/sin un compañero concreto.",
                   "frequencies": "Frecuencias históricas descriptivas, en General; no son probabilidades modeladas.",
                   "no_sample": "Sin apariciones previas; las métricas quedan ausentes, no se convierten en ceros.",
+                  "incompatible_official_counts": "Se conserva la aparición y sus valores originales. Los campos afectados quedan ausentes; no se elimina el partido ni se transforma en un cero.",
               }, "unsupported_metrics": {"xA": "No se ha verificado una variable de asistencias esperadas ni su definición en estas fuentes.",
                                            "teammate_specific_with_without": "Sin cálculo validado de parejas concretas; no se deduce de líneas proyectadas."}}
     rosters, roster_meta = {}, {}
@@ -70,7 +71,7 @@ def build():
                                       "units": list(units.values()), "team_games": team_games}
         result["sources"][season + "_" + str(phase)] = {"nhl_summary": summary_meta, "nhl_timeonice": time_meta,
                                                          "moneypuck_skaters": money_meta, "moneypuck_lines": unit_meta}
-        result["source_issues"].extend(money_errors + unit_errors)
+        result["source_issues"].extend(summary_meta.get("quality_issues", []) + money_errors + unit_errors)
     finished = datetime.now(timezone.utc)
     advanced = read("advanced.json")
     for game in schedule.get("games", []):
@@ -140,7 +141,7 @@ def main():
     try:
         build()
     except Exception as error:
-        save("error.json", {"error": type(error).__name__ + ": " + str(error)})
+        save("error.json", {"error": type(error).__name__ + ": " + str(error), "details": getattr(error, "details", None)})
         raise
 
 

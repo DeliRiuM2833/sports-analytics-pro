@@ -41,22 +41,48 @@ def identifier(value, length=None):
     return result
 
 
-def official_row(row):
+def official_row(row, strict=True):
     if integer(row.get("gamesPlayed"), "gamesPlayed") != 1:
         raise ValueError("El informe NHL no representa apariciones individuales")
     result = {"player_id": identifier(row["playerId"]), "game_id": identifier(row["gameId"], 10),
               "date": day(row["gameDate"]), "team": row["teamAbbrev"],
               "opponent": row.get("opponentTeamAbbrev"), "home_away": row.get("homeRoad"),
-              "name": row.get("skaterFullName"),
-              "goals": integer(row.get("goals"), "goals"), "assists": integer(row.get("assists"), "assists"),
-              "points": integer(row.get("points"), "points"), "shots": integer(row.get("shots"), "shots"),
-              "seconds": number(row.get("timeOnIcePerGame"))}
-    if result["seconds"] is None or result["points"] != result["goals"] + result["assists"] or result["goals"] > result["shots"]:
-        raise ValueError("Contadores NHL incompatibles")
-    if result["seconds"] == 0 and any(result[key] for key in ("goals", "assists", "points", "shots")):
-        raise ValueError("Producción NHL positiva sin minutos")
+              "name": row.get("skaterFullName")}
+    issues, invalid = [], set()
+    for key, field in (("goals", "goals"), ("assists", "assists"), ("points", "points"), ("shots", "shots"), ("seconds", "timeOnIcePerGame")):
+        try:
+            value = number(row.get(field)) if key == "seconds" else integer(row.get(field), field)
+            if value is None:
+                raise ValueError("Campo ausente")
+            result[key] = value
+        except (ValueError, TypeError, OverflowError):
+            result[key] = None
+            invalid.add(key)
+            issues.append({"reason": "missing_or_invalid_field", "fields": [key]})
+    if all(result[key] is not None for key in ("goals", "assists", "points")) and result["points"] != result["goals"] + result["assists"]:
+        invalid.update(("goals", "assists", "points"))
+        issues.append({"reason": "points_do_not_equal_goals_plus_assists", "fields": ["goals", "assists", "points"]})
+    if result["goals"] is not None and result["shots"] is not None and result["goals"] > result["shots"]:
+        invalid.update(("goals", "shots"))
+        issues.append({"reason": "goals_exceed_shots", "fields": ["goals", "shots"]})
+    if result["seconds"] == 0 and any(result[key] is not None and result[key] > 0 for key in ("goals", "assists", "points", "shots")):
+        invalid.add("seconds")
+        issues.append({"reason": "positive_production_without_time", "fields": ["seconds"]})
     for key, source in (("pp_goals", "ppGoals"), ("pp_points", "ppPoints"), ("pk_goals", "shGoals"), ("pk_points", "shPoints")):
-        result[key] = number(row.get(source))
+        try:
+            result[key] = number(row.get(source))
+        except (ValueError, TypeError, OverflowError):
+            result[key] = None
+            invalid.add(key)
+            issues.append({"reason": "invalid_special_teams_field", "fields": [key]})
+    raw = {key: row.get(key) for key in ("playerId", "gameId", "gameDate", "teamAbbrev", "skaterFullName", "gamesPlayed", "goals", "assists", "points", "shots", "timeOnIcePerGame", "ppGoals", "ppPoints", "shGoals", "shPoints")}
+    if issues and strict:
+        raise ValueError("Contadores NHL incompatibles: " + str({"record": raw, "issues": issues}))
+    for key in invalid:
+        result[key] = None
+    result["quality_issues"] = issues
+    if issues:
+        result["raw_reported_values"] = raw
     return result
 
 
@@ -87,7 +113,7 @@ def comparable(official, money):
     for key in ("goals", "assists", "points", "shots"):
         if money.get(key) is None or money[key] != official[key]:
             return False, "source_difference_" + key
-    if money.get("seconds") is None or abs(money["seconds"] - official["seconds"]) > 1:
+    if money.get("seconds") is None or official.get("seconds") is None or abs(money["seconds"] - official["seconds"]) > 1:
         return False, "source_difference_seconds"
     return True, None
 
@@ -122,6 +148,9 @@ def period(official, indexed, situation):
                 record[field] = money.get(field) if match else None
             if not match:
                 issues.append({"game_id": original["game_id"], "reason": reason})
+            if original.get("quality_issues"):
+                issues.append({"game_id": original["game_id"], "reason": "official_fields_quarantined",
+                               "details": original["quality_issues"]})
         elif same_context:
             record = dict(money)
         else:
@@ -153,8 +182,12 @@ def period(official, indexed, situation):
 def frequencies(official):
     result = {}
     for key, lines in {"shots": [.5, 1.5, 2.5, 3.5, 4.5], "points": [.5, 1.5], "goals": [.5, 1.5], "assists": [.5, 1.5]}.items():
-        result[key] = [{"line": line, "over_count": sum(row[key] > line for row in official),
-                        "sample": len(official), "historical_frequency": ratio(sum(row[key] > line for row in official), len(official)),
+        valid = [row[key] for row in official if row.get(key) is not None]
+        complete = bool(official) and len(valid) == len(official)
+        result[key] = [{"line": line, "over_count": sum(value > line for value in valid) if complete else None,
+                        "sample": len(official), "available_sample": len(valid), "coverage_verified": complete,
+                        "observed_over_count": sum(value > line for value in valid) if valid else None,
+                        "historical_frequency": ratio(sum(value > line for value in valid), len(official)) if complete else None,
                         "modeled_probability": None} for line in lines]
     return result
 
@@ -171,7 +204,7 @@ def player_report(player, official, indexed, times, cutoff, target):
             row = times.get((appearance["player_id"], appearance["game_id"]))
             if row and row.get("teamAbbrev") == appearance["team"] and day(row["gameDate"]) == appearance["date"]:
                 total = number(row.get("timeOnIce"))
-                if total is not None and abs(total - appearance["seconds"]) <= 1:
+                if total is not None and appearance.get("seconds") is not None and abs(total - appearance["seconds"]) <= 1:
                     usage_rows.append({"pp": number(row.get("ppTimeOnIce")), "pk": number(row.get("shTimeOnIce")), "ev": number(row.get("evTimeOnIce"))})
                     continue
             usage_rows.append({"pp": None, "pk": None, "ev": None})
@@ -182,6 +215,8 @@ def player_report(player, official, indexed, times, cutoff, target):
                                       "usage_definition": "PP/PK NHL incluyen todas las superioridades/inferioridades. EV no equivale exclusivamente a 5v5.",
                                       "frequencies": frequencies(chosen)}
     result["recent_games"] = [{key: row.get(key) for key in ("game_id", "date", "team", "opponent", "home_away", "goals", "assists", "points", "shots", "seconds")} for row in history[-10:]]
+    result["official_quality_issues"] = [{"game_id": row["game_id"], "issues": row["quality_issues"],
+                                         "raw_reported_values": row.get("raw_reported_values")} for row in history if row.get("quality_issues")]
     result["teammate_specific_with_without"] = None
     result["on_off_definition"] = "Equipo con el jugador en hielo frente a cuando está en el banco; no es un cálculo con/sin un compañero concreto."
     return result

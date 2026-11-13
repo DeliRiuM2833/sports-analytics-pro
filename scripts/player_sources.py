@@ -13,6 +13,13 @@ from player_metrics import MP_FIELDS, day, identifier, money_row, official_row
 UA = "SportsAnalyticsPro/1.0"
 
 
+class OfficialSourceError(ValueError):
+    def __init__(self, message, report, row):
+        super().__init__(message)
+        self.details = {"report": report, "record": {key: row.get(key) for key in (
+            "playerId", "gameId", "gameDate", "teamAbbrev", "skaterFullName", "gamesPlayed", "goals", "assists", "points", "shots", "timeOnIcePerGame")}}
+
+
 def stamp():
     return datetime.now(timezone.utc).isoformat()
 
@@ -32,6 +39,7 @@ def fetch_nhl_report(report, season, game_type, wanted, fetch=request_json):
     if report not in {"summary", "timeonice"}:
         raise ValueError("Informe de jugadores no admitido")
     expected, start, seen, selected, team_games, pages = None, 0, set(), {}, {}, 0
+    quality_issues = []
     started_at = stamp()
     while start < 200_000:
         query = urlencode({"isAggregate": "false", "isGame": "true", "start": start, "limit": 100,
@@ -55,10 +63,17 @@ def fetch_nhl_report(report, season, game_type, wanted, fetch=request_json):
                 raise ValueError("Aparición NHL duplicada durante la paginación")
             seen.add((pid, gid))
             if report == "summary":
-                row = official_row(raw)
-                team_games.setdefault(row["team"], {})[gid] = {"game_id": gid, "date": row["date"]}
+                team_games.setdefault(raw["teamAbbrev"], {})[gid] = {"game_id": gid, "date": day(raw["gameDate"])}
                 if pid in wanted:
+                    try:
+                        row = official_row(raw, strict=False)
+                    except (ValueError, TypeError, KeyError) as error:
+                        raise OfficialSourceError(str(error), report, raw) from error
                     selected[(pid, gid)] = row
+                    if row.get("quality_issues"):
+                        quality_issues.append({"source": "NHL summary", "player_id": pid, "game_id": gid,
+                                               "name": row.get("name"), "issues": row["quality_issues"],
+                                               "raw_reported_values": row["raw_reported_values"]})
             elif pid in wanted:
                 if raw.get("gamesPlayed") != 1:
                     raise ValueError("El informe de minutos no es por aparición")
@@ -69,7 +84,8 @@ def fetch_nhl_report(report, season, game_type, wanted, fetch=request_json):
             if start != total:
                 raise ValueError("El número de registros NHL no coincide con su total")
             meta.update(started_at=started_at, pages=pages, total_records=total, selected_records=len(selected),
-                        pagination_verified=True, season=season, game_type=game_type)
+                        pagination_verified=True, season=season, game_type=game_type,
+                        counter_validation_scope="selected_roster_players", quality_issues=quality_issues)
             return selected, {team: list(games.values()) for team, games in team_games.items()}, meta
     raise ValueError("El informe NHL excedió el límite de paginación")
 

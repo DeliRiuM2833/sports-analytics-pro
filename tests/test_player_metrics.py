@@ -63,6 +63,41 @@ class PlayerMetrics(unittest.TestCase):
         self.assertIsNone(data["totals"]["ixg"])
         self.assertEqual(data["issues"][0]["reason"],"source_difference_shots")
 
+    def test_suspect_official_counts_preserve_identity_and_raw_values(self):
+        raw=dict(F["nhl"][0],goals=1,shots=0,points=F["nhl"][0]["assists"]+1)
+        with self.assertRaisesRegex(ValueError,"Contadores NHL"):
+            official_row(raw)
+        row=official_row(raw,strict=False)
+        self.assertEqual(row["game_id"],str(raw["gameId"]))
+        self.assertIsNone(row["goals"]);self.assertIsNone(row["shots"])
+        self.assertEqual(row["raw_reported_values"]["goals"],1)
+        self.assertEqual(row["raw_reported_values"]["shots"],0)
+        self.assertTrue(row["quality_issues"])
+
+    def test_bad_record_not_removed_from_last_five(self):
+        rows=[appearance(f"2026020{i:03d}",f"2026-10-{i:02d}") for i in range(1,6)]
+        raw=dict(F["nhl"][0],playerId=int(PID),gameId=2026020006,gameDate="2026-10-06",
+                 goals=1,shots=0,assists=0,points=1)
+        rows.append(official_row(raw,strict=False))
+        report=player_report({"id":PID,"name":"Prueba"},rows,{}, {},"2026-11-13","2026020310")
+        selected=report["periods"]["last5"]
+        self.assertEqual(selected["sample_appearances"],5)
+        self.assertEqual(selected["situations"]["general"]["expected_game_ids"][-1],"2026020006")
+        self.assertIsNone(selected["situations"]["general"]["totals"]["shots"])
+        frequency=selected["frequencies"]["shots"][0]
+        self.assertEqual(frequency["sample"],5);self.assertEqual(frequency["available_sample"],4)
+        self.assertIsNone(frequency["historical_frequency"])
+        self.assertIsNone(frequency["over_count"])
+        self.assertTrue(report["official_quality_issues"])
+
+    def test_missing_official_time_is_not_substituted_with_zero(self):
+        raw=dict(F["nhl"][0],timeOnIcePerGame=None)
+        row=official_row(raw,strict=False)
+        data=period([row],{},"general")
+        self.assertIsNone(row["seconds"])
+        self.assertIsNone(data["sample_minutes"])
+        self.assertTrue(data["issues"])
+
     def test_real_zero_special_minutes_not_missing(self):
         raw=next(r for r in F["money"] if r["situation"]=="5on4")
         row=appearance(gid=raw["gameId"],seconds=461,shots=0)
@@ -137,6 +172,24 @@ class PlayerMetrics(unittest.TestCase):
             return {"data":F["nhl"][:3],"total":6 if len(calls)==1 else 7},{"url":url,"checked_at":"2026-11-13T20:00:00Z"}
         with self.assertRaisesRegex(ValueError,"cambió"):
             fetch_nhl_report("summary","20262027",2,set(),fetch)
+
+    def test_unrelated_bad_counters_do_not_block_selected_player(self):
+        bad=dict(F["nhl"][0],goals=1,shots=0,points=F["nhl"][0]["assists"]+1)
+        good=F["nhl"][1]
+        def fetch(url):
+            return {"data":[bad,good],"total":2},{"url":url,"checked_at":"2026-11-13T20:00:00Z"}
+        selected,_,meta=fetch_nhl_report("summary","20262027",2,{str(good["playerId"])},fetch)
+        self.assertEqual(len(selected),1)
+        self.assertEqual(meta["quality_issues"],[])
+
+    def test_selected_bad_record_kept_and_audited(self):
+        bad=dict(F["nhl"][0],goals=1,shots=0,points=F["nhl"][0]["assists"]+1)
+        def fetch(url):
+            return {"data":[bad],"total":1},{"url":url,"checked_at":"2026-11-13T20:00:00Z"}
+        selected,_,meta=fetch_nhl_report("summary","20262027",2,{str(bad["playerId"])},fetch)
+        self.assertEqual(len(selected),1)
+        self.assertIsNone(next(iter(selected.values()))["shots"])
+        self.assertEqual(meta["quality_issues"][0]["raw_reported_values"]["shots"],0)
 
     def test_all_situation_last5_is_last_five_appearances(self):
         rows=[appearance(f"2026020{i:03d}",f"2026-10-{i:02d}") for i in range(1,8)]
