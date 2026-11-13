@@ -1,0 +1,32 @@
+name: Validar alineaciones y bajas NHL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar identidades, discrepancias y corte prepartido
+        run: python -m unittest discover -s tests -p test_lineup_data.py -v
+
+      - name: Preparar alineaciones y bajas de la jornada guardada
+        run: python scripts/build_lineups_candidate.py
+
+      - name: Guardar candidatos e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alineaciones-bajas-b5
+          path: diagnostics/lineups-b5/
+          if-no-files-found: warn
+          retention-days: 7
