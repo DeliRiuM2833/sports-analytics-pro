@@ -28,6 +28,9 @@ jobs:
       - name: Verificar sintaxis del diagnóstico
         run: python -m py_compile scripts/probe_player_sources.py
 
+      - name: Probar lectura de los formatos recibidos de NHL y MoneyPuck
+        run: python -m unittest discover -s tests -p test_player_source_schemas.py -v
+
       - name: Inspeccionar acceso, campos y muestras sin cambiar datos
         env:
           PLAYER_PROBE_GAME_ID: ${{ inputs.game_id }}
