@@ -12,6 +12,8 @@ from moneypuck_download import open_moneypuck
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from matchup_metrics import (SPECIAL_EXTRA, SPECIAL_METRICS, special_metrics, validate_special_row, preserve_file)
+
 ROOT = Path(__file__).resolve().parents[1]
 MONEYPUCK = "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
 NHL = "https://api.nhle.com/stats/rest/en/team/"
@@ -41,6 +43,8 @@ METRICS = (
     "xgf_5on4_per60", "xga_4on5_per60",
     "hd_for_5on4_per60", "hd_against_4on5_per60",
 )
+
+METRICS = METRICS + SPECIAL_METRICS
 
 
 def number(value):
@@ -117,6 +121,7 @@ def situational(wanted):
         required.update(
             field for fields in SITUATIONS.values() for field in fields
         )
+        required.update(field for fields in SPECIAL_EXTRA.values() for field in fields.values())
         if not required.issubset(reader.fieldnames or []):
             raise ValueError("Faltan columnas de equipos especiales.")
 
@@ -137,6 +142,8 @@ def situational(wanted):
                 "xg": number(row[xg]),
                 "high_danger": number(row[danger]),
             }
+            values.update({key: number(row[field]) for key, field in SPECIAL_EXTRA[situation].items()})
+            validate_special_row(values)
             if (
                 values["seconds"] > 14400
                 or (
@@ -176,7 +183,7 @@ def aggregate(ids, requested, reports, money, abbrev):
     }
     for situation in SITUATIONS:
         rows = sources[situation]
-        for key in ("seconds", "xg", "high_danger"):
+        for key in ("seconds", "xg", "high_danger", *SPECIAL_EXTRA[situation]):
             totals[f"{situation}_{key}"] = math.fsum(
                 rows[gid][key] for gid in ids if gid in rows
             )
@@ -217,6 +224,8 @@ def aggregate(ids, requested, reports, money, abbrev):
             totals["4on5_high_danger"], totals["4on5_seconds"], 3600
         ),
     }
+
+    metrics.update(special_metrics(totals, len(ids)))
 
     warnings = []
     if not complete:
@@ -314,6 +323,7 @@ def main():
         "date": schedule["date"],
         "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "scope": "special_teams",
+        "matchup_metrics": list(SPECIAL_METRICS),
         "time_unit": "seconds",
         "periods": list(PERIODS),
         "sources": [
@@ -332,6 +342,8 @@ def main():
             "high_danger": (
                 "MoneyPuck: intentos no bloqueados con xG >= 0.20."
             ),
+            "flurry": "flurryAdjustedxGoals; sin ajuste por marcador/sede",
+            "real_rates": "Goles, tiros y xG MoneyPuck de la misma situación y los mismos minutos; distintos de los PP/PK oficiales globales",
             "discipline": (
                 "Sanciones cometidas y provocadas por partido; "
                 "no equivalen a oportunidades de PP."
@@ -372,6 +384,7 @@ def main():
         )
 
     target = directory / "special_teams.json"
+    result = preserve_file("special_teams", result, schedule, target, datetime.now(timezone.utc))
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(

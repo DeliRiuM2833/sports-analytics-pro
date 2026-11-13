@@ -50,6 +50,11 @@ jobs:
             git push
           fi
 
+      - name: Probar calculos ampliados de matchup
+        run: |
+          python -m unittest discover -s tests -p test_matchup_metrics.py -v
+          node tests/test_matchup_health.mjs
+
       - name: Actualizar estadísticas avanzadas 5v5
         run: python scripts/update_advanced.py
 

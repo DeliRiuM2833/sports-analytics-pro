@@ -1,3 +1,4 @@
+import { inspectMatchupData } from "./matchup-health.js?v=matchup-data-v1";
 import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalies-danger-v1";
 import { inspectGoalies } from "./goalie-health.js?v=goalies-danger-v1";
 import { inspectSpecialTeams } from "./special-teams.js?v=special-teams-1794360748";
@@ -10,6 +11,7 @@ const limits = {
   Clasificación: 26,
   "Estadísticas avanzadas": 26,
   "Equipos especiales": 26,
+  "Matchup táctico": 26,
   "Porteros": 26
 };
 
@@ -154,6 +156,10 @@ function inspect(name, data, schedule) {
       }
     }
   }
+  if (name === "Matchup táctico") {
+    const issue = inspectMatchupData(data.advanced, data.special, schedule);
+    if (issue) return issue;
+  }
 
   if (name === "Equipos especiales") {
     const issue = inspectSpecialTeams(data, schedule);
@@ -233,6 +239,13 @@ export async function initializeDataHealth(schedule) {
       ? results[5].value : null],
   ];
 
+  const advanced = results[2].status === "fulfilled" ? results[2].value : null;
+  const special = results[3].status === "fulfilled" ? results[3].value : null;
+  records.push(["Matchup táctico", advanced && special ? {
+    date: advanced.date, updated_at: Math.min(Date.parse(advanced.updated_at), Date.parse(special.updated_at)),
+    advanced, special
+  } : null]);
+
   function render() {
     lines.replaceChildren();
     const problems = [];
@@ -260,6 +273,10 @@ export async function initializeDataHealth(schedule) {
       if (name === "Equipos especiales") {
         const detail = node("span", "small muted",
           "NHL y MoneyPuck · PP%, PK%, disciplina y tasas 5v4/4v5.");
+        detail.style.display = "block";
+        line.firstElementChild.append(detail);
+      }      if (name === "Matchup táctico") {
+        const detail = node("span", "small muted", "Datos para cruces 5v5, goles frente a xG, rebotes y xG ajustado por secuencias; PP/PK con minutos propios.");
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

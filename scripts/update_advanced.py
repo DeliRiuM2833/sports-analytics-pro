@@ -17,6 +17,8 @@ from team_metrics import (
     calculate_team_metrics, validate_team_counts,
 )
 
+from matchup_metrics import (ADVANCED_FIELDS, ADVANCED_METRICS, advanced_metrics, preserve_file)
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (
     "https://moneypuck.com/moneypuck/playerData/"
@@ -27,7 +29,8 @@ FIELDS = (
     "shotAttemptsFor", "shotAttemptsAgainst",
     "unblockedShotAttemptsFor", "unblockedShotAttemptsAgainst",
 )
-FIELDS = tuple(dict.fromkeys(FIELDS + EXTRA_FIELDS))
+FIELDS = tuple(dict.fromkeys(FIELDS + EXTRA_FIELDS + ADVANCED_FIELDS))
+METRIC_GROUPS = {**METRIC_GROUPS, "matchup": list(ADVANCED_METRICS)}
 
 METRICS = (
     "xgf_per60", "xga_per60", "xgd_per60",
@@ -128,6 +131,7 @@ def aggregate(rows, requested):
 
     # extended-team-metrics-v1
     values.update(calculate_team_metrics(totals))
+    values.update(advanced_metrics(totals))
 
     warnings = []
     if not selected:
@@ -178,6 +182,8 @@ def build(schedule, records, modified):
         "metric_groups": METRIC_GROUPS,
         "definitions": {
             "high_danger": "MoneyPuck: unblocked attempts with xG >= 0.20",
+            "flurry": "flurryAdjustedxGoals; sin combinar ajustes por marcador o sede",
+            "goal_xg_difference": "Goles menos xG de la misma situación y muestra; señal descriptiva",
             "xg_per_attempt": "xG divided by all shot attempts, including blocked shots",
         },
         "coverage_verified": False,
@@ -252,6 +258,7 @@ def main():
     verify_coverage(result, schedule)
     target = ROOT / "data/nhl/advanced.json"
     target.parent.mkdir(parents=True, exist_ok=True)
+    result = preserve_file("advanced", result, schedule, target, datetime.now(timezone.utc))
 
     temporary = None
     try:

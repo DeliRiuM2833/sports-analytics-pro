@@ -1,0 +1,68 @@
+name: Validar datos de Matchup tactico
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar unidades muestras y conservacion prepartido
+        run: |
+          python -m unittest discover -s tests -p test_matchup_metrics.py -v
+          python -m unittest discover -s tests -p test_nhl_coverage_retry.py -v
+          node tests/test_matchup_health.mjs
+
+      - name: Verificar que la jornada corresponde a hoy
+        run: |
+          python - <<'PY'
+          import json,sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from retry_nhl_coverage import validate_schedule
+          validate_schedule(json.loads(Path('data/nhl/schedule.json').read_text()),datetime.now(timezone.utc))
+          PY
+
+      - name: Generar ampliacion 5v5 con cortes existentes
+        run: python scripts/update_advanced.py
+
+      - name: Generar ampliacion PP PK con minutos propios
+        run: python scripts/update_special_teams.py
+
+      - name: Preparar informe de cobertura
+        run: python scripts/report_matchup_data.py
+
+      - name: Guardar informe para revision
+        uses: actions/upload-artifact@v4
+        with:
+          name: matchup-data-validation
+          path: diagnostics/matchup-data-validation.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Guardar datos ampliados
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl/advanced.json data/nhl/special_teams.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Ampliar datos para Matchup tactico"
+            git push origin HEAD:main
+          fi

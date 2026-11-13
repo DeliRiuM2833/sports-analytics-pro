@@ -3,7 +3,7 @@ import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
 import { enhanceAdvanced } from "./advanced.js?v=special-teams-1794360748";
-import { initializeDataHealth } from "./health.js?v=goalies-danger-v1";
+import { initializeDataHealth } from "./health.js?v=matchup-data-v1";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");
