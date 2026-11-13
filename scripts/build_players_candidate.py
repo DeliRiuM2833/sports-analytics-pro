@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from lineup_data import instant, registry
 from player_metrics import SITUATIONS, historical_units, player_report
-from player_sources import fetch_money, fetch_nhl_report, request_json
+from player_sources import fetch_money, fetch_nhl_cohort, request_json
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "diagnostics/players-b5"
@@ -29,9 +29,10 @@ def build():
     started = datetime.now(timezone.utc)
     games = [game for game in schedule.get("games", []) if instant(game["startTimeUTC"]) > started
              and game.get("gameState") not in {"LIVE", "CRIT", "FINAL", "OFF"}]
-    result = {"schema_version": 1, "date": schedule["date"], "updated_at": started.isoformat(), "mode": "candidate_only",
+    result = {"schema_version": 1, "calculation_version": 2, "official_coverage_policy": "per_player_team_reference_v1",
+              "date": schedule["date"], "updated_at": started.isoformat(), "mode": "candidate_only",
               "time_unit": "seconds", "windows": ["season", "last10", "last5"], "situations": SITUATIONS,
-              "games": {}, "sources": {}, "source_issues": [],
+              "games": {}, "sources": {}, "source_issues": [], "source_notes": [],
               "definitions": {
                   "player_windows": "Últimas apariciones oficiales del jugador dentro de esta temporada y fase; pueden incluir otro equipo si fue traspasado.",
                   "unit_windows": "Últimos partidos oficiales del equipo dentro de esta temporada y fase.",
@@ -43,6 +44,8 @@ def build():
                   "frequencies": "Frecuencias históricas descriptivas, en General; no son probabilidades modeladas.",
                   "no_sample": "Sin apariciones previas; las métricas quedan ausentes, no se convierten en ceros.",
                   "incompatible_official_counts": "Se conserva la aparición y sus valores originales. Los campos afectados quedan ausentes; no se elimina el partido ni se transforma en un cero.",
+                  "goals_without_sog": "Un gol concedido puede registrarse sin tiro a puerta. Se conservan los contadores oficiales y una nota de contexto.",
+                  "official_coverage": "Consultas por jugador, contrastadas con una referencia por equipo; no se acepta la descarga global limitada a 10.000 filas.",
               }, "unsupported_metrics": {"xA": "No se ha verificado una variable de asistencias esperadas ni su definición en estas fuentes.",
                                            "teammate_specific_with_without": "Sin cálculo validado de parejas concretas; no se deduce de líneas proyectadas."}}
     rosters, roster_meta = {}, {}
@@ -58,9 +61,11 @@ def build():
         selected_keys = [key for key in keys if key[1] == season]
         wanted_players = {pid for key in selected_keys for pid in rosters[key]}
         wanted_teams = {key[0] for key in selected_keys}
+        team_ids = {game[side + "Team"]["abbrev"]: game[side + "Team"]["id"] for game in games if str(game["season"]) == season
+                    for side in ("away", "home")}
         with ThreadPoolExecutor(max_workers=4) as pool:
-            summary_job = pool.submit(fetch_nhl_report, "summary", season, phase, wanted_players)
-            time_job = pool.submit(fetch_nhl_report, "timeonice", season, phase, wanted_players)
+            summary_job = pool.submit(fetch_nhl_cohort, "summary", season, phase, wanted_players, team_ids)
+            time_job = pool.submit(fetch_nhl_cohort, "timeonice", season, phase, wanted_players)
             money_job = pool.submit(fetch_money, "skaters", season, phase, wanted_players, wanted_teams)
             units_job = pool.submit(fetch_money, "lines", season, phase, wanted_players, wanted_teams)
             official, team_games, summary_meta = summary_job.result()
@@ -72,6 +77,7 @@ def build():
         result["sources"][season + "_" + str(phase)] = {"nhl_summary": summary_meta, "nhl_timeonice": time_meta,
                                                          "moneypuck_skaters": money_meta, "moneypuck_lines": unit_meta}
         result["source_issues"].extend(summary_meta.get("quality_issues", []) + money_errors + unit_errors)
+        result["source_notes"].extend(summary_meta.get("scoring_notes", []))
     finished = datetime.now(timezone.utc)
     advanced = read("advanced.json")
     for game in schedule.get("games", []):
@@ -116,10 +122,13 @@ def build():
                         if data["sample_appearances"] and not data["coverage_verified"]:
                             incomplete.append({"game_id": pair["game_id"], "team": pair[side]["abbrev"], "player_id": player["player_id"],
                                                "name": player["name"], "window": window, "situation": situation, "issues": data["issues"]})
+                    if period["sample_appearances"] and not period.get("usage_coverage_verified"):
+                        incomplete.append({"game_id": pair["game_id"], "team": pair[side]["abbrev"], "player_id": player["player_id"],
+                                           "name": player["name"], "window": window, "situation": "official_usage", "issues": [{"reason": "incomplete_official_usage"}]})
     result["coverage_verified"] = not incomplete and not result["source_issues"]
     save("players-candidate.json", result)
     report = {"status": "candidate_ready" if result["coverage_verified"] else "candidate_partial_requires_review", "counts": result["counts"],
-              "coverage_verified": result["coverage_verified"], "incomplete_windows": incomplete, "source_issues": result["source_issues"],
+              "coverage_verified": result["coverage_verified"], "incomplete_windows": incomplete, "source_issues": result["source_issues"], "source_notes": result["source_notes"],
               "note": "La comprobación de acceso y cálculo no sustituye la validación del modelo. No se han publicado datos ni probabilidades."}
     save("validation.json", report)
     lines = ["# Rendimiento individual NHL: datos candidatos", "", f"Jugadores: {result['counts']['players']}",

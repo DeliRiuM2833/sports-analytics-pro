@@ -62,9 +62,12 @@ def official_row(row, strict=True):
     if all(result[key] is not None for key in ("goals", "assists", "points")) and result["points"] != result["goals"] + result["assists"]:
         invalid.update(("goals", "assists", "points"))
         issues.append({"reason": "points_do_not_equal_goals_plus_assists", "fields": ["goals", "assists", "points"]})
+    # Puede existir un gol concedido sin SOG. Se conservan ambos contadores oficiales.
+    result["scoring_notes"] = []
     if result["goals"] is not None and result["shots"] is not None and result["goals"] > result["shots"]:
-        invalid.update(("goals", "shots"))
-        issues.append({"reason": "goals_exceed_shots", "fields": ["goals", "shots"]})
+        result["scoring_notes"].append({"reason": "official_goals_without_recorded_sog",
+                                        "goals": result["goals"], "shots": result["shots"],
+                                        "note": "Posible gol concedido o autogol acreditado. No se añade un tiro ni se elimina el gol."})
     if result["seconds"] == 0 and any(result[key] is not None and result[key] > 0 for key in ("goals", "assists", "points", "shots")):
         invalid.add("seconds")
         issues.append({"reason": "positive_production_without_time", "fields": ["seconds"]})
@@ -209,14 +212,19 @@ def player_report(player, official, indexed, times, cutoff, target):
                     continue
             usage_rows.append({"pp": None, "pk": None, "ev": None})
         usage = {key + "_seconds_per_appearance": ratio(checked_sum(usage_rows, key), len(chosen)) for key in ("pp", "pk", "ev")}
+        usage_counts = {key: sum(row.get(key) is not None for row in usage_rows) for key in ("pp", "pk", "ev")}
         result["periods"][window] = {"requested_appearances": size, "sample_appearances": len(chosen),
                                       "situations": situations, "official_usage": usage,
                                       "official_special_production": {key: checked_sum(chosen, key) for key in ("pp_goals", "pp_points", "pk_goals", "pk_points")},
+                                      "official_usage_available_games": usage_counts,
+                                      "usage_coverage_verified": bool(chosen) and all(n == len(chosen) for n in usage_counts.values()),
                                       "usage_definition": "PP/PK NHL incluyen todas las superioridades/inferioridades. EV no equivale exclusivamente a 5v5.",
                                       "frequencies": frequencies(chosen)}
     result["recent_games"] = [{key: row.get(key) for key in ("game_id", "date", "team", "opponent", "home_away", "goals", "assists", "points", "shots", "seconds")} for row in history[-10:]]
     result["official_quality_issues"] = [{"game_id": row["game_id"], "issues": row["quality_issues"],
                                          "raw_reported_values": row.get("raw_reported_values")} for row in history if row.get("quality_issues")]
+    result["official_scoring_notes"] = [{"game_id": row["game_id"], "notes": row["scoring_notes"]}
+                                         for row in history if row.get("scoring_notes")]
     result["teammate_specific_with_without"] = None
     result["on_off_definition"] = "Equipo con el jugador en hielo frente a cuando está en el banco; no es un cálculo con/sin un compañero concreto."
     return result
