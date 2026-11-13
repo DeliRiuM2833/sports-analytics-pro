@@ -1,0 +1,32 @@
+name: Validar rendimiento individual NHL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar muestras, tasas, fuentes y corte prepartido
+        run: python -m unittest discover -s tests -p test_player_metrics.py -v
+
+      - name: Preparar datos individuales y líneas históricas
+        run: python scripts/build_players_candidate.py
+
+      - name: Guardar candidatos y validación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendimiento-individual-b5
+          path: diagnostics/players-b5/
+          if-no-files-found: warn
+          retention-days: 7
