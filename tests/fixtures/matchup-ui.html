@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/css/styles.css"><link rel="stylesheet" href="/assets/css/matchup.css">
+<title>Prueba sintética del matchup</title></head>
+<body><main class="main"><p>Datos sintéticos de prueba</p><div id="content"></div></main>
+<script type="module">
+import {enhanceMatchup} from '/assets/js/matchup.js';
+const response=await fetch('/__matchup_fixture');
+const {schedule}=await response.json();
+await enhanceMatchup(schedule,schedule.games[0],document.getElementById('content'));
+document.body.dataset.ready='true';
+</script></body></html>

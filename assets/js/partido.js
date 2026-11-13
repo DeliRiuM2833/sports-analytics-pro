@@ -1,3 +1,4 @@
+import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v1";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
 import { enhanceContext } from "./context.js";
@@ -180,6 +181,7 @@ async function loadMatch() {
     await enhanceStandings(data, game, card, alerts);
     await enhanceAdvanced(data, game, container);
     await enhanceGoalies(data, game, container);
+    await enhanceMatchup(data, game, container);
     footer.textContent =
       `Ultima actualizacion de datos: ${formatDate(data.updated_at)} (Caracas) · Fuente: NHL`;
   } catch (error) {
