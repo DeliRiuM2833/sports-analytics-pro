@@ -1,0 +1,63 @@
+name: Activar y probar alineaciones NHL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  activate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar datos, congelación y estado de vigencia
+        run: |
+          python -m unittest discover -s tests -p test_lineup_data.py -v
+          python -m unittest discover -s tests -p test_lineup_publication.py -v
+          node tests/test_lineups_health.mjs
+
+      - name: Consultar y preparar alineaciones de producción
+        run: python scripts/update_lineups.py
+
+      - name: Preparar navegador para las pruebas
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+
+      - name: Probar interfaz móvil, controles y capturas
+        run: python tests/check_lineups_ui.py
+
+      - name: Activar datos y consulta automática cada 15 minutos
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl/lineups.json
+          if ! git diff --cached --quiet -- data/nhl/lineups.json; then
+            git commit -m "Activar alineaciones y bajas NHL contrastadas" -- data/nhl/lineups.json
+            git push origin HEAD:main
+          fi
+
+      - name: Guardar capturas, datos e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interfaz-alineaciones-b5
+          path: |
+            diagnostics/lineups-ui/
+            diagnostics/lineups-b5/
+            data/nhl/lineups.json
+          if-no-files-found: warn
+          retention-days: 7

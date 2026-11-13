@@ -1,0 +1,40 @@
+#sap-players{background:var(--bg,#0b1220);color:var(--text,#edf2f7);border:1px solid var(--line,#304057);border-radius:20px;padding:22px;margin:22px 0;min-width:0}
+#sap-players *{box-sizing:border-box;min-width:0}
+#sap-players h2{font-size:22px;font-weight:500;overflow-wrap:anywhere}
+#sap-players h3{font-size:16px;font-weight:500}
+#sap-players h4{font-size:14px;font-weight:500;margin:0}
+#sap-players p,#sap-players span,#sap-players a{overflow-wrap:anywhere}
+#sap-players .lp-eyebrow{font-size:12px;letter-spacing:1px;color:var(--mint,#2dd4bf);margin-bottom:5px}
+#sap-players .lp-sub,#sap-players .lp-note,#sap-players .lp-updated{color:var(--sub,#a8b6ca);font-size:12px}
+#sap-players .lp-note,#sap-players .lp-warning{margin-top:10px}
+#sap-players .lp-warning{font-size:12px;color:#f8c76b}
+#sap-players .lp-matchup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:20px 0;text-align:center}
+#sap-players .lp-team img{display:block;margin:0 auto 8px;object-fit:contain}
+#sap-players .lp-badge{display:inline-block;border-radius:20px;padding:4px 9px;background:#163238;color:var(--mint,#2dd4bf);font-size:12px}
+#sap-players .lp-badge.lp-warn{background:#382d20;color:#f8c76b}
+#sap-players .lp-controls{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+#sap-players button{border:1px solid var(--line,#304057);border-radius:8px;background:var(--panel,#151f30);color:inherit;min-height:44px;padding:9px 12px;font:inherit;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#sap-players .lp-controls button{flex:1}
+#sap-players button[aria-pressed=true],#sap-players button[aria-selected=true]{background:#163238;border-color:var(--mint,#2dd4bf);color:var(--mint,#2dd4bf)}
+#sap-players button:focus-visible,#sap-players summary:focus-visible,#sap-players a:focus-visible{outline:2px solid var(--mint,#2dd4bf);outline-offset:3px}
+#sap-players .lp-heading{margin:20px 0 10px}
+#sap-players .lp-unit,#sap-players .lp-injury,#sap-players .lp-selected{background:var(--panel,#151f30);border:1px solid var(--line,#304057);border-radius:12px;padding:14px;margin-top:10px}
+#sap-players .lp-selected{background:var(--raised,#1d2a3d)}
+#sap-players .lp-unit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#sap-players .lp-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#sap-players .lp-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sap-players .lp-special{grid-template-columns:repeat(5,minmax(0,1fr))}
+#sap-players .lp-person{padding:10px 5px;text-align:center;background:var(--bg,#0b1220)}
+#sap-players .lp-player-name{display:block;font-size:12px;font-weight:500}
+#sap-players small{display:block;margin-top:4px}
+#sap-players .lp-avatar{position:relative;display:grid;place-items:center;width:54px;height:54px;margin:0 auto 7px;background:var(--raised,#1d2a3d);border-radius:50%;overflow:hidden;color:var(--sub,#a8b6ca)}
+#sap-players .lp-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sap-players .lp-details{border-top:1px solid var(--line,#304057);margin-top:12px}
+#sap-players summary{padding:12px 0;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+#sap-players .lp-detail-body{padding-bottom:10px}
+#sap-players .lp-evidence{padding:10px 0;border-bottom:1px solid var(--line,#304057)}
+#sap-players .lp-evidence:last-child{border-bottom:0}
+#sap-players .lp-evidence strong{font-weight:500}
+#sap-players a{color:var(--mint,#2dd4bf);text-underline-offset:3px}
+#sap-players .lp-updated{margin-top:18px;text-align:left}
+@media(max-width:600px){#sap-players{padding:16px;border-radius:16px}#sap-players .lp-special{grid-template-columns:repeat(3,minmax(0,1fr))}#sap-players .lp-unit,#sap-players .lp-injury{padding:11px}#sap-players .lp-avatar{width:44px;height:44px}}

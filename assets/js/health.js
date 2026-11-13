@@ -1,3 +1,4 @@
+import { inspectLineups } from "./lineups-health.js?v=lineups-v1";
 import { inspectMatchupData } from "./matchup-health.js?v=matchup-data-v1";
 import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalies-danger-v1";
 import { inspectGoalies } from "./goalie-health.js?v=goalies-danger-v1";
@@ -54,6 +55,10 @@ function inspect(name, data, schedule) {
 
   if (name === "Titulares de porteros") {
     return inspectGoalieStarters(data, schedule);
+  }
+
+  if (name === "Alineaciones y bajas") {
+    return inspectLineups(data, schedule);
   }
 
   if (name === "Contexto") {
@@ -221,6 +226,7 @@ export async function initializeDataHealth(schedule) {
     readFile("special_teams"),
     readFile("goalies"),
     readFile("goalie_starters"),
+    readFile("lineups"),
   ]);
 
   const records = [
@@ -237,6 +243,8 @@ export async function initializeDataHealth(schedule) {
       ? results[4].value : null],
     ["Titulares de porteros", results[5].status === "fulfilled"
       ? results[5].value : null],
+    ["Alineaciones y bajas", results[6].status === "fulfilled"
+      ? results[6].value : null],
   ];
 
   const advanced = results[2].status === "fulfilled" ? results[2].value : null;
@@ -284,6 +292,13 @@ export async function initializeDataHealth(schedule) {
         const detail = node("span", "small muted",
           "goalies.json · Métricas y SV% por peligro: MoneyPuck. Apariciones y carga: NHL. " +
           `Diferencias entre fuentes: ${data?.source_discrepancy_count ?? "pendiente"}.`);
+        detail.style.display = "block";
+        line.firstElementChild.append(detail);
+      }
+      if (name === "Alineaciones y bajas") {
+        const detail = node("span", "small muted",
+          "ESPN, NHL y Daily Faceoff · líneas, parejas, PP/PK y bajas; consulta cada 15 min. " +
+          "Proyecciones, confirmaciones y discrepancias conservan su estado; captura previa al inicio.");
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }

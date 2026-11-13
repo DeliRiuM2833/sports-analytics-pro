@@ -1,10 +1,11 @@
+import { enhanceLineups } from "./lineups.js?v=lineups-ui-v1";
 import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v2";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
 import { enhanceContext } from "./context.js";
 import { enhanceStandings } from "./standings.js";
 import { enhanceAdvanced } from "./advanced.js?v=special-teams-1794360748";
-import { initializeDataHealth } from "./health.js?v=matchup-data-v1";
+import { initializeDataHealth } from "./health.js?v=lineups-ui-v1";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");
@@ -182,6 +183,7 @@ async function loadMatch() {
     await enhanceAdvanced(data, game, container);
     await enhanceGoalies(data, game, container);
     await enhanceMatchup(data, game, container);
+    await enhanceLineups(data, game, container);
     footer.textContent =
       `Ultima actualizacion de datos: ${formatDate(data.updated_at)} (Caracas) · Fuente: NHL`;
   } catch (error) {
