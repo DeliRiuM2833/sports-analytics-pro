@@ -112,8 +112,12 @@ export async function enhanceModel(schedule,game,container){
   function renderMarkets(){
     view.append(node('h3','','Probabilidades por mercado'),table(['Resultado','Prob.','Estado'],[
       [game.homeTeam.abbrev+' gana · final','—','Validación pendiente'],[game.awayTeam.abbrev+' gana · final','—','Validación pendiente'],
-      ['Puck line','—','Modelo pendiente'],['Total del partido','—','Modelo pendiente'],['Total por equipo','—','Modelo pendiente']]));
-    view.append(note('El ganador final y los goles de equipos/total incluyen OT y SO según el marcador final oficial. Probabilidades de totales y puck line pendientes de modelado y validación.'));
+      ['Puck line','—','Modelo pendiente'],
+      ['Over 4.5 · final','—','Candidato experimental'],['Under 4.5 · final','—','Candidato experimental'],
+      ['Over 5.5 · final','—','Candidato experimental'],['Under 5.5 · final','—','Candidato experimental'],
+      ['Over 6.5 · final','—','Candidato experimental'],['Under 6.5 · final','—','Candidato experimental'],
+      ['Total por equipo','—','Modelo pendiente']]));
+    view.append(note('El ganador final y los goles de equipos/total incluyen OT y SO según el marcador final oficial. Totales 4.5/5.5/6.5: candidato multinomial sin porcentajes activados. Su validación y el modelo de puck line siguen pendientes.'));
   }
   function renderPlayers(){
     view.append(node('h3','','Proyecciones de jugadores'),table(['Variable','Probabilidad modelada'],[
@@ -145,6 +149,7 @@ export async function enhanceModel(schedule,game,container){
     }else calibration.append(note('Pendiente de muestra fuera de muestra suficiente.'));
     view.append(calibration);
     view.append(goalTracking(true));
+    view.append(note('Totales 4.5/5.5/6.5 · candidato experimental independiente. Brier y calibración pendientes; no se mezclan con el ganador ni con el MAE de goles.'));
     const details=node('details','md-method');details.append(node('summary','','Método, muestra y límites'));
     const body=node('div','md-method-body');body.append(table(['Elemento','Detalle'],[
       ['Versión',s?.model_version||null],['Último entrenamiento',count(ledger?.latest_training_games)?ledger.latest_training_games+' partidos':null],

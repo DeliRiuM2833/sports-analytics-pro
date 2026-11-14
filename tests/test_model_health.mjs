@@ -23,3 +23,6 @@ assert.match(inspectModelStatus(missing,schedule,now),/no válidos/);
 const inconsistent=structuredClone(data);inconsistent.counts.with_final_result=27;
 assert.match(inspectModelStatus(inconsistent,schedule,now),/no válidos/);
 console.log('Registro del modelo: pendientes, vigencia, conteos y métricas ausentes comprobados');
+
+assert.match(modelStatusDetail(data),/Totales 4.5\/5.5\/6.5/);
+assert.match(modelStatusDetail(data),/nhl-totals-final-context-5v5-v0.1/);

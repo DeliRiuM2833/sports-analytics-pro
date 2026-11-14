@@ -119,6 +119,14 @@ def main():
             for tab in ['Resumen','Mercados']:
                 choose(tab);assert '62%' not in root.inner_text();assert '38%' not in root.inner_text()
             report['checks'].append('Los porcentajes experimentales permanecen ocultos')
+            choose('Mercados')
+            for line in ['4.5','5.5','6.5']:
+                for direction in ['Over','Under']:
+                    row=root.locator('tr').filter(has_text=direction+' '+line+' · final')
+                    assert row.count()==1
+                    assert row.locator('td').nth(1).inner_text()=='—'
+                    assert 'Candidato experimental' in row.inner_text()
+            report['checks'].append('Totales 4.5/5.5/6.5 identificados como candidatos con probabilidades ocultas')
             Handler.fixture=copy.deepcopy(original)
             for width in [320,375,768,1100]:
                 page.set_viewport_size({'width':width,'height':1000});load()
@@ -155,6 +163,12 @@ def main():
             assert 'MAE' in goal_health.inner_text()
             goal_health.screenshot(path=str(OUT/'estado-goles-375.png'))
             report['checks'].append('Estado/Vigencia incluye la fila independiente de goles y MAE')
+            totals_health=page.locator('.health-line').filter(has_text='Modelo predictivo')
+            assert 'Totales 4.5/5.5/6.5' in totals_health.inner_text()
+            assert 'nhl-totals-final-context-5v5-v0.1' in totals_health.inner_text()
+            totals_health.screenshot(path=str(OUT/'estado-totales-375.png'))
+            report['checks'].append('Estado/Vigencia identifica el candidato de totales con Brier y calibración pendientes')
+
             assert not errors,errors
             report['status']='passed'
         except Exception as error:
