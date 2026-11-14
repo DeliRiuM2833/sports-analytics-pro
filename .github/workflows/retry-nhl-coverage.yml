@@ -17,7 +17,7 @@ jobs:
   retry:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -64,5 +64,36 @@ jobs:
         with:
           name: reintento-cobertura-nhl
           path: diagnostics/nhl-coverage-retry.json
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Validar y actualizar rendimiento individual NHL
+        id: players_update
+        if: always() && hashFiles('data/nhl/players.json') != ''
+        run: |
+          python -m unittest discover -s tests -p test_player_metrics.py -v
+          python -m unittest discover -s tests -p test_player_publication.py -v
+          node tests/test_players_health.mjs
+          python scripts/update_players.py --only-incomplete
+
+      - name: Guardar rendimiento individual prepartido
+        if: always() && steps.players_update.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl/players.json
+          if ! git diff --cached --quiet -- data/nhl/players.json; then
+            git commit -m "Actualizar rendimiento individual NHL" -- data/nhl/players.json
+            git push origin HEAD:main
+          fi
+
+      - name: Guardar diagnóstico individual manual
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendimiento-individual-automatico
+          path: diagnostics/players-b5/
           if-no-files-found: warn
           retention-days: 7

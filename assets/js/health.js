@@ -1,3 +1,4 @@
+import { inspectPlayers } from './players-health.js?v=players-v1';
 import { inspectLineups } from "./lineups-health.js?v=lineups-v1";
 import { inspectMatchupData } from "./matchup-health.js?v=matchup-data-v1";
 import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalies-danger-v1";
@@ -56,6 +57,8 @@ function inspect(name, data, schedule) {
   if (name === "Titulares de porteros") {
     return inspectGoalieStarters(data, schedule);
   }
+
+  if (name === "Rendimiento individual") return inspectPlayers(data, schedule);
 
   if (name === "Alineaciones y bajas") {
     return inspectLineups(data, schedule);
@@ -227,6 +230,7 @@ export async function initializeDataHealth(schedule) {
     readFile("goalies"),
     readFile("goalie_starters"),
     readFile("lineups"),
+    readFile("players"),
   ]);
 
   const records = [
@@ -245,6 +249,7 @@ export async function initializeDataHealth(schedule) {
       ? results[5].value : null],
     ["Alineaciones y bajas", results[6].status === "fulfilled"
       ? results[6].value : null],
+    ["Rendimiento individual", results[7].status === "fulfilled" ? results[7].value : null],
   ];
 
   const advanced = results[2].status === "fulfilled" ? results[2].value : null;
@@ -294,6 +299,10 @@ export async function initializeDataHealth(schedule) {
           `Diferencias entre fuentes: ${data?.source_discrepancy_count ?? "pendiente"}.`);
         detail.style.display = "block";
         line.firstElementChild.append(detail);
+      }
+      if (name === "Rendimiento individual") {
+        const detail = node("span", "small muted", "NHL / MoneyPuck · G/A/P, SOG, intentos, ixG, TOI, roles PP/PK, on/off, unidades históricas, forma y frecuencias descriptivas. Temporada / 10 / 5 apariciones; líneas por partidos del equipo. xA y con/sin compañeros sin cobertura validada.");
+        detail.style.display = "block"; line.firstElementChild.append(detail);
       }
       if (name === "Alineaciones y bajas") {
         const detail = node("span", "small muted",

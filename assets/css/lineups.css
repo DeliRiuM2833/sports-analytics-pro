@@ -38,3 +38,25 @@
 #sap-players a{color:var(--mint,#2dd4bf);text-underline-offset:3px}
 #sap-players .lp-updated{margin-top:18px;text-align:left}
 @media(max-width:600px){#sap-players{padding:16px;border-radius:16px}#sap-players .lp-special{grid-template-columns:repeat(3,minmax(0,1fr))}#sap-players .lp-unit,#sap-players .lp-injury{padding:11px}#sap-players .lp-avatar{width:44px;height:44px}}
+/* Rendimiento individual: controles y tablas con desplazamiento propio. */
+#sap-players .ps-controls{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+#sap-players .ps-control{display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0;color:#b8c8d9;font-size:13px}
+#sap-players .ps-control select{width:100%;max-width:100%;min-height:44px;padding:10px;border:1px solid #395269;border-radius:10px;background:#122131;color:#edf6ff;font:inherit}
+#sap-players .ps-player{margin-bottom:5px}
+#sap-players .ps-sample{color:#8edbc6;font-size:13px;line-height:1.6}
+#sap-players .ps-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+#sap-players .ps-kpi{border:1px solid #31485d;background:#122435;border-radius:12px;padding:14px;min-width:0}
+#sap-players .ps-kpi strong{display:block;font-size:25px;color:#e6fff5;margin-top:8px}
+#sap-players .ps-table-wrap{width:100%;max-width:100%;overflow-x:auto;margin:15px 0;border:1px solid #30485c;border-radius:10px}
+#sap-players .ps-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+#sap-players .ps-table th,#sap-players .ps-table td{padding:12px;text-align:left;border-bottom:1px solid #293f52}
+#sap-players .ps-table th{background:#132739;color:#b6e8da}
+#sap-players .ps-table td:first-child{white-space:normal;min-width:125px}
+#sap-players .ps-table tr:last-child td{border-bottom:0}
+#sap-players .ps-impact{border-left:2px solid #64c5a7;padding-left:12px;margin:14px 0}
+#sap-players .ps-bars{display:grid;gap:10px;margin:20px 0}
+#sap-players .ps-bar-row{display:grid;grid-template-columns:85px minmax(0,1fr) 25px;gap:10px;align-items:center;font-size:12px}
+#sap-players .ps-bar-track{height:12px;background:#1b3348;border-radius:8px;overflow:hidden}
+#sap-players .ps-bar{height:100%;background:#65c9a5;border-radius:8px}
+#sap-players .lp-view{min-width:0;max-width:100%}
+@media(max-width:480px){#sap-players .ps-kpis{grid-template-columns:1fr}#sap-players .ps-kpi strong{font-size:23px}#sap-players .ps-control{flex-basis:100%}}

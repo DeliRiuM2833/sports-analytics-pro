@@ -1,3 +1,4 @@
+import { loadPlayerStatistics, renderPlayerStatistics, injuryImpact } from './player-statistics.js?v=players-v1';
 import { inspectLineups } from './lineups-health.js?v=lineups-v1';
 
 const zone = 'America/Caracas';
@@ -58,6 +59,8 @@ export async function enhanceLineups(schedule, game, container) {
     if (pair.status === 'no_pregame_snapshot') throw new Error('Sin captura prepartido. No se reconstruye la alineación después del inicio.');
     const captured = Date.parse(pair.observed_at), start = Date.parse(game.startTimeUTC);
     if (!Number.isFinite(captured) || captured >= start || captured > Date.now() + 5000) throw new Error('Captura fuera del corte prepartido.');
+    const statistics = await loadPlayerStatistics(schedule,game);
+    const statisticsState={window:'last5',situation:'general',market:'shots'};
     let side = 'away', tab = 'lines', selected = null;
     const regionId = `lp-view-${game.id}`;
 
@@ -69,7 +72,7 @@ export async function enhanceLineups(schedule, game, container) {
       button.append(picture(player),node('span','lp-player-name',player.name));
       if (player.number !== undefined && player.number !== null) button.append(node('small','lp-sub',`#${player.number} · ${player.position || '—'}`));
       if (!entry.player_id) button.append(node('small','lp-warning','Identidad por verificar'));
-      button.addEventListener('click', () => {selected = entry; render(); root.querySelector('.lp-selected')?.scrollIntoView({block:'nearest'});});
+      button.addEventListener('click', () => {selected = entry; tab='stats'; render(); root.querySelector('.lp-selected')?.scrollIntoView({block:'nearest'});});
       return button;
     }
 
@@ -99,12 +102,12 @@ export async function enhanceLineups(schedule, game, container) {
       const box = node('section','lp-selected');
       const player = team.players?.[selected.player_id] || {name:selected.name};
       const header = node('div','lp-unit-head'); header.append(node('h3','',player.name));
-      const close = node('button','lp-close','Cerrar ficha'); close.type = 'button'; close.addEventListener('click',()=>{selected=null;render();});header.append(close);box.append(header);
+      const close = node('button','lp-close','Cerrar ficha'); close.type = 'button'; close.addEventListener('click',()=>{selected=null;tab='lines';render();});header.append(close);box.append(header);
       const roles = [...(team.groups || []),...(team.special_units || [])].filter(g => g.players.some(p => p.player_id && p.player_id === selected.player_id));
       box.append(node('p','',roles.length ? roles.map(g => `${groupNames[g.group]} · ${status[g.status] || 'Pendiente'}`).join(' / ') : 'Sin rol publicado con identidad resuelta.'));
       const injury = team.injuries?.find(p => p.player_id && p.player_id === selected.player_id);
       box.append(node('p','lp-note',injury ? `Disponibilidad: ${availability[injury.status] || 'Por verificar'}.` : 'Sin aviso de baja identificado en las fuentes consultadas; esto no confirma disponibilidad.'));
-      box.append(node('p','lp-sub','Minutos, rendimiento individual e impacto de las bajas: pendientes de conectar.'));
+      if(statistics.error)box.append(node('p','lp-sub',statistics.error));
       return box;
     }
 
@@ -130,7 +133,7 @@ export async function enhanceLineups(schedule, game, container) {
       }
       body.append(switcher);
       const nav = node('div','lp-controls');nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Alineaciones y bajas');
-      for (const [key,title] of [['lines','Alineaciones'],['injuries','Bajas y ausencias']]) {
+      for (const [key,title] of [['lines','Alineaciones'],['injuries','Bajas y ausencias'],['stats','Estadísticas'],['shots','Tiros'],['matchup','Matchup individual'],['form','Forma'],['props','Props']]) {
         const b=node('button','',title);b.type='button';b.id=`lp-tab-${key}-${game.id}`;b.dataset.tab=key;b.setAttribute('role','tab');b.setAttribute('aria-controls',regionId);b.setAttribute('aria-selected',String(tab===key));
         b.addEventListener('click',()=>{tab=key;render();});nav.append(b);
       }
@@ -149,7 +152,7 @@ export async function enhanceLineups(schedule, game, container) {
           const section=details(title);section.box.dataset.units=prefix;
           for(const group of team.special_units.filter(g=>g.group.startsWith(prefix)))section.body.append(unit(group,team));region.append(section.box);
         }
-      } else {
+      } else if(tab==='injuries') {
         region.append(node('p','lp-note','Bajas médicas y descartes deportivos se muestran por separado. Las ausencias en una fuente no se interpretan como altas.'));
         for(const injury of team.injuries) {
           const box=node('section','lp-injury');box.dataset.injuryId=injury.player_id || '';
@@ -160,10 +163,11 @@ export async function enhanceLineups(schedule, game, container) {
             const row=node('div','lp-evidence');row.append(node('strong','',`${source.provider} · ${source.raw_status || 'Sin estado publicado'}`),
               node('p','lp-sub',`Publicado: ${date(source.reported_at)} · Consulta: ${date(source.checked_at)}`),link('Abrir fuente',source.origin_url || source.url));evidence.body.append(row);
           }
-          box.append(evidence.box);region.append(box);
+          box.append(injuryImpact(statistics.pair?.[side]?.players?.[injury.player_id]),evidence.box);region.append(box);
         }
         if(!team.injuries.length)region.append(node('p','lp-note','Sin bajas publicadas en las fuentes consultadas. Esto no confirma disponibilidad.'));
       }
+      if(!['lines','injuries'].includes(tab))renderPlayerStatistics({region,loaded:statistics,side,tab,selected,state:statisticsState,lineupTeam:team,rerender:render,onSelect:pid=>{selected={player_id:pid,name:statistics.pair[side].players[pid].name};render();}});
       body.append(region);
       const sources=details('Fuentes, muestra y actualización');sources.box.dataset.sources='true';
       for(const source of team.sources) {
@@ -176,7 +180,7 @@ export async function enhanceLineups(schedule, game, container) {
       const unknown=[...new Set(team.sources.flatMap(s=>Object.values(s.groups || {}).flat().filter(p=>p.identity_status!=='matched').map(p=>p.name)))];
       if(unknown.length)sources.body.append(node('p','lp-warning',`Identidad por verificar: ${unknown.join(', ')}.`));
       const health=inspectLineups(data,{...schedule,games:[game]});if(health)sources.body.append(node('p','lp-warning',health));
-      body.append(sources.box,node('p','lp-updated',`Actualizado: ${date(pair.observed_at)} · Caracas · Consulta prevista cada 15 minutos.`));
+      body.append(sources.box,node('p','lp-updated',`Alineaciones y bajas actualizadas: ${date(pair.observed_at)} · Caracas · Consulta prevista cada 15 minutos. Rendimiento individual: actualización diaria y reintentos de cobertura; captura propia indicada en su ficha.`));
     }
     render();
   } catch(error) {body.replaceChildren(node('p','lp-warning',error.message));}
