@@ -46,6 +46,9 @@ jobs:
           node tests/test_goals_shadow_health.mjs
       - name: Actualizar referencias y resultados
         run: python scripts/update_model_registry.py
+      - name: Conservar índice contrastado de publicación de resultados
+        run: python scripts/update_model_label_proofs.py
+
       - name: Conservar seguimiento del ganador final
         run: python scripts/update_model_shadow.py
       - name: Registrar y evaluar medias de goles finales
@@ -64,12 +67,22 @@ jobs:
       - name: Publicar contexto de riesgo verificable
         run: python scripts/update_model_risk.py
 
+      - name: Probar marcador ampliado, jugadores y controles temporales
+        run: |
+          python -m unittest discover -s tests -p test_model_suite.py -v
+          node tests/test_suite_health.mjs
+          node --input-type=module --check < assets/js/projections.js
+          node --input-type=module --check < assets/js/health.js
+
+      - name: Registrar modelos ampliados y resultados individuales
+        run: python scripts/update_model_suite.py
+
       - name: Guardar registros y estados
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json
+          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json
           if ! git diff --cached --quiet; then
             git commit -m "Conservar seguimiento prepartido de ganador y goles NHL"
             git push origin HEAD:main
@@ -89,6 +102,12 @@ jobs:
             data/nhl/model_totals_shadow.json
             data/nhl/model_totals_status.json
             data/nhl/model_risk.json
+            data/nhl/model_suite.json
+            data/nhl/model_suite_status.json
+            data/nhl/model_player_results.json
+            data/nhl/model_suite_reviews.json
+            data/nhl/model_label_proofs.json
+            diagnostics/model-suite/
             diagnostics/model-registry/
             data/nhl/model_registry.json
             diagnostics/model-ui/

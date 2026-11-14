@@ -81,16 +81,17 @@ def publication_evidence(previous):
     pending = {gid: e['prediction_sha256'] for gid, e in previous['games'].items() if e.get('publication') is None}
     if not pending:
         return {}
-    versions = git('log', '--first-parent', '--format=%H', '-1001', 'HEAD', '--', PATH).decode().splitlines()
-    if len(versions) > 1000:
-        raise ValueError('Más de 1000 versiones del seguimiento: publicación pendiente de revisión explícita')
     found = {}
-    for commit in reversed(versions):
-        document, _, stamp = read_git(commit, 'model_totals_shadow')
-        for gid, sha in pending.items():
+    for gid, sha in pending.items():
+        # El SHA del cuerpo es único por partido y versión. Git localiza sus cambios,
+        # sin confundir una edición posterior de metadatos con la primera publicación.
+        versions = git('log', '--first-parent', '--format=%H', '-S', sha, 'HEAD', '--', PATH).decode().splitlines()
+        for commit in reversed(versions):
+            document, _, stamp = read_git(commit, 'model_totals_shadow')
             saved = document.get('games', {}).get(gid, {})
-            if gid not in found and saved.get('prediction_sha256') == sha and digest(saved.get('prediction')) == sha:
+            if saved.get('prediction_sha256') == sha and digest(saved.get('prediction')) == sha:
                 found[gid] = dict(commit=commit, committed_at=stamp, prediction_sha256=sha)
+                break
     return found
 
 

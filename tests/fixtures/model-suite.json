@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "suite_version": "nhl-model-suite-v1",
+  "score_version": "nhl-final-score-enriched-v0.2",
+  "player_version": "nhl-player-counts-usage-v0.1",
+  "date": "2026-11-13",
+  "updated_at": "2026-11-14T02:59:55Z",
+  "validation_status": "Validación pendiente",
+  "phase": "experimental_shadow",
+  "confidence": null,
+  "public_predictions_enabled": false,
+  "enabled_channels": [],
+  "activation_rejections": {},
+  "programming_checks": null,
+  "counts": {
+    "score": {
+      "captured": 0,
+      "registered": 0,
+      "frozen": 0,
+      "evaluated": 0,
+      "evaluated_games": 0,
+      "publication_errors": 0
+    },
+    "shots": {
+      "captured": 1,
+      "registered": 0,
+      "frozen": 0,
+      "evaluated": 0,
+      "evaluated_games": 0,
+      "publication_errors": 0
+    },
+    "goals": {
+      "captured": 1,
+      "registered": 0,
+      "frozen": 0,
+      "evaluated": 0,
+      "evaluated_games": 0,
+      "publication_errors": 0
+    },
+    "assists": {
+      "captured": 1,
+      "registered": 0,
+      "frozen": 0,
+      "evaluated": 0,
+      "evaluated_games": 0,
+      "publication_errors": 0
+    },
+    "points": {
+      "captured": 1,
+      "registered": 0,
+      "frozen": 0,
+      "evaluated": 0,
+      "evaluated_games": 0,
+      "publication_errors": 0
+    }
+  },
+  "games": {
+    "2026020311": {
+      "identity": {
+        "game_id": "2026020311",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-11-14T03:00:00Z",
+        "home_team_id": 54,
+        "away_team_id": 18
+      },
+      "scope_eligible": true,
+      "captured_components": [
+        "players"
+      ],
+      "registered_channels": [],
+      "issues": {},
+      "player_rejections": [],
+      "review": null,
+      "frozen": false,
+      "forecasts": {},
+      "published_forecasts": {},
+      "score_context": null,
+      "scenario_inputs": null,
+      "players": [
+        {
+          "player_id": "999001",
+          "name": "Jugador sintético de prueba",
+          "side": "home",
+          "expected_minutes": 18.5,
+          "sample": {
+            "season": {
+              "appearances": 20
+            },
+            "last5": {
+              "appearances": 5
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        }
+      ]
+    }
+  },
+  "evaluation_kind": "prospective_published_frozen_predictions_only",
+  "usable_training": {
+    "score_games": 0,
+    "player_games": 0,
+    "player_appearances": 0
+  },
+  "latest_training": {},
+  "latest_fit_issues": {},
+  "evaluation": {
+    "score": {
+      "status": "Validación pendiente",
+      "n_observations": 0,
+      "n_games": 0,
+      "n_dates": 0,
+      "brier": null,
+      "mae": null,
+      "calibration": null,
+      "interval_coverage": null,
+      "confidence": null,
+      "policy": {
+        "minimum_observations": 50,
+        "minimum_games": 50,
+        "minimum_dates": 10
+      }
+    },
+    "shots": {
+      "status": "Validación pendiente",
+      "n_observations": 0,
+      "n_games": 0,
+      "n_dates": 0,
+      "brier": null,
+      "mae": null,
+      "calibration": null,
+      "interval_coverage": null,
+      "confidence": null,
+      "policy": {
+        "minimum_observations": 200,
+        "minimum_games": 50,
+        "minimum_dates": 10
+      }
+    },
+    "goals": {
+      "status": "Validación pendiente",
+      "n_observations": 0,
+      "n_games": 0,
+      "n_dates": 0,
+      "brier": null,
+      "mae": null,
+      "calibration": null,
+      "interval_coverage": null,
+      "confidence": null,
+      "policy": {
+        "minimum_observations": 200,
+        "minimum_games": 50,
+        "minimum_dates": 10
+      }
+    },
+    "assists": {
+      "status": "Validación pendiente",
+      "n_observations": 0,
+      "n_games": 0,
+      "n_dates": 0,
+      "brier": null,
+      "mae": null,
+      "calibration": null,
+      "interval_coverage": null,
+      "confidence": null,
+      "policy": {
+        "minimum_observations": 200,
+        "minimum_games": 50,
+        "minimum_dates": 10
+      }
+    },
+    "points": {
+      "status": "Validación pendiente",
+      "n_observations": 0,
+      "n_games": 0,
+      "n_dates": 0,
+      "brier": null,
+      "mae": null,
+      "calibration": null,
+      "interval_coverage": null,
+      "confidence": null,
+      "policy": {
+        "minimum_observations": 200,
+        "minimum_games": 50,
+        "minimum_dates": 10
+      }
+    }
+  },
+  "label_errors": 0,
+  "review_cases": 0,
+  "minimum_training": {
+    "score_games": 60,
+    "player_games": 20,
+    "player_appearances": 80
+  },
+  "closure": {
+    "implementation": "Pendiente de comprobar en Actions",
+    "data": "Acumulando registros",
+    "validation": "Validación pendiente",
+    "activation": "Revisión posterior"
+  },
+  "limits": [
+    "Datos sintéticos de prueba; no son predicciones reales.",
+    "Los DNP no son ceros."
+  ],
+  "dataset_rejections": 0,
+  "excluded_appearances": 0
+}

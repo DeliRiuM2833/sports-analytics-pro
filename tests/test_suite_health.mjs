@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../assets/js/suite-model-health.js',import.meta.url));
+const {inspectSuite,suitePending}=await import('data:text/javascript;base64,'+source.toString('base64'));
+const fixture=JSON.parse(readFileSync(new URL('fixtures/model-suite.json',import.meta.url)));
+const base=JSON.parse(readFileSync(new URL('fixtures/model-ui.json',import.meta.url)));
+const now=Date.parse(base.clock),schedule=base.schedule;
+assert.equal(inspectSuite(fixture,schedule,now),suitePending);
+assert.match(inspectSuite(null,schedule,now),/no disponible/);
+assert.match(inspectSuite(fixture,schedule,now+91*60000),/vigencia/);
+const invented=structuredClone(fixture);invented.evaluation.score.brier={model:{home_win:.1}};
+assert.match(inspectSuite(invented,schedule,now),/muestra insuficiente/);
+const confidence=structuredClone(fixture);confidence.confidence=8;assert.match(inspectSuite(confidence,schedule,now),/Formato/);
+const wrong=structuredClone(fixture);wrong.games[String(schedule.games[0].id)].identity.home_team_id=999;assert.match(inspectSuite(wrong,schedule,now),/Identidad/);
+const counts=structuredClone(fixture);counts.counts.shots.evaluated_games=2;assert.match(inspectSuite(counts,schedule,now),/inconsistentes/);
+const leak=structuredClone(fixture);leak.games[String(schedule.games[0].id)].published_forecasts={score:{prediction:{probabilities:{home_win:.9}}}};
+assert.match(inspectSuite(leak,schedule,now),/sin revisión/);
+console.log('Ampliación: versiones, temporalidad, muestras, conteos, identidades, ceros y bloqueo de salidas no revisadas comprobados');

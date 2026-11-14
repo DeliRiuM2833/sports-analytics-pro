@@ -27,8 +27,8 @@ class Handler(SimpleHTTPRequestHandler):
             body=(ROOT/'tests/fixtures/model-ui.html').read_bytes();mime='text/html; charset=utf-8'
         elif path=='/__model_fixture':
             body=json.dumps(dict(clock=self.fixture['clock'],schedule=self.fixture['schedule'])).encode()
-        elif not self.production and path in {'/data/nhl/model_status.json','/data/nhl/model_shadow.json','/data/nhl/model_goals_status.json','/data/nhl/model_goals_shadow.json','/data/nhl/model_totals_status.json','/data/nhl/model_totals_shadow.json','/data/nhl/model_risk.json'}:
-            name={'/data/nhl/model_status.json':'status','/data/nhl/model_shadow.json':'ledger','/data/nhl/model_goals_status.json':'goal_status','/data/nhl/model_goals_shadow.json':'goal_ledger','/data/nhl/model_totals_status.json':'totals_status','/data/nhl/model_totals_shadow.json':'totals_ledger','/data/nhl/model_risk.json':'risk'}[path]
+        elif not self.production and path in {'/data/nhl/model_status.json','/data/nhl/model_shadow.json','/data/nhl/model_goals_status.json','/data/nhl/model_goals_shadow.json','/data/nhl/model_totals_status.json','/data/nhl/model_totals_shadow.json','/data/nhl/model_risk.json','/data/nhl/model_suite_status.json'}:
+            name={'/data/nhl/model_status.json':'status','/data/nhl/model_shadow.json':'ledger','/data/nhl/model_goals_status.json':'goal_status','/data/nhl/model_goals_shadow.json':'goal_ledger','/data/nhl/model_totals_status.json':'totals_status','/data/nhl/model_totals_shadow.json':'totals_ledger','/data/nhl/model_risk.json':'risk','/data/nhl/model_suite_status.json':'suite'}[path]
             if name in self.missing:
                 self.send_error(404);return
             body=json.dumps(self.fixture[name]).encode()
@@ -53,6 +53,7 @@ def main():
     original['goal_ledger']=dict(schema_version=1,model_version=original['goal_status']['model_version'],
         scope=original['goal_status']['scope'],updated_at=original['clock'],games={})
     original.update(json.loads((ROOT/'tests/fixtures/totals-risk.json').read_text()))
+    original['suite']=json.loads((ROOT/'tests/fixtures/model-suite.json').read_text())
     Handler.fixture=copy.deepcopy(original)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -121,6 +122,29 @@ def main():
             assert 'Contexto de riesgo no disponible' in root.inner_text()
             Handler.missing=set();load()
             report['checks'].append('Totales y riesgo: ceros reales, muestras, archivos ausentes y efectos sin cuantificar')
+            choose('Jugadores')
+            assert 'Jugador sintético de prueba' in root.inner_text()
+            assert 'Proyectado' in root.inner_text()
+            assert 'Condicionales a participar' in root.inner_text()
+            choose('Mercados')
+            for label in ['-1.5 · final','+1.5 · final']:
+                assert label in root.inner_text()
+            assert root.locator('.md-suite-tracking[data-channel="score"] .md-stat strong').all_inner_texts()==['0','0','0']
+            Handler.missing={'suite'};load();choose('Jugadores')
+            assert 'Seguimiento ampliado no disponible' in root.inner_text()
+            assert 'Jugador sintético de prueba' not in root.inner_text()
+            Handler.missing=set();load();choose('Escenarios')
+            assert 'TOI hipotético' in root.inner_text()
+            assert 'no efectos causales' in root.inner_text()
+            fake_suite=copy.deepcopy(original)
+            gid=str(fake_suite['schedule']['games'][0]['id'])
+            fake_suite['suite']['games'][gid]['published_forecasts']={'score':{'prediction':{'probabilities':{'home_win':.6291},'means':{'total':6.7291}}}}
+            Handler.fixture=fake_suite;load()
+            for tab in ['Resumen','Goles','Mercados','Escenarios']:
+                choose(tab);assert '63%' not in root.inner_text();assert '6.7291' not in root.inner_text()
+            Handler.fixture=copy.deepcopy(original);load()
+            report['checks'].append('Ampliación: puck line, totales por equipo, jugadores condicionales, muestras, escenarios y bloqueo de cifras sin revisión')
+
 
 
             # Valor sintético de prueba: comprueba que una estimación experimental no se filtre a la ficha.
@@ -194,6 +218,11 @@ def main():
             report['checks'].append('Estado/Vigencia identifica totales automáticos y contexto de riesgo')
 
 
+            for title in ['Marcador ampliado','Props modeladas','Escenarios del modelo']:
+                line=page.locator('.health-line').filter(has_text=title);line.wait_for(timeout=60000)
+                assert 'Confianza' in line.inner_text()
+                line.screenshot(path=str(OUT/(title.lower().replace(' ','-')+'-375.png')))
+            report['checks'].append('Estado/Vigencia supervisa todas las salidas ampliadas')
             assert not errors,errors
             report['status']='passed'
         except Exception as error:

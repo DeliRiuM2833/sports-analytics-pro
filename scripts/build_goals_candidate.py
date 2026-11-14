@@ -22,20 +22,44 @@ def registry_label_publications(registry):
               if e.get('result') is not None and not e['result'].get('commit')}
     if not needed:
         return {}
-    versions = git('log', '--first-parent', '--format=%H', '-1001', 'HEAD', '--',
-                   'data/nhl/model_registry.json').decode().splitlines()
-    if len(versions) > 1000:
-        raise ValueError('Historial del registro superior a 1000 versiones; no se supone completo')
     found = {}
-    for commit in reversed(versions):
+    cache_path = ROOT / 'data/nhl/model_label_proofs.json'
+    cache = decode_document(cache_path.read_bytes()) if cache_path.exists() else {}
+    # El índice acelera la búsqueda; cada prueba se vuelve a contrastar con su commit.
+    for gid, wanted in needed.items():
+        proof = (cache or {}).get('results', {}).get(gid)
+        if not proof or proof.get('label_sha256') != wanted:
+            continue
+        document, sha, stamp = read_git(proof['commit'], 'model_registry')
+        label = document.get('games', {}).get(gid, {}).get('result')
+        if label is None or fingerprint(label) != wanted or sha != proof['file_sha256']:
+            raise ValueError('Índice de publicación incompatible con Git: ' + gid)
+        found[gid] = dict(kind='archived_registry_result', commit=proof['commit'], file_sha256=sha,
+            label_sha256=wanted, available_at=max(instant(stamp)+timedelta(seconds=1), instant(document['updated_at'])).isoformat())
+    unresolved = {gid: sha for gid, sha in needed.items() if gid not in found}
+    if not unresolved:
+        return found
+    # Sin truncar en 1000 revisiones: el índice conserva los resultados ya comprobados.
+    versions = git('log', '--first-parent', '--format=%H%x09%cI', 'HEAD', '--',
+                   'data/nhl/model_registry.json').decode().splitlines()
+    earliest = min(instant(registry['games'][gid]['result'].get('observed_at') or
+                           registry['games'][gid]['result'].get('document_updated_at'))
+                   for gid in unresolved).replace(microsecond=0)
+    for revision in reversed(versions):
+        parts = revision.split('\t')
+        commit = parts[0]
+        if len(parts) == 2 and instant(parts[1]) < earliest:
+            continue
         document, sha, stamp = read_git(commit, 'model_registry')
-        for gid, wanted in needed.items():
+        for gid, wanted in unresolved.items():
             entry = document.get('games', {}).get(gid, {})
             label = entry.get('result')
             if gid not in found and label is not None and fingerprint(label) == wanted:
                 found[gid] = dict(kind='archived_registry_result', commit=commit, file_sha256=sha,
                                   label_sha256=wanted,
                                   available_at=max(instant(stamp) + timedelta(seconds=1), instant(document['updated_at'])).isoformat())
+        if all(gid in found for gid in unresolved):
+            break
     return found
 
 

@@ -1,3 +1,4 @@
+import {inspectSuite,suiteStatusDetail,suitePending} from './suite-model-health.js?v=suite-v1';
 import {inspectTotalsStatus,totalsStatusDetail,totalsPending} from './totals-model-health.js?v=totals-shadow-v1';
 import {inspectModelRisk,riskStatusDetail,riskPending} from './risk-model-health.js?v=model-risk-v1';
 import {inspectGoalsStatus,goalsStatusDetail,goalsPending} from './goals-model-health.js?v=goals-shadow-v1';
@@ -48,6 +49,7 @@ async function readFile(name) {
 }
 
 function inspect(name, data, schedule) {
+  if (["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name)) return inspectSuite(data, schedule);
   if (name === "Totales de goles") return inspectTotalsStatus(data, schedule);
   if (name === "Riesgo del modelo") return inspectModelRisk(data, schedule);
   if (name === "Proyección de goles") return inspectGoalsStatus(data, schedule);
@@ -244,6 +246,7 @@ export async function initializeDataHealth(schedule) {
     readFile("model_goals_status"),
     readFile("model_totals_status"),
     readFile("model_risk"),
+    readFile("model_suite_status"),
   ]);
 
   const records = [
@@ -267,6 +270,7 @@ export async function initializeDataHealth(schedule) {
     ["Proyección de goles", results[9].status === "fulfilled" ? results[9].value : null],
     ["Totales de goles", results[10].status === "fulfilled" ? results[10].value : null],
     ["Riesgo del modelo", results[11].status === "fulfilled" ? results[11].value : null],
+    ...["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].map(name=>[name,results[12].status === "fulfilled" ? results[12].value : null]),
   ];
 
   const advanced = results[2].status === "fulfilled" ? results[2].value : null;
@@ -321,6 +325,9 @@ export async function initializeDataHealth(schedule) {
         const detail=node("span","small muted",name === "Totales de goles" ? totalsStatusDetail(data,schedule) : riskStatusDetail(data,schedule));
         detail.style.display="block";line.firstElementChild.append(detail);
       }
+      if (["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name)) {
+        const detail=node("span","small muted",suiteStatusDetail(data,schedule,Date.now(),name === "Props modeladas" ? "shots" : "score"));detail.style.display="block";line.firstElementChild.append(detail);
+      }
       if (name === "Proyección de goles") {
         const detail = node("span", "small muted", goalsStatusDetail(data, schedule));
         detail.style.display = "block"; line.firstElementChild.append(detail);
@@ -348,7 +355,7 @@ export async function initializeDataHealth(schedule) {
         line.firstElementChild.append(detail);
       }
       lines.append(line);
-      if (problem && !(name === "Modelo predictivo" && ["Validación pendiente · acumulando historial", "Validación pendiente · seguimiento experimental"].includes(problem)) && !(name === "Proyección de goles" && problem === goalsPending) && !(name === "Totales de goles" && problem === totalsPending) && !(name === "Riesgo del modelo" && problem === riskPending)) {
+      if (problem && !(["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name) && problem === suitePending) && !(name === "Modelo predictivo" && ["Validación pendiente · acumulando historial", "Validación pendiente · seguimiento experimental"].includes(problem)) && !(name === "Proyección de goles" && problem === goalsPending) && !(name === "Totales de goles" && problem === totalsPending) && !(name === "Riesgo del modelo" && problem === riskPending)) {
         problems.push(`${name}: ${problem}`);
       }
     }
