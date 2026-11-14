@@ -2,11 +2,11 @@
   "schema_version": 1,
   "registry_version": 1,
   "date": "2026-11-13",
-  "updated_at": "2026-11-14T02:22:41.677455+00:00",
-  "phase": "history_accumulation",
+  "updated_at": "2026-11-14T02:59:54.260276+00:00",
+  "phase": "shadow_evaluation",
   "target": "winner_including_ot_so",
   "validation_status": "Validación pendiente",
-  "model_version": null,
+  "model_version": "nhl-winner-context-5v5-v0.1",
   "brier_score": null,
   "mae": null,
   "calibration": null,
@@ -20,9 +20,32 @@
     "result_errors": 0,
     "fixture_changes": 0,
     "unverified_publications": 0,
-    "predictions_evaluated": null
+    "predictions_evaluated": 0,
+    "shadow_predictions": 0,
+    "shadow_frozen": 0,
+    "shadow_scored": 0,
+    "shadow_publication_errors": 0,
+    "shadow_review_cases": 0
   },
   "freshness_minutes": 90,
-  "registry_updated_at": "2026-11-14T02:22:41.677449+00:00",
-  "note": "Referencias exactas a datos en Git; calidad por variable pendiente. Capturas recuperadas y nuevas se distinguen. No existen probabilidades modeladas en esta fase."
+  "registry_updated_at": "2026-11-14T02:59:52.929568+00:00",
+  "note": "Seguimiento experimental de victoria final con OT/SO; no se han activado recomendaciones ni pronósticos en la ficha.",
+  "shadow_schema_version": 1,
+  "evaluation": {
+    "status": "Validación pendiente",
+    "n_oos": 0,
+    "n_dates": 0,
+    "brier_model": null,
+    "brier_equal": null,
+    "brier_home_only": null,
+    "calibration": null,
+    "mae": null,
+    "mae_status": "No aplica: esta versión no proyecta goles ni otra magnitud.",
+    "confidence": null,
+    "policy": {
+      "minimum_oos_games": 50,
+      "minimum_oos_dates": 10,
+      "note": "Umbrales operativos para mostrar un diagnóstico agregado; no certifican precisión ni calibración."
+    }
+  }
 }
