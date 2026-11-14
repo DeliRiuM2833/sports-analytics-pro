@@ -1,0 +1,42 @@
+#sap-model{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0;min-width:0;max-width:100%}
+#sap-model *{box-sizing:border-box;min-width:0}
+#sap-model h2{font-size:22px;font-weight:500}
+#sap-model h3{font-size:16px;font-weight:500}
+#sap-model p,#sap-model span,#sap-model th,#sap-model td,#sap-model summary{overflow-wrap:anywhere}
+#sap-model .md-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#sap-model .md-eyebrow{color:var(--mint);font-size:12px;letter-spacing:1px;margin-bottom:5px}
+#sap-model .md-sub,#sap-model .md-note,#sap-model .md-time{color:var(--sub);font-size:12px}
+#sap-model .md-sub{margin-top:5px}
+#sap-model .md-note{margin-top:10px;line-height:1.6}
+#sap-model .md-badge{font-size:12px;color:#f8c76b;background:#382d20;border-radius:20px;padding:5px 10px}
+#sap-model .md-warning{color:#f8c76b;font-size:12px;margin:12px 0}
+#sap-model .md-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0}
+#sap-model button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:9px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#sap-model button[aria-selected=true]{background:#163238;color:var(--mint);border-color:var(--mint)}
+#sap-model button:focus-visible,#sap-model summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#sap-model .md-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sap-model .md-team,#sap-model .md-panel,#sap-model .md-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}
+#sap-model .md-team{text-align:center}
+#sap-model .md-team img{display:block;object-fit:contain;margin:0 auto 8px}
+#sap-model .md-prob{display:block;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:10px}
+#sap-model .md-panel{margin-top:14px}
+#sap-model .md-panel h3{margin-bottom:8px}
+#sap-model .md-capture-state{font-size:13px;color:var(--sub)}
+#sap-model .md-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+#sap-model .md-stat strong{display:block;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:8px;overflow-wrap:anywhere}
+#sap-model .md-stat .md-sub{margin:0}
+#sap-model .md-heading{margin-top:20px}
+#sap-model .md-table-wrap{max-width:100%;overflow-x:auto;margin:12px 0}
+#sap-model .md-table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+#sap-model .md-table th,#sap-model .md-table td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+#sap-model .md-table th{font-size:12px;color:var(--sub);font-weight:500}
+#sap-model .md-table td{font-variant-numeric:tabular-nums}
+#sap-model .md-table tr:last-child td{border-bottom:0}
+#sap-model .md-calibration .md-table{min-width:430px}
+#sap-model .md-method{border-top:1px solid var(--line);margin-top:18px}
+#sap-model .md-method summary{min-height:48px;padding:14px 0;cursor:pointer;font-weight:500}
+#sap-model .md-method-body{padding-bottom:12px}
+#sap-model .md-retry{margin-top:16px}
+#sap-model .md-time{text-align:left;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+@media(max-width:700px){#sap-model .md-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){#sap-model{padding:16px;border-radius:16px}#sap-model .md-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#sap-model .md-stats{grid-template-columns:1fr}#sap-model .md-team{padding:12px 8px}#sap-model .md-table{font-size:12px}#sap-model .md-table th,#sap-model .md-table td{padding:10px 5px}}

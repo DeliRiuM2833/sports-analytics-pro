@@ -1,0 +1,38 @@
+name: Probar interfaz del modelo predictivo NHL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  interface:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probar compatibilidad con Estado/Vigencia
+        run: |
+          node tests/test_model_health.mjs
+          node tests/test_shadow_health.mjs
+      - name: Preparar navegador de prueba
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Probar navegación, datos ausentes y vista móvil
+        run: python tests/check_model_ui.py
+      - name: Guardar capturas e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interfaz-modelo-nhl
+          path: diagnostics/model-ui/
+          if-no-files-found: warn
+          retention-days: 30

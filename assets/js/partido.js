@@ -184,6 +184,13 @@ async function loadMatch() {
     await enhanceGoalies(data, game, container);
     await enhanceMatchup(data, game, container);
     await enhanceLineups(data, game, container);
+    try {
+      const { enhanceModel } = await import("./projections.js?v=model-ui-v1");
+      await enhanceModel(data, game, container);
+    } catch (error) {
+      console.warn("Modelo predictivo pendiente de lectura:", error);
+      container.append(pendingSection("Modelo predictivo", "El seguimiento está temporalmente pendiente de lectura."));
+    }
     footer.textContent =
       `Ultima actualizacion de datos: ${formatDate(data.updated_at)} (Caracas) · Fuente: NHL`;
   } catch (error) {
