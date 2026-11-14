@@ -105,12 +105,22 @@ jobs:
       - name: Actualizar seguimiento experimental prepartido
         run: python scripts/update_model_shadow.py
 
+      - name: Probar seguimiento y MAE prospectivo de goles
+        run: |
+          python -m unittest discover -s tests -p test_model_goals.py -v
+          python -m unittest discover -s tests -p test_goals_dataset.py -v
+          python -m unittest discover -s tests -p test_goals_shadow.py -v
+          node tests/test_goals_shadow_health.mjs
+
+      - name: Registrar y evaluar proyecciones experimentales de goles
+        run: python scripts/update_goals_shadow.py
+
       - name: Guardar registro y vigencia del modelo
         shell: bash
         run: |
           set -euo pipefail
-          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json
-          if ! git diff --cached --quiet -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json; then
-            git commit -m "Conservar capturas y seguimiento experimental NHL" -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json
+          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json
+          if ! git diff --cached --quiet -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json; then
+            git commit -m "Conservar capturas y seguimiento experimental NHL" -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json
             git push origin HEAD:main
           fi

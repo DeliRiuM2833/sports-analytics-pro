@@ -1,0 +1,75 @@
+name: Activar seguimiento experimental de goles NHL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-model.txt
+      - name: Preparar dependencias fijadas
+        run: |
+          python -m pip install -r requirements-model.txt
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Probar modelos, cortes, congelación y vigencia
+        run: |
+          python -m unittest discover -s tests -p test_model_base.py -v
+          python -m unittest discover -s tests -p test_model_dataset.py -v
+          python -m unittest discover -s tests -p test_model_registry.py -v
+          python -m unittest discover -s tests -p test_model_shadow.py -v
+          python -m unittest discover -s tests -p test_model_goals.py -v
+          python -m unittest discover -s tests -p test_goals_dataset.py -v
+          python -m unittest discover -s tests -p test_goals_shadow.py -v
+          node tests/test_model_health.mjs
+          node tests/test_shadow_health.mjs
+          node tests/test_goals_shadow_health.mjs
+      - name: Actualizar referencias y resultados
+        run: python scripts/update_model_registry.py
+      - name: Conservar seguimiento del ganador final
+        run: python scripts/update_model_shadow.py
+      - name: Registrar y evaluar medias de goles finales
+        run: python scripts/update_goals_shadow.py
+      - name: Guardar registros y estados
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Conservar seguimiento prepartido de ganador y goles NHL"
+            git push origin HEAD:main
+          fi
+      - name: Comprobar interfaz móvil y Estado/Vigencia
+        run: python tests/check_model_ui.py
+      - name: Guardar informe y capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seguimiento-goles-nhl
+          path: |
+            diagnostics/goals-shadow/
+            diagnostics/model-shadow/
+            diagnostics/model-ui/
+            data/nhl/model_goals_shadow.json
+            data/nhl/model_goals_status.json
+          if-no-files-found: warn
+          retention-days: 30

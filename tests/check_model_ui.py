@@ -27,8 +27,8 @@ class Handler(SimpleHTTPRequestHandler):
             body=(ROOT/'tests/fixtures/model-ui.html').read_bytes();mime='text/html; charset=utf-8'
         elif path=='/__model_fixture':
             body=json.dumps(dict(clock=self.fixture['clock'],schedule=self.fixture['schedule'])).encode()
-        elif not self.production and path in {'/data/nhl/model_status.json','/data/nhl/model_shadow.json'}:
-            name='status' if path.endswith('model_status.json') else 'ledger'
+        elif not self.production and path in {'/data/nhl/model_status.json','/data/nhl/model_shadow.json','/data/nhl/model_goals_status.json','/data/nhl/model_goals_shadow.json'}:
+            name={'/data/nhl/model_status.json':'status','/data/nhl/model_shadow.json':'ledger','/data/nhl/model_goals_status.json':'goal_status','/data/nhl/model_goals_shadow.json':'goal_ledger'}[path]
             if name in self.missing:
                 self.send_error(404);return
             body=json.dumps(self.fixture[name]).encode()
@@ -43,6 +43,15 @@ def main():
         raise SystemExit('Ejecutar la prueba de interfaz desde GitHub Actions.')
     OUT.mkdir(parents=True,exist_ok=True)
     original=json.loads((ROOT/'tests/fixtures/model-ui.json').read_text())
+    original['goal_status']=dict(schema_version=1,phase='shadow_goals_evaluation',model_version='nhl-goals-final-context-5v5-v0.1',
+        scope='official_final_score_including_ot_so',date=original['schedule']['date'],updated_at=original['clock'],
+        validation_status='Validación pendiente',evaluation_kind='prospective_published_predictions_only',
+        counts=dict(registered=0,frozen=0,evaluated=0,publication_errors=0,review_cases=0),latest_training_games=23,
+        confidence=None,prediction_interval=None,over_under_probabilities=None,
+        evaluation=dict(n_oos=0,n_dates=0,mae_model=None,mae_baseline_mean=None,mae_baseline_median=None,
+                        brier=None,calibration=None,confidence=None,prediction_interval=None))
+    original['goal_ledger']=dict(schema_version=1,model_version=original['goal_status']['model_version'],
+        scope=original['goal_status']['scope'],updated_at=original['clock'],games={})
     Handler.fixture=copy.deepcopy(original)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -73,6 +82,32 @@ def main():
             assert root.locator('.md-stats .md-stat').nth(0).locator('strong').inner_text()=='—'
             assert 'No aplica' in root.inner_text()
             report['checks'].append('Cero evaluados real; Brier ausente y MAE no aplicable')
+            choose('Goles')
+            assert root.locator('.md-goals-tracking .md-stat strong').all_inner_texts()==['0','0','0']
+            Handler.missing={'goal_ledger'};load();choose('Goles')
+            assert root.locator('.md-goals-tracking .md-stat strong').all_inner_texts()==['—','—','—']
+            assert 'Falta el registro' in root.inner_text()
+            Handler.missing=set();load()
+            fake_goals=copy.deepcopy(original)
+            goal_gid=str(fake_goals['schedule']['games'][0]['id'])
+            fake_goals['goal_status']['counts']['registered']=1
+            fake_goals['goal_ledger']['games'][goal_gid]={'frozen':False,'publication':None,'publication_status':'awaiting_commit_verification',
+                'prediction':{'game_id':goal_gid,'start_time_utc':'2026-11-14T03:00:00Z','home_team_id':54,'away_team_id':18,
+                              'expected_goals':{'home':3.42,'away':2.12,'total':5.54}}}
+            Handler.fixture=fake_goals;load()
+            for tab in ['Goles','Fiabilidad']:
+                choose(tab)
+                assert '3.42' not in root.inner_text()
+                assert '5.54' not in root.inner_text()
+            Handler.fixture=copy.deepcopy(original)
+            Handler.fixture['goal_status']['counts']['registered']=5;load();choose('Goles')
+            assert 'no coinciden' in root.inner_text()
+            assert root.locator('.md-goals-tracking .md-stat strong').all_inner_texts()==['—','—','—']
+            Handler.fixture=copy.deepcopy(original);load();choose('Fiabilidad')
+            assert 'Goles · MAE prospectivo' in root.inner_text()
+            assert root.locator('.md-goals-tracking .md-stat strong').all_inner_texts()==['0','0','0']
+            report['checks'].append('Goles: ceros reales, archivo ausente, incoherencia y cifras experimentales ocultas')
+
             # Valor sintético de prueba: comprueba que una estimación experimental no se filtre a la ficha.
             fake=copy.deepcopy(original)
             gid=str(fake['schedule']['games'][0]['id'])
@@ -114,6 +149,12 @@ def main():
                 assert 'No se pudo abrir el partido' not in page.locator('#match-content').inner_text()
                 root.screenshot(path=str(OUT/'partido-real-375.png'))
                 report['checks'].append('Integración en la ficha real junto al contenido existente')
+            page.goto(base+'/index.html')
+            goal_health=page.locator('.health-line').filter(has_text='Proyección de goles')
+            goal_health.wait_for(timeout=60000)
+            assert 'MAE' in goal_health.inner_text()
+            goal_health.screenshot(path=str(OUT/'estado-goles-375.png'))
+            report['checks'].append('Estado/Vigencia incluye la fila independiente de goles y MAE')
             assert not errors,errors
             report['status']='passed'
         except Exception as error:
