@@ -55,8 +55,14 @@ def main():
         page.clock.install(time=datetime.fromisoformat(fixture['clock']))
         url=f'http://127.0.0.1:{server.server_port}/index.html#decisiones'
         root=page.locator('#sap-decisions')
+        navigation_id=0
         def load():
-            page.goto(url);page.wait_for_selector('#sap-decisions[aria-busy="false"]')
+            nonlocal navigation_id
+            navigation_id+=1
+            # A unique document URL guarantees fresh requests, including after a tab change.
+            page.goto(url.replace('#decisiones',f'?decision_test={navigation_id}#decisiones'))
+            page.wait_for_selector('#sap-decisions[aria-busy="false"]')
+            assert root.get_by_role('tab',name='Ranking',exact=True).get_attribute('aria-selected')=='true'
         def tab(label):root.get_by_role('tab',name=label,exact=True).click()
         try:
             load()
@@ -65,7 +71,7 @@ def main():
             assert 'Bloque 7' not in root.inner_text()
             assert '60.0%' in root.inner_text()
             assert 'Comparar manualmente' in root.inner_text()
-            assert root.locator('article').count()>0
+            assert root.locator('[data-decision-candidate]').count()>0
             root.locator('[data-priority]').first.select_option('Alta')
             load()
             assert root.locator('[data-priority]').first.input_value()=='Alta'
@@ -104,10 +110,22 @@ def main():
             assert fixture['sources']['model_suite_reviews']==Handler.sources['model_suite_reviews']
             report['checks'].append('Registro, liquidación única, persistencia y exportación manual sin activar modelos')
             # Revoked approval must hide values even when the derivative file still contains them.
+            tab('Ranking')
+            assert root.locator('[data-decision-candidate]').count()>0
             Handler.sources['model_suite_reviews']['channels']={}
             load()
             assert '60.0%' not in root.inner_text()
-            assert root.locator('article').count()==0
+            assert root.locator('[data-decision-candidate]').count()==0
+            assert 'Fuentes del Centro de decisiones cambiadas o sin verificar' in root.locator('#dc-status').inner_text()
+            tab('Seguimiento')
+            assert root.locator('[data-journal-entry]').count()==1
+            assert 'TEST SINTÉTICO' in root.inner_text()
+            # Even a coherent source digest cannot substitute a revoked explicit review.
+            revoked=copy.deepcopy(fixture['sources'])
+            revoked['model_suite_reviews']['channels']={}
+            bind_sources(revoked);load()
+            assert root.locator('[data-decision-candidate]').count()==0
+            assert 'Revisión del modelo suspendida o pendiente' in root.locator('#dc-status').inner_text()
             report['checks'].append('Retirada de revisión y discrepancia de huellas bloquean precios anteriores')
             pending=copy.deepcopy(fixture['sources'])
             pending['model_core_score_status']['public_predictions_enabled']=False
@@ -117,7 +135,7 @@ def main():
             for c in pending['model_decisions']['channels'].values():c.update(enabled=False,reason='Validación pendiente')
             bind_sources(pending);load()
             assert 'Validación pendiente' in root.inner_text()
-            assert root.locator('article').count()==0
+            assert root.locator('[data-decision-candidate]').count()==0
             for width in (320,375,768,1100):
                 page.set_viewport_size(dict(width=width,height=1000));load()
                 for label in ('Ranking','Análisis','Props','Combinadas','Seguimiento'):
@@ -136,7 +154,7 @@ def main():
             root.screenshot(path=str(OUT/'evidencia-sintetica-320.png'))
             Handler.missing={'model_decisions'};load()
             assert 'no disponible' in root.inner_text()
-            assert root.locator('article').count()==0
+            assert root.locator('[data-decision-candidate]').count()==0
             tab('Seguimiento');assert 'TEST SINTÉTICO' in root.inner_text()
             Handler.missing=set()
             page.goto(url.replace('#decisiones','#jornada'))
@@ -150,7 +168,7 @@ def main():
             late=datetime.fromisoformat(fixture['clock'])+timedelta(hours=3)
             page.clock.set_fixed_time(late);load()
             assert '60.0%' not in root.inner_text()
-            assert root.locator('article').count()==0
+            assert root.locator('[data-decision-candidate]').count()==0
             assert not report['page_errors'],report['page_errors']
             report['checks'].append('Retirada de precios al vencer el estado o alcanzar el inicio')
             page.evaluate("localStorage.setItem('sap:nhl:decision-journal:v1','{broken')")
