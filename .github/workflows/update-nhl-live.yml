@@ -19,6 +19,9 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Preparar Python
         uses: actions/setup-python@v5
@@ -77,4 +80,22 @@ jobs:
           if ! git diff --cached --quiet -- data/nhl/lineups.json; then
             git commit -m "Actualizar alineaciones y bajas NHL" -- data/nhl/lineups.json
             git push
+          fi
+
+      - name: Probar registro temporal del modelo y Estado
+        run: |
+          python -m unittest discover -s tests -p test_model_registry.py -v
+          node tests/test_model_health.mjs
+
+      - name: Conservar entradas prepartido y resultados del modelo
+        run: python scripts/update_model_registry.py
+
+      - name: Guardar registro y vigencia del modelo
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/nhl/model_registry.json data/nhl/model_status.json
+          if ! git diff --cached --quiet -- data/nhl/model_registry.json data/nhl/model_status.json; then
+            git commit -m "Conservar referencias prepartido y resultados NHL" -- data/nhl/model_registry.json data/nhl/model_status.json
+            git push origin HEAD:main
           fi

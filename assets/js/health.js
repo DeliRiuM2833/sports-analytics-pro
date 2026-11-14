@@ -1,3 +1,4 @@
+import { inspectModelStatus, modelStatusDetail } from './model-health.js?v=model-registry-v1';
 import { inspectPlayers } from './players-health.js?v=players-v1';
 import { inspectLineups } from "./lineups-health.js?v=lineups-v1";
 import { inspectMatchupData } from "./matchup-health.js?v=matchup-data-v1";
@@ -53,6 +54,8 @@ function inspect(name, data, schedule) {
   }
   if (data.date !== schedule.date) return "Corresponde a otra jornada";
   if (data.date !== today()) return "La jornada guardada es de otra fecha";
+
+  if (name === "Modelo predictivo") return inspectModelStatus(data, schedule);
 
   if (name === "Titulares de porteros") {
     return inspectGoalieStarters(data, schedule);
@@ -231,6 +234,7 @@ export async function initializeDataHealth(schedule) {
     readFile("goalie_starters"),
     readFile("lineups"),
     readFile("players"),
+    readFile("model_status"),
   ]);
 
   const records = [
@@ -250,6 +254,7 @@ export async function initializeDataHealth(schedule) {
     ["Alineaciones y bajas", results[6].status === "fulfilled"
       ? results[6].value : null],
     ["Rendimiento individual", results[7].status === "fulfilled" ? results[7].value : null],
+    ["Modelo predictivo", results[8].status === "fulfilled" ? results[8].value : null],
   ];
 
   const advanced = results[2].status === "fulfilled" ? results[2].value : null;
@@ -300,6 +305,10 @@ export async function initializeDataHealth(schedule) {
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }
+      if (name === "Modelo predictivo") {
+        const detail = node("span", "small muted", modelStatusDetail(data));
+        detail.style.display = "block"; line.firstElementChild.append(detail);
+      }
       if (name === "Rendimiento individual") {
         const detail = node("span", "small muted", "NHL / MoneyPuck · G/A/P, SOG, intentos, ixG, TOI, roles PP/PK, on/off, unidades históricas, forma y frecuencias descriptivas. Temporada / 10 / 5 apariciones; líneas por partidos del equipo. xA y con/sin compañeros sin cobertura validada.");
         detail.style.display = "block"; line.firstElementChild.append(detail);
@@ -319,7 +328,9 @@ export async function initializeDataHealth(schedule) {
         line.firstElementChild.append(detail);
       }
       lines.append(line);
-      if (problem) problems.push(`${name}: ${problem}`);
+      if (problem && !(name === "Modelo predictivo" && problem === "Validación pendiente · acumulando historial")) {
+        problems.push(`${name}: ${problem}`);
+      }
     }
 
     notice.hidden = problems.length === 0;

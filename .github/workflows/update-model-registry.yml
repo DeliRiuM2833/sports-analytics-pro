@@ -1,0 +1,75 @@
+name: Conservar capturas y resultados del modelo NHL
+
+on:
+  workflow_dispatch:
+    inputs:
+      recover_history:
+        description: Recuperar las referencias históricas guardadas en Git
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  registry:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar código e historial
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar congelación, resultados y Estado de los datos
+        run: |
+          python -m unittest discover -s tests -p test_model_registry.py -v
+          node tests/test_model_health.mjs
+
+      - name: Conservar referencias prepartido y recuperar resultados oficiales
+        id: registry
+        env:
+          RECOVER_MODEL_HISTORY: ${{ inputs.recover_history }}
+        run: |
+          if [ "$RECOVER_MODEL_HISTORY" = "true" ]; then
+            python scripts/update_model_registry.py --recover-history
+          else
+            python scripts/update_model_registry.py
+          fi
+
+      - name: Publicar únicamente registro y estado del modelo
+        if: steps.registry.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl/model_registry.json data/nhl/model_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Conservar referencias prepartido y resultados NHL"
+            git push origin HEAD:main
+          fi
+
+      - name: Guardar diagnóstico y estado
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-modelo-nhl
+          path: |
+            diagnostics/model-registry/
+            data/nhl/model_registry.json
+            data/nhl/model_status.json
+          if-no-files-found: warn
+          retention-days: 30
