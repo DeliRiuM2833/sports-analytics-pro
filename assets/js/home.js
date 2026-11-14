@@ -1,3 +1,4 @@
+import { initializeDecisionCenter } from "./decisions.js?v=decisions-v1";
 "use strict";
 import { initializeFollowing } from "./following.js";
 import { updateContextStatus } from "./context.js";
@@ -162,6 +163,7 @@ async function loadSchedule() {
     const cards = data.games.map(gameCard);
     gamesList.replaceChildren(...cards);
     initializeFollowing(data);
+    initializeDecisionCenter(data);
 
     if (!cards.length) {
       const empty = element("article", "game empty-state");
@@ -194,6 +196,7 @@ async function loadSchedule() {
         "Calendario: cada 2 h. Estadísticas: diario a las 06:00 (Caracas).";
     }
   } catch (error) {
+    initializeDecisionCenter();
     const empty = element("article", "game empty-state");
     empty.append(
       element("h3", "", "No se pudo cargar la jornada"),

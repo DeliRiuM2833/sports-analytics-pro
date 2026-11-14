@@ -1,3 +1,4 @@
+import {readDecisionView,inspectDecisions,decisionsDetail,decisionsPending,decisionsReady} from "./decisions-health.js?v=decisions-v1";
 import {inspectCoreScore,coreScoreDetail,corePending,coreReviewed} from './core-score-health.js?v=core-score-v1';
 import {inspectSuite,suiteStatusDetail,suitePending} from './suite-model-health.js?v=suite-v1';
 import {inspectTotalsStatus,totalsStatusDetail,totalsPending} from './totals-model-health.js?v=totals-shadow-v1';
@@ -50,6 +51,7 @@ async function readFile(name) {
 }
 
 function inspect(name, data, schedule) {
+  if (name === "Centro de decisiones") return inspectDecisions(data, schedule);
   if (name === "Marcador base") return inspectCoreScore(data,schedule);
   if (["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name)) return inspectSuite(data, schedule);
   if (name === "Totales de goles") return inspectTotalsStatus(data, schedule);
@@ -250,10 +252,12 @@ export async function initializeDataHealth(schedule) {
     readFile("model_risk"),
     readFile("model_suite_status"),
     readFile("model_core_score_status"),
+    readDecisionView(),
   ]);
 
   const records = [
     ["Calendario", schedule],
+    ["Centro de decisiones", results[14].status === "fulfilled" ? results[14].value : null],
     ["Contexto", results[0].status === "fulfilled"
       ? results[0].value : null],
     ["Clasificación", results[1].status === "fulfilled"
@@ -294,13 +298,14 @@ export async function initializeDataHealth(schedule) {
       line.dataset.state = problem ? "warning" : "ok";
       const queried = Object.values(data?.games || {}).map(pair => Date.parse(pair.checked_at))
         .filter(Number.isFinite);
-      const labelData = name === "Titulares de porteros"
+      const labelData = name === "Centro de decisiones" ? data?.data : name === "Titulares de porteros"
         ? { updated_at: data?.source?.checked_at || (queried.length ? Math.max(...queried) : undefined) }
         : data;
       line.append(
         node("span", "", `${name}: ${problem || "Vigente"}`),
         node("span", "small muted", updatedLabel(labelData))
       );
+      if (name === "Centro de decisiones") {const detail=node("span","small muted",decisionsDetail(data,schedule));detail.style.display="block";line.firstElementChild.append(detail);}
       if (name === "Estadísticas avanzadas") {
         const detail = node("span", "small muted",
           "advanced.json · 5v5 · xGF/60, xGA/60, xGD/60, xGF%, Corsi% y Fenwick%." +
@@ -360,7 +365,7 @@ export async function initializeDataHealth(schedule) {
         line.firstElementChild.append(detail);
       }
       lines.append(line);
-      if (problem && !(name === "Marcador base" && [corePending,coreReviewed].includes(problem)) && !(["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name) && problem === suitePending) && !(name === "Modelo predictivo" && ["Validación pendiente · acumulando historial", "Validación pendiente · seguimiento experimental"].includes(problem)) && !(name === "Proyección de goles" && problem === goalsPending) && !(name === "Totales de goles" && problem === totalsPending) && !(name === "Riesgo del modelo" && problem === riskPending)) {
+      if (problem && !(name === "Centro de decisiones" && [decisionsPending,decisionsReady].includes(problem)) && !(name === "Marcador base" && [corePending,coreReviewed].includes(problem)) && !(["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name) && problem === suitePending) && !(name === "Modelo predictivo" && ["Validación pendiente · acumulando historial", "Validación pendiente · seguimiento experimental"].includes(problem)) && !(name === "Proyección de goles" && problem === goalsPending) && !(name === "Totales de goles" && problem === totalsPending) && !(name === "Riesgo del modelo" && problem === riskPending)) {
         problems.push(`${name}: ${problem}`);
       }
     }

@@ -1,0 +1,30 @@
+.decision-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.decision-nav button,#sap-decisions button,#sap-decisions input,#sap-decisions select{font:inherit;min-height:44px;max-width:100%;color:inherit}
+.decision-nav button,#sap-decisions button{padding:9px 13px;border:1px solid #33465d;border-radius:9px;background:#172538;cursor:pointer}
+.decision-nav button[aria-selected=true],#sap-decisions button[aria-selected=true]{background:#254344;border-color:#56c9b5}
+#sap-decisions{min-width:0;color:#edf2f7;overflow-wrap:anywhere}
+#sap-decisions [hidden],#jornada-panel[hidden],#decision-panel[hidden]{display:none!important}
+#sap-decisions .dc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+#sap-decisions .dc-tabs button{flex:1 1 auto}
+#sap-decisions .dc-box{background:#131f30;border:1px solid #304057;border-radius:12px;padding:16px;margin:12px 0;min-width:0}
+#sap-decisions .dc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:12px 0}
+#sap-decisions .dc-value{display:block;font-size:1.4rem;font-weight:600;font-variant-numeric:tabular-nums}
+#sap-decisions .dc-label,#sap-decisions .dc-muted{color:#b4c0d1;font-size:.88rem}
+#sap-decisions label{display:block;margin:7px 0}
+#sap-decisions input,#sap-decisions select{display:block;width:100%;box-sizing:border-box;background:#0c1625;border:1px solid #455973;border-radius:7px;padding:10px;margin-top:5px;font-size:16px}
+#sap-decisions .dc-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #304057;padding:9px 0}
+#sap-decisions .dc-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#sap-decisions .dc-notice{border-left:3px solid #e5bb70;background:#22283a;padding:12px;border-radius:4px}
+#sap-decisions .dc-tag{display:inline-block;color:#b8ddd4;border:1px solid #456c65;border-radius:5px;padding:3px 8px;font-size:.85rem}
+#sap-decisions h2{margin:6px 0;font-size:1.6rem}
+#sap-decisions h3{margin:15px 0 8px;font-size:1.1rem}
+#sap-decisions h4{margin:8px 0}
+#sap-decisions p{margin:8px 0;line-height:1.5}
+#sap-decisions summary{padding:12px 0;min-height:44px;box-sizing:border-box;cursor:pointer}
+#sap-decisions button:disabled{opacity:.6;cursor:default}
+#sap-decisions .dc-error{color:#ffb9b9}
+#sap-decisions a{color:#8adbc9}
+#sap-decisions ul{padding-left:22px}
+#sap-decisions li{margin:9px 0}
+#sap-decisions :focus-visible,.decision-nav :focus-visible{outline:2px solid #7de6cf;outline-offset:3px}
+@media(max-width:500px){#sap-decisions .dc-box{padding:12px}#sap-decisions .dc-tabs button{flex:1 1 28%;padding:9px 6px}#sap-decisions h2{font-size:1.4rem}}

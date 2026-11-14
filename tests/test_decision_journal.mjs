@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../assets/js/decision-journal.js',import.meta.url));
+const {emptyJournal,addEntry,settleEntry,journalMetrics,validateJournal}=await import('data:text/javascript;base64,'+source.toString('base64'));
+const entry=(id,amount=1,odds=2)=>({id,amount,odds,date:'2026-11-14',selection:'Synthetic accounting example',kind:'single',game_ids:['123'],
+  source:'manual',model_version:null,created_at:'2026-11-14T20:00:00Z'});
+let d={...emptyJournal(),initial_bank:100,daily_cap_pct:3};
+d=addEntry(d,entry('a'));d=addEntry(d,entry('b'));d=addEntry(d,entry('c'));
+const original=structuredClone(d.entries);
+d=settleEntry(d,'a','won','2026-11-14T21:00:00Z');
+d=settleEntry(d,'b','lost','2026-11-14T22:00:00Z');
+d=settleEntry(d,'c','dnp','2026-11-14T23:00:00Z');
+assert.deepEqual(d.entries,original);
+let m=journalMetrics(d,'2026-11-14');assert.equal(m.settled,2);assert.equal(m.total_staked,2);assert.equal(m.net,0);assert.equal(m.balance,100);assert.equal(m.yield,0);assert.equal(m.exposure,0);
+assert.equal(m.max_drawdown,1/101);
+assert.throws(()=>settleEntry(d,'a','lost','2026-11-14T23:00:00Z'));
+assert.throws(()=>addEntry(d,entry('a')));
+assert.throws(()=>addEntry(d,entry('nan',NaN)));
+assert.throws(()=>addEntry(d,entry('bad',2,1)));
+assert.throws(()=>validateJournal({...d,settlements:[{entry_id:'missing',result:'won',settled_at:'2026-11-14T23:00:00Z'}]}));
+assert.equal(journalMetrics(emptyJournal(),'2026-11-14').yield,null);
+let combo={...emptyJournal(),initial_bank:100,daily_cap_pct:3};
+combo=addEntry(combo,{...entry('combo',2),kind:'combo',game_ids:['123','456']});
+combo=addEntry(combo,entry('single',2));m=journalMetrics(combo,'2026-11-14');
+assert.equal(m.exposure,4);assert.equal(m.daily_exposure,4);assert.equal(m.game_exposure['123'],4);assert.equal(m.game_exposure['456'],2);assert.equal(m.daily_cap,3);
+combo=settleEntry(combo,'combo','void','2026-11-14T23:00:00Z');assert.equal(journalMetrics(combo,'2026-11-14').settled,0);
+console.log('Registro manual: conservación, liquidación única, DNP/anuladas, yield, drawdown y exposición compartida comprobados.');

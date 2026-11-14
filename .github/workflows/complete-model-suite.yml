@@ -95,8 +95,24 @@ jobs:
       - name: Conservar marcador base sin bloquearlo por alineaciones
         run: python scripts/update_core_score.py --temporal
 
+      - name: Probar contratos, precios y registro manual del Centro de decisiones
+        run: |
+          python -m unittest discover -s tests -p test_decisions.py -v
+          python tests/decision_test_fixture.py
+          node tests/test_decisions_health.mjs
+          node tests/test_decision_journal.mjs
+          node --input-type=module --check < assets/js/decisions.js
+          node --input-type=module --check < assets/js/decisions-health.js
+          node --input-type=module --check < assets/js/decision-journal.js
+
+      - name: Preparar estado derivado del Centro de decisiones
+        run: python scripts/update_decisions.py
+
       - name: Comprobar interfaz móvil y Estado/Vigencia
         run: python tests/check_model_ui.py
+
+      - name: Comprobar Centro de decisiones y seguimiento en móvil
+        run: python tests/check_decisions_ui.py
 
       - name: Registrar pruebas; mantener validación separada
         env:
@@ -104,12 +120,18 @@ jobs:
           REVIEW_NOTE: ${{ inputs.review_note }}
         run: python scripts/model_suite_checks.py
 
+      - name: Registrar comprobante propio del Centro de decisiones
+        run: python scripts/decision_checks.py
+
+      - name: Publicar estado derivado con las comprobaciones actuales
+        run: python scripts/update_decisions.py
+
       - name: Guardar registros y estados
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_suite_checks.json
+          git add data/nhl/model_decisions.json data/nhl/model_decisions_checks.json data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_suite_checks.json
           if ! git diff --cached --quiet; then
             git commit -m "Conservar seguimiento prepartido de ganador y goles NHL"
             git push origin HEAD:main
@@ -140,6 +162,10 @@ jobs:
             diagnostics/model-registry/
             data/nhl/model_registry.json
             diagnostics/model-ui/
+            diagnostics/decision-ui/
+            diagnostics/decision-center/
+            data/nhl/model_decisions.json
+            data/nhl/model_decisions_checks.json
             data/nhl/model_goals_shadow.json
             data/nhl/model_goals_status.json
           if-no-files-found: warn

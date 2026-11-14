@@ -6,7 +6,8 @@
   <meta name="color-scheme" content="dark">
   <title>Inicio | Sports Analytics Pro</title>
   <link rel="stylesheet" href="assets/css/styles.css?v=special-teams-1794360748">
-  <script type="module" src="assets/js/home.js?v=players-ui-v1"></script>
+  <link rel="stylesheet" href="assets/css/decisions.css?v=decisions-v1">
+  <script type="module" src="assets/js/home.js?v=decisions-v1"></script>
 </head>
 <body>
   <header class="top">
@@ -32,8 +33,13 @@
       <button type="button" disabled>NFL · Próximamente</button>
     </nav>
 
+    <nav class="decision-nav" role="tablist" aria-label="Secciones NHL">
+      <button type="button" id="nav-jornada" role="tab" aria-controls="jornada-panel" aria-selected="true">Jornada</button>
+      <button type="button" id="nav-decisions" role="tab" aria-controls="decision-panel" aria-selected="false">Centro de decisiones</button>
+    </nav>
+
     <div class="layout">
-      <section aria-labelledby="games-heading">
+      <section id="jornada-panel" role="tabpanel" aria-labelledby="nav-jornada">
         <div class="section-head">
           <h2 id="games-heading">Partidos de la jornada</h2>
           <span id="jornada-fecha" class="date">Hora de Caracas</span>
@@ -48,6 +54,8 @@
           </article>
         </div>
       </section>
+
+      <section id="decision-panel" role="tabpanel" aria-labelledby="nav-decisions" hidden></section>
 
       <aside aria-label="Seguimiento y datos">
         <section class="side">
