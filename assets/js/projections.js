@@ -3,7 +3,7 @@ import {inspectModelStatus} from './model-health.js?v=model-registry-v1';
 
 const tabs=[['summary','Resumen'],['goals','Goles'],['markets','Mercados'],['players','Jugadores'],['scenarios','Escenarios'],['quality','Fiabilidad']];
 const expected=new Set(['Validación pendiente · seguimiento experimental','Validación pendiente · acumulando historial']);
-const warnings=new Set(['Resultados pendientes de recuperar; validación pendiente',
+const warnings=new Set(['Entradas del registro no legibles; validación pendiente','Resultados pendientes de recuperar; validación pendiente',
   'Capturas con publicación u horario pendientes de revisión; validación pendiente',
   'Pronósticos con publicación, horario o resultado pendientes de revisión']);
 const number=v=>typeof v==='number'&&Number.isFinite(v);

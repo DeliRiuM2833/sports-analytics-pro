@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from audit_model_history import INPUTS, audit, decode_document, final_result, git, instant, pregame_evidence
+from audit_model_history import INPUTS, INPUT_DOCUMENT_MAX_BYTES, DEFAULT_DOCUMENT_MAX_BYTES, audit, decode_document, decode_source_document, final_result, git, instant, pregame_evidence
 from player_sources import request_json
 from update_lineups import atomic_json
 
@@ -108,8 +108,14 @@ def evidence_for_current(schedule):
     for name in INPUTS:
         path = 'data/nhl/' + name + '.json'
         raw = git('show', 'HEAD:' + path, optional=True)
-        doc = decode_document(raw)
+        try:
+            doc = decode_source_document(name, raw)
+        except (ValueError, TypeError) as error:
+            for evidence, rejected in output.values():
+                rejected[name] = 'unreadable_published_input: ' + str(error)
+            continue
         provenance = git('log', '-1', '--format=%H%x09%cI', 'HEAD', '--', path).decode().strip()
+        file_sha256 = hashlib.sha256(raw).hexdigest() if raw is not None else None
         for game in schedule['games']:
             evidence, rejected = output[str(game['id'])]
             if doc is None or not provenance:
@@ -119,7 +125,7 @@ def evidence_for_current(schedule):
                 commit, committed_at = provenance.split('\t')
                 value, reason = pregame_evidence(name, doc, game, committed_at)
                 if value:
-                    value.update(commit=commit, file_sha256=hashlib.sha256(raw).hexdigest(),
+                    value.update(commit=commit, file_sha256=file_sha256,
                                  git_path=path, json_pointer='/games/' + str(game['id']))
                     evidence[name] = value
                 else:
@@ -187,10 +193,14 @@ def status(registry, schedule, now):
                             all_input_refs_and_result=sum(set(inputs(e)) == set(INPUTS) and e.get('result') is not None and
                                                           all(same_fixture(e, ref) for ref in inputs(e).values()) for e in rows),
                             result_errors=sum(bool(e.get('result_error')) for e in rows),
+                            input_read_errors=sum(any(str(reason).startswith('unreadable_published_input:') for reason in
+                                (e.get('capture') or {}).get('rejections', {}).values()) for e in rows),
                             fixture_changes=sum(bool(e.get('fixture_change_detected')) for e in rows),
                             unverified_publications=sum(e.get('publication_status') == 'late_or_unverified_publication' for e in rows),
                             predictions_evaluated=None),
                 freshness_minutes=90, registry_updated_at=registry['updated_at'],
+                input_read_policy=dict(default_max_bytes=DEFAULT_DOCUMENT_MAX_BYTES,
+                    source_max_bytes=INPUT_DOCUMENT_MAX_BYTES, on_error='retain_rejection_and_other_valid_sources'),
                 note='Referencias exactas a datos en Git; calidad por variable pendiente. Capturas recuperadas y nuevas se distinguen. No existen probabilidades modeladas en esta fase.')
 
 

@@ -26,3 +26,9 @@ console.log('Registro del modelo: pendientes, vigencia, conteos y métricas ause
 
 assert.match(modelStatusDetail(data),/Totales 4.5\/5.5\/6.5/);
 assert.match(modelStatusDetail(data),/nhl-totals-final-context-5v5-v0.1/);
+
+const unreadable=structuredClone(data);unreadable.counts.input_read_errors=1;
+assert.match(inspectModelStatus(unreadable,schedule,now),/Entradas del registro no legibles/);
+assert.match(modelStatusDetail(unreadable),/entradas no legibles: 1/);
+const badReadCounter=structuredClone(data);badReadCounter.counts.input_read_errors=-1;
+assert.match(inspectModelStatus(badReadCounter,schedule,now),/Contador de lectura/);

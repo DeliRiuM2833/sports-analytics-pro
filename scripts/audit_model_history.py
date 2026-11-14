@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "diagnostics/model-history"
 INPUTS = ("context", "advanced", "special_teams", "goalies", "goalie_starters", "lineups", "players")
+DEFAULT_DOCUMENT_MAX_BYTES = 50_000_000
+INPUT_DOCUMENT_MAX_BYTES = {"players": 200_000_000}
 BLOCKED = {"LIVE", "CRIT", "FINAL", "OFF", "CNCL", "CANC"}
 PENDING = {"FUT", "PRE"}
 CONTRACT = {
@@ -60,17 +62,27 @@ def git(*args, optional=False):
     return process.stdout
 
 
-def decode_document(raw):
+def decode_document(raw, *, max_bytes=DEFAULT_DOCUMENT_MAX_BYTES):
     if raw is None:
         return None
-    if len(raw) > 50_000_000:
-        raise ValueError("Documento mayor de 50 MB")
+    if type(max_bytes) is not int or max_bytes <= 0:
+        raise ValueError("Límite de documento no válido")
+    if len(raw) > max_bytes:
+        raise ValueError("Documento mayor de " + str(max_bytes // 1_000_000) + " MB")
     def invalid(value):
         raise ValueError("JSON no finito: " + value)
     value = json.loads(raw, parse_constant=invalid)
     if not isinstance(value, dict):
         raise ValueError("Documento JSON sin objeto raíz")
     return value
+
+
+def decode_source_document(name, raw):
+    """Límite explícito por fuente; preserva contenido y validación JSON."""
+    try:
+        return decode_document(raw, max_bytes=INPUT_DOCUMENT_MAX_BYTES.get(name, DEFAULT_DOCUMENT_MAX_BYTES))
+    except (ValueError, TypeError) as error:
+        raise ValueError(name + ": " + str(error)) from error
 
 
 @lru_cache(maxsize=64)
@@ -178,7 +190,7 @@ def current_inventory(root):
             continue
         try:
             raw = path.read_bytes()
-            data = decode_document(raw)
+            data = decode_source_document(name, raw)
             row = {"status": "present", "sha256": hashlib.sha256(raw).hexdigest(), "date": data.get("date"),
                    "updated_at": data.get("updated_at"), "games": len(data.get("games", {})),
                    "coverage_verified": data.get("coverage_verified"), "structural_coverage_complete": data.get("structural_coverage_complete")}
@@ -250,13 +262,14 @@ def audit(max_versions):
             meta["oldest_commit"] = {"sha": commit, "committed_at": committed_at}
             try:
                 raw = git("show", commit + ":" + path, optional=True)
-                document = decode_document(raw)
+                document = decode_source_document(name, raw)
                 schedule = document if name == "schedule" else schedule_at(commit)
                 if document is None or schedule is None:
                     rejects["file_deleted_or_no_saved_schedule"] += 1
                     continue
                 if not isinstance(schedule.get("games"), list):
                     raise ValueError("Calendario sin lista de partidos")
+                file_sha256 = hashlib.sha256(raw).hexdigest()
                 if name == "schedule":
                     for game in schedule["games"]:
                         label = final_result(game, document, committed_at)
@@ -276,7 +289,7 @@ def audit(max_versions):
                     if evidence is None:
                         rejects[reason] += 1
                         continue
-                    evidence.update(commit=commit, file_sha256=hashlib.sha256(raw).hexdigest())
+                    evidence.update(commit=commit, file_sha256=file_sha256)
                     gid = str(game["id"])
                     old = records[gid].get(name)
                     if old is None or instant(evidence["committed_at"]) > instant(old["committed_at"]):

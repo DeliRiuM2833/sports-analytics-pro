@@ -35,6 +35,8 @@ jobs:
           python -m unittest discover -s tests -p test_model_base.py -v
           python -m unittest discover -s tests -p test_model_dataset.py -v
           python -m unittest discover -s tests -p test_model_registry.py -v
+          python -m unittest discover -s tests -p test_model_history.py -v
+          python -m unittest discover -s tests -p test_model_input_reading.py -v
           python -m unittest discover -s tests -p test_model_shadow.py -v
           python -m unittest discover -s tests -p test_model_goals.py -v
           python -m unittest discover -s tests -p test_goals_dataset.py -v
@@ -68,6 +70,8 @@ jobs:
           path: |
             diagnostics/goals-shadow/
             diagnostics/model-shadow/
+            diagnostics/model-registry/
+            data/nhl/model_registry.json
             diagnostics/model-ui/
             data/nhl/model_goals_shadow.json
             data/nhl/model_goals_status.json

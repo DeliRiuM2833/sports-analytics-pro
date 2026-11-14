@@ -7,6 +7,8 @@ export function inspectModelStatus(data, schedule, now = Date.now()) {
   if (!Number.isFinite(stamp) || stamp > now + 5000) return 'Fecha del registro no válida';
   if (now - stamp > 90 * 60000) return 'Registro sin renovar durante más de 90 minutos';
   if (!data.counts) return 'Evaluación de predicciones pendiente de verificar';
+  if (Object.hasOwn(data.counts,'input_read_errors') && (!Number.isInteger(data.counts.input_read_errors) ||
+    data.counts.input_read_errors < 0 || data.counts.input_read_errors > data.counts.registered_games)) return 'Contador de lectura de entradas no válido';
   if (data.phase === 'history_accumulation') {
     for (const key of ['brier_score', 'mae', 'calibration', 'confidence', 'model_version']) {
       if (data[key] !== null) return 'Métricas del modelo sin evaluación verificable';
@@ -36,6 +38,7 @@ export function inspectModelStatus(data, schedule, now = Date.now()) {
   }
   if (data.counts.unverified_publications || data.counts.fixture_changes) return 'Capturas con publicación u horario pendientes de revisión; validación pendiente';
   if (data.counts.result_errors) return 'Resultados pendientes de recuperar; validación pendiente';
+  if (data.counts.input_read_errors) return 'Entradas del registro no legibles; validación pendiente';
   return data.phase === 'shadow_evaluation' ? 'Validación pendiente · seguimiento experimental' : 'Validación pendiente · acumulando historial';
 }
 
@@ -45,10 +48,10 @@ export function modelStatusDetail(data) {
     `capturas nuevas congeladas: ${count('prospective_frozen')}; siete referencias y resultado: ${count('all_input_refs_and_result')}. ` +
     'Calidad por variable pendiente. Brier: — · MAE: — · Calibración pendiente.';
   const goals = ' Goles finales por equipo y total con OT/SO: consultar su seguimiento independiente en Estado/Vigencia; Totales 4.5/5.5/6.5: candidato nhl-totals-final-context-5v5-v0.1 disponible para diagnóstico manual; Brier: — y calibración pendientes, sin porcentajes activados.';
-  if (data?.phase !== 'shadow_evaluation') return general + goals;
+  if (data?.phase !== 'shadow_evaluation') return general + ` Capturas con entradas no legibles: ${count('input_read_errors')}.` + goals;
   const brier = Number.isFinite(data.brier_score) ? data.brier_score.toFixed(3) : '—';
   return `Victoria final con OT/SO · modelo base experimental; registrados: ${count('shadow_predictions')}; ` +
     `congelados: ${count('shadow_frozen')}; evaluados fuera de muestra: ${count('shadow_scored')}. ` +
     `Brier: ${brier} · MAE: no aplica a esta versión · Calibración: ${data.calibration === null ? 'pendiente' : 'diagnóstico disponible'}. ` +
-    'Sin porteros, PP/PK, bajas ni alineaciones en el modelo base.' + goals;
+    'Sin porteros, PP/PK, bajas ni alineaciones en el modelo base.' + ` Capturas con entradas no legibles: ${count('input_read_errors')}.` + goals;
 }
