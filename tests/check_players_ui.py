@@ -98,8 +98,9 @@ def main():
                     choose(tab,'8479353')
                     for detail in root.locator('details').all():detail.evaluate('(el)=>el.open=true')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'Desborde {width}/{tab}'
+                    assert root.locator('[role="tab"]').evaluate_all('(buttons)=>buttons.every(button=>button.getBoundingClientRect().height<=100)'),f'Pestañas ilegibles a {width}px'
                     root.screenshot(path=str(OUT/f'{tab}-{width}.png'))
-            report['checks'].append('Cinco vistas sin desborde a 320/375/768/1100 px')
+            report['checks'].append('Cinco vistas sin desborde y con pestañas legibles a 320/375/768/1100 px')
             Handler.missing=True;load();choose('stats');assert 'todavía no disponible' in root.inner_text()
             Handler.missing=False
             Handler.fixture['data']['games']['2026020311']['status']='no_pregame_snapshot'
@@ -116,7 +117,15 @@ def main():
                 assert page.locator('#sap-matchup').count()==1
                 if root.locator('[data-tab="stats"]').count():choose('stats')
                 root.screenshot(path=str(OUT/'partido-real-375.png'))
-                assert page.locator('.health-line',has_text='Rendimiento individual').count()==1
+                report['checks'].append('Ficha real junto a porteros y Matchup táctico')
+            # Estado/Vigencia pertenece al panel de Inicio, no al HTML de la ficha.
+            page.goto(base+'/index.html')
+            health=page.locator('aside .side .health-line',has_text='Rendimiento individual:')
+            health.wait_for(state='visible',timeout=60000)
+            assert health.count()==1,'Debe existir una única fila de rendimiento en Estado/Vigencia de Inicio'
+            assert 'G/A/P' in health.inner_text(),'La fila debe identificar las métricas individuales supervisadas'
+            page.locator('aside').screenshot(path=str(OUT/'estado-inicio-375.png'))
+            report['checks'].append('Rendimiento individual en Estado/Vigencia de Inicio, tras completar la carga')
             assert not errors,errors
             report['status']='passed'
         except Exception as error:
