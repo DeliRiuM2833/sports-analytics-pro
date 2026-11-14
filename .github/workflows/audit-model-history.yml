@@ -1,0 +1,50 @@
+name: Revisar historial para Modelo predictivo NHL
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_versions:
+        description: Máximo de versiones por archivo (1 a 10000)
+        required: true
+        default: "1000"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nhl-model-history-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar código e historial completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probar disponibilidad temporal, resultados finales y datos ausentes
+        run: python -m unittest discover -s tests -p test_model_history.py -v
+
+      - name: Inventariar capturas publicadas antes de cada encuentro
+        env:
+          MODEL_HISTORY_MAX_VERSIONS: ${{ inputs.max_versions }}
+        run: python scripts/audit_model_history.py --max-versions "$MODEL_HISTORY_MAX_VERSIONS"
+
+      - name: Guardar informe para revisión
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historial-modelo-nhl
+          path: diagnostics/model-history/
+          if-no-files-found: warn
+          retention-days: 30
