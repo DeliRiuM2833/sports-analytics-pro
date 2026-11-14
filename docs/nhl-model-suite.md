@@ -87,3 +87,20 @@ Las limitaciones verificadas de xA, con/sin compañeros, cambios históricos de 
 - SciPy, función de Bessel escalada usada en la normalización estable: https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.i0e.html
 
 La elección del modelo, de sus variables y de los umbrales es una decisión de esta implementación. Las referencias de software no avalan su rendimiento deportivo.
+
+
+## Marcador base independiente de la cobertura individual
+
+La ejecución revisada del 14 de noviembre de 2026 pasó las pruebas de programación e interfaz, pero no capturó ningún marcador ampliado: la exigencia de 18 patinadores con puntos y TOI verificables por equipo no se cumplía. Esa condición corresponde a la ampliación de alineaciones, no al modelo base de contexto y 5v5 acordado inicialmente. No se relaja ni se completan jugadores con ceros.
+
+La versión `nhl-final-score-context-5v5-v0.1` tiene un registro independiente en `model_core_score.json` y un estado propio en `model_core_score_status.json`. Usa únicamente dos variables por equipo: cruce xGF/60 propio con xGA/60 rival de temporada 5v5 y diferencia de descanso. Reutiliza el motor de marcador final Poisson condicionado a no empate, con su normalizador, penalización, verificaciones numéricas y tratamiento de OT/SO. El cambio de firma del ajuste conserva los valores por defecto y la versión del modelo ampliado; sus cuerpos y los de jugadores permanecen intactos.
+
+Salidas: ganador final, puck line ±1.5, totales 4.5/5.5/6.5, totales por equipo 1.5/2.5/3.5, medias de goles e intervalos marginales. No hay victoria reglamentaria. Mínimo operativo para ajustar esta versión de seis parámetros: 40 partidos distintos y cinco victorias de cada lado. La referencia constante se ajusta sobre los mismos partidos; la referencia de solo xG elimina la variable de descanso del ajuste y de la inferencia. Esa ablación no imputa un descanso ausente: cualquier ausencia real en las variables requeridas sigue rechazándose.
+
+El historial archivado de contexto, 5v5 y resultados con disponibilidad verificable sirve para entrenamiento y simulación temporal. No se importa como predicciones publicadas ni se reconstruyen titulares o alineaciones. Se conserva la primera captura del marcador base aunque no haya muestra para ajustar. Al evaluarse un partido con captura base publicada, se emplean las variables originales y el resultado posterior, sin sustituirlas por estadísticas revisadas después. La validación prospectiva sigue contando solo pronósticos congelados con publicación anterior al inicio. Se conservan los cortes por jornadas anteriores y temporadas, las referencias Git y el momento real en que se conocieron las etiquetas.
+
+Los agregados necesitan 50 partidos fuera de muestra y diez jornadas; la simulación histórica aparece separada. Una eventual activación manual usa `review_channel=core_score`, exige esas muestras y la revisión de Brier, MAE, calibración y cobertura, con resultados no peores que sus referencias. Por defecto se mantiene `none`. Los modelos no se activan por haber llegado a 40 partidos de entrenamiento.
+
+Se registra una sensibilidad hipotética de ±0.25 en el cruce xG 5v5, indicando extrapolaciones. No expresa confianza, incidencia de un escenario ni efecto causal. Los efectos específicos de porteros, PP/PK, bajas y alineaciones permanecen en la versión ampliada y requieren su cobertura y validación propias. La falta de esas entradas no impide capturar ni evaluar el marcador base y tampoco se interpreta como disponibilidad o ausencia de impacto.
+
+Estado/Vigencia incorpora «Marcador base» con capturas, pronósticos, historial, evaluados, revisión y métricas. Las seis pestañas se conservan. En Jugadores se usa un selector y una ficha de lectura en móvil; la cobertura y las probabilidades condicionales de cada jugador conservan sus definiciones. Los registros anteriores no se migran ni se sobrescriben. El workflow completo y el de 15 minutos ejecutan las comprobaciones y el seguimiento base sin cambiar sus horarios.

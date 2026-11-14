@@ -77,12 +77,20 @@ jobs:
       - name: Registrar modelos ampliados y resultados individuales
         run: python scripts/update_model_suite.py
 
+      - name: Probar marcador base independiente y su vigencia
+        run: |
+          python -m unittest discover -s tests -p test_core_score.py -v
+          node tests/test_core_score_health.mjs
+
+      - name: Conservar marcador base sin bloquearlo por alineaciones
+        run: python scripts/update_core_score.py
+
       - name: Guardar registros y estados
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json
+          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json
           if ! git diff --cached --quiet; then
             git commit -m "Conservar seguimiento prepartido de ganador y goles NHL"
             git push origin HEAD:main
@@ -107,6 +115,9 @@ jobs:
             data/nhl/model_player_results.json
             data/nhl/model_suite_reviews.json
             data/nhl/model_label_proofs.json
+            data/nhl/model_core_score.json
+            data/nhl/model_core_score_status.json
+            diagnostics/core-score/
             diagnostics/model-suite/
             diagnostics/model-registry/
             data/nhl/model_registry.json

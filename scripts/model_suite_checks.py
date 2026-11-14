@@ -15,7 +15,8 @@ FILES=('scripts/model_score_suite.py','scripts/model_player_suite.py','scripts/m
     'tests/test_model_suite.py','tests/test_suite_health.mjs','tests/check_model_ui.py','tests/fixtures/model-suite.json',
     '.github/workflows/complete-model-suite.yml','scripts/build_goals_candidate.py',
     'scripts/update_goals_shadow.py','scripts/update_totals_shadow.py','scripts/update_model_label_proofs.py',
-    'requirements-model.txt','scripts/audit_model_history.py','scripts/build_model_candidate.py','scripts/model_base.py','scripts/model_goals.py')
+    'requirements-model.txt','scripts/audit_model_history.py','scripts/build_model_candidate.py','scripts/model_base.py','scripts/model_goals.py','scripts/model_core_score.py','scripts/update_core_score.py',
+    'assets/js/core-score-health.js','assets/css/projections.css','tests/test_core_score.py','tests/test_core_score_health.mjs','tests/fixtures/core-score.json')
 
 
 def source_fingerprint():
@@ -86,16 +87,27 @@ def main():
     channel=os.environ.get('REVIEW_CHANNEL','none')
     if channel!='none':
         note=os.environ.get('REVIEW_NOTE','').strip()
-        if channel not in CHANNELS or not note:raise ValueError('Indicar una salida y el fundamento de la revisión')
-        if state['review_cases'] or state['label_errors'] or not eligibility(state['evaluation'][channel],channel) or not comparative_guard(state['evaluation'][channel]):
+        if channel not in (*CHANNELS,'core_score') or not note:raise ValueError('Indicar una salida y el fundamento de la revisión')
+        if channel=='core_score':
+            core_state=load('model_core_score_status.json')
+            evaluation=core_state['evaluation'];model_version=core_state['model_version'];kind='score'
+            issues=core_state['counts']['review_cases'] or core_state['counts']['publication_errors']
+        else:
+            evaluation=state['evaluation'][channel];model_version=state['score_version'] if channel=='score' else state['player_version'];kind=channel
+            issues=state['review_cases'] or state['label_errors']
+        if issues or not eligibility(evaluation,kind) or not comparative_guard(evaluation):
             raise ValueError('No se puede activar: falta muestra, hay revisiones o el modelo no mejora todas las referencias en sus salidas')
-        reviews['channels'][channel]=dict(model_version=state['score_version'] if channel=='score' else state['player_version'],
+        reviews['channels'][channel]=dict(model_version=model_version,
             reviewed_at=checks['checked_at'],source_fingerprint=checks['source_fingerprint'],review_note=note,
-            evaluation_sha256=fingerprint(state['evaluation'][channel]),reviewed_evaluation=state['evaluation'][channel],run_url=checks['run_url'])
+            evaluation_sha256=fingerprint(evaluation),reviewed_evaluation=evaluation,run_url=checks['run_url'])
     review_state(state,reviews,checks)
     atomic_json(ROOT/'data/nhl/model_suite_checks.json',checks);atomic_json(ROOT/'data/nhl/model_suite_reviews.json',reviews)
     # Las salidas visibles se materializan en la siguiente actualización; no se reconstruyen predicciones.
     atomic_json(ROOT/'data/nhl/model_suite_status.json',state)
+    core_state=load('model_core_score_status.json')
+    if core_state:
+        core_state['programming_checks']=checks
+        atomic_json(ROOT/'data/nhl/model_core_score_status.json',core_state)
     atomic_json(ROOT/'diagnostics/model-suite/programming-checks.json',checks)
 
 

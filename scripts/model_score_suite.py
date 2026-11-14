@@ -49,14 +49,17 @@ def objective(parameters,xh,xa,home,away):
     return loss,np.concatenate([gh,ga])
 
 
-def fit(rows,constant=False):
-    if len(rows)<MIN_TRAIN or len({r['game_id'] for r in rows})!=len(rows):raise ValueError('Se requieren 60 partidos distintos')
+def fit(rows,constant=False,*,features=None,minimum=None,version=None):
+    names=FEATURES if features is None else tuple(features)
+    required=MIN_TRAIN if minimum is None else minimum
+    model_version=VERSION if version is None else version
+    if len(rows)<required or len({r['game_id'] for r in rows})!=len(rows):raise ValueError('Se requieren '+str(required)+' partidos distintos')
     results=[r['goals'] for r in rows]
     if any(type(g[s]) is not int or g[s]<0 for g in results for s in ('home','away')) or any(g['home']==g['away'] for g in results):raise ValueError('Marcadores finales inválidos')
     wins=Counter('home' if g['home']>g['away'] else 'away' for g in results)
     if min(wins['home'],wins['away'])<5:raise ValueError('Muestra insuficiente en uno de los resultados de ganador')
     values={s:[[] if constant else r['score_x'][s] for r in rows] for s in ('home','away')}
-    dims=0 if constant else len(FEATURES)
+    dims=0 if constant else len(names)
     if any(len(x)!=dims or not all(finite(v) for v in x) for s in values for x in values[s]):raise ValueError('Variables ausentes')
     params={};design={}
     for side in ('home','away'):
@@ -75,7 +78,7 @@ def fit(rows,constant=False):
     if any(abs(v-lo)<1e-7 or abs(v-hi)<1e-7 for v,(lo,hi) in zip(solved.x,bounds)):raise ValueError('Ajuste en el límite numérico; requiere revisión')
     for j,side in enumerate(('home','away')):params[side]['coefficients']=[float(v) for v in solved.x[j*(dims+1):(j+1)*(dims+1)]]
     provenance=[{k:r.get(k) for k in ('game_id','score_x','goals','sources','input_available_at','label_available_at')} for r in sorted(rows,key=lambda r:r['game_id'])]
-    return dict(version=VERSION,constant=constant,features=[] if constant else list(FEATURES),parameters=params,
+    return dict(version=model_version,constant=constant,features=[] if constant else list(names),parameters=params,
         training_games=len(rows),training_game_ids=sorted(r['game_id'] for r in rows),training_sha256=fingerprint(provenance),
         configuration=dict(distribution='poisson_pair_conditioned_on_unequal_scores',alpha=ALPHA,optimizer='L-BFGS-B',bounds=bounds),
         dependencies={n:package_version(n) for n in ('numpy','scipy')})
