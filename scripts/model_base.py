@@ -88,6 +88,18 @@ def training_before(rows, cutoff, target_day, season):
     return sorted(result, key=lambda r: (r['start_time_utc'], r['game_id']))
 
 
+def home_only_baseline(train):
+    if len(train) < MIN_TRAIN or {r['y'] for r in train} != {0, 1}:
+        raise ValueError('Muestra insuficiente para la referencia de localía')
+    baseline = LogisticRegression(penalty='l2', C=1.0, fit_intercept=False, solver='lbfgs', max_iter=1000, tol=1e-8)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always', ConvergenceWarning)
+        baseline.fit([[1.0] for _ in train], [r['y'] for r in train])
+        if any(issubclass(w.category, ConvergenceWarning) for w in caught):
+            raise ValueError('La referencia de localía no convergió')
+    return float(baseline.predict_proba([[1.0]])[0][1])
+
+
 def aggregate_scores(predictions):
     dates = {p['target_day'] for p in predictions}
     report = dict(status='Validación pendiente', n_oos=len(predictions), n_dates=len(dates),
@@ -125,15 +137,7 @@ def temporal_evaluation(rows):
                     target_games=len(targets), status='not_fitted', reason=None)
         try:
             model = fit(train)
-            # Referencia de solo localía: regresión logística con una variable constante,
-            # ajuste en el mismo pasado y regularización L2 explícita.
-            baseline = LogisticRegression(penalty='l2', C=1.0, fit_intercept=False, solver='lbfgs', max_iter=1000, tol=1e-8)
-            with warnings.catch_warnings(record=True) as caught:
-                warnings.simplefilter('always', ConvergenceWarning)
-                baseline.fit([[1.0] for _ in train], [r['y'] for r in train])
-                if any(issubclass(w.category, ConvergenceWarning) for w in caught):
-                    raise ValueError('La referencia de localía no convergió')
-            base_home = float(baseline.predict_proba([[1.0]])[0][1])
+            base_home = home_only_baseline(train)
             for row in targets:
                 p = predict(model, row['x'])
                 predictions.append(dict(game_id=row['game_id'], season=season, target_day=day, y=row['y'], p_home=p,

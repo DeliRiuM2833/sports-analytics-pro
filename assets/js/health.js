@@ -328,7 +328,7 @@ export async function initializeDataHealth(schedule) {
         line.firstElementChild.append(detail);
       }
       lines.append(line);
-      if (problem && !(name === "Modelo predictivo" && problem === "Validación pendiente · acumulando historial")) {
+      if (problem && !(name === "Modelo predictivo" && ["Validación pendiente · acumulando historial", "Validación pendiente · seguimiento experimental"].includes(problem))) {
         problems.push(`${name}: ${problem}`);
       }
     }

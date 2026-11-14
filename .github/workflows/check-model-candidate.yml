@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar motor del modelo candidato
-        run: python -m pip install scikit-learn==1.6.1
+        run: python -m pip install -r requirements-model.txt
 
       - name: Probar variables, cortes temporales y evaluación
         run: |

@@ -14,7 +14,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from audit_model_history import decode_document, git, instant, pregame_evidence
-from model_base import FEATURES, MIN_TRAIN, VERSION, finite, fit, predict, temporal_evaluation, training_before
+from model_base import FEATURES, MIN_TRAIN, VERSION, finite, fit, home_only_baseline, predict, temporal_evaluation, training_before
 from update_lineups import atomic_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -188,6 +188,7 @@ def current_candidate(rows, schedule, now):
         train = training_before(rows, now, day, season)
         try:
             model = fit(train)
+            model['baseline_home_only'] = home_only_baseline(train)
             model.update(trained_at=now.isoformat(), season=season, game_type=2, training_cutoff=now.isoformat())
             models[season] = model
             report['models'].append(model)
@@ -209,6 +210,7 @@ def current_candidate(rows, schedule, now):
             p = predict(model, row['x'])
             report['predictions'].append(dict(game_id=row['game_id'], start_time_utc=row['start_time_utc'], p_home=p, p_away=1-p,
                                                version=VERSION, training_sha256=model['training_sha256'], samples=row['samples'],
+                                               baseline_equal=.5, baseline_home_only=model['baseline_home_only'],
                                                generated_at=now.isoformat(), scope='final_including_ot_so',
                                                status='experimental_unvalidated_artifact_only', confidence=None,
                                                caveats=['No incluye todavía porteros, PP/PK, bajas ni alineaciones.',
