@@ -84,13 +84,13 @@ export async function enhanceModel(schedule,game,container){
     view.append(node('h3','','Proyección de goles'));
     const grid=node('div','md-stats');grid.append(stat(game.awayTeam.abbrev,'—','Goles esperados'),stat(game.homeTeam.abbrev,'—','Goles esperados'),stat('Total','—','Goles esperados'));view.append(grid);
     view.append(note('Modelo de goles pendiente. El clasificador actual estima únicamente el ganador final.'));
-    view.append(note('Antes de calcular totales se fijará cómo se cuentan prórroga y shootout.'));
+    view.append(note('Goles por equipo y total: marcador final oficial, incluyendo OT y el gol asignado al ganador del SO. No se vuelve a añadir ese gol ni se suman los lanzamientos de la tanda. Modelo candidato y MAE pendientes de revisión; probabilidades de totales pendientes.'));
   }
   function renderMarkets(){
     view.append(node('h3','','Probabilidades por mercado'),table(['Resultado','Prob.','Estado'],[
       [game.homeTeam.abbrev+' gana · final','—','Validación pendiente'],[game.awayTeam.abbrev+' gana · final','—','Validación pendiente'],
       ['Puck line','—','Modelo pendiente'],['Total del partido','—','Modelo pendiente'],['Total por equipo','—','Modelo pendiente']]));
-    view.append(note('El ganador final incluye prórroga y shootout. Totales y puck line requieren su propio modelo y definición.'));
+    view.append(note('El ganador final y los goles de equipos/total incluyen OT y SO según el marcador final oficial. Probabilidades de totales y puck line pendientes de modelado y validación.'));
   }
   function renderPlayers(){
     view.append(node('h3','','Proyecciones de jugadores'),table(['Variable','Probabilidad modelada'],[

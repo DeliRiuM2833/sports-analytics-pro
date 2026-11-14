@@ -30,7 +30,7 @@ CONTRACT = {
     },
     "visible_regulation_winner": False,
     "other_targets": {
-        "goals_totals_puck_line": "Pendientes de fijar reglas de cómputo OT/SO; no se publica ninguna probabilidad.",
+        "goals_totals_puck_line": "Goles de equipos y total: marcador final oficial con OT/SO; candidato de medias y MAE pendientes. Probabilidades de totales y puck line pendientes; no se publica ninguna probabilidad.",
         "player_sog": "Candidato posterior: SOG oficiales por aparición, incluyendo OT y excluyendo shootout; DNP ausente, no cero.",
         "player_goals_points_assists": "Pendientes de cobertura, definición y validación específicas.",
     },

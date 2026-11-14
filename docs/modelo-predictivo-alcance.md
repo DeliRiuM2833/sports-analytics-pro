@@ -6,10 +6,10 @@ Pestañas: Resumen, Goles, Mercados, Jugadores, Escenarios y Fiabilidad.
 La salida principal acordada es victoria final del local/visitante, incluida
 prórroga y shootout. Se elimina la victoria reglamentaria de las salidas visibles.
 Temporada regular y playoffs requieren identificación y evaluación separadas.
-Goles, totales y puck line deben fijar primero las reglas de cómputo OT/SO.
+Goles de equipos y total: marcador final oficial NHL, incluyendo OT y el gol asignado al ganador del SO. No se suman lanzamientos de la tanda. El candidato de medias y MAE se documenta en modelo-goles-v01.md; probabilidades de totales y puck line siguen pendientes.
 Los props requerirán su propia cobertura, definición y evaluación.
 
-## Paso actual
+## Diagnóstico inicial de historial
 
 Ejecutar manualmente «Revisar historial para Modelo predictivo NHL» desde Actions.
 El checkout descarga el historial completo. El script examina hasta 1000 versiones

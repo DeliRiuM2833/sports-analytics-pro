@@ -44,10 +44,11 @@ export function modelStatusDetail(data) {
   const general = `Victoria final con OT/SO · registros: ${count('registered_games')}; con resultado: ${count('with_final_result')}; ` +
     `capturas nuevas congeladas: ${count('prospective_frozen')}; siete referencias y resultado: ${count('all_input_refs_and_result')}. ` +
     'Calidad por variable pendiente. Brier: — · MAE: — · Calibración pendiente.';
-  if (data?.phase !== 'shadow_evaluation') return general;
+  const goals = ' Goles finales por equipo y total con OT/SO: modelo candidato, MAE y validación pendientes; sin probabilidades de totales.';
+  if (data?.phase !== 'shadow_evaluation') return general + goals;
   const brier = Number.isFinite(data.brier_score) ? data.brier_score.toFixed(3) : '—';
   return `Victoria final con OT/SO · modelo base experimental; registrados: ${count('shadow_predictions')}; ` +
     `congelados: ${count('shadow_frozen')}; evaluados fuera de muestra: ${count('shadow_scored')}. ` +
     `Brier: ${brier} · MAE: no aplica a esta versión · Calibración: ${data.calibration === null ? 'pendiente' : 'diagnóstico disponible'}. ` +
-    'Sin porteros, PP/PK, bajas ni alineaciones en el modelo base.';
+    'Sin porteros, PP/PK, bajas ni alineaciones en el modelo base.' + goals;
 }
