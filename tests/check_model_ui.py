@@ -27,8 +27,8 @@ class Handler(SimpleHTTPRequestHandler):
             body=(ROOT/'tests/fixtures/model-ui.html').read_bytes();mime='text/html; charset=utf-8'
         elif path=='/__model_fixture':
             body=json.dumps(dict(clock=self.fixture['clock'],schedule=self.fixture['schedule'])).encode()
-        elif not self.production and path in {'/data/nhl/model_status.json','/data/nhl/model_shadow.json','/data/nhl/model_goals_status.json','/data/nhl/model_goals_shadow.json'}:
-            name={'/data/nhl/model_status.json':'status','/data/nhl/model_shadow.json':'ledger','/data/nhl/model_goals_status.json':'goal_status','/data/nhl/model_goals_shadow.json':'goal_ledger'}[path]
+        elif not self.production and path in {'/data/nhl/model_status.json','/data/nhl/model_shadow.json','/data/nhl/model_goals_status.json','/data/nhl/model_goals_shadow.json','/data/nhl/model_totals_status.json','/data/nhl/model_totals_shadow.json','/data/nhl/model_risk.json'}:
+            name={'/data/nhl/model_status.json':'status','/data/nhl/model_shadow.json':'ledger','/data/nhl/model_goals_status.json':'goal_status','/data/nhl/model_goals_shadow.json':'goal_ledger','/data/nhl/model_totals_status.json':'totals_status','/data/nhl/model_totals_shadow.json':'totals_ledger','/data/nhl/model_risk.json':'risk'}[path]
             if name in self.missing:
                 self.send_error(404);return
             body=json.dumps(self.fixture[name]).encode()
@@ -52,6 +52,7 @@ def main():
                         brier=None,calibration=None,confidence=None,prediction_interval=None))
     original['goal_ledger']=dict(schema_version=1,model_version=original['goal_status']['model_version'],
         scope=original['goal_status']['scope'],updated_at=original['clock'],games={})
+    original.update(json.loads((ROOT/'tests/fixtures/totals-risk.json').read_text()))
     Handler.fixture=copy.deepcopy(original)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -107,6 +108,20 @@ def main():
             assert 'Goles · MAE prospectivo' in root.inner_text()
             assert root.locator('.md-goals-tracking .md-stat strong').all_inner_texts()==['0','0','0']
             report['checks'].append('Goles: ceros reales, archivo ausente, incoherencia y cifras experimentales ocultas')
+            choose('Mercados')
+            assert root.locator('.md-totals-tracking .md-stat strong').all_inner_texts()==['0','0','0']
+            assert '25 partidos' in root.locator('.md-totals-tracking').inner_text()
+            Handler.missing={'totals_ledger'};load();choose('Mercados')
+            assert root.locator('.md-totals-tracking .md-stat strong').all_inner_texts()==['—','—','—']
+            Handler.missing=set();load();choose('Escenarios')
+            assert 'Riesgo y cobertura' in root.inner_text()
+            assert 'Dos alineaciones proyectadas no confirman' in root.inner_text()
+            assert 'Sin pronóstico' in root.inner_text()
+            Handler.missing={'risk'};load();choose('Escenarios')
+            assert 'Contexto de riesgo no disponible' in root.inner_text()
+            Handler.missing=set();load()
+            report['checks'].append('Totales y riesgo: ceros reales, muestras, archivos ausentes y efectos sin cuantificar')
+
 
             # Valor sintético de prueba: comprueba que una estimación experimental no se filtre a la ficha.
             fake=copy.deepcopy(original)
@@ -168,6 +183,16 @@ def main():
             assert 'nhl-totals-final-context-5v5-v0.1' in totals_health.inner_text()
             totals_health.screenshot(path=str(OUT/'estado-totales-375.png'))
             report['checks'].append('Estado/Vigencia identifica el candidato de totales con Brier y calibración pendientes')
+            auto_totals=page.locator('.health-line').filter(has_text='Totales de goles')
+            auto_totals.wait_for(timeout=60000)
+            assert 'Brier' in auto_totals.inner_text()
+            auto_totals.screenshot(path=str(OUT/'estado-totales-auto-375.png'))
+            risk_health=page.locator('.health-line').filter(has_text='Riesgo del modelo')
+            risk_health.wait_for(timeout=60000)
+            assert 'confianza' in risk_health.inner_text()
+            risk_health.screenshot(path=str(OUT/'estado-riesgo-375.png'))
+            report['checks'].append('Estado/Vigencia identifica totales automáticos y contexto de riesgo')
+
 
             assert not errors,errors
             report['status']='passed'

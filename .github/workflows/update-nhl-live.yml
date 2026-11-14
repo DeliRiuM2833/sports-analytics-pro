@@ -117,12 +117,26 @@ jobs:
       - name: Registrar y evaluar proyecciones experimentales de goles
         run: python scripts/update_goals_shadow.py
 
+      - name: Probar totales y contexto de riesgo
+        run: |
+          python -m unittest discover -s tests -p test_model_totals.py -v
+          python -m unittest discover -s tests -p test_totals_dataset.py -v
+          python -m unittest discover -s tests -p test_totals_shadow.py -v
+          python -m unittest discover -s tests -p test_model_risk.py -v
+          node tests/test_totals_risk_health.mjs
+
+      - name: Registrar probabilidades de totales cuando haya muestra
+        run: python scripts/update_totals_shadow.py
+
+      - name: Publicar contexto de riesgo verificable
+        run: python scripts/update_model_risk.py
+
       - name: Guardar registro y vigencia del modelo
         shell: bash
         run: |
           set -euo pipefail
-          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json
-          if ! git diff --cached --quiet -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json; then
-            git commit -m "Conservar capturas y seguimiento experimental NHL" -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json
+          git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json
+          if ! git diff --cached --quiet -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json; then
+            git commit -m "Conservar capturas y seguimiento experimental NHL" -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json
             git push origin HEAD:main
           fi

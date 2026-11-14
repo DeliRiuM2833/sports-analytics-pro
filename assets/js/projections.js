@@ -1,3 +1,5 @@
+import {inspectTotalsView} from './totals-model-health.js?v=totals-shadow-v1';
+import {inspectModelRisk,riskPending} from './risk-model-health.js?v=model-risk-v1';
 import {inspectGoalsView} from './goals-model-health.js?v=goals-shadow-v1';
 import {inspectModelStatus} from './model-health.js?v=model-registry-v1';
 
@@ -48,7 +50,7 @@ export async function enhanceModel(schedule,game,container){
   const nav=node('div','md-tabs');nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Modelo predictivo');root.append(nav);
   const view=node('div','md-view');view.id='model-panel-view';view.setAttribute('role','tabpanel');view.setAttribute('aria-live','polite');root.append(view);
   const updated=node('p','md-time','Actualizado: pendiente.');root.append(updated);container.append(root);
-  let selected='summary',data={trusted:false},goalData={trusted:false},loading=true;
+  let selected='summary',data={trusted:false},goalData={trusted:false},totalsData={trusted:false},riskData=null,riskWarning='Contexto de riesgo pendiente',loading=true;
   const currentCount=key=>data.trusted&&count(data.status?.counts?.[key])?data.status.counts[key]:null;
   const statusForGame=()=>{
     const entry=data.trusted?data.ledger?.games?.[String(game.id)]:null;
@@ -109,6 +111,50 @@ export async function enhanceModel(schedule,game,container){
     panel.append(note('Matchup xG 5v5 de temporada y descanso. Sin porteros, PP/PK, bajas ni alineaciones; confianza e intervalos pendientes.'));
     return panel;
   }
+  function totalsTracking(metrics=false){
+    const panel=section(metrics?'Totales · Brier y calibración':'Seguimiento de totales');panel.classList.add('md-totals-tracking');
+    const s=totalsData.trusted?totalsData.status:null,c=s?.counts,e=s?.evaluation;
+    if(totalsData.warning)panel.append(note(totalsData.warning));
+    const n=k=>count(c?.[k])?c[k]:null,grid=node('div','md-stats');
+    grid.append(stat('Registrados',n('registered'),'Partidos; tres líneas por partido'),stat('Congelados',n('frozen'),'Cuerpo original conservado'),stat('Evaluados',n('evaluated'),'Publicación prepartido comprobada'));panel.append(grid);
+    const training=s?.training_coverage?.filter(r=>r.season===game.season)||[];
+    panel.append(note('Pasado disponible para entrenar: '+(training.length?training[0].training_games:'—')+' partidos · Último ajuste: '+(count(s?.latest_training_games)?s.latest_training_games+' partidos':'—')));
+    if(training.length)panel.append(table(['Categoría','Partidos'],[['1–4',training[0].class_counts['1_to_4']],['5',training[0].class_counts['5']],['6',training[0].class_counts['6']],['7 o más',training[0].class_counts['7_or_more']]]));
+    panel.append(note('Se intenta el ajuste con 40 partidos y cinco casos por categoría. Es un mínimo operativo; no certifica fiabilidad.'));
+    if(metrics){
+      const fmt=v=>number(v)?v.toFixed(3):null;
+      panel.append(table(['Línea','Modelo','Uniforme','Constante'],['4.5','5.5','6.5'].map(k=>[k,fmt(e?.brier_model?.[k]),fmt(e?.brier_uniform?.[k]),fmt(e?.brier_constant?.[k])])));
+      for(const k of ['4.5','5.5','6.5']){
+        if(e?.calibration?.[k])panel.append(node('h3','','Calibración over '+k),table(['Intervalo','Muestra','Predicho','Observado'],e.calibration[k].map(b=>[percent(b.lower)+'–'+percent(b.upper),b.sample,percent(b.mean_predicted),percent(b.observed_over_rate)])));
+      }
+      if(!e?.calibration)panel.append(note('Calibración pendiente de muestra suficiente. Brier por línea, sin duplicar el under ni triplicar el número de partidos.'));
+    }
+    panel.append(note('Actualizado: '+(s?date(s.updated_at)+' · Caracas':'pendiente')+' · Probabilidades individuales todavía ocultas.'));
+    return panel;
+  }
+  function riskPanel(){
+    const panel=section('Riesgo y cobertura');panel.classList.add('md-risk-panel');
+    if(riskWarning){panel.append(note(riskWarning));return panel;}
+    const r=riskData?.games?.[String(game.id)];if(!r){panel.append(note('Contexto del encuentro pendiente'));return panel;}
+    const names={winner:'Ganador final',goals:'Medias de goles',totals:'Probabilidades de totales'};
+    const publication=v=>({published_before_start:'Verificada antes del inicio',awaiting_commit_verification:'Pendiente de verificar',late_or_unverified_publication:'Publicación tardía o sin verificar',unknown:'—'}[v]||'—');
+    panel.append(note('Referencias temporales: '+(Array.isArray(r.input_refs)?r.input_refs.length+'/7':'—')+' · Captura: '+date(r.capture_at)+' · Actualizado: '+date(riskData.updated_at)+' · Caracas'));
+    if(r.input_rejections&&Object.keys(r.input_rejections).length)panel.append(node('p','md-warning','Referencias pendientes: '+Object.entries(r.input_rejections).map(([k,v])=>k+': '+v).join('; ')));
+    if(r.neutral_site||r.phase!==2)panel.append(note('Fuera del alcance de estos modelos: sede neutral o fase distinta de temporada regular.'));
+    panel.append(table(['Modelo','Muestra de ajuste','Publicación'],Object.keys(names).map(k=>{const m=r.models[k];return [names[k],m.training_games, m.registered===false?'Sin pronóstico':m.registered===null?'—':publication(m.publication)];})));
+    for(const k of Object.keys(names)){
+      const m=r.models[k];if(!m.registered)continue;
+      panel.append(node('h3','',names[k]),table(['Situación / ventana','Partidos','Minutos'],['away','home'].map(side=>['5v5 · temporada · '+game[side+'Team'].abbrev,m.samples?.[side]?.games,m.samples?.[side]?.minutes===null||m.samples?.[side]?.minutes===undefined?null:m.samples[side].minutes.toFixed(1)])));
+      panel.append(note('Fuera del rango de entrenamiento: '+(m.extrapolation===null?'sin comprobar':m.extrapolation+' variables')+' · '+(m.review?'Captura conservada para revisión':m.frozen?'Congelada':'Todavía sin congelar')));
+    }
+    const status=v=>({confirmed:'Confirmado según la fuente publicada',projected:'Proyectado',unknown:'Sin verificar'}[v]||'Sin verificar');
+    panel.append(table(['Contexto actual','Visitante','Local'],[['Portero',status(r.goalie_context?.away),status(r.goalie_context?.home)],['Alineación',status(r.lineup_context?.away),status(r.lineup_context?.home)]]));
+    for(const [title,source] of [['Porteros',r.goalie_context],['Alineaciones',r.lineup_context]])if(source?.reason)panel.append(note(title+': '+source.reason));
+    panel.append(note('Consulta de porteros: '+date(r.goalie_context?.updated_at)+' · Consulta de alineaciones: '+date(r.lineup_context?.updated_at)+' · Caracas'));
+    for(const text of riskData.limits)panel.append(note(text));
+    panel.append(note('Efectos de porteros, bajas y roles: sin cuantificar. Confianza e intervalos: —. Las advertencias de discrepancias entre fuentes conservan su validez.'));
+    return panel;
+  }
   function renderMarkets(){
     view.append(node('h3','','Probabilidades por mercado'),table(['Resultado','Prob.','Estado'],[
       [game.homeTeam.abbrev+' gana · final','—','Validación pendiente'],[game.awayTeam.abbrev+' gana · final','—','Validación pendiente'],
@@ -117,6 +163,7 @@ export async function enhanceModel(schedule,game,container){
       ['Over 5.5 · final','—','Candidato experimental'],['Under 5.5 · final','—','Candidato experimental'],
       ['Over 6.5 · final','—','Candidato experimental'],['Under 6.5 · final','—','Candidato experimental'],
       ['Total por equipo','—','Modelo pendiente']]));
+    view.append(totalsTracking());
     view.append(note('El ganador final y los goles de equipos/total incluyen OT y SO según el marcador final oficial. Totales 4.5/5.5/6.5: candidato multinomial sin porcentajes activados. Su validación y el modelo de puck line siguen pendientes.'));
   }
   function renderPlayers(){
@@ -128,6 +175,7 @@ export async function enhanceModel(schedule,game,container){
     view.append(node('h3','','Escenarios y sensibilidad'),table(['Cambio','Efecto en la probabilidad'],[
       ['Titular o suplente en portería','Sin cuantificar'],['Baja de un jugador de PP1','Sin cuantificar'],['Cambio de línea o minutos','Sin cuantificar']]));
     view.append(note('Los efectos de porteros, bajas y roles están pendientes de estimación específica.'));
+    view.append(riskPanel());
   }
   function renderQuality(){
     const s=data.trusted?data.status:null,e=s?.evaluation,ledger=data.trusted?data.ledger:null;
@@ -149,7 +197,7 @@ export async function enhanceModel(schedule,game,container){
     }else calibration.append(note('Pendiente de muestra fuera de muestra suficiente.'));
     view.append(calibration);
     view.append(goalTracking(true));
-    view.append(note('Totales 4.5/5.5/6.5 · candidato experimental independiente. Brier y calibración pendientes; no se mezclan con el ganador ni con el MAE de goles.'));
+    view.append(totalsTracking(true));
     const details=node('details','md-method');details.append(node('summary','','Método, muestra y límites'));
     const body=node('div','md-method-body');body.append(table(['Elemento','Detalle'],[
       ['Versión',s?.model_version||null],['Último entrenamiento',count(ledger?.latest_training_games)?ledger.latest_training_games+' partidos':null],
@@ -165,8 +213,8 @@ export async function enhanceModel(schedule,game,container){
     badge.textContent=data.trusted?(data.status.phase==='shadow_evaluation'?'Seguimiento experimental':'Preparando seguimiento'):'Datos pendientes';
     notice.hidden=!data.warning;notice.textContent=data.warning||'';
     ({summary:renderSummary,goals:renderGoals,markets:renderMarkets,players:renderPlayers,scenarios:renderScenarios,quality:renderQuality})[selected]();
-    if((!data.trusted||!goalData.trusted)&&!loading){const retry=node('button','md-retry','Volver a leer datos');retry.type='button';retry.addEventListener('click',load);view.append(retry);}
-    const stamp=selected==='goals'?(goalData.trusted?goalData.status.updated_at:null):(data.trusted?data.status.updated_at:null);
+    if((!data.trusted||!goalData.trusted||!totalsData.trusted||riskWarning)&&!loading){const retry=node('button','md-retry','Volver a leer datos');retry.type='button';retry.addEventListener('click',load);view.append(retry);}
+    const stamp=selected==='goals'?(goalData.trusted?goalData.status.updated_at:null):selected==='markets'?(totalsData.trusted?totalsData.status.updated_at:null):selected==='scenarios'?(!riskWarning?riskData.updated_at:null):(data.trusted?data.status.updated_at:null);
     updated.textContent='Actualizado: '+(stamp?date(stamp)+' · Caracas':'pendiente.');
   }
   for(const [id,title] of tabs){
@@ -178,7 +226,10 @@ export async function enhanceModel(schedule,game,container){
     loading=true;root.setAttribute('aria-busy','true');
     try{
       const read=async name=>{const response=await fetch('data/nhl/'+name+'.json',{cache:'no-store'});if(!response.ok)throw new Error('No disponible');return response.json();};
-      const results=await Promise.allSettled([read('model_status'),read('model_shadow'),read('model_goals_status'),read('model_goals_shadow')]);
+      const results=await Promise.allSettled([read('model_status'),read('model_shadow'),read('model_goals_status'),read('model_goals_shadow'),read('model_totals_status'),read('model_totals_shadow'),read('model_risk')]);
+      totalsData=inspectTotalsView(results[4].status==='fulfilled'?results[4].value:null,results[5].status==='fulfilled'?results[5].value:null,schedule);
+      riskData=results[6].status==='fulfilled'?results[6].value:null;
+      const riskIssue=inspectModelRisk(riskData,schedule);riskWarning=riskIssue===riskPending?null:riskIssue;
       goalData=inspectGoalsView(results[2].status==='fulfilled'?results[2].value:null,results[3].status==='fulfilled'?results[3].value:null,schedule);
       data=inspectModelView(results[0].status==='fulfilled'?results[0].value:null,results[1].status==='fulfilled'?results[1].value:null,schedule);
     }catch{data={trusted:false,warning:'No se pudo leer el seguimiento. Se conservan los demás análisis del partido.'};}

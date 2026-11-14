@@ -47,7 +47,7 @@ export function modelStatusDetail(data) {
   const general = `Victoria final con OT/SO · registros: ${count('registered_games')}; con resultado: ${count('with_final_result')}; ` +
     `capturas nuevas congeladas: ${count('prospective_frozen')}; siete referencias y resultado: ${count('all_input_refs_and_result')}. ` +
     'Calidad por variable pendiente. Brier: — · MAE: — · Calibración pendiente.';
-  const goals = ' Goles finales por equipo y total con OT/SO: consultar su seguimiento independiente en Estado/Vigencia; Totales 4.5/5.5/6.5: candidato nhl-totals-final-context-5v5-v0.1 disponible para diagnóstico manual; Brier: — y calibración pendientes, sin porcentajes activados.';
+  const goals = ' Goles finales por equipo y total con OT/SO: consultar su seguimiento independiente en Estado/Vigencia; Totales 4.5/5.5/6.5: candidato nhl-totals-final-context-5v5-v0.1 con seguimiento independiente en Estado/Vigencia; probabilidades visibles pendientes de validación.';
   if (data?.phase !== 'shadow_evaluation') return general + ` Capturas con entradas no legibles: ${count('input_read_errors')}.` + goals;
   const brier = Number.isFinite(data.brier_score) ? data.brier_score.toFixed(3) : '—';
   return `Victoria final con OT/SO · modelo base experimental; registrados: ${count('shadow_predictions')}; ` +
