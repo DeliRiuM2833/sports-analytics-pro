@@ -135,6 +135,45 @@ def evidence_for_current(schedule):
     return output
 
 
+def clear_resolved_result_error(entry, now):
+    """Archivar un aviso de consulta solo si ya existe un resultado final válido.
+
+    No cambia el resultado ni sus fechas, capturas, fuentes o predicciones.
+    Una discrepancia o una etiqueta incompleta conserva su aviso activo.
+    """
+    label = entry.get('result')
+    message = entry.get('result_error')
+    if not isinstance(message, str) or not message or not isinstance(label, dict):
+        return False
+    if entry.get('result_discrepancy') or entry.get('fixture_change_detected'):
+        return False
+    history = entry.get('result_error_history', [])
+    if not isinstance(history, list):
+        return False
+    try:
+        if not same_fixture(entry, label):
+            return False
+        home, away, winner = label['home_final_score'], label['away_final_score'], label['home_win_including_ot_so']
+        if (type(home) is not int or type(away) is not int or min(home, away) < 0 or home == away or
+                type(winner) is not int or winner != int(home > away)):
+            return False
+        if label.get('finish') in {'OT', 'SO'} and abs(home - away) != 1:
+            return False
+        if label.get('source') not in {'NHL schedule', 'https://api-web.nhle.com/v1/gamecenter/' + entry['game_id'] + '/boxscore'}:
+            return False
+        times = [instant(label['document_updated_at']), instant(label['committed_at'])]
+        if label.get('observed_at'):
+            times.append(instant(label['observed_at']))
+        if min(times) < instant(entry['start_time_utc']) or max(times) > now + timedelta(seconds=5):
+            return False
+    except (KeyError, ValueError, TypeError):
+        return False
+    entry['result_error_history'] = history + [dict(message=message, last_check=entry.get('last_result_check'),
+        resolved_at=now.isoformat(), resolution='accepted_final_result_already_present')]
+    entry.pop('result_error')
+    return True
+
+
 def accept_result(entry, game, checked_at, source):
     if str(game.get('id')) != entry['game_id'] or not same_fixture(entry, fixture(game)):
         raise ValueError('Resultado de otro encuentro, temporada o inicio')
@@ -148,13 +187,17 @@ def accept_result(entry, game, checked_at, source):
         entry['result_discrepancy'] = dict(previous=copy.deepcopy(old), later_observation=label)
         return False
     entry['result'] = label
+    clear_resolved_result_error(entry, instant(checked_at))
     return True
 
 
 def resolve_results(registry, schedule, now, fetch=request_json, limit=10):
     current = {str(g['id']): g for g in schedule['games']}
     for gid, entry in registry['games'].items():
-        if entry.get('result') or entry.get('fixture_change_detected'):
+        if entry.get('result'):
+            clear_resolved_result_error(entry, now)
+            continue
+        if entry.get('fixture_change_detected'):
             continue
         game = current.get(gid)
         if game and game.get('gameState') in {'OFF', 'FINAL'}:

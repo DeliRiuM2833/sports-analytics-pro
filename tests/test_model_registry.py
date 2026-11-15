@@ -144,5 +144,67 @@ class RegistryTests(unittest.TestCase):
             self.assertIsNone(view[key])
 
 
+    def test_schedule_result_archives_previous_fetch_warning(self):
+        record = self.candidate()
+        row = record['games'][self.gid]
+        row['result_error'] = 'Resultado final aún no disponible o discrepante; permanece pendiente.'
+        row['last_result_check'] = '2026-11-14T04:00:00Z'
+        capture = copy.deepcopy(row['capture'])
+        schedule = dict(date='2026-11-14', updated_at='2026-11-14T05:00:00Z', games=[self.final_game()])
+        calls = []
+        resolve_results(record, schedule, instant('2026-11-14T05:00:01Z'), fetch=lambda url: calls.append(url))
+        self.assertNotIn('result_error', row)
+        self.assertEqual(row['result']['source'], 'NHL schedule')
+        self.assertEqual(row['result_error_history'][0]['last_check'], '2026-11-14T04:00:00Z')
+        self.assertEqual(row['capture'], capture)
+        self.assertEqual(calls, [])
+        self.assertEqual(status(record, schedule, instant('2026-11-14T05:00:01Z'))['counts']['result_errors'], 0)
+
+    def test_old_resolved_warning_clears_on_next_day_without_rewriting_label(self):
+        record = self.candidate()
+        row = record['games'][self.gid]
+        accept_result(row, self.final_game(), '2026-11-14T05:00:00Z', 'NHL schedule')
+        row['result_error'] = 'Temporalmente pendiente antes del resultado final'
+        row['last_result_check'] = '2026-11-14T04:00:00Z'
+        label = copy.deepcopy(row['result'])
+        capture = copy.deepcopy(row['capture'])
+        resolve_results(record, dict(games=[]), instant('2026-11-15T12:00:00Z'))
+        self.assertNotIn('result_error', row)
+        self.assertEqual(row['result'], label)
+        self.assertEqual(row['capture'], capture)
+        self.assertIsNone(row['prediction'])
+        self.assertEqual(len(row['result_error_history']), 1)
+        resolve_results(record, dict(games=[]), instant('2026-11-15T12:15:00Z'))
+        self.assertEqual(len(row['result_error_history']), 1)
+
+    def test_missing_result_keeps_active_warning(self):
+        record = self.candidate()
+        row = record['games'][self.gid]
+        row['result_error'] = 'Temporalmente ausente'
+        resolve_results(record, self.schedule, self.now + timedelta(minutes=30))
+        self.assertEqual(row['result_error'], 'Temporalmente ausente')
+        self.assertIsNone(row['result'])
+        self.assertNotIn('result_error_history', row)
+
+    def test_conflicting_or_incompatible_label_does_not_hide_warning(self):
+        for kind in ('discrepancy', 'different_team', 'future', 'winner'):
+            record = self.candidate()
+            row = record['games'][self.gid]
+            accept_result(row, self.final_game(), '2026-11-14T05:00:00Z', 'NHL schedule')
+            row['result_error'] = 'Requiere revisión'
+            if kind == 'discrepancy':
+                row['result_discrepancy'] = {'preserve_review': True}
+            elif kind == 'different_team':
+                row['result']['away_team_id'] = 999
+            elif kind == 'future':
+                row['result']['document_updated_at'] = '2026-11-16T12:00:00Z'
+            else:
+                row['result']['home_win_including_ot_so'] = 0
+            before = copy.deepcopy(row['result'])
+            resolve_results(record, dict(games=[]), instant('2026-11-15T12:00:00Z'))
+            self.assertEqual(row['result_error'], 'Requiere revisión')
+            self.assertEqual(row['result'], before)
+            self.assertNotIn('result_error_history', row)
+
 if __name__ == '__main__':
     unittest.main()
