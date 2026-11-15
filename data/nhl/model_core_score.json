@@ -1578,11 +1578,84 @@
         "away_team_id": 23,
         "home_team_id": 54
       },
-      "features": null,
+      "features": {
+        "body": {
+          "row": {
+            "game_id": "2026020329",
+            "start_time_utc": "2026-11-16T02:00:00Z",
+            "season": 20262027,
+            "game_type": 2,
+            "x": [
+              0.6518295000000003,
+              0
+            ],
+            "feature_names": [
+              "net_xg_matchup_5v5",
+              "rest_days_difference"
+            ],
+            "samples": {
+              "home": {
+                "games": 21,
+                "minutes": 1067.833333,
+                "rest_days": 1
+              },
+              "away": {
+                "games": 21,
+                "minutes": 1021.683333,
+                "rest_days": 1
+              }
+            },
+            "y": null,
+            "input_available_at": "2026-11-15T10:35:48+00:00",
+            "label_available_at": null,
+            "sources": {
+              "context": {
+                "commit": "9dd7abaaf742766997e03169c4f27faaa18b5dc8",
+                "file_sha256": "69d93d82fbb543ea9e1705ffa6a2354b6dc0a1cdbae152c8007a232fb745050f"
+              },
+              "advanced": {
+                "commit": "85ecbd8219cb86a2e08340e94b51d9c4242e88b6",
+                "file_sha256": "03030a0dd2f403daaa2f330ff5c515948494b1aaa66f27dc817259c603f50253"
+              }
+            },
+            "capture_kind": "prospective_inputs",
+            "label_finish": null,
+            "x_goals": {
+              "home": [
+                2.814274,
+                0
+              ],
+              "away": [
+                2.1624445,
+                0
+              ]
+            },
+            "goals": null,
+            "label_evidence": null,
+            "home_team_id": 54,
+            "away_team_id": 23,
+            "goals_definition": "official_final_score_including_ot_so",
+            "score_x": {
+              "home": [
+                2.814274,
+                0
+              ],
+              "away": [
+                2.1624445,
+                0
+              ]
+            },
+            "definition": "official_final_score_including_ot_so"
+          },
+          "generated_at": "2026-11-15T10:40:43.517998+00:00",
+          "model_version": "nhl-final-score-context-5v5-v0.1"
+        },
+        "sha256": "f54850de58050a3e639a414460465d7692cb69ddc677a46bdb20894c600b0f98",
+        "publication": null
+      },
       "forecast": null,
       "result": null,
-      "frozen": false,
-      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes"
+      "frozen": false
     },
     "2026020330": {
       "identity": {
@@ -1601,9 +1674,13 @@
     }
   },
   "models": {},
-  "updated_at": "2026-11-15T09:59:55.723769+00:00",
+  "updated_at": "2026-11-15T10:40:43.524568+00:00",
   "schedule_current": true,
-  "source_head": "2bb2f75f0890b414ea99edb3bb8f14134e726f05",
-  "latest_training": {},
-  "latest_fit_issues": {}
+  "source_head": "e96c2a0e9c21652510018159cdfe0749c6896ea0",
+  "latest_training": {
+    "20262027": 38
+  },
+  "latest_fit_issues": {
+    "20262027": "Se requieren 40 partidos distintos"
+  }
 }
