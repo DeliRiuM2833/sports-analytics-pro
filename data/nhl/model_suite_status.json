@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-11-14",
-  "updated_at": "2026-11-15T01:59:38.364868+00:00",
+  "updated_at": "2026-11-15T02:47:57.105948+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -12271,7 +12271,7 @@
       },
       "player_rejections": [],
       "review": null,
-      "frozen": false,
+      "frozen": true,
       "forecasts": {},
       "players": [],
       "score_context": null,
@@ -12293,10 +12293,20 @@
       ],
       "registered_channels": [],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "home",
+          "player_id": "8478873",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8482178",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "review": null,
       "frozen": false,
       "forecasts": {},
@@ -13095,10 +13105,25 @@
       ],
       "registered_channels": [],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "home",
+          "player_id": "8477942",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8476456",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8481167",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "review": null,
       "frozen": false,
       "forecasts": {},
@@ -14711,7 +14736,7 @@
       "points": "Se requieren 80 apariciones y 20 partidos distintos para points"
     }
   },
-  "dataset_rejections": 0,
+  "dataset_rejections": 1,
   "excluded_appearances": 0,
   "evaluation": {
     "score": {
