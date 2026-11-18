@@ -162,7 +162,42 @@ jobs:
           git add data/nhl/players.json
           if ! git diff --cached --quiet -- data/nhl/players.json; then
             git commit -m "Actualizar rendimiento individual NHL" -- data/nhl/players.json
-            git push origin HEAD:main
+            players_path="data/nhl/players.json"
+            publication_base=$(git rev-parse HEAD^)
+
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              if (( attempt == 3 )); then
+                echo "::error::No se pudo publicar el rendimiento individual NHL tras tres intentos."
+                exit 1
+              fi
+
+              git fetch --no-tags origin refs/heads/main
+              remote_head=$(git rev-parse FETCH_HEAD)
+              if [[ "$remote_head" == "$publication_base" ]]; then
+                echo "::error::Git rechazó el envío aunque main no avanzó. Revisa el mensaje de git push."
+                exit 1
+              fi
+              if ! git merge-base --is-ancestor "$publication_base" "$remote_head"; then
+                echo "::error::La base del cálculo no está en el historial de main. Ejecuta el workflow desde la rama actual."
+                exit 1
+              fi
+
+              if ! git diff --quiet "$publication_base" "$remote_head" -- "$players_path"; then
+                if git diff --quiet HEAD "$remote_head" -- "$players_path"; then
+                  echo "main ya contiene el rendimiento individual calculado."
+                  exit 0
+                fi
+                echo "::error::main recibió otra versión de players.json. Se conservó la versión remota. Ejecuta el workflow desde la rama actual."
+                exit 1
+              fi
+
+              echo "main avanzó en otros archivos. Reintentando publicar el rendimiento individual."
+              git rebase --onto "$remote_head" "$publication_base"
+              publication_base="$remote_head"
+            done
           fi
 
       - name: Guardar diagnóstico individual manual
