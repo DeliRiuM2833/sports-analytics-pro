@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-11-18",
-  "updated_at": "2026-11-18T10:54:27.436050+00:00",
+  "updated_at": "2026-11-18T14:25:28.199598+00:00",
   "timezone": "America/Caracas",
   "time_unit": "seconds",
   "calculation_version": 2,
@@ -12,7 +12,7 @@
     "nhl": [
       {
         "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=700&limit=100&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-        "checked_at": "2026-11-18T10:54:26.173088+00:00",
+        "checked_at": "2026-11-18T14:25:26.579520+00:00",
         "total": 723,
         "pages": 8,
         "season": 20262027,
@@ -22,15 +22,15 @@
     "moneypuck": [
       {
         "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-        "checked_at": "2026-11-18T10:54:26.363051+00:00",
-        "last_modified": "Tue, 17 Nov 2026 12:20:22 GMT",
-        "records": 2097
+        "checked_at": "2026-11-18T14:25:26.892259+00:00",
+        "last_modified": "Wed, 18 Nov 2026 12:20:22 GMT",
+        "records": 2169
       }
     ],
     "moneypuck_shots": [
       {
         "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-        "checked_at": "2026-11-18T10:54:27.071960+00:00",
+        "checked_at": "2026-11-18T14:25:27.703005+00:00",
         "available": true,
         "last_modified": "Wed, 18 Nov 2026 08:40:32 GMT",
         "sha256": "07bd3978b6bf3d9558d29a7d1062b0ba2f0f0735884fafda2e75708d76f39396",
@@ -57,7 +57,7 @@
       "reference_start_time_utc": "2026-11-19T00:30:00Z",
       "cutoff_date": "2026-11-18",
       "cutoff_exclusive": true,
-      "observed_at": "2026-11-18T10:54:27.436050+00:00",
+      "observed_at": "2026-11-18T14:25:28.199598+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -65,7 +65,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=700&limit=100&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-11-18T10:54:26.173088+00:00",
+            "checked_at": "2026-11-18T14:25:26.579520+00:00",
             "total": 723,
             "pages": 8,
             "season": 20262027,
@@ -75,15 +75,15 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-11-18T10:54:26.363051+00:00",
-            "last_modified": "Tue, 17 Nov 2026 12:20:22 GMT",
-            "records": 2097
+            "checked_at": "2026-11-18T14:25:26.892259+00:00",
+            "last_modified": "Wed, 18 Nov 2026 12:20:22 GMT",
+            "records": 2169
           }
         ],
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-11-18T10:54:27.071960+00:00",
+            "checked_at": "2026-11-18T14:25:27.703005+00:00",
             "available": true,
             "last_modified": "Wed, 18 Nov 2026 08:40:32 GMT",
             "sha256": "07bd3978b6bf3d9558d29a7d1062b0ba2f0f0735884fafda2e75708d76f39396",
@@ -97,7 +97,7 @@
         "abbrev": "BOS",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/BOS/20262027",
-          "checked_at": "2026-11-18T10:54:26.453048+00:00"
+          "checked_at": "2026-11-18T14:25:27.121548+00:00"
         },
         "goalies": {
           "8480022": {
@@ -132,6 +132,7 @@
                   "2026020031"
                 ],
                 "source_game_ids": [
+                  "2026020333",
                   "2026020299",
                   "2026020257",
                   "2026020217",
@@ -140,29 +141,18 @@
                   "2026020031"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020333": [
-                    "missing_row"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020333": {
-                    "missing_row": {
-                      "moneypuck": null,
-                      "nhl": "aparición registrada"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
-                "coverage_verified": false,
+                "coverage_verified": true,
                 "starts": 6,
                 "relief_appearances": 1,
                 "first_game_date": "2026-10-03",
                 "last_game_date": "2026-11-17",
                 "situations": {
                   "all": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -172,40 +162,38 @@
                       "2026020120",
                       "2026020031"
                     ],
-                    "rows_available": 6,
-                    "situation_appearances": 6,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 7,
+                    "situation_appearances": 7,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 390.51666666666665,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 23431.0,
+                      "xGoals": 19.557,
+                      "goals": 14.0,
+                      "ongoal": 181.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 5.556999999999999,
+                      "gsax_per60": 0.8537919849771668,
+                      "sv_pct": 92.26519337016575,
+                      "gaa": 2.15099654304127,
+                      "xga_per60": 3.004788528018437
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 172.0,
+                        "mediumDangerShots": 95.0,
+                        "highDangerShots": 8.0,
+                        "lowDangerxGoals": 5.159,
+                        "mediumDangerxGoals": 11.861,
+                        "highDangerxGoals": 2.536,
+                        "lowDangerGoals": 6.0,
+                        "mediumDangerGoals": 8.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 18.861
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -225,7 +213,8 @@
                         "situation": "all",
                         "issues": {
                           "2026020333": [
-                            "missing_summary"
+                            "goals",
+                            "highDangerGoals"
                           ],
                           "2026020299": [
                             "lowDangerShots",
@@ -281,7 +270,7 @@
                     }
                   },
                   "5on5": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -291,40 +280,38 @@
                       "2026020120",
                       "2026020031"
                     ],
-                    "rows_available": 6,
-                    "situation_appearances": 6,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 7,
+                    "situation_appearances": 7,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 329.15,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 19749.0,
+                      "xGoals": 13.715,
+                      "goals": 10.0,
+                      "ongoal": 146.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 3.715,
+                      "gsax_per60": 0.6771988455111652,
+                      "sv_pct": 93.15068493150685,
+                      "gaa": 1.822877107701656,
+                      "xga_per60": 2.500075953212821
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 148.0,
+                        "mediumDangerShots": 65.0,
+                        "highDangerShots": 4.0,
+                        "lowDangerxGoals": 4.156,
+                        "mediumDangerxGoals": 8.094,
+                        "highDangerxGoals": 1.465,
+                        "lowDangerGoals": 5.0,
+                        "mediumDangerGoals": 5.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 13.317
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -344,7 +331,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020333": [
-                            "missing_summary"
+                            "goals",
+                            "highDangerGoals"
                           ],
                           "2026020299": [
                             "lowDangerShots",
@@ -398,7 +386,7 @@
                     }
                   },
                   "4on5": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -408,40 +396,38 @@
                       "2026020120",
                       "2026020031"
                     ],
-                    "rows_available": 6,
-                    "situation_appearances": 6,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 7,
+                    "situation_appearances": 7,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 27.366666666666667,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 1642.0,
+                      "xGoals": 3.373,
+                      "goals": 3.0,
+                      "ongoal": 19.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 0.3730000000000002,
+                      "gsax_per60": 0.8177831912302076,
+                      "sv_pct": 84.21052631578947,
+                      "gaa": 6.577344701583434,
+                      "xga_per60": 7.395127892813643
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 14.0,
+                        "mediumDangerShots": 23.0,
+                        "highDangerShots": 0.0,
+                        "lowDangerxGoals": 0.652,
+                        "mediumDangerxGoals": 2.719,
+                        "highDangerxGoals": 0.0,
+                        "lowDangerGoals": 1.0,
+                        "mediumDangerGoals": 2.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 3.096
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -460,9 +446,6 @@
                         ],
                         "situation": "4on5",
                         "issues": {
-                          "2026020333": [
-                            "missing_summary"
-                          ],
                           "2026020120": [
                             "highDangerShots",
                             "lowDangerShots"
@@ -523,6 +506,7 @@
                   "2026020031"
                 ],
                 "source_game_ids": [
+                  "2026020333",
                   "2026020299",
                   "2026020257",
                   "2026020217",
@@ -531,29 +515,18 @@
                   "2026020031"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020333": [
-                    "missing_row"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020333": {
-                    "missing_row": {
-                      "moneypuck": null,
-                      "nhl": "aparición registrada"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
-                "coverage_verified": false,
+                "coverage_verified": true,
                 "starts": 6,
                 "relief_appearances": 1,
                 "first_game_date": "2026-10-03",
                 "last_game_date": "2026-11-17",
                 "situations": {
                   "all": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -563,40 +536,38 @@
                       "2026020120",
                       "2026020031"
                     ],
-                    "rows_available": 6,
-                    "situation_appearances": 6,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 7,
+                    "situation_appearances": 7,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 390.51666666666665,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 23431.0,
+                      "xGoals": 19.557,
+                      "goals": 14.0,
+                      "ongoal": 181.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 5.556999999999999,
+                      "gsax_per60": 0.8537919849771668,
+                      "sv_pct": 92.26519337016575,
+                      "gaa": 2.15099654304127,
+                      "xga_per60": 3.004788528018437
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 172.0,
+                        "mediumDangerShots": 95.0,
+                        "highDangerShots": 8.0,
+                        "lowDangerxGoals": 5.159,
+                        "mediumDangerxGoals": 11.861,
+                        "highDangerxGoals": 2.536,
+                        "lowDangerGoals": 6.0,
+                        "mediumDangerGoals": 8.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 18.861
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -616,7 +587,8 @@
                         "situation": "all",
                         "issues": {
                           "2026020333": [
-                            "missing_summary"
+                            "goals",
+                            "highDangerGoals"
                           ],
                           "2026020299": [
                             "lowDangerShots",
@@ -672,7 +644,7 @@
                     }
                   },
                   "5on5": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -682,40 +654,38 @@
                       "2026020120",
                       "2026020031"
                     ],
-                    "rows_available": 6,
-                    "situation_appearances": 6,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 7,
+                    "situation_appearances": 7,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 329.15,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 19749.0,
+                      "xGoals": 13.715,
+                      "goals": 10.0,
+                      "ongoal": 146.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 3.715,
+                      "gsax_per60": 0.6771988455111652,
+                      "sv_pct": 93.15068493150685,
+                      "gaa": 1.822877107701656,
+                      "xga_per60": 2.500075953212821
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 148.0,
+                        "mediumDangerShots": 65.0,
+                        "highDangerShots": 4.0,
+                        "lowDangerxGoals": 4.156,
+                        "mediumDangerxGoals": 8.094,
+                        "highDangerxGoals": 1.465,
+                        "lowDangerGoals": 5.0,
+                        "mediumDangerGoals": 5.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 13.317
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -735,7 +705,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020333": [
-                            "missing_summary"
+                            "goals",
+                            "highDangerGoals"
                           ],
                           "2026020299": [
                             "lowDangerShots",
@@ -789,7 +760,7 @@
                     }
                   },
                   "4on5": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -799,40 +770,38 @@
                       "2026020120",
                       "2026020031"
                     ],
-                    "rows_available": 6,
-                    "situation_appearances": 6,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 7,
+                    "situation_appearances": 7,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 27.366666666666667,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 1642.0,
+                      "xGoals": 3.373,
+                      "goals": 3.0,
+                      "ongoal": 19.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 0.3730000000000002,
+                      "gsax_per60": 0.8177831912302076,
+                      "sv_pct": 84.21052631578947,
+                      "gaa": 6.577344701583434,
+                      "xga_per60": 7.395127892813643
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 14.0,
+                        "mediumDangerShots": 23.0,
+                        "highDangerShots": 0.0,
+                        "lowDangerxGoals": 0.652,
+                        "mediumDangerxGoals": 2.719,
+                        "highDangerxGoals": 0.0,
+                        "lowDangerGoals": 1.0,
+                        "mediumDangerGoals": 2.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 3.096
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -851,9 +820,6 @@
                         ],
                         "situation": "4on5",
                         "issues": {
-                          "2026020333": [
-                            "missing_summary"
-                          ],
                           "2026020120": [
                             "highDangerShots",
                             "lowDangerShots"
@@ -910,35 +876,25 @@
                   "2026020154"
                 ],
                 "source_game_ids": [
+                  "2026020333",
                   "2026020299",
                   "2026020257",
                   "2026020217",
                   "2026020154"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020333": [
-                    "missing_row"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020333": {
-                    "missing_row": {
-                      "moneypuck": null,
-                      "nhl": "aparición registrada"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
-                "coverage_verified": false,
+                "coverage_verified": true,
                 "starts": 4,
                 "relief_appearances": 1,
                 "first_game_date": "2026-10-22",
                 "last_game_date": "2026-11-17",
                 "situations": {
                   "all": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -946,40 +902,38 @@
                       "2026020217",
                       "2026020154"
                     ],
-                    "rows_available": 4,
-                    "situation_appearances": 4,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 5,
+                    "situation_appearances": 5,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 272.6333333333333,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 16358.0,
+                      "xGoals": 13.457,
+                      "goals": 9.0,
+                      "ongoal": 124.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 4.457000000000001,
+                      "gsax_per60": 0.9808778579288424,
+                      "sv_pct": 92.74193548387096,
+                      "gaa": 1.9806822349920528,
+                      "xga_per60": 2.961560092920895
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 118.0,
+                        "mediumDangerShots": 65.0,
+                        "highDangerShots": 6.0,
+                        "lowDangerxGoals": 3.3689999999999998,
+                        "mediumDangerxGoals": 8.087,
+                        "highDangerxGoals": 2.0,
+                        "lowDangerGoals": 2.0,
+                        "mediumDangerGoals": 7.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 12.902000000000001
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -997,7 +951,8 @@
                         "situation": "all",
                         "issues": {
                           "2026020333": [
-                            "missing_summary"
+                            "goals",
+                            "highDangerGoals"
                           ],
                           "2026020299": [
                             "lowDangerShots",
@@ -1048,7 +1003,7 @@
                     }
                   },
                   "5on5": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -1056,40 +1011,38 @@
                       "2026020217",
                       "2026020154"
                     ],
-                    "rows_available": 4,
-                    "situation_appearances": 4,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 5,
+                    "situation_appearances": 5,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 234.45,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 14067.0,
+                      "xGoals": 9.874,
+                      "goals": 7.0,
+                      "ongoal": 99.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 2.8740000000000006,
+                      "gsax_per60": 0.7355086372360845,
+                      "sv_pct": 92.92929292929293,
+                      "gaa": 1.7914267434420983,
+                      "xga_per60": 2.526935380678183
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 100.0,
+                        "mediumDangerShots": 45.0,
+                        "highDangerShots": 4.0,
+                        "lowDangerxGoals": 2.7489999999999997,
+                        "mediumDangerxGoals": 5.66,
+                        "highDangerxGoals": 1.465,
+                        "lowDangerGoals": 2.0,
+                        "mediumDangerGoals": 5.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 9.556000000000001
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -1107,7 +1060,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020333": [
-                            "missing_summary"
+                            "goals",
+                            "highDangerGoals"
                           ],
                           "2026020299": [
                             "lowDangerShots",
@@ -1158,7 +1112,7 @@
                     }
                   },
                   "4on5": {
-                    "status": "coverage_mismatch",
+                    "status": "ok",
                     "game_ids": [
                       "2026020333",
                       "2026020299",
@@ -1166,47 +1120,45 @@
                       "2026020217",
                       "2026020154"
                     ],
-                    "rows_available": 4,
-                    "situation_appearances": 4,
-                    "missing_game_ids": [
-                      "2026020333"
-                    ],
+                    "rows_available": 5,
+                    "situation_appearances": 5,
+                    "missing_game_ids": [],
                     "missing_fields": {},
-                    "sample_minutes": null,
+                    "sample_minutes": 18.183333333333334,
                     "totals": {
-                      "icetime": null,
-                      "xGoals": null,
-                      "goals": null,
-                      "ongoal": null
+                      "icetime": 1091.0,
+                      "xGoals": 2.188,
+                      "goals": 1.0,
+                      "ongoal": 14.0
                     },
                     "metrics": {
-                      "gsax": null,
-                      "gsax_per60": null,
-                      "sv_pct": null,
-                      "gaa": null,
-                      "xga_per60": null
+                      "gsax": 1.1880000000000002,
+                      "gsax_per60": 3.920073327222732,
+                      "sv_pct": 92.85714285714286,
+                      "gaa": 3.299725022914757,
+                      "xga_per60": 7.219798350137489
                     },
-                    "coverage_verified": false,
+                    "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": null,
-                        "mediumDangerShots": null,
-                        "highDangerShots": null,
-                        "lowDangerxGoals": null,
-                        "mediumDangerxGoals": null,
-                        "highDangerxGoals": null,
-                        "lowDangerGoals": null,
-                        "mediumDangerGoals": null,
-                        "highDangerGoals": null,
-                        "flurryAdjustedxGoals": null
+                        "lowDangerShots": 9.0,
+                        "mediumDangerShots": 16.0,
+                        "highDangerShots": 0.0,
+                        "lowDangerxGoals": 0.341,
+                        "mediumDangerxGoals": 1.847,
+                        "highDangerxGoals": 0.0,
+                        "lowDangerGoals": 0.0,
+                        "mediumDangerGoals": 1.0,
+                        "highDangerGoals": 0.0,
+                        "flurryAdjustedxGoals": 1.96
                       },
-                      "shot_denominator_verified": false,
+                      "shot_denominator_verified": true,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
                       "danger": {
                         "version": 1,
-                        "coverage_verified": false,
-                        "status": "coverage_mismatch",
+                        "coverage_verified": true,
+                        "status": "ok",
                         "game_ids": [
                           "2026020333",
                           "2026020299",
@@ -1215,34 +1167,30 @@
                           "2026020154"
                         ],
                         "situation": "4on5",
-                        "issues": {
-                          "2026020333": [
-                            "missing_summary"
-                          ]
-                        },
+                        "issues": {},
                         "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
                         "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
                         "source": "MoneyPuck shot data",
                         "tiers": {
                           "low": {
-                            "attempts": null,
-                            "shots_on_goal": null,
-                            "goals_against": null,
-                            "saves": null,
-                            "sv_pct": null
+                            "attempts": 9,
+                            "shots_on_goal": 6,
+                            "goals_against": 0,
+                            "saves": 6,
+                            "sv_pct": 100.0
                           },
                           "medium": {
-                            "attempts": null,
-                            "shots_on_goal": null,
-                            "goals_against": null,
-                            "saves": null,
-                            "sv_pct": null
+                            "attempts": 16,
+                            "shots_on_goal": 8,
+                            "goals_against": 1,
+                            "saves": 7,
+                            "sv_pct": 87.5
                           },
                           "high": {
-                            "attempts": null,
-                            "shots_on_goal": null,
-                            "goals_against": null,
-                            "saves": null,
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
                             "sv_pct": null
                           }
                         }
@@ -1294,23 +1242,18 @@
                 "seconds": 3564,
                 "shots_against": 21,
                 "goals_against": 2,
-                "xga": null,
-                "gsax": null,
+                "xga": 2.501,
+                "gsax": 0.5009999999999999,
                 "moneypuck": {
-                  "icetime": null,
-                  "xGoals": null,
-                  "goals": null,
-                  "ongoal": null
+                  "icetime": 3564.0,
+                  "xGoals": 2.501,
+                  "goals": 2.0,
+                  "ongoal": 21.0
                 },
                 "metric_source": "MoneyPuck",
-                "moneypuck_appearance_matched": false,
-                "moneypuck_verified": false,
-                "counter_differences": {
-                  "missing_row": {
-                    "moneypuck": null,
-                    "nhl": "aparición registrada"
-                  }
-                }
+                "moneypuck_appearance_matched": true,
+                "moneypuck_verified": true,
+                "counter_differences": {}
               },
               {
                 "player_id": "8480022",
@@ -1515,31 +1458,31 @@
                     "sample_minutes": 876.1333333333333,
                     "totals": {
                       "icetime": 52568.0,
-                      "xGoals": 43.557,
+                      "xGoals": 43.636,
                       "goals": 38.0,
                       "ongoal": 403.0
                     },
                     "metrics": {
-                      "gsax": 5.557000000000002,
-                      "gsax_per60": 0.38055851468574053,
+                      "gsax": 5.636000000000003,
+                      "gsax_per60": 0.3859686501293565,
                       "sv_pct": 90.57071960297766,
                       "gaa": 2.6023436311063763,
-                      "xga_per60": 2.9829021457921168
+                      "xga_per60": 2.988312281235733
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
                         "lowDangerShots": 382.0,
-                        "mediumDangerShots": 177.0,
+                        "mediumDangerShots": 178.0,
                         "highDangerShots": 33.0,
                         "lowDangerxGoals": 11.836,
-                        "mediumDangerxGoals": 22.4,
+                        "mediumDangerxGoals": 22.48,
                         "highDangerxGoals": 9.32,
                         "lowDangerGoals": 11.0,
                         "mediumDangerGoals": 17.0,
                         "highDangerGoals": 10.0,
-                        "flurryAdjustedxGoals": 41.774
+                        "flurryAdjustedxGoals": 41.853
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -1570,7 +1513,6 @@
                             "goals",
                             "lowDangerShots",
                             "mediumDangerGoals",
-                            "mediumDangerShots",
                             "ongoal"
                           ],
                           "2026020277": [
@@ -1637,31 +1579,31 @@
                     "sample_minutes": 697.2166666666667,
                     "totals": {
                       "icetime": 41833.0,
-                      "xGoals": 28.097,
+                      "xGoals": 28.176,
                       "goals": 23.0,
                       "ongoal": 292.0
                     },
                     "metrics": {
-                      "gsax": 5.097000000000001,
-                      "gsax_per60": 0.4386297898788039,
+                      "gsax": 5.175999999999998,
+                      "gsax_per60": 0.44542825042430606,
                       "sv_pct": 92.12328767123287,
                       "gaa": 1.9792986398297994,
-                      "xga_per60": 2.4179284297086037
+                      "xga_per60": 2.4247268902541053
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
                         "lowDangerShots": 310.0,
-                        "mediumDangerShots": 111.0,
+                        "mediumDangerShots": 112.0,
                         "highDangerShots": 19.0,
                         "lowDangerxGoals": 8.639,
-                        "mediumDangerxGoals": 14.19,
+                        "mediumDangerxGoals": 14.269,
                         "highDangerxGoals": 5.271,
                         "lowDangerGoals": 7.0,
                         "mediumDangerGoals": 10.0,
                         "highDangerGoals": 6.0,
-                        "flurryAdjustedxGoals": 27.348
+                        "flurryAdjustedxGoals": 27.427
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -1691,7 +1633,6 @@
                           "2026020313": [
                             "goals",
                             "mediumDangerGoals",
-                            "mediumDangerShots",
                             "ongoal"
                           ],
                           "2026020170": [
@@ -1921,31 +1862,31 @@
                     "sample_minutes": 574.2166666666667,
                     "totals": {
                       "icetime": 34453.0,
-                      "xGoals": 29.768,
+                      "xGoals": 29.847,
                       "goals": 29.0,
                       "ongoal": 270.0
                     },
                     "metrics": {
-                      "gsax": 0.7680000000000007,
-                      "gsax_per60": 0.08024845441616121,
+                      "gsax": 0.8470000000000013,
+                      "gsax_per60": 0.0885031782428237,
                       "sv_pct": 89.25925925925927,
                       "gaa": 3.0302150756102515,
-                      "xga_per60": 3.1104635300264127
+                      "xga_per60": 3.1187182538530753
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
                         "lowDangerShots": 244.0,
-                        "mediumDangerShots": 117.0,
+                        "mediumDangerShots": 118.0,
                         "highDangerShots": 24.0,
                         "lowDangerxGoals": 7.593999999999999,
-                        "mediumDangerxGoals": 15.309,
+                        "mediumDangerxGoals": 15.389,
                         "highDangerxGoals": 6.863,
                         "lowDangerGoals": 8.0,
                         "mediumDangerGoals": 14.0,
                         "highDangerGoals": 7.0,
-                        "flurryAdjustedxGoals": 28.536
+                        "flurryAdjustedxGoals": 28.615
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -1971,7 +1912,6 @@
                             "goals",
                             "lowDangerShots",
                             "mediumDangerGoals",
-                            "mediumDangerShots",
                             "ongoal"
                           ],
                           "2026020277": [
@@ -2033,31 +1973,31 @@
                     "sample_minutes": 442.28333333333336,
                     "totals": {
                       "icetime": 26537.0,
-                      "xGoals": 18.243,
+                      "xGoals": 18.322,
                       "goals": 17.0,
                       "ongoal": 185.0
                     },
                     "metrics": {
-                      "gsax": 1.2429999999999986,
-                      "gsax_per60": 0.16862493876474338,
+                      "gsax": 1.3219999999999992,
+                      "gsax_per60": 0.17934205072163384,
                       "sv_pct": 90.81081081081082,
                       "gaa": 2.3062139654067906,
-                      "xga_per60": 2.4748389041715337
+                      "xga_per60": 2.4855560161284243
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
                         "lowDangerShots": 193.0,
-                        "mediumDangerShots": 69.0,
+                        "mediumDangerShots": 70.0,
                         "highDangerShots": 13.0,
                         "lowDangerxGoals": 5.473,
-                        "mediumDangerxGoals": 9.216,
+                        "mediumDangerxGoals": 9.295,
                         "highDangerxGoals": 3.557,
                         "lowDangerGoals": 5.0,
                         "mediumDangerGoals": 8.0,
                         "highDangerGoals": 4.0,
-                        "flurryAdjustedxGoals": 17.841
+                        "flurryAdjustedxGoals": 17.92
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -2082,7 +2022,6 @@
                           "2026020313": [
                             "goals",
                             "mediumDangerGoals",
-                            "mediumDangerShots",
                             "ongoal"
                           ],
                           "2026020170": [
@@ -2282,31 +2221,31 @@
                     "sample_minutes": 272.56666666666666,
                     "totals": {
                       "icetime": 16354.0,
-                      "xGoals": 13.389,
+                      "xGoals": 13.468,
                       "goals": 16.0,
                       "ongoal": 124.0
                     },
                     "metrics": {
-                      "gsax": -2.6110000000000007,
-                      "gsax_per60": -0.574758468876116,
+                      "gsax": -2.532,
+                      "gsax_per60": -0.5573682279564632,
                       "sv_pct": 87.09677419354838,
                       "gaa": 3.5220741103094046,
-                      "xga_per60": 2.9473156414332884
+                      "xga_per60": 2.9647058823529413
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
                         "lowDangerShots": 111.0,
-                        "mediumDangerShots": 61.0,
+                        "mediumDangerShots": 62.0,
                         "highDangerShots": 7.0,
                         "lowDangerxGoals": 3.497,
-                        "mediumDangerxGoals": 8.016,
+                        "mediumDangerxGoals": 8.096,
                         "highDangerxGoals": 1.875,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 10.0,
                         "highDangerGoals": 3.0,
-                        "flurryAdjustedxGoals": 12.725999999999999
+                        "flurryAdjustedxGoals": 12.805
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -2327,7 +2266,6 @@
                             "goals",
                             "lowDangerShots",
                             "mediumDangerGoals",
-                            "mediumDangerShots",
                             "ongoal"
                           ],
                           "2026020277": [
@@ -2380,31 +2318,31 @@
                     "sample_minutes": 207.86666666666667,
                     "totals": {
                       "icetime": 12472.0,
-                      "xGoals": 7.914,
+                      "xGoals": 7.993,
                       "goals": 11.0,
                       "ongoal": 79.0
                     },
                     "metrics": {
-                      "gsax": -3.0860000000000003,
-                      "gsax_per60": -0.8907633098139834,
+                      "gsax": -3.0069999999999997,
+                      "gsax_per60": -0.8679602309172546,
                       "sv_pct": 86.07594936708861,
                       "gaa": 3.175112251443233,
-                      "xga_per60": 2.2843489416292493
+                      "xga_per60": 2.3071520205259786
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
                         "lowDangerShots": 82.0,
-                        "mediumDangerShots": 32.0,
+                        "mediumDangerShots": 33.0,
                         "highDangerShots": 5.0,
                         "lowDangerxGoals": 2.295,
-                        "mediumDangerxGoals": 4.327,
+                        "mediumDangerxGoals": 4.406,
                         "highDangerxGoals": 1.293,
                         "lowDangerGoals": 2.0,
                         "mediumDangerGoals": 7.0,
                         "highDangerGoals": 2.0,
-                        "flurryAdjustedxGoals": 7.724
+                        "flurryAdjustedxGoals": 7.803
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -2424,7 +2362,6 @@
                           "2026020313": [
                             "goals",
                             "mediumDangerGoals",
-                            "mediumDangerShots",
                             "ongoal"
                           ]
                         },
@@ -2596,11 +2533,11 @@
                 "seconds": 3572,
                 "shots_against": 24,
                 "goals_against": 5,
-                "xga": 2.154,
-                "gsax": -2.846,
+                "xga": 2.233,
+                "gsax": -2.767,
                 "moneypuck": {
                   "icetime": 3572.0,
-                  "xGoals": 2.154,
+                  "xGoals": 2.233,
                   "goals": 5.0,
                   "ongoal": 24.0
                 },
@@ -2718,7 +2655,7 @@
         "abbrev": "DET",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/DET/20262027",
-          "checked_at": "2026-11-18T10:54:26.535625+00:00"
+          "checked_at": "2026-11-18T14:25:27.219608+00:00"
         },
         "goalies": {
           "8476434": {
@@ -2814,31 +2751,31 @@
                     "sample_minutes": 687.5166666666667,
                     "totals": {
                       "icetime": 41251.0,
-                      "xGoals": 33.394,
+                      "xGoals": 33.365,
                       "goals": 41.0,
                       "ongoal": 297.0
                     },
                     "metrics": {
-                      "gsax": -7.606000000000002,
-                      "gsax_per60": -0.6637802719934064,
+                      "gsax": -7.634999999999998,
+                      "gsax_per60": -0.6663111197304307,
                       "sv_pct": 86.19528619528619,
                       "gaa": 3.578095076482995,
-                      "xga_per60": 2.914314804489588
+                      "xga_per60": 2.9117839567525636
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 293.0,
+                        "lowDangerShots": 292.0,
                         "mediumDangerShots": 133.0,
                         "highDangerShots": 25.0,
-                        "lowDangerxGoals": 9.169,
-                        "mediumDangerxGoals": 17.113,
-                        "highDangerxGoals": 7.112,
+                        "lowDangerxGoals": 9.153,
+                        "mediumDangerxGoals": 17.098,
+                        "highDangerxGoals": 7.114,
                         "lowDangerGoals": 10.0,
                         "mediumDangerGoals": 25.0,
                         "highDangerGoals": 6.0,
-                        "flurryAdjustedxGoals": 32.12
+                        "flurryAdjustedxGoals": 32.092999999999996
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -2866,7 +2803,6 @@
                           "2026020302": [
                             "highDangerGoals",
                             "highDangerShots",
-                            "lowDangerShots",
                             "mediumDangerGoals",
                             "mediumDangerShots"
                           ],
@@ -2941,31 +2877,31 @@
                     "sample_minutes": 572.9166666666666,
                     "totals": {
                       "icetime": 34375.0,
-                      "xGoals": 24.622,
+                      "xGoals": 24.593,
                       "goals": 28.0,
                       "ongoal": 243.0
                     },
                     "metrics": {
-                      "gsax": -3.378,
-                      "gsax_per60": -0.3537687272727273,
+                      "gsax": -3.407,
+                      "gsax_per60": -0.3568058181818182,
                       "sv_pct": 88.47736625514403,
                       "gaa": 2.932363636363636,
-                      "xga_per60": 2.578594909090909
+                      "xga_per60": 2.575557818181818
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 259.0,
+                        "lowDangerShots": 258.0,
                         "mediumDangerShots": 88.0,
                         "highDangerShots": 20.0,
-                        "lowDangerxGoals": 7.506,
-                        "mediumDangerxGoals": 11.215,
-                        "highDangerxGoals": 5.899,
+                        "lowDangerxGoals": 7.491,
+                        "mediumDangerxGoals": 11.2,
+                        "highDangerxGoals": 5.901,
                         "lowDangerGoals": 6.0,
                         "mediumDangerGoals": 18.0,
                         "highDangerGoals": 4.0,
-                        "flurryAdjustedxGoals": 23.881
+                        "flurryAdjustedxGoals": 23.854
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -2993,7 +2929,6 @@
                           "2026020302": [
                             "highDangerGoals",
                             "highDangerShots",
-                            "lowDangerShots",
                             "mediumDangerGoals",
                             "mediumDangerShots"
                           ],
@@ -3222,31 +3157,31 @@
                     "sample_minutes": 511.4,
                     "totals": {
                       "icetime": 30684.0,
-                      "xGoals": 26.002,
+                      "xGoals": 25.973,
                       "goals": 34.0,
                       "ongoal": 225.0
                     },
                     "metrics": {
-                      "gsax": -7.998000000000001,
-                      "gsax_per60": -0.9383652718028942,
+                      "gsax": -8.027000000000001,
+                      "gsax_per60": -0.9417676965193588,
                       "sv_pct": 84.88888888888889,
                       "gaa": 3.9890496675791947,
-                      "xga_per60": 3.0506843957763
+                      "xga_per60": 3.0472819710598356
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 223.0,
+                        "lowDangerShots": 222.0,
                         "mediumDangerShots": 103.0,
                         "highDangerShots": 21.0,
-                        "lowDangerxGoals": 6.6979999999999995,
-                        "mediumDangerxGoals": 13.16,
-                        "highDangerxGoals": 6.1450000000000005,
+                        "lowDangerxGoals": 6.682,
+                        "mediumDangerxGoals": 13.145,
+                        "highDangerxGoals": 6.147,
                         "lowDangerGoals": 8.0,
                         "mediumDangerGoals": 21.0,
                         "highDangerGoals": 5.0,
-                        "flurryAdjustedxGoals": 24.947
+                        "flurryAdjustedxGoals": 24.919999999999998
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -3271,7 +3206,6 @@
                           "2026020302": [
                             "highDangerGoals",
                             "highDangerShots",
-                            "lowDangerShots",
                             "mediumDangerGoals",
                             "mediumDangerShots"
                           ],
@@ -3343,31 +3277,31 @@
                     "sample_minutes": 440.51666666666665,
                     "totals": {
                       "icetime": 26431.0,
-                      "xGoals": 20.628999999999998,
+                      "xGoals": 20.599999999999998,
                       "goals": 26.0,
                       "ongoal": 194.0
                     },
                     "metrics": {
-                      "gsax": -5.371000000000002,
-                      "gsax_per60": -0.7315500737770045,
+                      "gsax": -5.400000000000002,
+                      "gsax_per60": -0.7354999810828197,
                       "sv_pct": 86.5979381443299,
                       "gaa": 3.541296205213575,
-                      "xga_per60": 2.80974613143657
+                      "xga_per60": 2.8057962241307552
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 203.0,
+                        "lowDangerShots": 202.0,
                         "mediumDangerShots": 76.0,
                         "highDangerShots": 17.0,
-                        "lowDangerxGoals": 5.76,
-                        "mediumDangerxGoals": 9.656,
-                        "highDangerxGoals": 5.213,
+                        "lowDangerxGoals": 5.745,
+                        "mediumDangerxGoals": 9.641,
+                        "highDangerxGoals": 5.215,
                         "lowDangerGoals": 6.0,
                         "mediumDangerGoals": 16.0,
                         "highDangerGoals": 4.0,
-                        "flurryAdjustedxGoals": 19.969
+                        "flurryAdjustedxGoals": 19.942
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -3392,7 +3326,6 @@
                           "2026020302": [
                             "highDangerGoals",
                             "highDangerShots",
-                            "lowDangerShots",
                             "mediumDangerGoals",
                             "mediumDangerShots"
                           ],
@@ -3591,31 +3524,31 @@
                     "sample_minutes": 251.9,
                     "totals": {
                       "icetime": 15114.0,
-                      "xGoals": 12.620000000000001,
+                      "xGoals": 12.591000000000001,
                       "goals": 16.0,
                       "ongoal": 109.0
                     },
                     "metrics": {
-                      "gsax": -3.379999999999999,
-                      "gsax_per60": -0.8050813815005952,
+                      "gsax": -3.408999999999999,
+                      "gsax_per60": -0.8119888844779672,
                       "sv_pct": 85.3211009174312,
                       "gaa": 3.811036125446606,
-                      "xga_per60": 3.0059547439460106
+                      "xga_per60": 2.999047240968639
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 113.0,
+                        "lowDangerShots": 112.0,
                         "mediumDangerShots": 48.0,
                         "highDangerShots": 10.0,
-                        "lowDangerxGoals": 3.3049999999999997,
-                        "mediumDangerxGoals": 6.1850000000000005,
-                        "highDangerxGoals": 3.13,
+                        "lowDangerxGoals": 3.2889999999999997,
+                        "mediumDangerxGoals": 6.17,
+                        "highDangerxGoals": 3.132,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 10.0,
                         "highDangerGoals": 3.0,
-                        "flurryAdjustedxGoals": 12.18
+                        "flurryAdjustedxGoals": 12.153
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -3635,7 +3568,6 @@
                           "2026020302": [
                             "highDangerGoals",
                             "highDangerShots",
-                            "lowDangerShots",
                             "mediumDangerGoals",
                             "mediumDangerShots"
                           ],
@@ -3695,31 +3627,31 @@
                     "sample_minutes": 218.86666666666667,
                     "totals": {
                       "icetime": 13132.0,
-                      "xGoals": 10.95,
+                      "xGoals": 10.921,
                       "goals": 15.0,
                       "ongoal": 100.0
                     },
                     "metrics": {
-                      "gsax": -4.050000000000001,
-                      "gsax_per60": -1.1102650015229976,
+                      "gsax": -4.079000000000001,
+                      "gsax_per60": -1.118215047212915,
                       "sv_pct": 85.0,
                       "gaa": 4.112092598233323,
-                      "xga_per60": 3.0018275967103256
+                      "xga_per60": 2.993877551020408
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 106.0,
+                        "lowDangerShots": 105.0,
                         "mediumDangerShots": 40.0,
                         "highDangerShots": 9.0,
-                        "lowDangerxGoals": 2.917,
-                        "mediumDangerxGoals": 5.133,
-                        "highDangerxGoals": 2.9,
+                        "lowDangerxGoals": 2.902,
+                        "mediumDangerxGoals": 5.118,
+                        "highDangerxGoals": 2.902,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 10.0,
                         "highDangerGoals": 2.0,
-                        "flurryAdjustedxGoals": 10.619
+                        "flurryAdjustedxGoals": 10.592
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -3739,7 +3671,6 @@
                           "2026020302": [
                             "highDangerGoals",
                             "highDangerShots",
-                            "lowDangerShots",
                             "mediumDangerGoals",
                             "mediumDangerShots"
                           ],
@@ -3912,11 +3843,11 @@
                 "seconds": 3437,
                 "shots_against": 29,
                 "goals_against": 5,
-                "xga": 3.082,
-                "gsax": -1.9180000000000001,
+                "xga": 3.053,
+                "gsax": -1.947,
                 "moneypuck": {
                   "icetime": 3437.0,
-                  "xGoals": 3.082,
+                  "xGoals": 3.053,
                   "goals": 5.0,
                   "ongoal": 29.0
                 },
@@ -4074,22 +4005,9 @@
                   "2026020066"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020316": [
-                    "ongoal"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020316": {
-                    "ongoal": {
-                      "moneypuck": 31.0,
-                      "nhl": 32,
-                      "difference": -1.0,
-                      "unit": "tiros"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 7,
@@ -4117,16 +4035,16 @@
                     "sample_minutes": 488.45,
                     "totals": {
                       "icetime": 29307.0,
-                      "xGoals": 24.506999999999998,
+                      "xGoals": 24.505,
                       "goals": 15.0,
-                      "ongoal": 216.0
+                      "ongoal": 217.0
                     },
                     "metrics": {
-                      "gsax": 9.506999999999998,
-                      "gsax_per60": 1.1678165625959664,
-                      "sv_pct": 93.05555555555556,
+                      "gsax": 9.504999999999999,
+                      "gsax_per60": 1.1675708875012794,
+                      "sv_pct": 93.08755760368663,
                       "gaa": 1.8425632101545706,
-                      "xga_per60": 3.0103797727505373
+                      "xga_per60": 3.01013409765585
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -4136,12 +4054,12 @@
                         "mediumDangerShots": 104.0,
                         "highDangerShots": 13.0,
                         "lowDangerxGoals": 7.317,
-                        "mediumDangerxGoals": 13.222,
+                        "mediumDangerxGoals": 13.22,
                         "highDangerxGoals": 3.9699999999999998,
                         "lowDangerGoals": 5.0,
                         "mediumDangerGoals": 8.0,
                         "highDangerGoals": 2.0,
-                        "flurryAdjustedxGoals": 23.584
+                        "flurryAdjustedxGoals": 23.582
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -4163,7 +4081,8 @@
                         "situation": "all",
                         "issues": {
                           "2026020316": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020252": [
                             "ongoal"
@@ -4229,16 +4148,16 @@
                     "sample_minutes": 397.1333333333333,
                     "totals": {
                       "icetime": 23828.0,
-                      "xGoals": 14.832,
+                      "xGoals": 14.829,
                       "goals": 8.0,
-                      "ongoal": 151.0
+                      "ongoal": 152.0
                     },
                     "metrics": {
-                      "gsax": 6.832000000000001,
-                      "gsax_per60": 1.0321974148061106,
-                      "sv_pct": 94.70198675496688,
+                      "gsax": 6.829000000000001,
+                      "gsax_per60": 1.0317441665267755,
+                      "sv_pct": 94.73684210526315,
                       "gaa": 1.2086620782272957,
-                      "xga_per60": 2.2408594930334065
+                      "xga_per60": 2.240406244754071
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -4248,12 +4167,12 @@
                         "mediumDangerShots": 58.0,
                         "highDangerShots": 6.0,
                         "lowDangerxGoals": 5.576,
-                        "mediumDangerxGoals": 7.291,
+                        "mediumDangerxGoals": 7.289,
                         "highDangerxGoals": 1.964,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 4.0,
                         "highDangerGoals": 1.0,
-                        "flurryAdjustedxGoals": 14.536
+                        "flurryAdjustedxGoals": 14.534
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -4275,7 +4194,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020316": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020252": [
                             "ongoal"
@@ -4465,22 +4385,9 @@
                   "2026020066"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020316": [
-                    "ongoal"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020316": {
-                    "ongoal": {
-                      "moneypuck": 31.0,
-                      "nhl": 32,
-                      "difference": -1.0,
-                      "unit": "tiros"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 7,
@@ -4508,16 +4415,16 @@
                     "sample_minutes": 488.45,
                     "totals": {
                       "icetime": 29307.0,
-                      "xGoals": 24.506999999999998,
+                      "xGoals": 24.505,
                       "goals": 15.0,
-                      "ongoal": 216.0
+                      "ongoal": 217.0
                     },
                     "metrics": {
-                      "gsax": 9.506999999999998,
-                      "gsax_per60": 1.1678165625959664,
-                      "sv_pct": 93.05555555555556,
+                      "gsax": 9.504999999999999,
+                      "gsax_per60": 1.1675708875012794,
+                      "sv_pct": 93.08755760368663,
                       "gaa": 1.8425632101545706,
-                      "xga_per60": 3.0103797727505373
+                      "xga_per60": 3.01013409765585
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -4527,12 +4434,12 @@
                         "mediumDangerShots": 104.0,
                         "highDangerShots": 13.0,
                         "lowDangerxGoals": 7.317,
-                        "mediumDangerxGoals": 13.222,
+                        "mediumDangerxGoals": 13.22,
                         "highDangerxGoals": 3.9699999999999998,
                         "lowDangerGoals": 5.0,
                         "mediumDangerGoals": 8.0,
                         "highDangerGoals": 2.0,
-                        "flurryAdjustedxGoals": 23.584
+                        "flurryAdjustedxGoals": 23.582
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -4554,7 +4461,8 @@
                         "situation": "all",
                         "issues": {
                           "2026020316": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020252": [
                             "ongoal"
@@ -4620,16 +4528,16 @@
                     "sample_minutes": 397.1333333333333,
                     "totals": {
                       "icetime": 23828.0,
-                      "xGoals": 14.832,
+                      "xGoals": 14.829,
                       "goals": 8.0,
-                      "ongoal": 151.0
+                      "ongoal": 152.0
                     },
                     "metrics": {
-                      "gsax": 6.832000000000001,
-                      "gsax_per60": 1.0321974148061106,
-                      "sv_pct": 94.70198675496688,
+                      "gsax": 6.829000000000001,
+                      "gsax_per60": 1.0317441665267755,
+                      "sv_pct": 94.73684210526315,
                       "gaa": 1.2086620782272957,
-                      "xga_per60": 2.2408594930334065
+                      "xga_per60": 2.240406244754071
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -4639,12 +4547,12 @@
                         "mediumDangerShots": 58.0,
                         "highDangerShots": 6.0,
                         "lowDangerxGoals": 5.576,
-                        "mediumDangerxGoals": 7.291,
+                        "mediumDangerxGoals": 7.289,
                         "highDangerxGoals": 1.964,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 4.0,
                         "highDangerGoals": 1.0,
-                        "flurryAdjustedxGoals": 14.536
+                        "flurryAdjustedxGoals": 14.534
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -4666,7 +4574,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020316": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020252": [
                             "ongoal"
@@ -4844,22 +4753,9 @@
                   "2026020233"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020316": [
-                    "ongoal"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020316": {
-                    "ongoal": {
-                      "moneypuck": 31.0,
-                      "nhl": 32,
-                      "difference": -1.0,
-                      "unit": "tiros"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 4,
@@ -4883,16 +4779,16 @@
                     "sample_minutes": 274.56666666666666,
                     "totals": {
                       "icetime": 16474.0,
-                      "xGoals": 14.429,
+                      "xGoals": 14.427,
                       "goals": 10.0,
-                      "ongoal": 132.0
+                      "ongoal": 133.0
                     },
                     "metrics": {
-                      "gsax": 4.429,
-                      "gsax_per60": 0.9678523734369311,
-                      "sv_pct": 92.42424242424242,
+                      "gsax": 4.427,
+                      "gsax_per60": 0.9674153211120552,
+                      "sv_pct": 92.4812030075188,
                       "gaa": 2.1852616243778074,
-                      "xga_per60": 3.1531139978147387
+                      "xga_per60": 3.152676945489863
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -4902,12 +4798,12 @@
                         "mediumDangerShots": 64.0,
                         "highDangerShots": 9.0,
                         "lowDangerxGoals": 3.982,
-                        "mediumDangerxGoals": 7.962,
+                        "mediumDangerxGoals": 7.96,
                         "highDangerxGoals": 2.4859999999999998,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 6.0,
                         "highDangerGoals": 1.0,
-                        "flurryAdjustedxGoals": 13.84
+                        "flurryAdjustedxGoals": 13.838000000000001
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -4925,7 +4821,8 @@
                         "situation": "all",
                         "issues": {
                           "2026020316": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020252": [
                             "ongoal"
@@ -4984,16 +4881,16 @@
                     "sample_minutes": 224.9,
                     "totals": {
                       "icetime": 13494.0,
-                      "xGoals": 9.28,
+                      "xGoals": 9.277000000000001,
                       "goals": 5.0,
-                      "ongoal": 91.0
+                      "ongoal": 92.0
                     },
                     "metrics": {
-                      "gsax": 4.279999999999999,
-                      "gsax_per60": 1.141840818141396,
-                      "sv_pct": 94.5054945054945,
+                      "gsax": 4.277000000000001,
+                      "gsax_per60": 1.141040462427746,
+                      "sv_pct": 94.56521739130434,
                       "gaa": 1.3339261894175187,
-                      "xga_per60": 2.4757670075589147
+                      "xga_per60": 2.474966651845265
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -5003,12 +4900,12 @@
                         "mediumDangerShots": 43.0,
                         "highDangerShots": 4.0,
                         "lowDangerxGoals": 3.034,
-                        "mediumDangerxGoals": 5.253,
+                        "mediumDangerxGoals": 5.251,
                         "highDangerxGoals": 0.991,
                         "lowDangerGoals": 1.0,
                         "mediumDangerGoals": 4.0,
                         "highDangerGoals": 0.0,
-                        "flurryAdjustedxGoals": 9.065
+                        "flurryAdjustedxGoals": 9.063
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -5026,7 +4923,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020316": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020252": [
                             "ongoal"
@@ -5199,25 +5097,18 @@
                 "seconds": 3600,
                 "shots_against": 32,
                 "goals_against": 0,
-                "xga": 2.969,
-                "gsax": 2.969,
+                "xga": 2.967,
+                "gsax": 2.967,
                 "moneypuck": {
                   "icetime": 3600.0,
-                  "xGoals": 2.969,
+                  "xGoals": 2.967,
                   "goals": 0.0,
-                  "ongoal": 31.0
+                  "ongoal": 32.0
                 },
                 "metric_source": "MoneyPuck",
                 "moneypuck_appearance_matched": true,
-                "moneypuck_verified": false,
-                "counter_differences": {
-                  "ongoal": {
-                    "moneypuck": 31.0,
-                    "nhl": 32,
-                    "difference": -1.0,
-                    "unit": "tiros"
-                  }
-                }
+                "moneypuck_verified": true,
+                "counter_differences": {}
               },
               {
                 "player_id": "8480193",
@@ -5323,7 +5214,7 @@
           }
         }
       },
-      "coverage_verified": false,
+      "coverage_verified": true,
       "danger_coverage_verified": false
     },
     "2026020345": {
@@ -5331,7 +5222,7 @@
       "reference_start_time_utc": "2026-11-19T00:30:00Z",
       "cutoff_date": "2026-11-18",
       "cutoff_exclusive": true,
-      "observed_at": "2026-11-18T10:54:27.436050+00:00",
+      "observed_at": "2026-11-18T14:25:28.199598+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -5339,7 +5230,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=700&limit=100&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-11-18T10:54:26.173088+00:00",
+            "checked_at": "2026-11-18T14:25:26.579520+00:00",
             "total": 723,
             "pages": 8,
             "season": 20262027,
@@ -5349,15 +5240,15 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-11-18T10:54:26.363051+00:00",
-            "last_modified": "Tue, 17 Nov 2026 12:20:22 GMT",
-            "records": 2097
+            "checked_at": "2026-11-18T14:25:26.892259+00:00",
+            "last_modified": "Wed, 18 Nov 2026 12:20:22 GMT",
+            "records": 2169
           }
         ],
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-11-18T10:54:27.071960+00:00",
+            "checked_at": "2026-11-18T14:25:27.703005+00:00",
             "available": true,
             "last_modified": "Wed, 18 Nov 2026 08:40:32 GMT",
             "sha256": "07bd3978b6bf3d9558d29a7d1062b0ba2f0f0735884fafda2e75708d76f39396",
@@ -5371,7 +5262,7 @@
         "abbrev": "MTL",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/MTL/20262027",
-          "checked_at": "2026-11-18T10:54:26.614440+00:00"
+          "checked_at": "2026-11-18T14:25:27.277406+00:00"
         },
         "goalies": {
           "8482487": {
@@ -8581,7 +8472,7 @@
         "abbrev": "NJD",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/NJD/20262027",
-          "checked_at": "2026-11-18T10:54:26.676643+00:00"
+          "checked_at": "2026-11-18T14:25:27.408544+00:00"
         },
         "goalies": {
           "8474596": {
@@ -9904,22 +9795,9 @@
                   "2026020193"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020318": [
-                    "ongoal"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020318": {
-                    "ongoal": {
-                      "moneypuck": 47.0,
-                      "nhl": 46,
-                      "difference": 1.0,
-                      "unit": "tiros"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 7,
@@ -9945,31 +9823,31 @@
                     "sample_minutes": 425.95,
                     "totals": {
                       "icetime": 25557.0,
-                      "xGoals": 17.735,
+                      "xGoals": 17.783,
                       "goals": 16.0,
-                      "ongoal": 190.0
+                      "ongoal": 189.0
                     },
                     "metrics": {
-                      "gsax": 1.7349999999999994,
-                      "gsax_per60": 0.244394882028407,
-                      "sv_pct": 91.57894736842105,
+                      "gsax": 1.7830000000000013,
+                      "gsax_per60": 0.2511562389951874,
+                      "sv_pct": 91.53439153439153,
                       "gaa": 2.2537856555933793,
-                      "xga_per60": 2.4981805376217867
+                      "xga_per60": 2.504941894588567
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 200.0,
+                        "lowDangerShots": 201.0,
                         "mediumDangerShots": 73.0,
                         "highDangerShots": 10.0,
-                        "lowDangerxGoals": 6.301,
-                        "mediumDangerxGoals": 9.068,
+                        "lowDangerxGoals": 6.316,
+                        "mediumDangerxGoals": 9.1,
                         "highDangerxGoals": 2.365,
                         "lowDangerGoals": 4.0,
                         "mediumDangerGoals": 8.0,
                         "highDangerGoals": 4.0,
-                        "flurryAdjustedxGoals": 17.135
+                        "flurryAdjustedxGoals": 17.182
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -9991,10 +9869,8 @@
                           "2026020318": [
                             "lowDangerGoals",
                             "mediumDangerGoals",
-                            "mediumDangerShots"
-                          ],
-                          "2026020303": [
-                            "lowDangerShots"
+                            "mediumDangerShots",
+                            "ongoal"
                           ],
                           "2026020279": [
                             "lowDangerShots",
@@ -10061,12 +9937,12 @@
                       "icetime": 21713.0,
                       "xGoals": 13.588000000000001,
                       "goals": 10.0,
-                      "ongoal": 153.0
+                      "ongoal": 152.0
                     },
                     "metrics": {
                       "gsax": 3.588000000000001,
                       "gsax_per60": 0.5948878552019529,
-                      "sv_pct": 93.4640522875817,
+                      "sv_pct": 93.42105263157895,
                       "gaa": 1.6579929074747848,
                       "xga_per60": 2.2528807626767375
                     },
@@ -10103,7 +9979,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020318": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020303": [
                             "lowDangerShots",
@@ -10167,16 +10044,16 @@
                     "sample_minutes": 19.383333333333333,
                     "totals": {
                       "icetime": 1163.0,
-                      "xGoals": 2.536,
+                      "xGoals": 2.569,
                       "goals": 6.0,
                       "ongoal": 25.0
                     },
                     "metrics": {
-                      "gsax": -3.464,
-                      "gsax_per60": -10.722613929492692,
+                      "gsax": -3.431,
+                      "gsax_per60": -10.620464316423044,
                       "sv_pct": 76.0,
                       "gaa": 18.572656921754085,
-                      "xga_per60": 7.850042992261392
+                      "xga_per60": 7.95219260533104
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -10186,12 +10063,12 @@
                         "mediumDangerShots": 14.0,
                         "highDangerShots": 1.0,
                         "lowDangerxGoals": 0.656,
-                        "mediumDangerxGoals": 1.664,
+                        "mediumDangerxGoals": 1.697,
                         "highDangerxGoals": 0.215,
                         "lowDangerGoals": 0.0,
                         "mediumDangerGoals": 5.0,
                         "highDangerGoals": 1.0,
-                        "flurryAdjustedxGoals": 2.439
+                        "flurryAdjustedxGoals": 2.472
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -10292,22 +10169,9 @@
                   "2026020193"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020318": [
-                    "ongoal"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020318": {
-                    "ongoal": {
-                      "moneypuck": 47.0,
-                      "nhl": 46,
-                      "difference": 1.0,
-                      "unit": "tiros"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 7,
@@ -10333,31 +10197,31 @@
                     "sample_minutes": 425.95,
                     "totals": {
                       "icetime": 25557.0,
-                      "xGoals": 17.735,
+                      "xGoals": 17.783,
                       "goals": 16.0,
-                      "ongoal": 190.0
+                      "ongoal": 189.0
                     },
                     "metrics": {
-                      "gsax": 1.7349999999999994,
-                      "gsax_per60": 0.244394882028407,
-                      "sv_pct": 91.57894736842105,
+                      "gsax": 1.7830000000000013,
+                      "gsax_per60": 0.2511562389951874,
+                      "sv_pct": 91.53439153439153,
                       "gaa": 2.2537856555933793,
-                      "xga_per60": 2.4981805376217867
+                      "xga_per60": 2.504941894588567
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 200.0,
+                        "lowDangerShots": 201.0,
                         "mediumDangerShots": 73.0,
                         "highDangerShots": 10.0,
-                        "lowDangerxGoals": 6.301,
-                        "mediumDangerxGoals": 9.068,
+                        "lowDangerxGoals": 6.316,
+                        "mediumDangerxGoals": 9.1,
                         "highDangerxGoals": 2.365,
                         "lowDangerGoals": 4.0,
                         "mediumDangerGoals": 8.0,
                         "highDangerGoals": 4.0,
-                        "flurryAdjustedxGoals": 17.135
+                        "flurryAdjustedxGoals": 17.182
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -10379,10 +10243,8 @@
                           "2026020318": [
                             "lowDangerGoals",
                             "mediumDangerGoals",
-                            "mediumDangerShots"
-                          ],
-                          "2026020303": [
-                            "lowDangerShots"
+                            "mediumDangerShots",
+                            "ongoal"
                           ],
                           "2026020279": [
                             "lowDangerShots",
@@ -10449,12 +10311,12 @@
                       "icetime": 21713.0,
                       "xGoals": 13.588000000000001,
                       "goals": 10.0,
-                      "ongoal": 153.0
+                      "ongoal": 152.0
                     },
                     "metrics": {
                       "gsax": 3.588000000000001,
                       "gsax_per60": 0.5948878552019529,
-                      "sv_pct": 93.4640522875817,
+                      "sv_pct": 93.42105263157895,
                       "gaa": 1.6579929074747848,
                       "xga_per60": 2.2528807626767375
                     },
@@ -10491,7 +10353,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020318": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020303": [
                             "lowDangerShots",
@@ -10555,16 +10418,16 @@
                     "sample_minutes": 19.383333333333333,
                     "totals": {
                       "icetime": 1163.0,
-                      "xGoals": 2.536,
+                      "xGoals": 2.569,
                       "goals": 6.0,
                       "ongoal": 25.0
                     },
                     "metrics": {
-                      "gsax": -3.464,
-                      "gsax_per60": -10.722613929492692,
+                      "gsax": -3.431,
+                      "gsax_per60": -10.620464316423044,
                       "sv_pct": 76.0,
                       "gaa": 18.572656921754085,
-                      "xga_per60": 7.850042992261392
+                      "xga_per60": 7.95219260533104
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -10574,12 +10437,12 @@
                         "mediumDangerShots": 14.0,
                         "highDangerShots": 1.0,
                         "lowDangerxGoals": 0.656,
-                        "mediumDangerxGoals": 1.664,
+                        "mediumDangerxGoals": 1.697,
                         "highDangerxGoals": 0.215,
                         "lowDangerGoals": 0.0,
                         "mediumDangerGoals": 5.0,
                         "highDangerGoals": 1.0,
-                        "flurryAdjustedxGoals": 2.439
+                        "flurryAdjustedxGoals": 2.472
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -10674,22 +10537,9 @@
                   "2026020239"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {
-                  "2026020318": [
-                    "ongoal"
-                  ]
-                },
-                "counter_differences": {
-                  "2026020318": {
-                    "ongoal": {
-                      "moneypuck": 47.0,
-                      "nhl": 46,
-                      "difference": 1.0,
-                      "unit": "tiros"
-                    }
-                  }
-                },
-                "counter_agreement": false,
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 5,
@@ -10713,31 +10563,31 @@
                     "sample_minutes": 305.95,
                     "totals": {
                       "icetime": 18357.0,
-                      "xGoals": 14.231,
+                      "xGoals": 14.279,
                       "goals": 13.0,
-                      "ongoal": 151.0
+                      "ongoal": 150.0
                     },
                     "metrics": {
-                      "gsax": 1.2309999999999999,
-                      "gsax_per60": 0.2414119954240889,
-                      "sv_pct": 91.3907284768212,
+                      "gsax": 1.279,
+                      "gsax_per60": 0.25082529825134825,
+                      "sv_pct": 91.33333333333333,
                       "gaa": 2.5494361823827423,
-                      "xga_per60": 2.7908481778068315
+                      "xga_per60": 2.8002614806340906
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
                     "quality": {
                       "totals": {
-                        "lowDangerShots": 161.0,
+                        "lowDangerShots": 162.0,
                         "mediumDangerShots": 58.0,
                         "highDangerShots": 7.0,
-                        "lowDangerxGoals": 5.227,
-                        "mediumDangerxGoals": 7.275,
+                        "lowDangerxGoals": 5.242,
+                        "mediumDangerxGoals": 7.307,
                         "highDangerxGoals": 1.729,
                         "lowDangerGoals": 3.0,
                         "mediumDangerGoals": 6.0,
                         "highDangerGoals": 4.0,
-                        "flurryAdjustedxGoals": 13.667
+                        "flurryAdjustedxGoals": 13.714
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -10757,10 +10607,8 @@
                           "2026020318": [
                             "lowDangerGoals",
                             "mediumDangerGoals",
-                            "mediumDangerShots"
-                          ],
-                          "2026020303": [
-                            "lowDangerShots"
+                            "mediumDangerShots",
+                            "ongoal"
                           ],
                           "2026020279": [
                             "lowDangerShots",
@@ -10825,12 +10673,12 @@
                       "icetime": 15227.0,
                       "xGoals": 10.379,
                       "goals": 8.0,
-                      "ongoal": 119.0
+                      "ongoal": 118.0
                     },
                     "metrics": {
                       "gsax": 2.3789999999999996,
                       "gsax_per60": 0.5624482826558086,
-                      "sv_pct": 93.27731092436974,
+                      "sv_pct": 93.22033898305084,
                       "gaa": 1.8913771589938926,
                       "xga_per60": 2.453825441649701
                     },
@@ -10865,7 +10713,8 @@
                         "situation": "5on5",
                         "issues": {
                           "2026020318": [
-                            "lowDangerShots"
+                            "lowDangerShots",
+                            "ongoal"
                           ],
                           "2026020303": [
                             "lowDangerShots",
@@ -10927,16 +10776,16 @@
                     "sample_minutes": 19.283333333333335,
                     "totals": {
                       "icetime": 1157.0,
-                      "xGoals": 2.435,
+                      "xGoals": 2.468,
                       "goals": 5.0,
                       "ongoal": 24.0
                     },
                     "metrics": {
-                      "gsax": -2.565,
-                      "gsax_per60": -7.980985306828003,
+                      "gsax": -2.532,
+                      "gsax_per60": -7.878305963699222,
                       "sv_pct": 79.16666666666666,
                       "gaa": 15.557476231633537,
-                      "xga_per60": 7.576490924805532
+                      "xga_per60": 7.679170267934313
                     },
                     "coverage_verified": true,
                     "metric_source": "MoneyPuck",
@@ -10946,12 +10795,12 @@
                         "mediumDangerShots": 13.0,
                         "highDangerShots": 1.0,
                         "lowDangerxGoals": 0.656,
-                        "mediumDangerxGoals": 1.563,
+                        "mediumDangerxGoals": 1.596,
                         "highDangerxGoals": 0.215,
                         "lowDangerGoals": 0.0,
                         "mediumDangerGoals": 4.0,
                         "highDangerGoals": 1.0,
-                        "flurryAdjustedxGoals": 2.339
+                        "flurryAdjustedxGoals": 2.372
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -11061,25 +10910,18 @@
                 "seconds": 3597,
                 "shots_against": 46,
                 "goals_against": 4,
-                "xga": 4.582,
-                "gsax": 0.5819999999999999,
+                "xga": 4.615,
+                "gsax": 0.6150000000000002,
                 "moneypuck": {
                   "icetime": 3597.0,
-                  "xGoals": 4.582,
+                  "xGoals": 4.615,
                   "goals": 4.0,
-                  "ongoal": 47.0
+                  "ongoal": 46.0
                 },
                 "metric_source": "MoneyPuck",
                 "moneypuck_appearance_matched": true,
-                "moneypuck_verified": false,
-                "counter_differences": {
-                  "ongoal": {
-                    "moneypuck": 47.0,
-                    "nhl": 46,
-                    "difference": 1.0,
-                    "unit": "tiros"
-                  }
-                }
+                "moneypuck_verified": true,
+                "counter_differences": {}
               },
               {
                 "player_id": "8476945",
@@ -11093,11 +10935,11 @@
                 "seconds": 3600,
                 "shots_against": 28,
                 "goals_against": 2,
-                "xga": 2.388,
-                "gsax": 0.3879999999999999,
+                "xga": 2.403,
+                "gsax": 0.403,
                 "moneypuck": {
                   "icetime": 3600.0,
-                  "xGoals": 2.388,
+                  "xGoals": 2.403,
                   "goals": 2.0,
                   "ongoal": 28.0
                 },
@@ -11193,7 +11035,7 @@
       "reference_start_time_utc": "2026-11-19T03:00:00Z",
       "cutoff_date": "2026-11-18",
       "cutoff_exclusive": true,
-      "observed_at": "2026-11-18T10:54:27.436050+00:00",
+      "observed_at": "2026-11-18T14:25:28.199598+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -11201,7 +11043,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=700&limit=100&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-11-18T10:54:26.173088+00:00",
+            "checked_at": "2026-11-18T14:25:26.579520+00:00",
             "total": 723,
             "pages": 8,
             "season": 20262027,
@@ -11211,15 +11053,15 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-11-18T10:54:26.363051+00:00",
-            "last_modified": "Tue, 17 Nov 2026 12:20:22 GMT",
-            "records": 2097
+            "checked_at": "2026-11-18T14:25:26.892259+00:00",
+            "last_modified": "Wed, 18 Nov 2026 12:20:22 GMT",
+            "records": 2169
           }
         ],
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-11-18T10:54:27.071960+00:00",
+            "checked_at": "2026-11-18T14:25:27.703005+00:00",
             "available": true,
             "last_modified": "Wed, 18 Nov 2026 08:40:32 GMT",
             "sha256": "07bd3978b6bf3d9558d29a7d1062b0ba2f0f0735884fafda2e75708d76f39396",
@@ -11233,7 +11075,7 @@
         "abbrev": "COL",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/COL/20262027",
-          "checked_at": "2026-11-18T10:54:26.745115+00:00"
+          "checked_at": "2026-11-18T14:25:27.458332+00:00"
         },
         "goalies": {
           "8478406": {
@@ -13778,7 +13620,7 @@
         "abbrev": "UTA",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/UTA/20262027",
-          "checked_at": "2026-11-18T10:54:26.813297+00:00"
+          "checked_at": "2026-11-18T14:25:27.565447+00:00"
         },
         "goalies": {
           "8482657": {
@@ -15107,13 +14949,13 @@
                         "lowDangerShots": 382.0,
                         "mediumDangerShots": 193.0,
                         "highDangerShots": 20.0,
-                        "lowDangerxGoals": 10.879,
+                        "lowDangerxGoals": 10.88,
                         "mediumDangerxGoals": 25.222,
                         "highDangerxGoals": 4.844,
                         "lowDangerGoals": 15.0,
                         "mediumDangerGoals": 27.0,
                         "highDangerGoals": 6.0,
-                        "flurryAdjustedxGoals": 39.480000000000004
+                        "flurryAdjustedxGoals": 39.481
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -15239,13 +15081,13 @@
                         "lowDangerShots": 316.0,
                         "mediumDangerShots": 114.0,
                         "highDangerShots": 12.0,
-                        "lowDangerxGoals": 7.964,
+                        "lowDangerxGoals": 7.965,
                         "mediumDangerxGoals": 15.088,
                         "highDangerxGoals": 2.817,
                         "lowDangerGoals": 10.0,
                         "mediumDangerGoals": 16.0,
                         "highDangerGoals": 3.0,
-                        "flurryAdjustedxGoals": 25.34
+                        "flurryAdjustedxGoals": 25.341
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -15544,13 +15386,13 @@
                         "lowDangerShots": 252.0,
                         "mediumDangerShots": 120.0,
                         "highDangerShots": 15.0,
-                        "lowDangerxGoals": 6.655,
+                        "lowDangerxGoals": 6.656,
                         "mediumDangerxGoals": 15.687,
                         "highDangerxGoals": 3.694,
                         "lowDangerGoals": 12.0,
                         "mediumDangerGoals": 16.0,
                         "highDangerGoals": 6.0,
-                        "flurryAdjustedxGoals": 24.959
+                        "flurryAdjustedxGoals": 24.96
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -15653,13 +15495,13 @@
                         "lowDangerShots": 216.0,
                         "mediumDangerShots": 67.0,
                         "highDangerShots": 10.0,
-                        "lowDangerxGoals": 5.133,
+                        "lowDangerxGoals": 5.134,
                         "mediumDangerxGoals": 8.792,
                         "highDangerxGoals": 2.3080000000000003,
                         "lowDangerGoals": 9.0,
                         "mediumDangerGoals": 10.0,
                         "highDangerGoals": 3.0,
-                        "flurryAdjustedxGoals": 15.854
+                        "flurryAdjustedxGoals": 15.855
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -15896,13 +15738,13 @@
                         "lowDangerShots": 123.0,
                         "mediumDangerShots": 65.0,
                         "highDangerShots": 7.0,
-                        "lowDangerxGoals": 3.292,
+                        "lowDangerxGoals": 3.293,
                         "mediumDangerxGoals": 8.621,
                         "highDangerxGoals": 1.802,
                         "lowDangerGoals": 7.0,
                         "mediumDangerGoals": 7.0,
                         "highDangerGoals": 2.0,
-                        "flurryAdjustedxGoals": 13.208
+                        "flurryAdjustedxGoals": 13.209
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -15986,13 +15828,13 @@
                         "lowDangerShots": 106.0,
                         "mediumDangerShots": 35.0,
                         "highDangerShots": 5.0,
-                        "lowDangerxGoals": 2.517,
+                        "lowDangerxGoals": 2.518,
                         "mediumDangerxGoals": 4.778,
                         "highDangerxGoals": 1.182,
                         "lowDangerGoals": 6.0,
                         "mediumDangerGoals": 5.0,
                         "highDangerGoals": 0.0,
-                        "flurryAdjustedxGoals": 8.247
+                        "flurryAdjustedxGoals": 8.248000000000001
                       },
                       "shot_denominator_verified": false,
                       "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
@@ -16297,40 +16139,8 @@
     }
   },
   "danger_coverage_verified": false,
-  "coverage_verified": false,
+  "coverage_verified": true,
   "source_discrepancies": [
-    {
-      "player_id": "8480193",
-      "name": "Daniil Tarasov",
-      "game_id": "2026020316",
-      "fields": [
-        "ongoal"
-      ],
-      "values": {
-        "ongoal": {
-          "moneypuck": 31.0,
-          "nhl": 32,
-          "difference": -1.0,
-          "unit": "tiros"
-        }
-      }
-    },
-    {
-      "player_id": "8476945",
-      "name": "Connor Hellebuyck",
-      "game_id": "2026020318",
-      "fields": [
-        "ongoal"
-      ],
-      "values": {
-        "ongoal": {
-          "moneypuck": 47.0,
-          "nhl": 46,
-          "difference": 1.0,
-          "unit": "tiros"
-        }
-      }
-    },
     {
       "player_id": "8478872",
       "name": "Karel Vejmelka",
@@ -16348,5 +16158,6 @@
       }
     }
   ],
-  "source_discrepancy_count": 3
+  "source_discrepancy_count": 1,
+  "coverage_retry_checked_at": "2026-11-18T14:25:28.275362+00:00"
 }
