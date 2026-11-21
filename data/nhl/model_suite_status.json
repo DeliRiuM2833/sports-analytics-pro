@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-11-21",
-  "updated_at": "2026-11-21T20:56:19.385910+00:00",
+  "updated_at": "2026-11-21T21:37:41.244427+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -2998,10 +2998,30 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "home",
+          "player_id": "8477493",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8479981",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8473419",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8476891",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -6483,10 +6503,20 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "away",
+          "player_id": "8483573",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8480873",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -8217,8 +8247,7 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
       },
       "player_rejections": [
         {
@@ -8239,6 +8268,11 @@
         {
           "side": "home",
           "player_id": "8483546",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8480806",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
       ],
@@ -18922,8 +18956,7 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
       "player_rejections": [],
       "review": null,
@@ -20664,7 +20697,13 @@
         "players_features": "Alineación sin estado verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "home",
+          "player_id": "8481517",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -22346,7 +22385,7 @@
       "score": "Se requieren 60 partidos distintos"
     }
   },
-  "dataset_rejections": 33,
+  "dataset_rejections": 34,
   "excluded_appearances": 33,
   "evaluation": {
     "score": {
