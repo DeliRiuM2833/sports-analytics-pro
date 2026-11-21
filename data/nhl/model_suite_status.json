@@ -4,14 +4,14 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-11-21",
-  "updated_at": "2026-11-21T16:28:17.316150+00:00",
+  "updated_at": "2026-11-21T17:16:20.218522+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
   "public_predictions_enabled": false,
   "counts": {
     "score": {
-      "captured": 6,
+      "captured": 7,
       "registered": 0,
       "frozen": 0,
       "evaluated": 0,
@@ -11747,7 +11747,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "score"
       ],
       "registered_channels": [
         "assists",
@@ -11755,19 +11756,12 @@
         "points",
         "shots"
       ],
-      "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
-      },
+      "issues": {},
       "player_rejections": [
         {
           "side": "home",
           "player_id": "8482674",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8476393",
-          "reason": "Figura con ausencia o disponibilidad incierta: disputed"
         }
       ],
       "review": null,
@@ -13452,8 +13446,124 @@
           }
         }
       ],
-      "score_context": null,
-      "scenario_inputs": null,
+      "score_context": {
+        "home": {
+          "lineup_status": "projected",
+          "lineup_points_change": -0.14230396261637068,
+          "selected_player_ids": [
+            "8480188",
+            "8482116",
+            "8481528",
+            "8481577",
+            "8481596",
+            "8480208",
+            "8478020",
+            "8482092",
+            "8473512",
+            "8478104",
+            "8483676",
+            "8476393",
+            "8482105",
+            "8482245",
+            "8478469",
+            "8481606",
+            "8482095",
+            "8484321"
+          ],
+          "baseline_player_ids": [
+            "8482105",
+            "8482116",
+            "8478469",
+            "8482245",
+            "8481596",
+            "8481606",
+            "8482092",
+            "8480208",
+            "8481528",
+            "8478020",
+            "8473512",
+            "8482095",
+            "8484759",
+            "8484321",
+            "8480188",
+            "8482667",
+            "8477998",
+            "8476393"
+          ],
+          "goalie_status": "confirmed",
+          "goalie": {
+            "player_id": "8476999",
+            "name": "Linus Ullmark",
+            "gsax60": 1.1247071717240906,
+            "games": 11,
+            "minutes": 486.6333333333333,
+            "danger_coverage_verified": false
+          }
+        },
+        "away": {
+          "lineup_status": "projected",
+          "lineup_points_change": -0.9945733724801986,
+          "selected_player_ids": [
+            "8481732",
+            "8482155",
+            "8477960",
+            "8477942",
+            "8482124",
+            "8475692",
+            "8481532",
+            "8475287",
+            "8476469",
+            "8476872",
+            "8482726",
+            "8470621",
+            "8476979",
+            "8482730",
+            "8476441",
+            "8474563",
+            "8479998",
+            "8475208"
+          ],
+          "baseline_player_ids": [
+            "8474563",
+            "8482730",
+            "8476979",
+            "8479998",
+            "8478550",
+            "8482124",
+            "8482155",
+            "8477960",
+            "8476441",
+            "8475208",
+            "8477942",
+            "8475287",
+            "8479675",
+            "8475692",
+            "8476879",
+            "8476469",
+            "8481532",
+            "8481732"
+          ],
+          "goalie_status": "projected",
+          "goalie": {
+            "player_id": "8475311",
+            "name": "Darcy Kuemper",
+            "gsax60": 0.25504627589246354,
+            "games": 13,
+            "minutes": 605.0666666666667,
+            "danger_coverage_verified": false
+          }
+        }
+      },
+      "scenario_inputs": {
+        "home": {
+          "goalies": 1,
+          "replacements": 6
+        },
+        "away": {
+          "goalies": 1,
+          "replacements": 6
+        }
+      },
       "published_forecasts": {}
     },
     "2026020367": {
@@ -13476,20 +13586,10 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
+        "players_features": "Alineación sin estado verificable",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_rejections": [
-        {
-          "side": "home",
-          "player_id": "8480879",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8477506",
-          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
-        }
-      ],
+      "player_rejections": [],
       "review": null,
       "frozen": false,
       "forecasts": {
