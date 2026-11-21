@@ -212593,7 +212593,7 @@
           }
         }
       },
-      "frozen": false,
+      "frozen": true,
       "issues": {},
       "player_issues": [
         {
@@ -212611,7 +212611,8 @@
           "player_id": "8480831",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
-      ]
+      ],
+      "frozen_at": "2026-11-21T18:42:18.361083+00:00"
     },
     "2026020360": {
       "identity": {
@@ -269623,7 +269624,8 @@
       },
       "frozen": false,
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "players_features": "Alineación sin estado verificable",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": [
         {
@@ -269645,16 +269647,6 @@
           "side": "home",
           "player_id": "8483546",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8480806",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8479671",
-          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
       ]
     },
@@ -282469,30 +282461,10 @@
       },
       "frozen": false,
       "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
+        "players_features": "Alineación sin estado verificable",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_issues": [
-        {
-          "side": "home",
-          "player_id": "8482132",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8484984",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8484220",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8483733",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        }
-      ]
+      "player_issues": []
     },
     "2026020366": {
       "identity": {
@@ -311193,6 +311165,227 @@
             "committed_at": "2026-11-21T10:46:52Z",
             "sha256": "96968c6fba3929690d6a8865d3c80950ec1fa50991bfea98e45f303ed3c0eb93"
           }
+        },
+        "score": {
+          "body": {
+            "generated_at": "2026-11-21T18:42:18.361083+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020368",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-11-22T00:00:00Z",
+              "away_team_id": 1,
+              "home_team_id": 19
+            },
+            "kind": "score",
+            "rows": {
+              "game_id": "2026020368",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-11-22T00:00:00Z",
+              "home_team_id": 19,
+              "away_team_id": 1,
+              "score_x": {
+                "home": [
+                  2.478907,
+                  -1,
+                  0.5778285900943205,
+                  0.49512935235229844,
+                  -0.4352410910173994
+                ],
+                "away": [
+                  2.650697,
+                  1,
+                  0.5222303957628367,
+                  0.6820031277835449,
+                  1.0517534074726012
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 22,
+                  "minutes": 1083.833333,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 22,
+                  "minutes": 1106.233333,
+                  "rest_days": 2
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.4352410910173994,
+                  "selected_player_ids": [
+                    "8482089",
+                    "8480023",
+                    "8483516",
+                    "8482077",
+                    "8482745",
+                    "8481013",
+                    "8483463",
+                    "8484164",
+                    "8477402",
+                    "8480281",
+                    "8480459",
+                    "8477527",
+                    "8481598",
+                    "8482733",
+                    "8482111",
+                    "8476892",
+                    "8475764",
+                    "8478443"
+                  ],
+                  "baseline_player_ids": [
+                    "8481598",
+                    "8476892",
+                    "8482733",
+                    "8480023",
+                    "8475764",
+                    "8482077",
+                    "8477402",
+                    "8478443",
+                    "8483516",
+                    "8482111",
+                    "8482089",
+                    "8482745",
+                    "8481580",
+                    "8483463",
+                    "8480459",
+                    "8481013",
+                    "8480281",
+                    "8479346"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8480981",
+                    "name": "Joel Hofer",
+                    "gsax60": 0.5222303957628367,
+                    "games": 16,
+                    "minutes": 792.9833333333333,
+                    "danger_coverage_verified": false
+                  }
+                },
+                "away": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": 1.0517534074726012,
+                  "selected_player_ids": [
+                    "8481721",
+                    "8481559",
+                    "8479407",
+                    "8478414",
+                    "8480002",
+                    "8482146",
+                    "8478542",
+                    "8483695",
+                    "8477015",
+                    "8480003",
+                    "8479996",
+                    "8484177",
+                    "8482684",
+                    "8477488",
+                    "8478399",
+                    "8476462",
+                    "8480990",
+                    "8475455"
+                  ],
+                  "baseline_player_ids": [
+                    "8482684",
+                    "8477488",
+                    "8481559",
+                    "8476462",
+                    "8478399",
+                    "8480002",
+                    "8478414",
+                    "8477015",
+                    "8479407",
+                    "8482146",
+                    "8481721",
+                    "8478542",
+                    "8475455",
+                    "8477511",
+                    "8480990",
+                    "8479996",
+                    "8480192",
+                    "8483695"
+                  ],
+                  "goalie_status": "confirmed",
+                  "goalie": {
+                    "player_id": "8476945",
+                    "name": "Connor Hellebuyck",
+                    "gsax60": 0.5778285900943205,
+                    "games": 8,
+                    "minutes": 408.18333333333334,
+                    "danger_coverage_verified": false
+                  }
+                }
+              },
+              "scenarios": {
+                "home": {
+                  "goalies": [
+                    {
+                      "player_id": "8476412",
+                      "name": "Jordan Binnington",
+                      "gsax60": -1.6573491490459,
+                      "games": 6,
+                      "minutes": 290.85,
+                      "danger_coverage_verified": false
+                    }
+                  ],
+                  "replacements": []
+                },
+                "away": {
+                  "goalies": [
+                    {
+                      "player_id": "8474596",
+                      "name": "Jake Allen",
+                      "gsax60": -0.4379476111056606,
+                      "games": 10,
+                      "minutes": 509.65,
+                      "danger_coverage_verified": false
+                    }
+                  ],
+                  "replacements": []
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "5f056cfed9be7f66c5c30b11850148deebf31657",
+                  "file_sha256": "59abbe2f1448bf682b29a7178927534ab2515ddc15220a433cf75a85d942b858"
+                },
+                "advanced": {
+                  "commit": "39c3869f784b0da5377b374c80320283b5b2e218",
+                  "file_sha256": "e8c8eec4be463ee3b9004d02c594130621e964d4f774bf29f86210f92da82ac3"
+                },
+                "special_teams": {
+                  "commit": "20b57be67801a5a6c30dde9be34a4bfbf22fb59d",
+                  "file_sha256": "b0a06d667b99f100c233560decf2f5f01af2344ec37f3074f0f7f7234748935f"
+                },
+                "goalies": {
+                  "commit": "582ff38691c07a2efa78d637764ae33d3db1ba45",
+                  "file_sha256": "509a42fe01ef1343817e3ed672ba6eef932754491398a07f70b38550bf469790"
+                },
+                "goalie_starters": {
+                  "commit": "08f10872869594540c53635aeb72d02823ca9732",
+                  "file_sha256": "e3dfe60504f17885da03fc299dca1e84b1a58d22ca461d62bf7cc286abdbf46e"
+                },
+                "lineups": {
+                  "commit": "6b98693c87d9c979cc7fc2295f5c532cc10a4b5c",
+                  "file_sha256": "c2b25c31b38f6056df49279b3b4224f51e71b43640edee2113f80c0c17132d98"
+                },
+                "players": {
+                  "commit": "54afb36310f927a46accf6a43036eacc2797258a",
+                  "file_sha256": "333bf11cc339597f6ff97078c724b202518e9f695022be9112ef8e89a8735e10"
+                }
+              },
+              "input_available_at": "2026-11-21T18:41:52+00:00",
+              "definition": "official_final_score_including_ot_so"
+            }
+          },
+          "sha256": "834aaa6da2f202847fd3e4497ccb6daaa3af5eb9872b4989d13d53bbd0178ed7",
+          "publication": null
         }
       },
       "forecasts": {
@@ -321064,11 +321257,24 @@
         }
       },
       "frozen": false,
-      "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
-      },
-      "player_issues": []
+      "issues": {},
+      "player_issues": [
+        {
+          "side": "home",
+          "player_id": "8477573",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8480157",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8481006",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ]
     },
     "2026020369": {
       "identity": {
@@ -333840,7 +334046,7 @@
       },
       "frozen": false,
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
       },
       "player_issues": [
         {
@@ -348647,10 +348853,15 @@
       },
       "frozen": false,
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
-      "player_issues": []
+      "player_issues": [
+        {
+          "side": "away",
+          "player_id": "8480800",
+          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
+        }
+      ]
     },
     "2026020372": {
       "identity": {
@@ -363409,7 +363620,7 @@
       "role": "points"
     }
   },
-  "updated_at": "2026-11-21T17:56:13.982061+00:00",
+  "updated_at": "2026-11-21T18:42:25.516925+00:00",
   "schedule_current": true,
   "latest_training": {
     "20262027": {
