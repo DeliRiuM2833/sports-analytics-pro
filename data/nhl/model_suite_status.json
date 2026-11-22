@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-11-22",
-  "updated_at": "2026-11-22T21:40:52.669015+00:00",
+  "updated_at": "2026-11-22T22:27:39.622052+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -95,7 +95,7 @@
       },
       "player_rejections": [],
       "review": null,
-      "frozen": false,
+      "frozen": true,
       "forecasts": {},
       "players": [],
       "score_context": null,
@@ -1958,13 +1958,17 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
       },
       "player_rejections": [
         {
           "side": "home",
           "player_id": "8475168",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8482993",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
       ],
