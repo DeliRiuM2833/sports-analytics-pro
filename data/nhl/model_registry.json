@@ -16900,12 +16900,29 @@
       },
       "publication_status": "published_before_start",
       "prediction": null,
-      "result": null,
+      "result": {
+        "game_id": "2026020378",
+        "start_time_utc": "2026-11-24T00:00:00Z",
+        "away_team_id": 29,
+        "home_team_id": 1,
+        "season": 20262027,
+        "game_type": 2,
+        "away_final_score": 2,
+        "home_final_score": 3,
+        "home_win_including_ot_so": 1,
+        "finish": "REG",
+        "document_updated_at": "2026-11-24T02:41:08.041449+00:00",
+        "committed_at": "2026-11-24T02:41:08.041449+00:00",
+        "goals_definition": "Marcador final tal como se recibió de NHL; este diagnóstico no deduce goles reglamentarios ni reglas de liquidación.",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020378/boxscore",
+        "observed_at": "2026-11-24T02:41:08.041449+00:00"
+      },
       "prediction_ref": {
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020378",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-24T02:41:07.698603+00:00"
     },
     "2026020379": {
       "game_id": "2026020379",
@@ -17088,7 +17105,9 @@
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020379",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-24T02:41:07.698603+00:00",
+      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
     },
     "2026020380": {
       "game_id": "2026020380",
@@ -17271,7 +17290,9 @@
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020380",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-24T02:41:07.698603+00:00",
+      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
     },
     "2026020381": {
       "game_id": "2026020381",
@@ -17454,7 +17475,9 @@
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020381",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-24T02:41:07.698603+00:00",
+      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
     },
     "2026020382": {
       "game_id": "2026020382",
@@ -17637,7 +17660,9 @@
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020382",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-24T02:41:07.698603+00:00",
+      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
     },
     "2026020383": {
       "game_id": "2026020383",
@@ -17647,7 +17672,7 @@
       "away_team_id": 24,
       "home_team_id": 55,
       "kind": "prospective_inputs",
-      "frozen": false,
+      "frozen": true,
       "capture": {
         "captured_at": "2026-11-24T01:38:40.680650+00:00",
         "inputs": {
@@ -17809,8 +17834,11 @@
         "rejections": {},
         "quality": "Pendiente de revisión por variable; las referencias no certifican cobertura completa."
       },
-      "capture_publication": null,
-      "publication_status": "awaiting_commit_verification",
+      "capture_publication": {
+        "commit": "4737fe4af483917b6b8c2389b1490e06dbe7f933",
+        "committed_at": "2026-11-24T01:39:27Z"
+      },
+      "publication_status": "published_before_start",
       "prediction": null,
       "result": null,
       "prediction_ref": {
@@ -17829,7 +17857,7 @@
       "kind": "prospective_inputs",
       "frozen": false,
       "capture": {
-        "captured_at": "2026-11-24T01:38:40.680650+00:00",
+        "captured_at": "2026-11-24T02:41:07.698603+00:00",
         "inputs": {
           "context": {
             "game_id": "2026020384",
@@ -17926,18 +17954,18 @@
             "home_team_id": 28,
             "season": 20262027,
             "game_type": 2,
-            "document_updated_at": "2026-11-24T01:38:34.926356+00:00",
+            "document_updated_at": "2026-11-24T02:41:03.223826+00:00",
             "observed_at": null,
-            "checked_at": "2026-11-24T01:38:34.926356+00:00",
-            "committed_at": "2026-11-24T01:38:35Z",
+            "checked_at": "2026-11-24T02:41:03.223826+00:00",
+            "committed_at": "2026-11-24T02:41:03Z",
             "schema_version": 1,
             "calculation_version": null,
             "pair_coverage_verified": null,
             "document_coverage_verified": true,
             "refresh_error": null,
             "quality_review": "Disponibilidad temporal solamente; falta comprobar variables, cobertura y versiones para cada modelo.",
-            "commit": "cb1f8adf0f2c428ecda7ba7a605b04ba81343d02",
-            "file_sha256": "1156cd4e122efa32b573f963dd541ee5f1bf1dd1a1a09700339a76e9e1b12668",
+            "commit": "6f45be18e9039e5db5d2dc91fc9e90667e602965",
+            "file_sha256": "e3dc051120fd503f8a9a3468897afd21549013a8b0bca4a57a4c44cb4943383f",
             "git_path": "data/nhl/goalie_starters.json",
             "json_pointer": "/games/2026020384"
           },
@@ -17948,18 +17976,18 @@
             "home_team_id": 28,
             "season": 20262027,
             "game_type": 2,
-            "document_updated_at": "2026-11-24T01:38:38.336893+00:00",
-            "observed_at": "2026-11-24T01:38:38.239677+00:00",
+            "document_updated_at": "2026-11-24T02:41:05.559014+00:00",
+            "observed_at": "2026-11-24T02:41:05.462546+00:00",
             "checked_at": null,
-            "committed_at": "2026-11-24T01:38:38Z",
+            "committed_at": "2026-11-24T02:41:05Z",
             "schema_version": 1,
             "calculation_version": null,
             "pair_coverage_verified": null,
             "document_coverage_verified": null,
             "refresh_error": null,
             "quality_review": "Disponibilidad temporal solamente; falta comprobar variables, cobertura y versiones para cada modelo.",
-            "commit": "1fafb28c8274ed1f5587ac557a76d6a0ecc82b02",
-            "file_sha256": "7b8f5ebf9e511ca00f287c8b9983d6ab5b35524e6e483fc3f10620a13df5c776",
+            "commit": "8dc5e4d9da5a9e536025998aa921ca4241828b3c",
+            "file_sha256": "c2bca995d572e38f72a4cef8edd4388f9768b5222ccd8cb600f2b14fed8fe38c",
             "git_path": "data/nhl/lineups.json",
             "json_pointer": "/games/2026020384"
           },
@@ -18021,7 +18049,7 @@
       "model_predictions_evaluated": null
     }
   },
-  "updated_at": "2026-11-24T01:38:40.982300+00:00",
+  "updated_at": "2026-11-24T02:41:08.234886+00:00",
   "predictions_status": "Experimental predictions stored separately in model_shadow.json",
   "prediction_registry_path": "data/nhl/model_shadow.json"
 }
