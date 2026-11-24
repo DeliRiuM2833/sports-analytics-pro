@@ -5177,6 +5177,111 @@
         "observed_at": "2026-11-24T05:42:31.006050+00:00"
       },
       "frozen_at": "2026-11-24T03:41:33.590789+00:00"
+    },
+    "2026020385": {
+      "prediction": {
+        "game_id": "2026020385",
+        "start_time_utc": "2026-11-25T01:00:00Z",
+        "class_probabilities": [
+          0.272375310491054,
+          0.15174246286311352,
+          0.1087291121737619,
+          0.46715311447207064
+        ],
+        "totals_probabilities": {
+          "4.5": {
+            "over": 0.7276246895089461,
+            "under": 0.272375310491054
+          },
+          "5.5": {
+            "over": 0.5758822266458326,
+            "under": 0.42411777335416756
+          },
+          "6.5": {
+            "over": 0.46715311447207064,
+            "under": 0.5328468855279295
+          }
+        },
+        "extrapolation": [],
+        "confidence": null,
+        "probability_interval": null,
+        "model_version": "nhl-totals-final-context-5v5-v0.1",
+        "scope": "official_final_total_including_ot_so",
+        "training_sha256": "875ab711d2935b2d85d7cc44e53eb8ae8ead5915a61ba5b12a3bd9e676d2d3ce",
+        "generated_at": "2026-11-24T11:24:48.928805+00:00",
+        "baseline_uniform": {
+          "4.5": {
+            "over": 0.75,
+            "under": 0.25
+          },
+          "5.5": {
+            "over": 0.5,
+            "under": 0.5
+          },
+          "6.5": {
+            "over": 0.25,
+            "under": 0.75
+          }
+        },
+        "baseline_constant": {
+          "4.5": {
+            "over": 0.8130270642133944,
+            "under": 0.18697293578660545
+          },
+          "5.5": {
+            "over": 0.606462864347625,
+            "under": 0.3935371356523749
+          },
+          "6.5": {
+            "over": 0.49649247745129005,
+            "under": 0.5035075225487099
+          }
+        },
+        "sources": {
+          "context": {
+            "commit": "3b0fae2013e6a34ae3ac8f2c3a7ee1d2822824cd",
+            "file_sha256": "943bd6ef4c2532106d934f741635ef8ab65af777c6b07a1a82dbd3669fd90f7d"
+          },
+          "advanced": {
+            "commit": "e3d52b0f1947fe15ab26f815727dedd87bf6d268",
+            "file_sha256": "dd9f89ef6ade6b8f1e2d8044ff4a807d38c8e6f7cedb73bd5208a1782eea8cdf"
+          }
+        },
+        "samples": {
+          "home": {
+            "games": 26,
+            "minutes": 1266.416667,
+            "rest_days": 1
+          },
+          "away": {
+            "games": 25,
+            "minutes": 1275.833333,
+            "rest_days": 2
+          }
+        },
+        "status": "experimental_shadow_prediction",
+        "caveats": [
+          "Sin porteros, PP/PK, bajas, alineaciones ni sensibilidad cuantificada.",
+          "No son recomendaciones ni probabilidades activadas en la página."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "home_team_id": 22,
+        "away_team_id": 54,
+        "model_id": "ddf7e9b7716e90b21caf17d60b6fa3673ffa63bfa42e97f064d3ee0b4e87ab7e",
+        "training_cutoff": "2026-11-24T11:24:48.928805+00:00",
+        "input_available_at": "2026-11-24T10:50:22+00:00",
+        "features": [
+          4.5917775,
+          3
+        ],
+        "source_head": "53f90e41cf8ba2e30b4641c5ea5ebcdc2408a99e"
+      },
+      "prediction_sha256": "b2b0927a01663e9f874dd07a2a162f77b7b7eaf9fbadf5ba493e9566c6ce6021",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
     }
   },
   "models": {
@@ -6451,11 +6556,250 @@
       },
       "note": "Categorías finales incluyendo OT/SO. No utiliza las medias de goles como probabilidades ni modela un marcador exacto.",
       "season": 20262027
+    },
+    "ddf7e9b7716e90b21caf17d60b6fa3673ffa63bfa42e97f064d3ee0b4e87ab7e": {
+      "version": "nhl-totals-final-context-5v5-v0.1",
+      "scope": "official_final_total_including_ot_so",
+      "features": [
+        "total_crossed_xg_5v5_per60",
+        "combined_rest_days"
+      ],
+      "classes": [
+        "1_to_4",
+        "5",
+        "6",
+        "7_or_more"
+      ],
+      "lines": [
+        4.5,
+        5.5,
+        6.5
+      ],
+      "means": [
+        5.0291200206185565,
+        2.618556701030928
+      ],
+      "scales": [
+        0.20928640687329061,
+        1.1965870621481987
+      ],
+      "constant_features": [],
+      "training_ranges": [
+        [
+          4.4040230000000005,
+          5.4889375
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "coefficients": [
+        [
+          -0.20199487246218892,
+          -0.11130577826031625
+        ],
+        [
+          0.16720284509374242,
+          0.13288416843810644
+        ],
+        [
+          -0.00569860069855225,
+          0.04569867247798432
+        ],
+        [
+          0.040490628066998754,
+          -0.06727706265577449
+        ]
+      ],
+      "intercepts": [
+        -0.14566355224124825,
+        -0.036994954434389285,
+        -0.7038369256642674,
+        0.8864954323399055
+      ],
+      "training_games": 97,
+      "training_game_ids": [
+        "2026020286",
+        "2026020287",
+        "2026020288",
+        "2026020289",
+        "2026020290",
+        "2026020291",
+        "2026020292",
+        "2026020293",
+        "2026020294",
+        "2026020295",
+        "2026020296",
+        "2026020297",
+        "2026020298",
+        "2026020299",
+        "2026020300",
+        "2026020301",
+        "2026020302",
+        "2026020303",
+        "2026020304",
+        "2026020305",
+        "2026020306",
+        "2026020307",
+        "2026020308",
+        "2026020310",
+        "2026020311",
+        "2026020312",
+        "2026020313",
+        "2026020314",
+        "2026020315",
+        "2026020316",
+        "2026020317",
+        "2026020318",
+        "2026020319",
+        "2026020320",
+        "2026020322",
+        "2026020323",
+        "2026020324",
+        "2026020325",
+        "2026020326",
+        "2026020327",
+        "2026020328",
+        "2026020329",
+        "2026020330",
+        "2026020331",
+        "2026020332",
+        "2026020333",
+        "2026020334",
+        "2026020335",
+        "2026020336",
+        "2026020337",
+        "2026020338",
+        "2026020339",
+        "2026020340",
+        "2026020341",
+        "2026020342",
+        "2026020343",
+        "2026020344",
+        "2026020345",
+        "2026020346",
+        "2026020347",
+        "2026020348",
+        "2026020349",
+        "2026020350",
+        "2026020351",
+        "2026020352",
+        "2026020353",
+        "2026020354",
+        "2026020355",
+        "2026020356",
+        "2026020357",
+        "2026020358",
+        "2026020359",
+        "2026020360",
+        "2026020361",
+        "2026020362",
+        "2026020363",
+        "2026020364",
+        "2026020365",
+        "2026020366",
+        "2026020367",
+        "2026020368",
+        "2026020369",
+        "2026020370",
+        "2026020371",
+        "2026020372",
+        "2026020373",
+        "2026020374",
+        "2026020375",
+        "2026020376",
+        "2026020377",
+        "2026020378",
+        "2026020379",
+        "2026020380",
+        "2026020381",
+        "2026020382",
+        "2026020383",
+        "2026020384"
+      ],
+      "class_counts": {
+        "1_to_4": 18,
+        "5": 20,
+        "6": 10,
+        "7_or_more": 49
+      },
+      "training_sha256": "875ab711d2935b2d85d7cc44e53eb8ae8ead5915a61ba5b12a3bd9e676d2d3ce",
+      "library": "scikit-learn",
+      "library_version": "1.6.1",
+      "numerical_dependencies": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "configuration": {
+        "C": 1.0,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "tol": 1e-08,
+        "fit_intercept": true,
+        "loss": "multinomial"
+      },
+      "baseline_uniform": {
+        "4.5": {
+          "over": 0.75,
+          "under": 0.25
+        },
+        "5.5": {
+          "over": 0.5,
+          "under": 0.5
+        },
+        "6.5": {
+          "over": 0.25,
+          "under": 0.75
+        }
+      },
+      "baseline_constant": {
+        "4.5": {
+          "over": 0.8130270642133944,
+          "under": 0.18697293578660545
+        },
+        "5.5": {
+          "over": 0.606462864347625,
+          "under": 0.3935371356523749
+        },
+        "6.5": {
+          "over": 0.49649247745129005,
+          "under": 0.5035075225487099
+        }
+      },
+      "baseline_constant_parameters": {
+        "coefficients": [
+          [
+            -0.13637476928695177
+          ],
+          [
+            -0.036727387936567275
+          ],
+          [
+            -0.6671275277379247
+          ],
+          [
+            0.8402296849614426
+          ]
+        ],
+        "configuration": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "tol": 1e-08,
+          "fit_intercept": false,
+          "loss": "multinomial"
+        }
+      },
+      "note": "Categorías finales incluyendo OT/SO. No utiliza las medias de goles como probabilidades ni modela un marcador exacto.",
+      "season": 20262027
     }
   },
-  "updated_at": "2026-11-24T10:29:59.936396+00:00",
+  "updated_at": "2026-11-24T11:24:48.940085+00:00",
   "latest_candidate_issues": [],
-  "latest_candidate_generated_at": "2026-11-24T10:29:59.922780+00:00",
+  "latest_candidate_generated_at": "2026-11-24T11:24:48.928805+00:00",
   "latest_training_games": 97,
   "latest_training_coverage": [
     {
@@ -6467,7 +6811,7 @@
         "6": 10,
         "7_or_more": 49
       },
-      "training_cutoff": "2026-11-24T10:29:59.922780+00:00"
+      "training_cutoff": "2026-11-24T11:24:48.928805+00:00"
     }
   ]
 }
