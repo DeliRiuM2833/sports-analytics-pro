@@ -2,34 +2,75 @@
   "schema_version": 1,
   "registry_version": 1,
   "date": "2026-11-24",
-  "updated_at": "2026-11-25T02:43:35.531997+00:00",
+  "updated_at": "2026-11-25T03:44:04.200081+00:00",
   "phase": "shadow_evaluation",
   "target": "winner_including_ot_so",
   "validation_status": "Validación pendiente",
   "model_version": "nhl-winner-context-5v5-v0.1",
-  "brier_score": null,
+  "brier_score": 0.2627810707117641,
   "mae": null,
-  "calibration": null,
+  "calibration": [
+    {
+      "lower": 0,
+      "upper": 0.2,
+      "sample": 3,
+      "mean_predicted": null,
+      "observed_home_win_rate": null,
+      "status": "Muestra insuficiente"
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.4,
+      "sample": 65,
+      "mean_predicted": 0.31775554983446214,
+      "observed_home_win_rate": 0.4307692307692308,
+      "status": "diagnostic_only"
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.6,
+      "sample": 5,
+      "mean_predicted": null,
+      "observed_home_win_rate": null,
+      "status": "Muestra insuficiente"
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.8,
+      "sample": 0,
+      "mean_predicted": null,
+      "observed_home_win_rate": null,
+      "status": "Muestra insuficiente"
+    },
+    {
+      "lower": 0.8,
+      "upper": 1.0,
+      "sample": 0,
+      "mean_predicted": null,
+      "observed_home_win_rate": null,
+      "status": "Muestra insuficiente"
+    }
+  ],
   "confidence": null,
   "counts": {
     "registered_games": 100,
-    "with_final_result": 99,
+    "with_final_result": 100,
     "recovered_games": 25,
     "prospective_frozen": 75,
-    "all_input_refs_and_result": 75,
+    "all_input_refs_and_result": 76,
     "result_errors": 0,
     "input_read_errors": 0,
     "fixture_changes": 0,
     "unverified_publications": 0,
-    "predictions_evaluated": 72,
+    "predictions_evaluated": 73,
     "shadow_predictions": 73,
     "shadow_frozen": 73,
-    "shadow_scored": 72,
+    "shadow_scored": 73,
     "shadow_publication_errors": 0,
     "shadow_review_cases": 0
   },
   "freshness_minutes": 90,
-  "registry_updated_at": "2026-11-25T02:43:16.921252+00:00",
+  "registry_updated_at": "2026-11-25T03:43:49.877977+00:00",
   "input_read_policy": {
     "default_max_bytes": 50000000,
     "source_max_bytes": {
@@ -40,13 +81,54 @@
   "note": "Seguimiento experimental de victoria final con OT/SO; no se han activado recomendaciones ni pronósticos en la ficha.",
   "shadow_schema_version": 1,
   "evaluation": {
-    "status": "Validación pendiente",
-    "n_oos": 72,
-    "n_dates": 9,
-    "brier_model": null,
-    "brier_equal": null,
-    "brier_home_only": null,
-    "calibration": null,
+    "status": "Diagnóstico temporal disponible; requiere revisión",
+    "n_oos": 73,
+    "n_dates": 10,
+    "brier_model": 0.2627810707117641,
+    "brier_equal": 0.25,
+    "brier_home_only": 0.25531393864539625,
+    "calibration": [
+      {
+        "lower": 0,
+        "upper": 0.2,
+        "sample": 3,
+        "mean_predicted": null,
+        "observed_home_win_rate": null,
+        "status": "Muestra insuficiente"
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.4,
+        "sample": 65,
+        "mean_predicted": 0.31775554983446214,
+        "observed_home_win_rate": 0.4307692307692308,
+        "status": "diagnostic_only"
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.6,
+        "sample": 5,
+        "mean_predicted": null,
+        "observed_home_win_rate": null,
+        "status": "Muestra insuficiente"
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.8,
+        "sample": 0,
+        "mean_predicted": null,
+        "observed_home_win_rate": null,
+        "status": "Muestra insuficiente"
+      },
+      {
+        "lower": 0.8,
+        "upper": 1.0,
+        "sample": 0,
+        "mean_predicted": null,
+        "observed_home_win_rate": null,
+        "status": "Muestra insuficiente"
+      }
+    ],
     "mae": null,
     "mae_status": "No aplica: esta versión no proyecta goles ni otra magnitud.",
     "confidence": null,
