@@ -4,14 +4,14 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-11-25",
-  "updated_at": "2026-11-25T13:53:37.436927+00:00",
+  "updated_at": "2026-11-25T14:52:43.472230+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
   "public_predictions_enabled": false,
   "counts": {
     "score": {
-      "captured": 9,
+      "captured": 11,
       "registered": 0,
       "frozen": 0,
       "evaluated": 0,
@@ -6439,7 +6439,7 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
       },
       "player_rejections": [
         {
@@ -15087,7 +15087,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "score"
       ],
       "registered_channels": [
         "assists",
@@ -15095,9 +15096,7 @@
         "points",
         "shots"
       ],
-      "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
-      },
+      "issues": {},
       "player_rejections": [
         {
           "side": "home",
@@ -16918,8 +16917,124 @@
           }
         }
       ],
-      "score_context": null,
-      "scenario_inputs": null,
+      "score_context": {
+        "home": {
+          "lineup_status": "projected",
+          "lineup_points_change": 0.010153397842199041,
+          "selected_player_ids": [
+            "8479351",
+            "8478449",
+            "8478420",
+            "8480027",
+            "8482740",
+            "8484938",
+            "8484829",
+            "8475794",
+            "8473994",
+            "8481641",
+            "8476889",
+            "8474102",
+            "8476902",
+            "8480036",
+            "8481581",
+            "8480878",
+            "8485468",
+            "8477335"
+          ],
+          "baseline_player_ids": [
+            "8481581",
+            "8476902",
+            "8480036",
+            "8478420",
+            "8480878",
+            "8480027",
+            "8482740",
+            "8474574",
+            "8478449",
+            "8484829",
+            "8479351",
+            "8484938",
+            "8475794",
+            "8483425",
+            "8476889",
+            "8477335",
+            "8480840",
+            "8473994"
+          ],
+          "goalie_status": "projected",
+          "goalie": {
+            "player_id": "8479979",
+            "name": "Jake Oettinger",
+            "gsax60": 0.21534321388289793,
+            "games": 18,
+            "minutes": 842.2833333333333,
+            "danger_coverage_verified": false
+          }
+        },
+        "away": {
+          "lineup_status": "projected",
+          "lineup_points_change": 0.2106451432992582,
+          "selected_player_ids": [
+            "8474564",
+            "8475158",
+            "8482145",
+            "8476887",
+            "8483524",
+            "8481535",
+            "8483513",
+            "8477021",
+            "8476539",
+            "8479525",
+            "8480835",
+            "8481726",
+            "8474600",
+            "8482482",
+            "8476869",
+            "8480246",
+            "8479980",
+            "8481593"
+          ],
+          "baseline_player_ids": [
+            "8474600",
+            "8482482",
+            "8476869",
+            "8476887",
+            "8475158",
+            "8480246",
+            "8474564",
+            "8480835",
+            "8476539",
+            "8481593",
+            "8477021",
+            "8483524",
+            "8481726",
+            "8481535",
+            "8479980",
+            "8482145",
+            "8482094",
+            "8479525"
+          ],
+          "goalie_status": "projected",
+          "goalie": {
+            "player_id": "8477424",
+            "name": "Juuse Saros",
+            "gsax60": 0.3375,
+            "games": 17,
+            "minutes": 832.5333333333333,
+            "danger_coverage_verified": false
+          }
+        }
+      },
+      "scenario_inputs": {
+        "home": {
+          "goalies": 1,
+          "replacements": 12
+        },
+        "away": {
+          "goalies": 1,
+          "replacements": 18
+        }
+      },
       "published_forecasts": {}
     },
     "2026020396": {
@@ -16942,7 +17057,7 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
       },
       "player_rejections": [
         {
@@ -20616,7 +20731,7 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
       },
       "player_rejections": [
         {
@@ -22375,7 +22490,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "score"
       ],
       "registered_channels": [
         "assists",
@@ -22383,9 +22499,7 @@
         "points",
         "shots"
       ],
-      "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
-      },
+      "issues": {},
       "player_rejections": [
         {
           "side": "away",
@@ -24193,8 +24307,124 @@
           }
         }
       ],
-      "score_context": null,
-      "scenario_inputs": null,
+      "score_context": {
+        "home": {
+          "lineup_status": "projected",
+          "lineup_points_change": -1.8804607813449064,
+          "selected_player_ids": [
+            "8473986",
+            "8475798",
+            "8478873",
+            "8484201",
+            "8485400",
+            "8483445",
+            "8482408",
+            "8485512",
+            "8481538",
+            "8478366",
+            "8481754",
+            "8482118",
+            "8481605",
+            "8482178",
+            "8483490",
+            "8481563",
+            "8484859",
+            "8483482"
+          ],
+          "baseline_player_ids": [
+            "8481605",
+            "8475798",
+            "8483482",
+            "8483445",
+            "8484762",
+            "8484859",
+            "8484153",
+            "8483490",
+            "8482178",
+            "8481538",
+            "8478873",
+            "8473986",
+            "8481563",
+            "8482731",
+            "8485512",
+            "8480068",
+            "8485400",
+            "8482408"
+          ],
+          "goalie_status": "projected",
+          "goalie": {
+            "player_id": "8480843",
+            "name": "Lukas Dostal",
+            "gsax60": -0.22238156209987192,
+            "games": 14,
+            "minutes": 585.75,
+            "danger_coverage_verified": false
+          }
+        },
+        "away": {
+          "lineup_status": "projected",
+          "lineup_points_change": -0.29651782735270515,
+          "selected_player_ids": [
+            "8486103",
+            "8484801",
+            "8484227",
+            "8485402",
+            "8477505",
+            "8475726",
+            "8478975",
+            "8480848",
+            "8484911",
+            "8476624",
+            "8482859",
+            "8478874",
+            "8477498",
+            "8484421",
+            "8482700",
+            "8484806",
+            "8475200",
+            "8480891"
+          ],
+          "baseline_player_ids": [
+            "8476885",
+            "8477498",
+            "8477505",
+            "8484801",
+            "8484806",
+            "8486103",
+            "8475200",
+            "8484227",
+            "8480891",
+            "8484911",
+            "8484421",
+            "8478975",
+            "8485402",
+            "8480748",
+            "8482700",
+            "8480848",
+            "8484994",
+            "8476624"
+          ],
+          "goalie_status": "projected",
+          "goalie": {
+            "player_id": "8482137",
+            "name": "Yaroslav Askarov",
+            "gsax60": -0.15648021549701058,
+            "games": 17,
+            "minutes": 816.7166666666667,
+            "danger_coverage_verified": false
+          }
+        }
+      },
+      "scenario_inputs": {
+        "home": {
+          "goalies": 1,
+          "replacements": 6
+        },
+        "away": {
+          "goalies": 1,
+          "replacements": 0
+        }
+      },
       "published_forecasts": {}
     }
   },
