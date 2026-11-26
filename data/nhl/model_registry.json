@@ -21211,14 +21211,37 @@
       },
       "publication_status": "published_before_start",
       "prediction": null,
-      "result": null,
+      "result": {
+        "game_id": "2026020398",
+        "start_time_utc": "2026-11-26T03:00:00Z",
+        "away_team_id": 28,
+        "home_team_id": 24,
+        "season": 20262027,
+        "game_type": 2,
+        "away_final_score": 0,
+        "home_final_score": 7,
+        "home_win_including_ot_so": 1,
+        "finish": "REG",
+        "document_updated_at": "2026-11-26T07:56:20.332273+00:00",
+        "committed_at": "2026-11-26T07:56:20.332273+00:00",
+        "goals_definition": "Marcador final tal como se recibió de NHL; este diagnóstico no deduce goles reglamentarios ni reglas de liquidación.",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020398/boxscore",
+        "observed_at": "2026-11-26T07:56:20.332273+00:00"
+      },
       "prediction_ref": {
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020398",
         "version": "nhl-winner-context-5v5-v0.1"
       },
-      "last_result_check": "2026-11-26T05:29:36.811723+00:00",
-      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
+      "last_result_check": "2026-11-26T07:56:19.315379+00:00",
+      "result_error_history": [
+        {
+          "message": "Resultado final aún no disponible o discrepante; permanece pendiente.",
+          "last_check": "2026-11-26T07:56:19.315379+00:00",
+          "resolved_at": "2026-11-26T07:56:20.332273+00:00",
+          "resolution": "accepted_final_result_already_present"
+        }
+      ]
     }
   },
   "history_recovery": {
@@ -21242,7 +21265,7 @@
       "model_predictions_evaluated": null
     }
   },
-  "updated_at": "2026-11-26T06:25:45.284551+00:00",
+  "updated_at": "2026-11-26T07:56:20.332371+00:00",
   "predictions_status": "Experimental predictions stored separately in model_shadow.json",
   "prediction_registry_path": "data/nhl/model_shadow.json"
 }
