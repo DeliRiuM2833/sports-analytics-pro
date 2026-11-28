@@ -39,7 +39,12 @@ class GoaliePipelineTests(unittest.TestCase):
     def test_pagination_downloads_every_page(self):
         calls = []
         def fetch(url):
-            offset = int(parse_qs(urlsplit(url).query)["start"][0])
+            params = parse_qs(urlsplit(url).query)
+            self.assertEqual(json.loads(params["sort"][0]), [
+                {"property": "gameId", "direction": "ASC"},
+                {"property": "playerId", "direction": "ASC"},
+            ])
+            offset = int(params["start"][0])
             calls.append(offset)
             batch = [official(1, str(pid)) for pid in range(offset + 1, min(offset + 101, 206))]
             return {"data": batch, "total": 205}, {"checked_at": "2026-11-11T10:00:00Z"}

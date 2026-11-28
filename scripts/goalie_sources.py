@@ -44,11 +44,15 @@ def request_json(url):
 
 def official_appearances(season, game_type=2, fetch=request_json):
     """Todas las páginas; las filas de muestra del diagnóstico no bastan."""
-    rows, seen, expected_total, pages = [], set(), None, 0
+    rows, seen, expected_total, pages = [], {}, None, 0
     for offset in range(0, 100_000, 100):
         query = urlencode({
             "isAggregate": "false", "isGame": "true", "start": offset,
             "limit": 100,
+            "sort": json.dumps([
+                {"property": "gameId", "direction": "ASC"},
+                {"property": "playerId", "direction": "ASC"},
+            ]),
             "cayenneExp": f"seasonId={season} and gameTypeId={game_type}",
         })
         payload, metadata = fetch(
@@ -68,10 +72,12 @@ def official_appearances(season, game_type=2, fetch=request_json):
             row = normalize_official(original)
             key = (row["player_id"], row["game_id"])
             if key in seen:
-                raise ValueError(f"Aparición NHL duplicada: {key}")
+                raise ValueError(
+                    f"Aparición NHL duplicada: {key} (offsets {seen[key]} y {offset})"
+                )
             if row["game_id"][:6] != str(season)[:4] + f"{game_type:02d}":
                 raise ValueError("NHL mezcló temporadas o fases")
-            seen.add(key)
+            seen[key] = offset
             rows.append(row)
         pages += 1
         if len(rows) >= total:
