@@ -2,12 +2,12 @@
   "schema_version": 1,
   "registry_version": 1,
   "date": "2026-11-27",
-  "updated_at": "2026-11-28T00:21:07.638927+00:00",
+  "updated_at": "2026-11-28T01:41:43.164120+00:00",
   "phase": "shadow_evaluation",
   "target": "winner_including_ot_so",
   "validation_status": "Validación pendiente",
   "model_version": "nhl-winner-context-5v5-v0.1",
-  "brier_score": 0.26019256952069225,
+  "brier_score": 0.2611836284797889,
   "mae": null,
   "calibration": [
     {
@@ -21,17 +21,17 @@
     {
       "lower": 0.2,
       "upper": 0.4,
-      "sample": 73,
-      "mean_predicted": 0.3235343517434924,
-      "observed_home_win_rate": 0.4246575342465753,
+      "sample": 76,
+      "mean_predicted": 0.3254253862415444,
+      "observed_home_win_rate": 0.4342105263157895,
       "status": "diagnostic_only"
     },
     {
       "lower": 0.4,
       "upper": 0.6,
-      "sample": 19,
-      "mean_predicted": 0.42519996288186435,
-      "observed_home_win_rate": 0.5263157894736842,
+      "sample": 20,
+      "mean_predicted": 0.4241421765162311,
+      "observed_home_win_rate": 0.5,
       "status": "diagnostic_only"
     },
     {
@@ -54,23 +54,23 @@
   "confidence": null,
   "counts": {
     "registered_games": 129,
-    "with_final_result": 122,
+    "with_final_result": 126,
     "recovered_games": 25,
-    "prospective_frozen": 101,
-    "all_input_refs_and_result": 98,
-    "result_errors": 3,
+    "prospective_frozen": 104,
+    "all_input_refs_and_result": 102,
+    "result_errors": 0,
     "input_read_errors": 0,
     "fixture_changes": 0,
     "unverified_publications": 0,
-    "predictions_evaluated": 95,
+    "predictions_evaluated": 99,
     "shadow_predictions": 102,
-    "shadow_frozen": 99,
-    "shadow_scored": 95,
+    "shadow_frozen": 102,
+    "shadow_scored": 99,
     "shadow_publication_errors": 0,
     "shadow_review_cases": 0
   },
   "freshness_minutes": 90,
-  "registry_updated_at": "2026-11-28T00:20:54.003824+00:00",
+  "registry_updated_at": "2026-11-28T01:41:25.362385+00:00",
   "input_read_policy": {
     "default_max_bytes": 50000000,
     "source_max_bytes": {
@@ -82,11 +82,11 @@
   "shadow_schema_version": 1,
   "evaluation": {
     "status": "Diagnóstico temporal disponible; requiere revisión",
-    "n_oos": 95,
+    "n_oos": 99,
     "n_dates": 12,
-    "brier_model": 0.26019256952069225,
+    "brier_model": 0.2611836284797889,
     "brier_equal": 0.25,
-    "brier_home_only": 0.25430948188285885,
+    "brier_home_only": 0.2544354205538286,
     "calibration": [
       {
         "lower": 0,
@@ -99,17 +99,17 @@
       {
         "lower": 0.2,
         "upper": 0.4,
-        "sample": 73,
-        "mean_predicted": 0.3235343517434924,
-        "observed_home_win_rate": 0.4246575342465753,
+        "sample": 76,
+        "mean_predicted": 0.3254253862415444,
+        "observed_home_win_rate": 0.4342105263157895,
         "status": "diagnostic_only"
       },
       {
         "lower": 0.4,
         "upper": 0.6,
-        "sample": 19,
-        "mean_predicted": 0.42519996288186435,
-        "observed_home_win_rate": 0.5263157894736842,
+        "sample": 20,
+        "mean_predicted": 0.4241421765162311,
+        "observed_home_win_rate": 0.5,
         "status": "diagnostic_only"
       },
       {
