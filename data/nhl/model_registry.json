@@ -23906,14 +23906,37 @@
       },
       "publication_status": "published_before_start",
       "prediction": null,
-      "result": null,
+      "result": {
+        "game_id": "2026020412",
+        "start_time_utc": "2026-11-28T00:30:00Z",
+        "away_team_id": 52,
+        "home_team_id": 2,
+        "season": 20262027,
+        "game_type": 2,
+        "away_final_score": 3,
+        "home_final_score": 1,
+        "home_win_including_ot_so": 0,
+        "finish": "REG",
+        "document_updated_at": "2026-11-28T03:11:39.661172+00:00",
+        "committed_at": "2026-11-28T03:11:39.661172+00:00",
+        "goals_definition": "Marcador final tal como se recibió de NHL; este diagnóstico no deduce goles reglamentarios ni reglas de liquidación.",
+        "source": "NHL schedule",
+        "observed_at": "2026-11-28T03:11:39.661172+00:00"
+      },
       "prediction_ref": {
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020412",
         "version": "nhl-winner-context-5v5-v0.1"
       },
       "last_result_check": "2026-11-28T02:38:43.212681+00:00",
-      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
+      "result_error_history": [
+        {
+          "message": "Resultado final aún no disponible o discrepante; permanece pendiente.",
+          "last_check": "2026-11-28T02:38:43.212681+00:00",
+          "resolved_at": "2026-11-28T03:11:39.661172+00:00",
+          "resolution": "accepted_final_result_already_present"
+        }
+      ]
     },
     "2026020413": {
       "game_id": "2026020413",
@@ -24096,7 +24119,9 @@
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020413",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-28T03:39:55.184635+00:00",
+      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
     },
     "2026020414": {
       "game_id": "2026020414",
@@ -24279,7 +24304,9 @@
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020414",
         "version": "nhl-winner-context-5v5-v0.1"
-      }
+      },
+      "last_result_check": "2026-11-28T03:39:55.184635+00:00",
+      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
     }
   },
   "history_recovery": {
@@ -24303,7 +24330,7 @@
       "model_predictions_evaluated": null
     }
   },
-  "updated_at": "2026-11-28T02:38:44.068236+00:00",
+  "updated_at": "2026-11-28T03:39:56.225632+00:00",
   "predictions_status": "Experimental predictions stored separately in model_shadow.json",
   "prediction_registry_path": "data/nhl/model_shadow.json"
 }
