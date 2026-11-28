@@ -4,14 +4,14 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-11-28",
-  "updated_at": "2026-11-28T14:24:52.716143+00:00",
+  "updated_at": "2026-11-28T15:19:34.746414+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
   "public_predictions_enabled": false,
   "counts": {
     "score": {
-      "captured": 15,
+      "captured": 16,
       "registered": 0,
       "frozen": 0,
       "evaluated": 0,
@@ -1057,18 +1057,7 @@
         "players_features": "Alineación sin estado verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_rejections": [
-        {
-          "side": "home",
-          "player_id": "8479981",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8477903",
-          "reason": "Figura con ausencia o disponibilidad incierta: disputed"
-        }
-      ],
+      "player_rejections": [],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -15713,7 +15702,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "score"
       ],
       "registered_channels": [
         "assists",
@@ -15721,10 +15711,7 @@
         "points",
         "shots"
       ],
-      "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
-      },
+      "issues": {},
       "player_rejections": [
         {
           "side": "home",
@@ -16639,8 +16626,124 @@
           }
         }
       ],
-      "score_context": null,
-      "scenario_inputs": null,
+      "score_context": {
+        "home": {
+          "lineup_status": "projected",
+          "lineup_points_change": -0.42040998595197543,
+          "selected_player_ids": [
+            "8478550",
+            "8482155",
+            "8477960",
+            "8477942",
+            "8482124",
+            "8475692",
+            "8479675",
+            "8475287",
+            "8476469",
+            "8481732",
+            "8481532",
+            "8470621",
+            "8479998",
+            "8474563",
+            "8475208",
+            "8482730",
+            "8476441",
+            "8476879"
+          ],
+          "baseline_player_ids": [
+            "8474563",
+            "8479998",
+            "8482155",
+            "8482730",
+            "8482124",
+            "8478550",
+            "8476979",
+            "8477960",
+            "8476441",
+            "8475208",
+            "8475692",
+            "8475287",
+            "8477942",
+            "8479675",
+            "8476879",
+            "8476469",
+            "8481732",
+            "8476872"
+          ],
+          "goalie_status": "projected",
+          "goalie": {
+            "player_id": "8476341",
+            "name": "Anton Forsberg",
+            "gsax60": -0.13167911346663447,
+            "games": 9,
+            "minutes": 415.1,
+            "danger_coverage_verified": false
+          }
+        },
+        "away": {
+          "lineup_status": "projected",
+          "lineup_points_change": -1.0013165617426427,
+          "selected_player_ids": [
+            "8473986",
+            "8475798",
+            "8478873",
+            "8483445",
+            "8485400",
+            "8484762",
+            "8482408",
+            "8485512",
+            "8481538",
+            "8478366",
+            "8481754",
+            "8484201",
+            "8481605",
+            "8482178",
+            "8484859",
+            "8483482",
+            "8483490",
+            "8481563"
+          ],
+          "baseline_player_ids": [
+            "8481605",
+            "8483482",
+            "8475798",
+            "8483445",
+            "8484762",
+            "8484859",
+            "8484153",
+            "8482178",
+            "8473986",
+            "8483490",
+            "8478873",
+            "8485512",
+            "8481538",
+            "8481563",
+            "8482731",
+            "8485400",
+            "8480068",
+            "8478421"
+          ],
+          "goalie_status": "confirmed",
+          "goalie": {
+            "player_id": "8480843",
+            "name": "Lukas Dostal",
+            "gsax60": -0.22238156209987192,
+            "games": 14,
+            "minutes": 585.75,
+            "danger_coverage_verified": false
+          }
+        }
+      },
+      "scenario_inputs": {
+        "home": {
+          "goalies": 1,
+          "replacements": 12
+        },
+        "away": {
+          "goalies": 1,
+          "replacements": 18
+        }
+      },
       "published_forecasts": {}
     },
     "2026020427": {
