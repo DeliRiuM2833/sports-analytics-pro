@@ -35179,11 +35179,305 @@
         "away_team_id": 9,
         "home_team_id": 18
       },
-      "features": null,
-      "forecast": null,
+      "features": {
+        "body": {
+          "row": {
+            "game_id": "2026020430",
+            "start_time_utc": "2026-11-30T18:00:00Z",
+            "season": 20262027,
+            "game_type": 2,
+            "x": [
+              -0.36534049999999985,
+              0
+            ],
+            "feature_names": [
+              "net_xg_matchup_5v5",
+              "rest_days_difference"
+            ],
+            "samples": {
+              "home": {
+                "games": 26,
+                "minutes": 1315.916667,
+                "rest_days": 1
+              },
+              "away": {
+                "games": 28,
+                "minutes": 1312.733333,
+                "rest_days": 1
+              }
+            },
+            "y": null,
+            "input_available_at": "2026-11-30T11:02:33+00:00",
+            "label_available_at": null,
+            "sources": {
+              "context": {
+                "commit": "05fc61ce66505ad61f5e7b90c4bf56cfb91f48e4",
+                "file_sha256": "df2f31ccd6eefb49ad9544cff7488ebe0d9fa8c239d1ae453ea5b354bd2ddf87"
+              },
+              "advanced": {
+                "commit": "29464e45e505b4c02fddd22aad943c5e5a668ebc",
+                "file_sha256": "d01484a956040f14feeb7794cf90f75551a046c974aaf239ef0cec958925fcf6"
+              }
+            },
+            "capture_kind": "prospective_inputs",
+            "label_finish": null,
+            "x_goals": {
+              "home": [
+                2.3378705,
+                0
+              ],
+              "away": [
+                2.703211,
+                0
+              ]
+            },
+            "goals": null,
+            "label_evidence": null,
+            "home_team_id": 18,
+            "away_team_id": 9,
+            "goals_definition": "official_final_score_including_ot_so",
+            "score_x": {
+              "home": [
+                2.3378705,
+                0
+              ],
+              "away": [
+                2.703211,
+                0
+              ]
+            },
+            "definition": "official_final_score_including_ot_so"
+          },
+          "generated_at": "2026-11-30T11:47:05.894997+00:00",
+          "model_version": "nhl-final-score-context-5v5-v0.1"
+        },
+        "sha256": "268c5d22704040d87f06ea556e8e7c4a87b9b1bbde28183d0c6c93218e88d65c",
+        "publication": null
+      },
+      "forecast": {
+        "body": {
+          "game_id": "2026020430",
+          "season": 20262027,
+          "game_type": 2,
+          "start_time_utc": "2026-11-30T18:00:00Z",
+          "away_team_id": 9,
+          "home_team_id": 18,
+          "model_version": "nhl-final-score-context-5v5-v0.1",
+          "scope": "official_final_score_including_ot_so",
+          "generated_at": "2026-11-30T11:47:06.422854+00:00",
+          "training_cutoff": "2026-11-30T11:47:06.422854+00:00",
+          "model_ids": {
+            "model": "2015985774f37e9b499d3532b298b9df44a91f11151bb6e373994b05bb5ba26d",
+            "constant": "f4451a399bf2eef85ae615f02ada393a258743bb08affa91d79d775e9a05f048",
+            "xg_only": "8062f446dafac284185105c925ae7d40af1a5e8603b8e8e3f4deb8e3fffd3412"
+          },
+          "output": {
+            "prediction": {
+              "probabilities": {
+                "home_win": 0.39480597279285223,
+                "home_minus_1_5": 0.23530017069298617,
+                "home_plus_1_5": 0.5865534197708369,
+                "away_minus_1_5": 0.413446580229163,
+                "away_plus_1_5": 0.7646998293070135,
+                "total_over_4_5": 0.7666745089375824,
+                "total_over_5_5": 0.5805575669223718,
+                "total_over_6_5": 0.44777457246669927,
+                "home_over_1_5": 0.750080100516403,
+                "home_over_2_5": 0.5214865058518848,
+                "home_over_3_5": 0.31471333287388076,
+                "away_over_1_5": 0.8459340722629296,
+                "away_over_2_5": 0.6681541579112225,
+                "away_over_3_5": 0.4647472045780149
+              },
+              "means": {
+                "home": 2.7942417671424415,
+                "away": 3.4674079573721244,
+                "total": 6.261649724514566
+              },
+              "intervals": {
+                "home": {
+                  "lower": 0,
+                  "upper": 6,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "away": {
+                  "lower": 1,
+                  "upper": 7,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "total": {
+                  "lower": 3,
+                  "upper": 11,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                }
+              },
+              "tail_error_bound": 9.917484449746147e-26,
+              "extrapolation": [],
+              "confidence": null
+            },
+            "refs": {
+              "constant": {
+                "probabilities": {
+                  "home_win": 0.4592109915723128,
+                  "home_minus_1_5": 0.2870154450247199,
+                  "home_plus_1_5": 0.6439326310776713,
+                  "away_minus_1_5": 0.35606736892232865,
+                  "away_plus_1_5": 0.7129845549752801,
+                  "total_over_4_5": 0.7734232932291866,
+                  "total_over_5_5": 0.5888057201901694,
+                  "total_over_6_5": 0.45713502151242863,
+                  "home_over_1_5": 0.78713172096914,
+                  "home_over_2_5": 0.5748293158010731,
+                  "home_over_3_5": 0.36667192900682183,
+                  "away_over_1_5": 0.8233741709968594,
+                  "away_over_2_5": 0.6310827051457971,
+                  "away_over_3_5": 0.42490462968474974
+                },
+                "means": {
+                  "home": 3.028169013764021,
+                  "away": 3.288732392711647,
+                  "total": 6.316901406475669
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 2.842685996576417e-25,
+                "extrapolation": [],
+                "confidence": null
+              },
+              "xg_only": {
+                "probabilities": {
+                  "home_win": 0.3870046242932215,
+                  "home_minus_1_5": 0.22947939959840008,
+                  "home_plus_1_5": 0.5790335379065931,
+                  "away_minus_1_5": 0.4209664620934068,
+                  "away_plus_1_5": 0.7705206004015999,
+                  "total_over_4_5": 0.767957618687317,
+                  "total_over_5_5": 0.5823970328976661,
+                  "total_over_6_5": 0.4495409425379703,
+                  "home_over_1_5": 0.7467408326393328,
+                  "home_over_2_5": 0.5166791024689058,
+                  "home_over_3_5": 0.31017259278829123,
+                  "away_over_1_5": 0.8496031425813786,
+                  "away_over_2_5": 0.6742078021664899,
+                  "away_over_3_5": 0.4715286915068276
+                },
+                "means": {
+                  "home": 2.7741930455186825,
+                  "away": 3.498741260528316,
+                  "total": 6.272934306046999
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 1.3018904474024638e-25,
+                "extrapolation": [],
+                "confidence": null
+              }
+            },
+            "scenarios": [
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": -0.25,
+                "probability_delta_home_win": -0.05394740380201957,
+                "total_mean_delta": -0.2741790703329894,
+                "extrapolation": [
+                  {
+                    "side": "home",
+                    "feature": "crossed_xg_5v5",
+                    "value": 2.0878705,
+                    "range": [
+                      2.140226,
+                      2.9295795
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": 0.25,
+                "probability_delta_home_win": 0.058874606812878316,
+                "total_mean_delta": 0.306356239720432,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": -0.25,
+                "probability_delta_home_win": 0.03758194126161091,
+                "total_mean_delta": -0.21037979836569587,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": 0.25,
+                "probability_delta_home_win": -0.037520708909305645,
+                "total_mean_delta": 0.22506075488867427,
+                "extrapolation": [
+                  {
+                    "side": "away",
+                    "feature": "crossed_xg_5v5",
+                    "value": 2.953211,
+                    "range": [
+                      2.0716985,
+                      2.9044395
+                    ]
+                  }
+                ]
+              }
+            ],
+            "scenario_definition": "Sensibilidad hipotética del cruce xG, no efecto causal. Porteros, bajas y alineaciones no son variables de esta versión."
+          },
+          "input_sha256": "268c5d22704040d87f06ea556e8e7c4a87b9b1bbde28183d0c6c93218e88d65c",
+          "source_head": "3165c633dfbea5e0b357d47a6ffc207aa0464638",
+          "status": "experimental_unvalidated_shadow",
+          "confidence": null
+        },
+        "sha256": "c6285ec5ef7ad9cee3ec9e48feb753e98a5528991aad2372a826965550a2a830",
+        "publication": null
+      },
       "result": null,
-      "frozen": false,
-      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes"
+      "frozen": false
     },
     "2026020431": {
       "identity": {
@@ -35194,11 +35488,295 @@
         "away_team_id": 12,
         "home_team_id": 3
       },
-      "features": null,
-      "forecast": null,
+      "features": {
+        "body": {
+          "row": {
+            "game_id": "2026020431",
+            "start_time_utc": "2026-12-01T00:00:00Z",
+            "season": 20262027,
+            "game_type": 2,
+            "x": [
+              -0.38614800000000016,
+              0
+            ],
+            "feature_names": [
+              "net_xg_matchup_5v5",
+              "rest_days_difference"
+            ],
+            "samples": {
+              "home": {
+                "games": 26,
+                "minutes": 1261.966667,
+                "rest_days": 1
+              },
+              "away": {
+                "games": 26,
+                "minutes": 1262.716667,
+                "rest_days": 1
+              }
+            },
+            "y": null,
+            "input_available_at": "2026-11-30T11:02:33+00:00",
+            "label_available_at": null,
+            "sources": {
+              "context": {
+                "commit": "05fc61ce66505ad61f5e7b90c4bf56cfb91f48e4",
+                "file_sha256": "df2f31ccd6eefb49ad9544cff7488ebe0d9fa8c239d1ae453ea5b354bd2ddf87"
+              },
+              "advanced": {
+                "commit": "29464e45e505b4c02fddd22aad943c5e5a668ebc",
+                "file_sha256": "d01484a956040f14feeb7794cf90f75551a046c974aaf239ef0cec958925fcf6"
+              }
+            },
+            "capture_kind": "prospective_inputs",
+            "label_finish": null,
+            "x_goals": {
+              "home": [
+                2.4026755,
+                0
+              ],
+              "away": [
+                2.7888235000000003,
+                0
+              ]
+            },
+            "goals": null,
+            "label_evidence": null,
+            "home_team_id": 3,
+            "away_team_id": 12,
+            "goals_definition": "official_final_score_including_ot_so",
+            "score_x": {
+              "home": [
+                2.4026755,
+                0
+              ],
+              "away": [
+                2.7888235000000003,
+                0
+              ]
+            },
+            "definition": "official_final_score_including_ot_so"
+          },
+          "generated_at": "2026-11-30T11:47:05.894997+00:00",
+          "model_version": "nhl-final-score-context-5v5-v0.1"
+        },
+        "sha256": "3d9ee968c27971469796b1668b0d75365e7850ce0895f0f7dca02ce938f41ce3",
+        "publication": null
+      },
+      "forecast": {
+        "body": {
+          "game_id": "2026020431",
+          "season": 20262027,
+          "game_type": 2,
+          "start_time_utc": "2026-12-01T00:00:00Z",
+          "away_team_id": 12,
+          "home_team_id": 3,
+          "model_version": "nhl-final-score-context-5v5-v0.1",
+          "scope": "official_final_score_including_ot_so",
+          "generated_at": "2026-11-30T11:47:06.422854+00:00",
+          "training_cutoff": "2026-11-30T11:47:06.422854+00:00",
+          "model_ids": {
+            "model": "2015985774f37e9b499d3532b298b9df44a91f11151bb6e373994b05bb5ba26d",
+            "constant": "f4451a399bf2eef85ae615f02ada393a258743bb08affa91d79d775e9a05f048",
+            "xg_only": "8062f446dafac284185105c925ae7d40af1a5e8603b8e8e3f4deb8e3fffd3412"
+          },
+          "output": {
+            "prediction": {
+              "probabilities": {
+                "home_win": 0.3966037986001811,
+                "home_minus_1_5": 0.23861646618087626,
+                "home_plus_1_5": 0.5855592685339663,
+                "away_minus_1_5": 0.41444073146603316,
+                "away_plus_1_5": 0.7613835338191234,
+                "total_over_4_5": 0.7841082767564641,
+                "total_over_5_5": 0.6039691895154448,
+                "total_over_6_5": 0.4723300296755019,
+                "home_over_1_5": 0.7633327494739743,
+                "home_over_2_5": 0.5387527685350982,
+                "home_over_3_5": 0.33100507480200364,
+                "away_over_1_5": 0.8538252605500926,
+                "away_over_2_5": 0.6806816005147299,
+                "away_over_3_5": 0.4798015634653707
+              },
+              "means": {
+                "home": 2.871901467677577,
+                "away": 3.541260127702712,
+                "total": 6.413161595380289
+              },
+              "intervals": {
+                "home": {
+                  "lower": 0,
+                  "upper": 6,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "away": {
+                  "lower": 1,
+                  "upper": 7,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "total": {
+                  "lower": 3,
+                  "upper": 11,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                }
+              },
+              "tail_error_bound": 2.097331855917506e-25,
+              "extrapolation": [],
+              "confidence": null
+            },
+            "refs": {
+              "constant": {
+                "probabilities": {
+                  "home_win": 0.4592109915723128,
+                  "home_minus_1_5": 0.2870154450247199,
+                  "home_plus_1_5": 0.6439326310776713,
+                  "away_minus_1_5": 0.35606736892232865,
+                  "away_plus_1_5": 0.7129845549752801,
+                  "total_over_4_5": 0.7734232932291866,
+                  "total_over_5_5": 0.5888057201901694,
+                  "total_over_6_5": 0.45713502151242863,
+                  "home_over_1_5": 0.78713172096914,
+                  "home_over_2_5": 0.5748293158010731,
+                  "home_over_3_5": 0.36667192900682183,
+                  "away_over_1_5": 0.8233741709968594,
+                  "away_over_2_5": 0.6310827051457971,
+                  "away_over_3_5": 0.42490462968474974
+                },
+                "means": {
+                  "home": 3.028169013764021,
+                  "away": 3.288732392711647,
+                  "total": 6.316901406475669
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 2.842685996576417e-25,
+                "extrapolation": [],
+                "confidence": null
+              },
+              "xg_only": {
+                "probabilities": {
+                  "home_win": 0.3874310208692647,
+                  "home_minus_1_5": 0.23170942007605036,
+                  "home_plus_1_5": 0.5767274329921899,
+                  "away_minus_1_5": 0.42327256700781,
+                  "away_plus_1_5": 0.7682905799239494,
+                  "total_over_4_5": 0.7854097823093089,
+                  "total_over_5_5": 0.6059017117793071,
+                  "total_over_6_5": 0.4742131864436693,
+                  "home_over_1_5": 0.7594595023034986,
+                  "home_over_2_5": 0.533043272438578,
+                  "home_over_3_5": 0.3254640147025987,
+                  "away_over_1_5": 0.8578928503897598,
+                  "away_over_2_5": 0.6875500229677689,
+                  "away_over_3_5": 0.487658103433726
+                },
+                "means": {
+                  "home": 2.847483435831115,
+                  "away": 3.577872665246283,
+                  "total": 6.425356101077398
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 2.858383269512975e-25,
+                "extrapolation": [],
+                "confidence": null
+              }
+            },
+            "scenarios": [
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": -0.25,
+                "probability_delta_home_win": -0.054641825233437635,
+                "total_mean_delta": -0.2820540263297966,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": 0.25,
+                "probability_delta_home_win": 0.059621449847898744,
+                "total_mean_delta": 0.3151194330026774,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": -0.25,
+                "probability_delta_home_win": 0.037984806314604436,
+                "total_mean_delta": -0.2151910982028955,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": 0.25,
+                "probability_delta_home_win": -0.0379349709731045,
+                "total_mean_delta": 0.23019941928880439,
+                "extrapolation": [
+                  {
+                    "side": "away",
+                    "feature": "crossed_xg_5v5",
+                    "value": 3.0388235000000003,
+                    "range": [
+                      2.0716985,
+                      2.9044395
+                    ]
+                  }
+                ]
+              }
+            ],
+            "scenario_definition": "Sensibilidad hipotética del cruce xG, no efecto causal. Porteros, bajas y alineaciones no son variables de esta versión."
+          },
+          "input_sha256": "3d9ee968c27971469796b1668b0d75365e7850ce0895f0f7dca02ce938f41ce3",
+          "source_head": "3165c633dfbea5e0b357d47a6ffc207aa0464638",
+          "status": "experimental_unvalidated_shadow",
+          "confidence": null
+        },
+        "sha256": "4627df69892631f19427f73968a4e15dc1eee263a178fa76816934d1dfe2c41f",
+        "publication": null
+      },
       "result": null,
-      "frozen": false,
-      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes"
+      "frozen": false
     },
     "2026020432": {
       "identity": {
@@ -35209,11 +35787,295 @@
         "away_team_id": 29,
         "home_team_id": 5
       },
-      "features": null,
-      "forecast": null,
+      "features": {
+        "body": {
+          "row": {
+            "game_id": "2026020432",
+            "start_time_utc": "2026-12-01T00:00:00Z",
+            "season": 20262027,
+            "game_type": 2,
+            "x": [
+              0.17999649999999967,
+              -1
+            ],
+            "feature_names": [
+              "net_xg_matchup_5v5",
+              "rest_days_difference"
+            ],
+            "samples": {
+              "home": {
+                "games": 26,
+                "minutes": 1292.666667,
+                "rest_days": 1
+              },
+              "away": {
+                "games": 24,
+                "minutes": 1209.833333,
+                "rest_days": 2
+              }
+            },
+            "y": null,
+            "input_available_at": "2026-11-30T11:02:33+00:00",
+            "label_available_at": null,
+            "sources": {
+              "context": {
+                "commit": "05fc61ce66505ad61f5e7b90c4bf56cfb91f48e4",
+                "file_sha256": "df2f31ccd6eefb49ad9544cff7488ebe0d9fa8c239d1ae453ea5b354bd2ddf87"
+              },
+              "advanced": {
+                "commit": "29464e45e505b4c02fddd22aad943c5e5a668ebc",
+                "file_sha256": "d01484a956040f14feeb7794cf90f75551a046c974aaf239ef0cec958925fcf6"
+              }
+            },
+            "capture_kind": "prospective_inputs",
+            "label_finish": null,
+            "x_goals": {
+              "home": [
+                2.7012644999999997,
+                -1
+              ],
+              "away": [
+                2.521268,
+                1
+              ]
+            },
+            "goals": null,
+            "label_evidence": null,
+            "home_team_id": 5,
+            "away_team_id": 29,
+            "goals_definition": "official_final_score_including_ot_so",
+            "score_x": {
+              "home": [
+                2.7012644999999997,
+                -1
+              ],
+              "away": [
+                2.521268,
+                1
+              ]
+            },
+            "definition": "official_final_score_including_ot_so"
+          },
+          "generated_at": "2026-11-30T11:47:05.894997+00:00",
+          "model_version": "nhl-final-score-context-5v5-v0.1"
+        },
+        "sha256": "bae700fd18c083b00b1600cfb04aa270a8c2c07dcf31dc389253d7487f84c2e4",
+        "publication": null
+      },
+      "forecast": {
+        "body": {
+          "game_id": "2026020432",
+          "season": 20262027,
+          "game_type": 2,
+          "start_time_utc": "2026-12-01T00:00:00Z",
+          "away_team_id": 29,
+          "home_team_id": 5,
+          "model_version": "nhl-final-score-context-5v5-v0.1",
+          "scope": "official_final_score_including_ot_so",
+          "generated_at": "2026-11-30T11:47:06.422854+00:00",
+          "training_cutoff": "2026-11-30T11:47:06.422854+00:00",
+          "model_ids": {
+            "model": "2015985774f37e9b499d3532b298b9df44a91f11151bb6e373994b05bb5ba26d",
+            "constant": "f4451a399bf2eef85ae615f02ada393a258743bb08affa91d79d775e9a05f048",
+            "xg_only": "8062f446dafac284185105c925ae7d40af1a5e8603b8e8e3f4deb8e3fffd3412"
+          },
+          "output": {
+            "prediction": {
+              "probabilities": {
+                "home_win": 0.5404312003768041,
+                "home_minus_1_5": 0.36050127580877617,
+                "home_plus_1_5": 0.708496446243444,
+                "away_minus_1_5": 0.2915035537565561,
+                "away_plus_1_5": 0.6394987241912239,
+                "total_over_4_5": 0.8062182486706106,
+                "total_over_5_5": 0.6340872806870287,
+                "total_over_6_5": 0.5053244979836128,
+                "home_over_1_5": 0.8417068862221675,
+                "home_over_2_5": 0.6589195884758343,
+                "home_over_3_5": 0.45631442065039574,
+                "away_over_1_5": 0.8085889809678877,
+                "away_over_2_5": 0.6050001177534239,
+                "away_over_3_5": 0.39776731401283966
+              },
+              "means": {
+                "home": 3.441018330523604,
+                "away": 3.176766290332601,
+                "total": 6.617784620856205
+              },
+              "intervals": {
+                "home": {
+                  "lower": 1,
+                  "upper": 7,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "away": {
+                  "lower": 1,
+                  "upper": 6,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "total": {
+                  "lower": 3,
+                  "upper": 11,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                }
+              },
+              "tail_error_bound": 1.1950647091017605e-25,
+              "extrapolation": [],
+              "confidence": null
+            },
+            "refs": {
+              "constant": {
+                "probabilities": {
+                  "home_win": 0.4592109915723128,
+                  "home_minus_1_5": 0.2870154450247199,
+                  "home_plus_1_5": 0.6439326310776713,
+                  "away_minus_1_5": 0.35606736892232865,
+                  "away_plus_1_5": 0.7129845549752801,
+                  "total_over_4_5": 0.7734232932291866,
+                  "total_over_5_5": 0.5888057201901694,
+                  "total_over_6_5": 0.45713502151242863,
+                  "home_over_1_5": 0.78713172096914,
+                  "home_over_2_5": 0.5748293158010731,
+                  "home_over_3_5": 0.36667192900682183,
+                  "away_over_1_5": 0.8233741709968594,
+                  "away_over_2_5": 0.6310827051457971,
+                  "away_over_3_5": 0.42490462968474974
+                },
+                "means": {
+                  "home": 3.028169013764021,
+                  "away": 3.288732392711647,
+                  "total": 6.316901406475669
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 2.842685996576417e-25,
+                "extrapolation": [],
+                "confidence": null
+              },
+              "xg_only": {
+                "probabilities": {
+                  "home_win": 0.49933212969559015,
+                  "home_minus_1_5": 0.32373196988318614,
+                  "home_plus_1_5": 0.6751308142342193,
+                  "away_minus_1_5": 0.32486918576578067,
+                  "away_plus_1_5": 0.6762680301168138,
+                  "total_over_4_5": 0.798540557920201,
+                  "total_over_5_5": 0.6231274853377836,
+                  "total_over_6_5": 0.4936192203662682,
+                  "home_over_1_5": 0.8206918868541557,
+                  "home_over_2_5": 0.6249769381138293,
+                  "home_over_3_5": 0.41899970859041236,
+                  "away_over_1_5": 0.8212491349088276,
+                  "away_over_2_5": 0.6258745784407526,
+                  "away_over_3_5": 0.419963681738444
+                },
+                "means": {
+                  "home": 3.2695881945375,
+                  "away": 3.273924573503128,
+                  "total": 6.543512768040628
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 5.4687075763408075e-25,
+                "extrapolation": [],
+                "confidence": null
+              }
+            },
+            "scenarios": [
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": -0.25,
+                "probability_delta_home_win": -0.06215521098532173,
+                "total_mean_delta": -0.33440341087239656,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": 0.25,
+                "probability_delta_home_win": 0.06380861650485303,
+                "total_mean_delta": 0.37350035032207174,
+                "extrapolation": [
+                  {
+                    "side": "home",
+                    "feature": "crossed_xg_5v5",
+                    "value": 2.9512644999999997,
+                    "range": [
+                      2.140226,
+                      2.9295795
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": -0.25,
+                "probability_delta_home_win": 0.037095133078668074,
+                "total_mean_delta": -0.1953564977790503,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": 0.25,
+                "probability_delta_home_win": -0.038535286855575834,
+                "total_mean_delta": 0.2092049691252864,
+                "extrapolation": []
+              }
+            ],
+            "scenario_definition": "Sensibilidad hipotética del cruce xG, no efecto causal. Porteros, bajas y alineaciones no son variables de esta versión."
+          },
+          "input_sha256": "bae700fd18c083b00b1600cfb04aa270a8c2c07dcf31dc389253d7487f84c2e4",
+          "source_head": "3165c633dfbea5e0b357d47a6ffc207aa0464638",
+          "status": "experimental_unvalidated_shadow",
+          "confidence": null
+        },
+        "sha256": "d31fc2ad65e13c2c85d0daf9350fd1d8b26c864844d57706d4b438e9e8d15f6b",
+        "publication": null
+      },
       "result": null,
-      "frozen": false,
-      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes"
+      "frozen": false
     },
     "2026020433": {
       "identity": {
@@ -35224,11 +36086,295 @@
         "away_team_id": 4,
         "home_team_id": 10
       },
-      "features": null,
-      "forecast": null,
+      "features": {
+        "body": {
+          "row": {
+            "game_id": "2026020433",
+            "start_time_utc": "2026-12-01T00:30:00Z",
+            "season": 20262027,
+            "game_type": 2,
+            "x": [
+              0.07849950000000017,
+              0
+            ],
+            "feature_names": [
+              "net_xg_matchup_5v5",
+              "rest_days_difference"
+            ],
+            "samples": {
+              "home": {
+                "games": 28,
+                "minutes": 1385.65,
+                "rest_days": 1
+              },
+              "away": {
+                "games": 29,
+                "minutes": 1400.333333,
+                "rest_days": 1
+              }
+            },
+            "y": null,
+            "input_available_at": "2026-11-30T11:02:33+00:00",
+            "label_available_at": null,
+            "sources": {
+              "context": {
+                "commit": "05fc61ce66505ad61f5e7b90c4bf56cfb91f48e4",
+                "file_sha256": "df2f31ccd6eefb49ad9544cff7488ebe0d9fa8c239d1ae453ea5b354bd2ddf87"
+              },
+              "advanced": {
+                "commit": "29464e45e505b4c02fddd22aad943c5e5a668ebc",
+                "file_sha256": "d01484a956040f14feeb7794cf90f75551a046c974aaf239ef0cec958925fcf6"
+              }
+            },
+            "capture_kind": "prospective_inputs",
+            "label_finish": null,
+            "x_goals": {
+              "home": [
+                2.3928415000000003,
+                0
+              ],
+              "away": [
+                2.314342,
+                0
+              ]
+            },
+            "goals": null,
+            "label_evidence": null,
+            "home_team_id": 10,
+            "away_team_id": 4,
+            "goals_definition": "official_final_score_including_ot_so",
+            "score_x": {
+              "home": [
+                2.3928415000000003,
+                0
+              ],
+              "away": [
+                2.314342,
+                0
+              ]
+            },
+            "definition": "official_final_score_including_ot_so"
+          },
+          "generated_at": "2026-11-30T11:47:05.894997+00:00",
+          "model_version": "nhl-final-score-context-5v5-v0.1"
+        },
+        "sha256": "44a0820ffe4baba712140a7a9e704aae4919baff5bc44ca1878c696e56676138",
+        "publication": null
+      },
+      "forecast": {
+        "body": {
+          "game_id": "2026020433",
+          "season": 20262027,
+          "game_type": 2,
+          "start_time_utc": "2026-12-01T00:30:00Z",
+          "away_team_id": 4,
+          "home_team_id": 10,
+          "model_version": "nhl-final-score-context-5v5-v0.1",
+          "scope": "official_final_score_including_ot_so",
+          "generated_at": "2026-11-30T11:47:06.422854+00:00",
+          "training_cutoff": "2026-11-30T11:47:06.422854+00:00",
+          "model_ids": {
+            "model": "2015985774f37e9b499d3532b298b9df44a91f11151bb6e373994b05bb5ba26d",
+            "constant": "f4451a399bf2eef85ae615f02ada393a258743bb08affa91d79d775e9a05f048",
+            "xg_only": "8062f446dafac284185105c925ae7d40af1a5e8603b8e8e3f4deb8e3fffd3412"
+          },
+          "output": {
+            "prediction": {
+              "probabilities": {
+                "home_win": 0.4660682478090127,
+                "home_minus_1_5": 0.2878865630920137,
+                "home_plus_1_5": 0.6552040560100963,
+                "away_minus_1_5": 0.3447959439899032,
+                "away_plus_1_5": 0.712113436907986,
+                "total_over_4_5": 0.7350626824622505,
+                "total_over_5_5": 0.5389096337877586,
+                "total_over_6_5": 0.40617616154821795,
+                "home_over_1_5": 0.7665795837912412,
+                "home_over_2_5": 0.5474992991683858,
+                "home_over_3_5": 0.33928537736551323,
+                "away_over_1_5": 0.7992444482398818,
+                "away_over_2_5": 0.5956395099747751,
+                "away_over_3_5": 0.3865975214657686
+              },
+              "means": {
+                "home": 2.896868740686954,
+                "away": 3.108229939805601,
+                "total": 6.005098680492555
+              },
+              "intervals": {
+                "home": {
+                  "lower": 0,
+                  "upper": 6,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "away": {
+                  "lower": 0,
+                  "upper": 6,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "total": {
+                  "lower": 3,
+                  "upper": 10,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                }
+              },
+              "tail_error_bound": 5.378683690746444e-25,
+              "extrapolation": [],
+              "confidence": null
+            },
+            "refs": {
+              "constant": {
+                "probabilities": {
+                  "home_win": 0.4592109915723128,
+                  "home_minus_1_5": 0.2870154450247199,
+                  "home_plus_1_5": 0.6439326310776713,
+                  "away_minus_1_5": 0.35606736892232865,
+                  "away_plus_1_5": 0.7129845549752801,
+                  "total_over_4_5": 0.7734232932291866,
+                  "total_over_5_5": 0.5888057201901694,
+                  "total_over_6_5": 0.45713502151242863,
+                  "home_over_1_5": 0.78713172096914,
+                  "home_over_2_5": 0.5748293158010731,
+                  "home_over_3_5": 0.36667192900682183,
+                  "away_over_1_5": 0.8233741709968594,
+                  "away_over_2_5": 0.6310827051457971,
+                  "away_over_3_5": 0.42490462968474974
+                },
+                "means": {
+                  "home": 3.028169013764021,
+                  "away": 3.288732392711647,
+                  "total": 6.316901406475669
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 2.842685996576417e-25,
+                "extrapolation": [],
+                "confidence": null
+              },
+              "xg_only": {
+                "probabilities": {
+                  "home_win": 0.46058026079160436,
+                  "home_minus_1_5": 0.28327782793684986,
+                  "home_plus_1_5": 0.650624415574244,
+                  "away_minus_1_5": 0.3493755844257561,
+                  "away_plus_1_5": 0.7167221720631504,
+                  "total_over_4_5": 0.7336997778169698,
+                  "total_over_5_5": 0.5372290560580187,
+                  "total_over_6_5": 0.404461542579106,
+                  "home_over_1_5": 0.7629554657810209,
+                  "home_over_2_5": 0.5424052392023421,
+                  "home_over_3_5": 0.3343901423017372,
+                  "away_over_1_5": 0.8010184560761331,
+                  "away_over_2_5": 0.5983894899261004,
+                  "away_over_3_5": 0.38930777333058564
+                },
+                "means": {
+                  "home": 2.874686832761075,
+                  "away": 3.1200864835009408,
+                  "total": 5.994773316262016
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 10,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 5.70358515613308e-25,
+                "extrapolation": [],
+                "confidence": null
+              }
+            },
+            "scenarios": [
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": -0.25,
+                "probability_delta_home_win": -0.05727248710440613,
+                "total_mean_delta": -0.2816185792483399,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": 0.25,
+                "probability_delta_home_win": 0.060679194551515714,
+                "total_mean_delta": 0.31490871995029934,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": -0.25,
+                "probability_delta_home_win": 0.03696809091028308,
+                "total_mean_delta": -0.18905676102966318,
+                "extrapolation": [
+                  {
+                    "side": "away",
+                    "feature": "crossed_xg_5v5",
+                    "value": 2.064342,
+                    "range": [
+                      2.0716985,
+                      2.9044395
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": 0.25,
+                "probability_delta_home_win": -0.03764527351495711,
+                "total_mean_delta": 0.20246225382404504,
+                "extrapolation": []
+              }
+            ],
+            "scenario_definition": "Sensibilidad hipotética del cruce xG, no efecto causal. Porteros, bajas y alineaciones no son variables de esta versión."
+          },
+          "input_sha256": "44a0820ffe4baba712140a7a9e704aae4919baff5bc44ca1878c696e56676138",
+          "source_head": "3165c633dfbea5e0b357d47a6ffc207aa0464638",
+          "status": "experimental_unvalidated_shadow",
+          "confidence": null
+        },
+        "sha256": "a3d47946ae0605ae40dec5de003c352434867e02c8b13eff93b0c1a65b4d3b80",
+        "publication": null
+      },
       "result": null,
-      "frozen": false,
-      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes"
+      "frozen": false
     },
     "2026020434": {
       "identity": {
@@ -35254,11 +36400,295 @@
         "away_team_id": 8,
         "home_team_id": 68
       },
-      "features": null,
-      "forecast": null,
+      "features": {
+        "body": {
+          "row": {
+            "game_id": "2026020435",
+            "start_time_utc": "2026-12-01T02:30:00Z",
+            "season": 20262027,
+            "game_type": 2,
+            "x": [
+              0.3253679999999999,
+              0
+            ],
+            "feature_names": [
+              "net_xg_matchup_5v5",
+              "rest_days_difference"
+            ],
+            "samples": {
+              "home": {
+                "games": 28,
+                "minutes": 1382.933333,
+                "rest_days": 1
+              },
+              "away": {
+                "games": 27,
+                "minutes": 1281.433333,
+                "rest_days": 1
+              }
+            },
+            "y": null,
+            "input_available_at": "2026-11-30T11:02:33+00:00",
+            "label_available_at": null,
+            "sources": {
+              "context": {
+                "commit": "05fc61ce66505ad61f5e7b90c4bf56cfb91f48e4",
+                "file_sha256": "df2f31ccd6eefb49ad9544cff7488ebe0d9fa8c239d1ae453ea5b354bd2ddf87"
+              },
+              "advanced": {
+                "commit": "29464e45e505b4c02fddd22aad943c5e5a668ebc",
+                "file_sha256": "d01484a956040f14feeb7794cf90f75551a046c974aaf239ef0cec958925fcf6"
+              }
+            },
+            "capture_kind": "prospective_inputs",
+            "label_finish": null,
+            "x_goals": {
+              "home": [
+                2.7089985,
+                0
+              ],
+              "away": [
+                2.3836304999999998,
+                0
+              ]
+            },
+            "goals": null,
+            "label_evidence": null,
+            "home_team_id": 68,
+            "away_team_id": 8,
+            "goals_definition": "official_final_score_including_ot_so",
+            "score_x": {
+              "home": [
+                2.7089985,
+                0
+              ],
+              "away": [
+                2.3836304999999998,
+                0
+              ]
+            },
+            "definition": "official_final_score_including_ot_so"
+          },
+          "generated_at": "2026-11-30T11:47:05.894997+00:00",
+          "model_version": "nhl-final-score-context-5v5-v0.1"
+        },
+        "sha256": "d6a6c88b21b029316a3c748568b384ada2e2797774c3176f95ec4985ecfe5856",
+        "publication": null
+      },
+      "forecast": {
+        "body": {
+          "game_id": "2026020435",
+          "season": 20262027,
+          "game_type": 2,
+          "start_time_utc": "2026-12-01T02:30:00Z",
+          "away_team_id": 8,
+          "home_team_id": 68,
+          "model_version": "nhl-final-score-context-5v5-v0.1",
+          "scope": "official_final_score_including_ot_so",
+          "generated_at": "2026-11-30T11:47:06.422854+00:00",
+          "training_cutoff": "2026-11-30T11:47:06.422854+00:00",
+          "model_ids": {
+            "model": "2015985774f37e9b499d3532b298b9df44a91f11151bb6e373994b05bb5ba26d",
+            "constant": "f4451a399bf2eef85ae615f02ada393a258743bb08affa91d79d775e9a05f048",
+            "xg_only": "8062f446dafac284185105c925ae7d40af1a5e8603b8e8e3f4deb8e3fffd3412"
+          },
+          "output": {
+            "prediction": {
+              "probabilities": {
+                "home_win": 0.5328213569311981,
+                "home_minus_1_5": 0.3514309465555449,
+                "home_plus_1_5": 0.7043500456505497,
+                "away_minus_1_5": 0.29564995434944996,
+                "away_plus_1_5": 0.6485690534444549,
+                "total_over_4_5": 0.7899663564606288,
+                "total_over_5_5": 0.611276058576911,
+                "total_over_6_5": 0.4808619487792576,
+                "home_over_1_5": 0.8294033541640218,
+                "home_over_2_5": 0.6397414500440001,
+                "home_over_3_5": 0.4347609087652697,
+                "away_over_1_5": 0.8013838587279012,
+                "away_over_2_5": 0.5951969464100065,
+                "away_over_3_5": 0.3875383264207936
+              },
+              "means": {
+                "home": 3.337927724598948,
+                "away": 3.125956505090799,
+                "total": 6.4638842296897465
+              },
+              "intervals": {
+                "home": {
+                  "lower": 1,
+                  "upper": 7,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "away": {
+                  "lower": 0,
+                  "upper": 6,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                },
+                "total": {
+                  "lower": 3,
+                  "upper": 11,
+                  "nominal_mass": 0.9,
+                  "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                }
+              },
+              "tail_error_bound": 5.182552324077803e-25,
+              "extrapolation": [],
+              "confidence": null
+            },
+            "refs": {
+              "constant": {
+                "probabilities": {
+                  "home_win": 0.4592109915723128,
+                  "home_minus_1_5": 0.2870154450247199,
+                  "home_plus_1_5": 0.6439326310776713,
+                  "away_minus_1_5": 0.35606736892232865,
+                  "away_plus_1_5": 0.7129845549752801,
+                  "total_over_4_5": 0.7734232932291866,
+                  "total_over_5_5": 0.5888057201901694,
+                  "total_over_6_5": 0.45713502151242863,
+                  "home_over_1_5": 0.78713172096914,
+                  "home_over_2_5": 0.5748293158010731,
+                  "home_over_3_5": 0.36667192900682183,
+                  "away_over_1_5": 0.8233741709968594,
+                  "away_over_2_5": 0.6310827051457971,
+                  "away_over_3_5": 0.42490462968474974
+                },
+                "means": {
+                  "home": 3.028169013764021,
+                  "away": 3.288732392711647,
+                  "total": 6.316901406475669
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 2.842685996576417e-25,
+                "extrapolation": [],
+                "confidence": null
+              },
+              "xg_only": {
+                "probabilities": {
+                  "home_win": 0.5232593714198849,
+                  "home_minus_1_5": 0.34266161090813074,
+                  "home_plus_1_5": 0.6968344638557746,
+                  "away_minus_1_5": 0.30316553614422553,
+                  "away_plus_1_5": 0.6573383890918693,
+                  "total_over_4_5": 0.7868931893984485,
+                  "total_over_5_5": 0.6070034242512102,
+                  "total_over_6_5": 0.4763676735691145,
+                  "home_over_1_5": 0.8237106331561422,
+                  "home_over_2_5": 0.6307338111587001,
+                  "home_over_3_5": 0.4249569681618807,
+                  "away_over_1_5": 0.8037152327624699,
+                  "away_over_2_5": 0.5990783804040457,
+                  "away_over_3_5": 0.3915426955052809
+                },
+                "means": {
+                  "home": 3.2927958794760697,
+                  "away": 3.1429522823243294,
+                  "total": 6.435748161800399
+                },
+                "intervals": {
+                  "home": {
+                    "lower": 1,
+                    "upper": 7,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "away": {
+                    "lower": 0,
+                    "upper": 6,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  },
+                  "total": {
+                    "lower": 3,
+                    "upper": 11,
+                    "nominal_mass": 0.9,
+                    "definition": "intervalo central del modelo; cobertura empírica pendiente"
+                  }
+                },
+                "tail_error_bound": 3.786080410481255e-25,
+                "extrapolation": [],
+                "confidence": null
+              }
+            },
+            "scenarios": [
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": -0.25,
+                "probability_delta_home_win": -0.06139392462269705,
+                "total_mean_delta": -0.3241491176643345,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "home",
+                "input_delta": 0.25,
+                "probability_delta_home_win": 0.06324391355448689,
+                "total_mean_delta": 0.3621290578105274,
+                "extrapolation": [
+                  {
+                    "side": "home",
+                    "feature": "crossed_xg_5v5",
+                    "value": 2.9589985,
+                    "range": [
+                      2.140226,
+                      2.9295795
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": -0.25,
+                "probability_delta_home_win": 0.03693190573291705,
+                "total_mean_delta": -0.19189920851012943,
+                "extrapolation": []
+              },
+              {
+                "kind": "crossed_xg_5v5",
+                "side": "away",
+                "input_delta": 0.25,
+                "probability_delta_home_win": -0.03828314302640806,
+                "total_mean_delta": 0.20551902007684042,
+                "extrapolation": []
+              }
+            ],
+            "scenario_definition": "Sensibilidad hipotética del cruce xG, no efecto causal. Porteros, bajas y alineaciones no son variables de esta versión."
+          },
+          "input_sha256": "d6a6c88b21b029316a3c748568b384ada2e2797774c3176f95ec4985ecfe5856",
+          "source_head": "3165c633dfbea5e0b357d47a6ffc207aa0464638",
+          "status": "experimental_unvalidated_shadow",
+          "confidence": null
+        },
+        "sha256": "8e6a458494b7f6b110aa9c2bd7469348d0ee10f107422eee5abd9c35cfbbe092",
+        "publication": null
+      },
       "result": null,
-      "frozen": false,
-      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes"
+      "frozen": false
     }
   },
   "models": {
@@ -42644,11 +44074,695 @@
       "scope": "official_final_score_including_ot_so",
       "season": 20262027,
       "training_cutoff": "2026-11-29T11:38:20.926221+00:00"
+    },
+    "2015985774f37e9b499d3532b298b9df44a91f11151bb6e373994b05bb5ba26d": {
+      "version": "nhl-final-score-context-5v5-v0.1",
+      "constant": false,
+      "features": [
+        "crossed_xg_5v5",
+        "rest_advantage"
+      ],
+      "parameters": {
+        "home": {
+          "means": [
+            2.517854204225352,
+            0.29577464788732394
+          ],
+          "scales": [
+            0.18001094448523214,
+            1.1615236011278414
+          ],
+          "ranges": [
+            [
+              2.140226,
+              2.9295795
+            ],
+            [
+              -2,
+              5
+            ]
+          ],
+          "coefficients": [
+            1.094222443631739,
+            0.07606583509617476,
+            -0.0387611393559674
+          ]
+        },
+        "away": {
+          "means": [
+            2.5082499154929576,
+            -0.29577464788732394
+          ],
+          "scales": [
+            0.17750618295343146,
+            1.1615236011278414
+          ],
+          "ranges": [
+            [
+              2.0716985,
+              2.9044395
+            ],
+            [
+              -5,
+              2
+            ]
+          ],
+          "coefficients": [
+            1.166729679273752,
+            0.04619845387551966,
+            -0.020946084640325366
+          ]
+        }
+      },
+      "training_games": 142,
+      "training_game_ids": [
+        "2026020286",
+        "2026020287",
+        "2026020288",
+        "2026020289",
+        "2026020290",
+        "2026020291",
+        "2026020292",
+        "2026020293",
+        "2026020294",
+        "2026020295",
+        "2026020296",
+        "2026020297",
+        "2026020298",
+        "2026020299",
+        "2026020300",
+        "2026020301",
+        "2026020302",
+        "2026020303",
+        "2026020304",
+        "2026020305",
+        "2026020306",
+        "2026020307",
+        "2026020308",
+        "2026020310",
+        "2026020311",
+        "2026020312",
+        "2026020313",
+        "2026020314",
+        "2026020315",
+        "2026020316",
+        "2026020317",
+        "2026020318",
+        "2026020319",
+        "2026020320",
+        "2026020322",
+        "2026020323",
+        "2026020324",
+        "2026020325",
+        "2026020326",
+        "2026020327",
+        "2026020328",
+        "2026020329",
+        "2026020330",
+        "2026020331",
+        "2026020332",
+        "2026020333",
+        "2026020334",
+        "2026020335",
+        "2026020336",
+        "2026020337",
+        "2026020338",
+        "2026020339",
+        "2026020340",
+        "2026020341",
+        "2026020342",
+        "2026020343",
+        "2026020344",
+        "2026020345",
+        "2026020346",
+        "2026020347",
+        "2026020348",
+        "2026020349",
+        "2026020350",
+        "2026020351",
+        "2026020352",
+        "2026020353",
+        "2026020354",
+        "2026020355",
+        "2026020356",
+        "2026020357",
+        "2026020358",
+        "2026020359",
+        "2026020360",
+        "2026020361",
+        "2026020362",
+        "2026020363",
+        "2026020364",
+        "2026020365",
+        "2026020366",
+        "2026020367",
+        "2026020368",
+        "2026020369",
+        "2026020370",
+        "2026020371",
+        "2026020372",
+        "2026020373",
+        "2026020374",
+        "2026020375",
+        "2026020376",
+        "2026020377",
+        "2026020378",
+        "2026020379",
+        "2026020380",
+        "2026020381",
+        "2026020382",
+        "2026020383",
+        "2026020384",
+        "2026020385",
+        "2026020386",
+        "2026020387",
+        "2026020388",
+        "2026020389",
+        "2026020390",
+        "2026020391",
+        "2026020392",
+        "2026020393",
+        "2026020394",
+        "2026020395",
+        "2026020396",
+        "2026020397",
+        "2026020398",
+        "2026020399",
+        "2026020400",
+        "2026020401",
+        "2026020402",
+        "2026020403",
+        "2026020404",
+        "2026020405",
+        "2026020406",
+        "2026020407",
+        "2026020408",
+        "2026020409",
+        "2026020410",
+        "2026020411",
+        "2026020412",
+        "2026020413",
+        "2026020414",
+        "2026020415",
+        "2026020416",
+        "2026020417",
+        "2026020418",
+        "2026020419",
+        "2026020420",
+        "2026020421",
+        "2026020422",
+        "2026020423",
+        "2026020424",
+        "2026020425",
+        "2026020426",
+        "2026020427",
+        "2026020428",
+        "2026020429"
+      ],
+      "training_sha256": "c5f4632c83f120758cf421e660707607858d21b8894b36d03509adc0e4f25404",
+      "configuration": {
+        "distribution": "poisson_pair_conditioned_on_unequal_scores",
+        "alpha": 0.1,
+        "optimizer": "L-BFGS-B",
+        "bounds": [
+          [
+            -3.0,
+            3.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -3.0,
+            3.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ]
+      },
+      "dependencies": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "role": "model",
+      "scope": "official_final_score_including_ot_so",
+      "season": 20262027,
+      "training_cutoff": "2026-11-30T11:47:06.422854+00:00"
+    },
+    "f4451a399bf2eef85ae615f02ada393a258743bb08affa91d79d775e9a05f048": {
+      "version": "nhl-final-score-context-5v5-v0.1",
+      "constant": true,
+      "features": [],
+      "parameters": {
+        "home": {
+          "means": [],
+          "scales": [],
+          "ranges": [],
+          "coefficients": [
+            1.097921366664828
+          ]
+        },
+        "away": {
+          "means": [],
+          "scales": [],
+          "ranges": [],
+          "coefficients": [
+            1.1681406777299397
+          ]
+        }
+      },
+      "training_games": 142,
+      "training_game_ids": [
+        "2026020286",
+        "2026020287",
+        "2026020288",
+        "2026020289",
+        "2026020290",
+        "2026020291",
+        "2026020292",
+        "2026020293",
+        "2026020294",
+        "2026020295",
+        "2026020296",
+        "2026020297",
+        "2026020298",
+        "2026020299",
+        "2026020300",
+        "2026020301",
+        "2026020302",
+        "2026020303",
+        "2026020304",
+        "2026020305",
+        "2026020306",
+        "2026020307",
+        "2026020308",
+        "2026020310",
+        "2026020311",
+        "2026020312",
+        "2026020313",
+        "2026020314",
+        "2026020315",
+        "2026020316",
+        "2026020317",
+        "2026020318",
+        "2026020319",
+        "2026020320",
+        "2026020322",
+        "2026020323",
+        "2026020324",
+        "2026020325",
+        "2026020326",
+        "2026020327",
+        "2026020328",
+        "2026020329",
+        "2026020330",
+        "2026020331",
+        "2026020332",
+        "2026020333",
+        "2026020334",
+        "2026020335",
+        "2026020336",
+        "2026020337",
+        "2026020338",
+        "2026020339",
+        "2026020340",
+        "2026020341",
+        "2026020342",
+        "2026020343",
+        "2026020344",
+        "2026020345",
+        "2026020346",
+        "2026020347",
+        "2026020348",
+        "2026020349",
+        "2026020350",
+        "2026020351",
+        "2026020352",
+        "2026020353",
+        "2026020354",
+        "2026020355",
+        "2026020356",
+        "2026020357",
+        "2026020358",
+        "2026020359",
+        "2026020360",
+        "2026020361",
+        "2026020362",
+        "2026020363",
+        "2026020364",
+        "2026020365",
+        "2026020366",
+        "2026020367",
+        "2026020368",
+        "2026020369",
+        "2026020370",
+        "2026020371",
+        "2026020372",
+        "2026020373",
+        "2026020374",
+        "2026020375",
+        "2026020376",
+        "2026020377",
+        "2026020378",
+        "2026020379",
+        "2026020380",
+        "2026020381",
+        "2026020382",
+        "2026020383",
+        "2026020384",
+        "2026020385",
+        "2026020386",
+        "2026020387",
+        "2026020388",
+        "2026020389",
+        "2026020390",
+        "2026020391",
+        "2026020392",
+        "2026020393",
+        "2026020394",
+        "2026020395",
+        "2026020396",
+        "2026020397",
+        "2026020398",
+        "2026020399",
+        "2026020400",
+        "2026020401",
+        "2026020402",
+        "2026020403",
+        "2026020404",
+        "2026020405",
+        "2026020406",
+        "2026020407",
+        "2026020408",
+        "2026020409",
+        "2026020410",
+        "2026020411",
+        "2026020412",
+        "2026020413",
+        "2026020414",
+        "2026020415",
+        "2026020416",
+        "2026020417",
+        "2026020418",
+        "2026020419",
+        "2026020420",
+        "2026020421",
+        "2026020422",
+        "2026020423",
+        "2026020424",
+        "2026020425",
+        "2026020426",
+        "2026020427",
+        "2026020428",
+        "2026020429"
+      ],
+      "training_sha256": "c5f4632c83f120758cf421e660707607858d21b8894b36d03509adc0e4f25404",
+      "configuration": {
+        "distribution": "poisson_pair_conditioned_on_unequal_scores",
+        "alpha": 0.1,
+        "optimizer": "L-BFGS-B",
+        "bounds": [
+          [
+            -3.0,
+            3.0
+          ],
+          [
+            -3.0,
+            3.0
+          ]
+        ]
+      },
+      "dependencies": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "role": "constant",
+      "scope": "official_final_score_including_ot_so",
+      "season": 20262027,
+      "training_cutoff": "2026-11-30T11:47:06.422854+00:00"
+    },
+    "8062f446dafac284185105c925ae7d40af1a5e8603b8e8e3f4deb8e3fffd3412": {
+      "version": "nhl-final-score-context-5v5-v0.1",
+      "constant": false,
+      "features": [
+        "crossed_xg_5v5",
+        "rest_advantage"
+      ],
+      "parameters": {
+        "home": {
+          "means": [
+            2.517854204225352,
+            0.0
+          ],
+          "scales": [
+            0.18001094448523214,
+            1.0
+          ],
+          "ranges": [
+            [
+              2.140226,
+              2.9295795
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "coefficients": [
+            1.0950737748803534,
+            0.07289102275603691,
+            0.0
+          ]
+        },
+        "away": {
+          "means": [
+            2.5082499154929576,
+            0.0
+          ],
+          "scales": [
+            0.17750618295343146,
+            1.0
+          ],
+          "ranges": [
+            [
+              2.0716985,
+              2.9044395
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "coefficients": [
+            1.166909206356001,
+            0.04856894523362543,
+            0.0
+          ]
+        }
+      },
+      "training_games": 142,
+      "training_game_ids": [
+        "2026020286",
+        "2026020287",
+        "2026020288",
+        "2026020289",
+        "2026020290",
+        "2026020291",
+        "2026020292",
+        "2026020293",
+        "2026020294",
+        "2026020295",
+        "2026020296",
+        "2026020297",
+        "2026020298",
+        "2026020299",
+        "2026020300",
+        "2026020301",
+        "2026020302",
+        "2026020303",
+        "2026020304",
+        "2026020305",
+        "2026020306",
+        "2026020307",
+        "2026020308",
+        "2026020310",
+        "2026020311",
+        "2026020312",
+        "2026020313",
+        "2026020314",
+        "2026020315",
+        "2026020316",
+        "2026020317",
+        "2026020318",
+        "2026020319",
+        "2026020320",
+        "2026020322",
+        "2026020323",
+        "2026020324",
+        "2026020325",
+        "2026020326",
+        "2026020327",
+        "2026020328",
+        "2026020329",
+        "2026020330",
+        "2026020331",
+        "2026020332",
+        "2026020333",
+        "2026020334",
+        "2026020335",
+        "2026020336",
+        "2026020337",
+        "2026020338",
+        "2026020339",
+        "2026020340",
+        "2026020341",
+        "2026020342",
+        "2026020343",
+        "2026020344",
+        "2026020345",
+        "2026020346",
+        "2026020347",
+        "2026020348",
+        "2026020349",
+        "2026020350",
+        "2026020351",
+        "2026020352",
+        "2026020353",
+        "2026020354",
+        "2026020355",
+        "2026020356",
+        "2026020357",
+        "2026020358",
+        "2026020359",
+        "2026020360",
+        "2026020361",
+        "2026020362",
+        "2026020363",
+        "2026020364",
+        "2026020365",
+        "2026020366",
+        "2026020367",
+        "2026020368",
+        "2026020369",
+        "2026020370",
+        "2026020371",
+        "2026020372",
+        "2026020373",
+        "2026020374",
+        "2026020375",
+        "2026020376",
+        "2026020377",
+        "2026020378",
+        "2026020379",
+        "2026020380",
+        "2026020381",
+        "2026020382",
+        "2026020383",
+        "2026020384",
+        "2026020385",
+        "2026020386",
+        "2026020387",
+        "2026020388",
+        "2026020389",
+        "2026020390",
+        "2026020391",
+        "2026020392",
+        "2026020393",
+        "2026020394",
+        "2026020395",
+        "2026020396",
+        "2026020397",
+        "2026020398",
+        "2026020399",
+        "2026020400",
+        "2026020401",
+        "2026020402",
+        "2026020403",
+        "2026020404",
+        "2026020405",
+        "2026020406",
+        "2026020407",
+        "2026020408",
+        "2026020409",
+        "2026020410",
+        "2026020411",
+        "2026020412",
+        "2026020413",
+        "2026020414",
+        "2026020415",
+        "2026020416",
+        "2026020417",
+        "2026020418",
+        "2026020419",
+        "2026020420",
+        "2026020421",
+        "2026020422",
+        "2026020423",
+        "2026020424",
+        "2026020425",
+        "2026020426",
+        "2026020427",
+        "2026020428",
+        "2026020429"
+      ],
+      "training_sha256": "87421d4bdb5033bfcd42a7d970d1de8a5becd8e8c7c8dffc29a8fffdf26aa6bc",
+      "configuration": {
+        "distribution": "poisson_pair_conditioned_on_unequal_scores",
+        "alpha": 0.1,
+        "optimizer": "L-BFGS-B",
+        "bounds": [
+          [
+            -3.0,
+            3.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -3.0,
+            3.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            -2.0,
+            2.0
+          ]
+        ]
+      },
+      "dependencies": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "role": "xg_only",
+      "scope": "official_final_score_including_ot_so",
+      "season": 20262027,
+      "training_cutoff": "2026-11-30T11:47:06.422854+00:00"
     }
   },
-  "updated_at": "2026-11-30T10:49:46.253520+00:00",
+  "updated_at": "2026-11-30T11:47:06.422854+00:00",
   "schedule_current": true,
-  "source_head": "3519f2b93129ff3002e5c8e063b55e90495f5de6",
-  "latest_training": {},
+  "source_head": "3165c633dfbea5e0b357d47a6ffc207aa0464638",
+  "latest_training": {
+    "20262027": 142
+  },
   "latest_fit_issues": {}
 }
