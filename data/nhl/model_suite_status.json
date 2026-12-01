@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-01",
-  "updated_at": "2026-12-01T22:12:34.692419+00:00",
+  "updated_at": "2026-12-01T23:59:29.787866+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -5807,10 +5807,20 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "away",
+          "player_id": "8483481",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8476885",
+          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
+        }
+      ],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -10609,28 +10619,28 @@
       "forecasts": {
         "shots": {
           "generated_at": "2026-12-01T22:11:43.577144+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 104,
           "scenario_count": 34,
           "extrapolations": 0
         },
         "goals": {
           "generated_at": "2026-12-01T22:11:43.577144+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 104,
           "scenario_count": 34,
           "extrapolations": 0
         },
         "assists": {
           "generated_at": "2026-12-01T22:11:43.577144+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 104,
           "scenario_count": 34,
           "extrapolations": 0
         },
         "points": {
           "generated_at": "2026-12-01T22:11:43.577144+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 104,
           "scenario_count": 34,
           "extrapolations": 0
