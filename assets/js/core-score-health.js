@@ -4,6 +4,18 @@ const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const count=v=>Number.isInteger(v)&&v>=0;
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const probability=v=>finite(v)&&v>=0&&v<=1;
+const marketKeys=['home_win','home_minus_1_5','home_plus_1_5','away_minus_1_5','away_plus_1_5',
+  'total_over_4_5','total_over_5_5','total_over_6_5','home_over_1_5','home_over_2_5','home_over_3_5',
+  'away_over_1_5','away_over_2_5','away_over_3_5'];
+
+export function experimentalMarketProbabilities(game){
+  const probabilities=game?.experimental_market_probabilities;
+  if(game?.scope_eligible!==true||game.captured!==true||game.registered!==true||
+    game.publication_verified!==true||game.review||!object(probabilities)||
+    Object.keys(probabilities).length!==marketKeys.length||!marketKeys.every(k=>probability(probabilities[k])))return null;
+  return probabilities;
+}
+
 export function inspectCoreScore(data,schedule,now=Date.now()){
   if(!data)return 'Marcador base no disponible';
   if(data.schema_version!==1||data.model_version!=='nhl-final-score-context-5v5-v0.1'||data.scope!=='official_final_score_including_ot_so'||

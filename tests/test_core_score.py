@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import model_core_score as core
 import model_score_suite as enriched
-from update_core_score import advance,add_forecasts,attach_results,dataset,empty,evaluate,restore,temporal
+from update_core_score import advance,add_forecasts,attach_results,dataset,empty,evaluate,restore,status,temporal
 from update_model_suite import stamp_component
 
 
@@ -74,6 +74,34 @@ class CoreTests(unittest.TestCase):
     def test_temporal_simulation_is_separate_and_below_threshold_metrics_stay_missing(self):
         report=temporal(fixture(5));self.assertEqual(report['kind'],'retrospective_temporal_simulation_only')
         self.assertEqual(report['evaluation']['n_games'],0);self.assertIsNone(report['evaluation']['mae'])
+
+    def test_experimental_markets_use_verified_pre_game_output(self):
+        now,row,g,r,s=target();ledger=advance(empty(),r,s,[row],{},now,'a'*40)
+        add_forecasts(ledger,fixture()+[row],s,now+timedelta(seconds=1))
+        gid=row['game_id'];entry=ledger['games'][gid]
+
+        def market_state():
+            state,_=status(ledger,[],s,now+timedelta(minutes=15),{},None)
+            self.assertFalse(state['public_predictions_enabled'])
+            self.assertIsNone(state['games'][gid]['published_forecast'])
+            return state['games'][gid]['experimental_market_probabilities']
+
+        self.assertIsNone(market_state())
+        for kind in ('features','forecast'):
+            item=entry[kind]
+            item['publication']=dict(commit='c'*40,committed_at='2026-11-14T15:02:00+00:00',sha256=item['sha256'])
+        self.assertEqual(market_state(),entry['forecast']['body']['output']['prediction']['probabilities'])
+        with self.subTest('encuentro aplazado'):
+            g['gameScheduleState']='PPD'
+            self.assertIsNone(market_state())
+            del g['gameScheduleState']
+        with self.subTest('pronóstico en revisión'):
+            entry['review']='Cambio de identidad'
+            self.assertIsNone(market_state())
+            del entry['review']
+        with self.subTest('publicación posterior al inicio'):
+            entry['forecast']['publication']['committed_at']='2026-11-14T21:00:00+00:00'
+            self.assertIsNone(market_state())
 
     def test_fixture_change_and_early_live_require_review(self):
         now,row,g,r,s=target();l=advance(empty(),r,s,[row],{},now,'a'*40)

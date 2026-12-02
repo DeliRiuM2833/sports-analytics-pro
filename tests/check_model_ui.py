@@ -169,8 +169,28 @@ def main():
             Handler.fixture=fake_core;load()
             for tab in ['Resumen','Goles','Mercados']:
                 choose(tab);assert '63%' not in root.inner_text();assert '6.7291' not in root.inner_text()
+            experimental=copy.deepcopy(original)
+            game=experimental['core']['games'][gid]
+            game.update(registered=True,publication_verified=True,experimental_market_probabilities=dict(
+                home_win=.4974,home_minus_1_5=.3189,home_plus_1_5=.6768,away_minus_1_5=.3232,away_plus_1_5=.6811,
+                total_over_4_5=.7744,total_over_5_5=.59,total_over_6_5=.4585,
+                home_over_1_5=.8,home_over_2_5=.6,home_over_3_5=.39,
+                away_over_1_5=.81,away_over_2_5=.61,away_over_3_5=.4))
+            experimental['core']['counts']['registered']=1
+            Handler.fixture=experimental;load();choose('Mercados')
+            markets=root.get_by_role('table').first
+            rows=markets.locator('tbody tr')
+            assert rows.count()==24
+            assert rows.locator('td:nth-child(3)').all_inner_texts()==['Experimental']*24
+            for index,pct in [(0,'49.74%'),(1,'50.26%'),(2,'31.89%'),(4,'32.32%'),(8,'59.00%'),(9,'41.00%'),(14,'61.00%'),(15,'39.00%')]:
+                assert rows.nth(index).locator('td').nth(1).inner_text()==pct
+            choose('Resumen')
+            assert root.locator('.md-prob').all_inner_texts()==['—','—']
+            game['publication_verified']=False
+            load();choose('Mercados')
+            assert rows.locator('td:nth-child(2)').all_inner_texts()==['—']*24
             Handler.fixture=copy.deepcopy(original);load()
-            report['checks'].append('Marcador base: captura independiente, historial archivado, ausencias, bloqueo de porcentajes y separación de ampliación; jugadores con selector legible')
+            report['checks'].append('Marcador base: porcentajes experimentales de Mercados con publicación prepartido verificada')
 
 
 

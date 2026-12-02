@@ -215,13 +215,19 @@ def status(ledger,rows,schedule,now,review,checks):
     state['public_predictions_enabled']=active(state,review,checks)
     if state['public_predictions_enabled']:state['validation_status']='Salidas revisadas; seguimiento continuo'
     for g in schedule['games']:
-        gid=str(g['id']);e=ledger['games'].get(gid);c=(e or {}).get('forecast');published=None
-        if (state['public_predictions_enabled'] and c and not e.get('review') and not e.get('result_review') and
-            valid_publication(c,g['startTimeUTC']) and valid_publication(e['features'],g['startTimeUTC'])):published=copy.deepcopy(c['body']['output'])
-        state['games'][gid]=dict(identity=identity(g),scope_eligible=g.get('gameType')==2 and g.get('neutralSite') is not True,
+        match=identity(g);gid=match['game_id'];e=ledger['games'].get(gid);c=(e or {}).get('forecast')
+        eligible=g.get('gameType')==2 and g.get('neutralSite') is not True and g.get('gameScheduleState')!='PPD'
+        verified=bool(c and valid_publication(c,match['start_time_utc']))
+        output=None
+        if (eligible and verified and same_fixture(e['identity'],match) and not e.get('review') and
+            not e.get('result_review') and valid_publication(e['features'],match['start_time_utc'])):
+            output=c['body']['output']
+        published=copy.deepcopy(output) if state['public_predictions_enabled'] else None
+        experimental=copy.deepcopy(output['prediction']['probabilities']) if output and published is None else None
+        state['games'][gid]=dict(identity=match,scope_eligible=eligible,
             captured=bool((e or {}).get('features')),registered=bool(c),frozen=(e or {}).get('frozen'),review=(e or {}).get('review') or (e or {}).get('result_review'),
             capture_issue=(e or {}).get('capture_issue'),published_forecast=published,
-            publication_verified=bool(c and valid_publication(c,g['startTimeUTC'])),
+            experimental_market_probabilities=experimental,publication_verified=verified,
             extrapolations=len(c['body']['output']['prediction']['extrapolation']) if c else None,
             samples=(e or {}).get('features',{}).get('body',{}).get('row',{}).get('samples') if (e or {}).get('features') else None)
     return state,evaluated

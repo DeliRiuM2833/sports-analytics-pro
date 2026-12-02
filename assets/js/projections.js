@@ -1,4 +1,4 @@
-import {inspectCoreScore,corePending,coreReviewed} from './core-score-health.js?v=core-score-v1';
+import {inspectCoreScore,corePending,coreReviewed,experimentalMarketProbabilities} from './core-score-health.js?v=core-score-v2';
 import {inspectSuite,suitePending,suiteChannels} from './suite-model-health.js?v=suite-v1';
 import {inspectTotalsView} from './totals-model-health.js?v=totals-shadow-v1';
 import {inspectModelRisk,riskPending} from './risk-model-health.js?v=model-risk-v1';
@@ -223,20 +223,38 @@ export async function enhanceModel(schedule,game,container){
     return panel;
   }
   function renderMarkets(){
-    view.append(node('h3','','Probabilidades por mercado'),table(['Resultado','Prob.','Estado'],[
-      [game.homeTeam.abbrev+' gana · final','—','Validación pendiente'],[game.awayTeam.abbrev+' gana · final','—','Validación pendiente'],
-      [game.homeTeam.abbrev+' -1.5 · final','—','Candidato experimental'],[game.homeTeam.abbrev+' +1.5 · final','—','Candidato experimental'],[game.awayTeam.abbrev+' -1.5 · final','—','Candidato experimental'],[game.awayTeam.abbrev+' +1.5 · final','—','Candidato experimental'],
-      ['Over 4.5 · final','—','Candidato experimental'],['Under 4.5 · final','—','Candidato experimental'],
-      ['Over 5.5 · final','—','Candidato experimental'],['Under 5.5 · final','—','Candidato experimental'],
-      ['Over 6.5 · final','—','Candidato experimental'],['Under 6.5 · final','—','Candidato experimental'],
-      ...['away','home'].flatMap(side=>[1.5,2.5,3.5].flatMap(line=>[['Over '+line+' '+game[side+'Team'].abbrev+' · final','—','Candidato experimental'],['Under '+line+' '+game[side+'Team'].abbrev+' · final','—','Candidato experimental']]))]));
-    const ps=publicScore(),mp=ps?.probabilities;
-    if(mp){const rows=view.querySelectorAll('tbody tr'),keys=['home_win','away_win','home_minus_1_5','home_plus_1_5','away_minus_1_5','away_plus_1_5'];
-      for(const line of [4.5,5.5,6.5])keys.push('total_over_'+String(line).replace('.','_'),'total_under_'+String(line).replace('.','_'));
-      for(const side of ['away','home'])for(const line of [1.5,2.5,3.5])keys.push(side+'_over_'+String(line).replace('.','_'),side+'_under_'+String(line).replace('.','_'));
-      [...rows].forEach((row,j)=>{const key=keys[j],base=key==='away_win'?'home_win':key?.replace('_under_','_over_'),p=mp[base];if(number(p)){row.cells[1].textContent=percent(key==='away_win'||key.includes('_under_')?1-p:p);row.cells[2].textContent=coreGame()?.published_forecast?'Modelo base revisado':'Versión ampliada revisada';}});}
+    const reviewed=publicScore()?.probabilities;
+    const experimental=reviewed?null:experimentalMarketProbabilities(coreGame());
+    const probabilities=reviewed||experimental;
+    const revisedStatus=coreGame()?.published_forecast?'Modelo base revisado':'Versión ampliada revisada';
+    const home=game.homeTeam.abbrev,away=game.awayTeam.abbrev;
+    function row(label,key,complement=false){
+      const p=probabilities?.[key];
+      if(!number(p)||p<0||p>1){
+        return [label+' · final','—',key==='home_win'?'Validación pendiente':'Candidato experimental'];
+      }
+      const probability=complement?1-p:p;
+      if(experimental)return [label+' · final',(probability*100).toFixed(2)+'%','Experimental'];
+      return [label+' · final',percent(probability),revisedStatus];
+    }
+    function totals(side,team,lines){
+      return lines.flatMap(line=>{
+        const key=side+'_over_'+String(line).replace('.','_');
+        const label=team?line+' '+team:String(line);
+        return [row('Over '+label,key),row('Under '+label,key,true)];
+      });
+    }
+    view.append(node('h3','','Probabilidades por mercado'));
+    if(experimental)view.append(node('p','md-warning','Pronóstico prepartido experimental del marcador base · validación estadística pendiente.'));
+    view.append(table(['Resultado','Prob.','Estado'],[
+      row(home+' gana','home_win'),row(away+' gana','home_win',true),
+      row(home+' -1.5','home_minus_1_5'),row(home+' +1.5','home_plus_1_5'),
+      row(away+' -1.5','away_minus_1_5'),row(away+' +1.5','away_plus_1_5'),
+      ...totals('total','',[4.5,5.5,6.5]),
+      ...totals('away',away,[1.5,2.5,3.5]),...totals('home',home,[1.5,2.5,3.5])
+    ]));
     view.append(corePanel(),totalsTracking(),suitePanel());
-    view.append(note('El ganador final y los goles de equipos/total incluyen OT y SO según el marcador final oficial. Totales 4.5/5.5/6.5: candidato multinomial sin porcentajes activados. El marcador base y su ampliación tienen seguimientos y validación separados para puck line y totales por equipo.'));
+    view.append(note('Ganador, puck line y totales con OT y SO según el marcador final oficial. Las métricas del candidato multinomial de totales corresponden a un modelo aparte.'));
   }
   function renderPlayers(){
     view.append(node('h3','','Conteos oficiales de jugadores'));
