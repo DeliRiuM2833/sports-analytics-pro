@@ -10,10 +10,21 @@ const marketKeys=['home_win','home_minus_1_5','home_plus_1_5','away_minus_1_5','
 
 export function experimentalMarketProbabilities(game){
   const probabilities=game?.experimental_market_probabilities;
-  if(game?.scope_eligible!==true||game.captured!==true||game.registered!==true||
-    game.publication_verified!==true||game.review||!object(probabilities)||
+  if(!verifiedCoreGame(game)||!object(probabilities)||
     Object.keys(probabilities).length!==marketKeys.length||!marketKeys.every(k=>probability(probabilities[k])))return null;
   return probabilities;
+}
+
+function verifiedCoreGame(game){
+  return game?.scope_eligible===true&&game.captured===true&&game.registered===true&&
+    game.publication_verified===true&&!game.review;
+}
+
+export function experimentalGoalMeans(game){
+  const means=game?.experimental_goal_means;
+  if(!verifiedCoreGame(game)||!['home','away','total'].every(k=>finite(means?.[k])&&means[k]>0))return null;
+  if(Math.abs(means.home+means.away-means.total)>1e-9)return null;
+  return means;
 }
 
 export function inspectCoreScore(data,schedule,now=Date.now()){

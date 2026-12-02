@@ -375,20 +375,31 @@ def status(ledger,labels,rows,evaluation,schedule,now):
             publication_errors=sum(e.get('frozen') is True and not valid_publication(c,e['identity']['start_time_utc']) for e,c in forecasts))
     games={}
     for g in schedule['games']:
-        gid=str(g['id']);e=ledger['games'].get(gid)
-        player_rows=(e or {}).get('components',{}).get('players',{}).get('body',{}).get('rows',[])
-        score_row=(e or {}).get('components',{}).get('score',{}).get('body',{}).get('rows')
-        forecasts={}
+        match=identity(g);gid=match['game_id'];e=ledger['games'].get(gid)
+        components=(e or {}).get('components',{})
+        player_source=components.get('players')
+        player_rows=(player_source or {}).get('body',{}).get('rows',[])
+        score_row=components.get('score',{}).get('body',{}).get('rows')
+        eligible=g.get('gameType')==2 and g.get('neutralSite') is not True and g.get('gameScheduleState')!='PPD'
+        player_source_verified=(eligible and e and not e.get('review') and same_fixture(e['identity'],match)
+            and valid_publication(player_source,match['start_time_utc']))
+        forecasts={};experimental_players={}
         for channel,c in (e or {}).get('forecasts',{}).items():
             output=c['body']['output'];models=[ledger['models'][sha] for sha in c['body']['model_ids'].values()]
-            forecasts[channel]=dict(generated_at=c['body']['generated_at'],publication_verified=valid_publication(c,g['startTimeUTC']),
+            verified=valid_publication(c,match['start_time_utc'])
+            forecasts[channel]=dict(generated_at=c['body']['generated_at'],publication_verified=verified,
                 training_games=min(m['training_games'] for m in models),
                 scenario_count=len(output['scenarios']) if channel=='score' else sum(len(p['scenarios']) for p in output['players']),
                 extrapolations=len(output['prediction']['extrapolation']) if channel=='score' else sum(len(p['prediction']['extrapolation']) for p in output['players']))
-        games[gid]=dict(identity=identity(g),scope_eligible=g.get('gameType')==2 and g.get('neutralSite') is not True,
+            if channel in player_model.TARGETS and verified and player_source_verified and c['body']['input_sha256']==player_source['sha256']:
+                experimental_players[channel]={
+                    p['player_id']:{k:copy.deepcopy(p['prediction'][k]) for k in ('mean','probabilities','conditional_on_participation')}
+                    for p in output['players']}
+        games[gid]=dict(identity=match,scope_eligible=eligible,
             captured_components=sorted(e['components']) if e else [],registered_channels=sorted(e['forecasts']) if e else [],
             issues=e.get('issues',{}) if e else {},player_rejections=e.get('player_issues',[]) if e else [],
             review=e.get('review') if e else None,frozen=e.get('frozen') if e else None,forecasts=forecasts,
+            experimental_player_forecasts=experimental_players,
             players=[{k:p[k] for k in ('player_id','name','side','expected_minutes','sample','lineup')} for p in player_rows],
             score_context=score_row['context'] if score_row else None,
             scenario_inputs={s:dict(goalies=len(score_row['scenarios'][s]['goalies']),replacements=len(score_row['scenarios'][s]['replacements'])) for s in ('home','away')} if score_row else None)
@@ -445,7 +456,7 @@ def main():
     atomic_json(ROOT/'data/nhl/model_suite_reviews.json',reviews)
     atomic_json(OUT/'report.json',state);atomic_json(OUT/'dataset.json',rows);atomic_json(OUT/'prospective-evaluation.json',evaluation)
     if args.temporal:atomic_json(OUT/'temporal-validation.json',temporal_evaluation(rows))
-    text='# Modelos ampliados NHL\n\nImplementación experimental; validación pendiente. No se activan porcentajes ni recomendaciones.\n\n'
+    text='# Modelos ampliados NHL\n\nSeguimiento experimental. La revisión estadística y la activación de recomendaciones se comprueban por separado.\n\n'
     text+='| Salida | Entradas capturadas | Pronósticos | Evaluados |\n| --- | ---: | ---: | ---: |\n'
     for k,c in state['counts'].items():text+=f"| {k} | {c['captured']} | {c['registered']} | {c['evaluated']} |\n"
     text+='\nLas versiones anteriores se conservan. Las pruebas de programación no sustituyen la validación estadística.\n'

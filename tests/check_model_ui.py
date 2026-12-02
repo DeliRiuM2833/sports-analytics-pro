@@ -138,6 +138,23 @@ def main():
             Handler.fixture=copy.deepcopy(original);load();choose('Jugadores')
 
             assert 'Condicionales a participar' in root.inner_text()
+            props=copy.deepcopy(original);player_game=props['suite']['games'][gid]
+            pid=player_game['players'][0]['player_id']
+            player_game['registered_channels']=['shots']
+            player_game['forecasts']['shots']=dict(training_games=25,scenario_count=0,extrapolations=0,publication_verified=True)
+            player_game['experimental_player_forecasts']={'shots':{pid:dict(
+                mean=2.26,probabilities={'1.5':.66,'2.5':.3939,'3.5':.193},conditional_on_participation=True)}}
+            props['suite']['counts']['shots']['registered']=1
+            Handler.fixture=props;load();choose('Jugadores')
+            card=root.locator('.md-player-card')
+            assert 'Experimental · Media: 2.26' in card.inner_text()
+            assert 'Over 2.5: 39.39% / Under 2.5: 60.61%' in card.inner_text()
+            assert card.get_by_text('Probabilidad: — · Sin pronóstico verificado',exact=True).count()==3
+            player_game['forecasts']['shots']['publication_verified']=False
+            load();choose('Jugadores')
+            assert card.get_by_text('Probabilidad: — · Sin pronóstico verificado',exact=True).count()==4
+            Handler.fixture=copy.deepcopy(original);load()
+            report['checks'].append('Probabilidades individuales experimentales solo con pronóstico prepartido verificado')
             choose('Mercados')
             for label in ['-1.5 · final','+1.5 · final']:
                 assert label in root.inner_text()
@@ -177,6 +194,7 @@ def main():
                 home_over_1_5=.8,home_over_2_5=.6,home_over_3_5=.39,
                 away_over_1_5=.81,away_over_2_5=.61,away_over_3_5=.4))
             experimental['core']['counts']['registered']=1
+            game['experimental_goal_means']=dict(away=3.19,home=2.75,total=5.94)
             Handler.fixture=experimental;load();choose('Mercados')
             markets=root.get_by_role('table').first
             rows=markets.locator('tbody tr')
@@ -187,11 +205,17 @@ def main():
             choose('Resumen')
             assert root.locator('.md-prob').all_inner_texts()==['50.26%','49.74%']
             assert 'Pronóstico prepartido experimental del marcador base' in root.inner_text()
+            choose('Goles')
+            goal_cards=root.locator('#model-panel-view .md-stats').first.locator('strong')
+            assert goal_cards.all_inner_texts()==['3.2','2.8','5.9']
+            assert 'Pronóstico prepartido experimental del marcador base' in root.inner_text()
             game['publication_verified']=False
             load()
             assert root.locator('.md-prob').all_inner_texts()==['—','—']
             choose('Mercados')
             assert rows.locator('td:nth-child(2)').all_inner_texts()==['—']*24
+            choose('Goles')
+            assert goal_cards.all_inner_texts()==['—','—','—']
             Handler.fixture=copy.deepcopy(original);load()
             report['checks'].append('Marcador base: porcentajes experimentales de Resumen y Mercados con publicación prepartido verificada')
 

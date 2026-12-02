@@ -4,6 +4,19 @@ const count=v=>Number.isInteger(v)&&v>=0;
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const probability=v=>finite(v)&&v>=0&&v<=1;
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const playerLines={shots:['1.5','2.5','3.5'],goals:['0.5'],assists:['0.5'],points:['0.5','1.5']};
+
+export function experimentalPlayerPrediction(game,playerId,channel){
+  const lines=playerLines[channel];
+  const prediction=game?.experimental_player_forecasts?.[channel]?.[playerId];
+  if(!lines||game?.scope_eligible!==true||game.review||!game.captured_components.includes('players')||
+    !game.registered_channels.includes(channel)||game.forecasts[channel]?.publication_verified!==true||
+    prediction?.conditional_on_participation!==true||!finite(prediction.mean)||prediction.mean<0||
+    !object(prediction.probabilities)||Object.keys(prediction.probabilities).length!==lines.length||
+    !lines.every(line=>probability(prediction.probabilities[line])))return null;
+  return prediction;
+}
+
 export function inspectSuite(data,schedule,now=Date.now()){
   if(!data)return 'Seguimiento ampliado no disponible';
   if(data.schema_version!==1||data.suite_version!=='nhl-model-suite-v1'||data.score_version!=='nhl-final-score-enriched-v0.2'||

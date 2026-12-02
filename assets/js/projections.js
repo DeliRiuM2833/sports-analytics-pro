@@ -1,5 +1,5 @@
-import {inspectCoreScore,corePending,coreReviewed,experimentalMarketProbabilities} from './core-score-health.js?v=core-score-v2';
-import {inspectSuite,suitePending,suiteChannels} from './suite-model-health.js?v=suite-v1';
+import {inspectCoreScore,corePending,coreReviewed,experimentalMarketProbabilities,experimentalGoalMeans} from './core-score-health.js?v=core-score-v3';
+import {inspectSuite,suitePending,suiteChannels,experimentalPlayerPrediction} from './suite-model-health.js?v=suite-v2';
 import {inspectTotalsView} from './totals-model-health.js?v=totals-shadow-v1';
 import {inspectModelRisk,riskPending} from './risk-model-health.js?v=model-risk-v1';
 import {inspectGoalsView} from './goals-model-health.js?v=goals-shadow-v1';
@@ -94,11 +94,14 @@ export async function enhanceModel(schedule,game,container){
   function renderGoals(){
     view.append(node('h3','','Proyección de goles'));
     const ps=publicScore(),fmt=v=>number(v)?v.toFixed(1):null;
-    const grid=node('div','md-stats');grid.append(stat(game.awayTeam.abbrev,fmt(ps?.means?.away),'Goles esperados'),stat(game.homeTeam.abbrev,fmt(ps?.means?.home),'Goles esperados'),stat('Total',fmt(ps?.means?.total),'Goles esperados'));view.append(grid);
+    const experimental=ps?null:experimentalGoalMeans(coreGame());
+    const means=ps?.means||experimental;
+    const grid=node('div','md-stats');grid.append(stat(game.awayTeam.abbrev,fmt(means?.away),'Goles esperados'),stat(game.homeTeam.abbrev,fmt(means?.home),'Goles esperados'),stat('Total',fmt(means?.total),'Goles esperados'));view.append(grid);
     if(ps)view.append(table(['Intervalo del modelo','Límite inferior','Límite superior'],['away','home','total'].map(k=>[k,ps.intervals[k].lower,ps.intervals[k].upper])),note('Intervalos centrales de masa nominal 0.9. Consultar su cobertura observada en Fiabilidad; no son una nota de confianza.'));
-    view.append(note(publicScore()?'Se muestra el primer pronóstico con publicación comprobada de '+publicScoreName()+'; consultar Fiabilidad.':'Las medias experimentales se registran antes del partido; su presentación en la ficha permanece pendiente de validación.'));
+    if(experimental)view.append(node('p','md-warning',experimentalNotice));
+    else view.append(note(ps?'Se muestra el primer pronóstico con publicación comprobada de '+publicScoreName()+'; consultar Fiabilidad.':'Sin proyección prepartido verificada para este encuentro.'));
     view.append(corePanel(),goalTracking());
-    view.append(note('Goles por equipo y total: marcador final oficial, incluyendo OT y el gol asignado al ganador del SO. No se vuelve a añadir ese gol ni se suman los lanzamientos de la tanda. Validación y probabilidades de totales pendientes.'));
+    view.append(note('Goles por equipo y total según el marcador final oficial, con OT y el gol asignado al ganador del SO.'));
   }
   function goalTracking(showMetrics=false){
     const panel=section(showMetrics?'Goles · MAE prospectivo':'Seguimiento de goles');panel.classList.add('md-goals-tracking');
@@ -262,7 +265,7 @@ export async function enhanceModel(schedule,game,container){
     view.append(note('Ganador, puck line y totales con OT y SO según el marcador final oficial. Las métricas del candidato multinomial de totales corresponden a un modelo aparte.'));
   }
   function renderPlayers(){
-    view.append(node('h3','','Conteos oficiales de jugadores'));
+    view.append(node('h3','','Proyecciones de jugadores'));
     const g=suiteGame(),players=g?.players||[];
     if(players.length){
       if(!players.some(p=>p.player_id===chosenPlayer))chosenPlayer=players[0].player_id;
@@ -273,11 +276,20 @@ export async function enhanceModel(schedule,game,container){
       const p=players.find(p=>p.player_id===chosenPlayer),card=node('article','md-player-card');
       card.append(node('h4','',p.name+' · '+game[p.side+'Team'].abbrev),note(p.lineup.status==='confirmed'?'Confirmado según la fuente':'Proyectado'));
       card.append(note('Muestra: '+p.sample.season.appearances+' apariciones de temporada y '+p.sample.last5.appearances+' recientes. TOI de referencia: '+p.expected_minutes.toFixed(1)+' minutos.'));
-      for(const k of ['shots','goals','assists','points']){const q=publicPlayer(p.player_id,k),row=node('div','md-player-prop');
-        row.append(node('strong','',suiteNames[k]),note(q?'Media: '+q.mean.toFixed(1)+' · '+Object.entries(q.probabilities).map(([line,v])=>'Over '+line+': '+percent(v)+' / Under: '+percent(1-v)).join(' · '):'Probabilidad: — · Validación pendiente'));card.append(row);}
+      for(const k of ['shots','goals','assists','points']){
+        const reviewed=publicPlayer(p.player_id,k);
+        const experimental=reviewed?null:experimentalPlayerPrediction(g,p.player_id,k);
+        const prediction=reviewed||experimental,row=node('div','md-player-prop');
+        row.append(node('strong','',suiteNames[k]));
+        if(prediction){
+          const format=experimental?experimentalPercent:percent;
+          row.append(note((experimental?'Experimental · ':'')+'Media: '+prediction.mean.toFixed(experimental?2:1)));
+          for(const [line,over] of Object.entries(prediction.probabilities))row.append(note('Over '+line+': '+format(over)+' / Under '+line+': '+format(1-over)));
+        }else row.append(note('Probabilidad: — · Sin pronóstico verificado'));
+        card.append(row);
+      }
       view.append(card);
     }else view.append(note('Sin entradas individuales verificadas para este encuentro.'));
-    view.append(table(['Variable','Líneas over/under','Probabilidad'],[['SOG','1.5 / 2.5 / 3.5','—'],['Puntos','0.5 / 1.5','—'],['Goles','0.5','—'],['Asistencias','0.5','—']]));
     view.append(note('Modelos marginales de conteos oficiales; incluyen OT y excluyen SO. Condicionales a participar: una ausencia o DNP no es un cero. Minutos de referencia: media de últimas cinco apariciones disponibles, con mínimo tres. No equivale a un rol confirmado.'));
     view.append(note('Las frecuencias del análisis individual siguen siendo descriptivas. No se convierten en probabilidades de este modelo.'));
     if(g?.player_rejections?.length){const detail=node('details','md-method');detail.append(node('summary','','Cobertura individual pendiente'),table(['Equipo','Jugador / ID','Motivo'],g.player_rejections.map(p=>[p.side?game[p.side+'Team'].abbrev:'—',p.player_id,p.reason])));view.append(detail);}

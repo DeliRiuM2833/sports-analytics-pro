@@ -84,24 +84,26 @@ class CoreTests(unittest.TestCase):
             state,_=status(ledger,[],s,now+timedelta(minutes=15),{},None)
             self.assertFalse(state['public_predictions_enabled'])
             self.assertIsNone(state['games'][gid]['published_forecast'])
-            return state['games'][gid]['experimental_market_probabilities']
+            game_state=state['games'][gid]
+            return game_state['experimental_market_probabilities'],game_state['experimental_goal_means']
 
-        self.assertIsNone(market_state())
+        self.assertEqual(market_state(),(None,None))
         for kind in ('features','forecast'):
             item=entry[kind]
             item['publication']=dict(commit='c'*40,committed_at='2026-11-14T15:02:00+00:00',sha256=item['sha256'])
-        self.assertEqual(market_state(),entry['forecast']['body']['output']['prediction']['probabilities'])
+        prediction=entry['forecast']['body']['output']['prediction']
+        self.assertEqual(market_state(),(prediction['probabilities'],prediction['means']))
         with self.subTest('encuentro aplazado'):
             g['gameScheduleState']='PPD'
-            self.assertIsNone(market_state())
+            self.assertEqual(market_state(),(None,None))
             del g['gameScheduleState']
         with self.subTest('pronóstico en revisión'):
             entry['review']='Cambio de identidad'
-            self.assertIsNone(market_state())
+            self.assertEqual(market_state(),(None,None))
             del entry['review']
         with self.subTest('publicación posterior al inicio'):
             entry['forecast']['publication']['committed_at']='2026-11-14T21:00:00+00:00'
-            self.assertIsNone(market_state())
+            self.assertEqual(market_state(),(None,None))
 
     def test_fixture_change_and_early_live_require_review(self):
         now,row,g,r,s=target();l=advance(empty(),r,s,[row],{},now,'a'*40)
