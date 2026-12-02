@@ -1,0 +1,40 @@
+name: Evaluar aporte de porteros NHL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar código e historial de datos
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar el motor de evaluación
+        run: python -m pip install -r requirements-model.txt
+
+      - name: Probar la comparación y los cortes prepartido
+        run: python -m unittest discover -s tests -p test_goalie_candidate.py -v
+
+      - name: Comparar modelos sobre los mismos partidos
+        run: python scripts/evaluate_goalie_candidate.py
+
+      - name: Guardar cobertura, métricas y calibración
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-porteros-nhl
+          path: diagnostics/goalie-candidate/
+          if-no-files-found: error
+          retention-days: 30
