@@ -185,7 +185,7 @@ async function loadMatch() {
     await enhanceMatchup(data, game, container);
     await enhanceLineups(data, game, container);
     try {
-      const { enhanceModel } = await import("./projections.js?v=model-ui-v2");
+      const { enhanceModel } = await import("./projections.js?v=model-ui-v3");
       await enhanceModel(data, game, container);
     } catch (error) {
       console.warn("Modelo predictivo pendiente de lectura:", error);

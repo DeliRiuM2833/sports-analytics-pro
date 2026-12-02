@@ -14,6 +14,8 @@ const number=v=>typeof v==='number'&&Number.isFinite(v);
 const count=v=>Number.isInteger(v)&&v>=0;
 const value=v=>v===null||v===undefined?'—':String(v);
 const percent=v=>number(v)&&v>=0&&v<=1?`${Math.round(v*100)}%`:'—';
+const experimentalPercent=v=>(v*100).toFixed(2)+'%';
+const experimentalNotice='Pronóstico prepartido experimental del marcador base · validación estadística pendiente.';
 
 function node(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
 function label(v){return typeof v==='string'?v:v?.default||'';}
@@ -63,23 +65,26 @@ export async function enhanceModel(schedule,game,container){
     if(entry.timing_review||entry.result_review||entry.publication_status==='late_or_unverified_publication')return {entry,text:'Captura conservada para revisión'};
     return {entry,text:entry.frozen?'Pronóstico experimental congelado':entry.publication?'Pronóstico experimental registrado':'Publicación del pronóstico pendiente de verificar'};
   };
-  function probabilityCards(){
+  function probabilityCards(win,format){
     const teams=node('div','md-teams');
     for(const [side,condition] of [['away','Visitante'],['home','Local']]){
       const team=game[side+'Team'],card=node('div','md-team');
       try{const url=new URL(team.logo);if(url.protocol==='https:'&&url.hostname==='assets.nhle.com'){
         const image=node('img');image.src=url.href;image.alt='';image.width=46;image.height=46;image.addEventListener('error',()=>image.remove(),{once:true});card.append(image);
       }}catch{}
-      const ps=publicScore(),win=ps?.probabilities?.home_win;
-      card.append(node('p','md-sub',condition),node('h3','',label(team.commonName)||team.abbrev),node('strong','md-prob',number(win)?percent(side==='home'?win:1-win):'—'),node('p','md-sub','Probabilidad final'));
+      card.append(node('p','md-sub',condition),node('h3','',label(team.commonName)||team.abbrev),node('strong','md-prob',number(win)?format(side==='home'?win:1-win):'—'),node('p','md-sub','Probabilidad final'));
       teams.append(card);
     }
     return teams;
   }
   function renderSummary(){
-    view.append(probabilityCards(),node('p','md-warning',publicScore()?'Versión revisada: '+publicScoreName()+'; consultar validación y límites.':'Probabilidades visibles pendientes de validación.'));
-    view.append(note('Las estimaciones experimentales se registran para comprobar su rendimiento antes de activarlas en la ficha.'));
-    const capture=section('Estado del encuentro'),current=statusForGame();capture.append(node('p','md-capture-state',current.text));
+    const reviewed=publicScore()?.probabilities;
+    const experimental=reviewed?null:experimentalMarketProbabilities(coreGame());
+    view.append(probabilityCards((reviewed||experimental)?.home_win,experimental?experimentalPercent:percent));
+    if(experimental)view.append(node('p','md-warning',experimentalNotice));
+    else if(reviewed)view.append(node('p','md-warning','Versión revisada: '+publicScoreName()+'; consultar validación y límites.'));
+    else view.append(node('p','md-warning','Probabilidades visibles pendientes de validación.'));
+    const capture=section('Seguimiento del clasificador de ganador'),current=statusForGame();capture.append(node('p','md-capture-state',current.text));
     if(current.entry)capture.append(note('Generado: '+date(current.entry.prediction.generated_at)+' · Caracas'));
     view.append(capture);
     const grid=node('div','md-stats');grid.append(stat('Registrados',currentCount('shadow_predictions'),'Pronósticos del seguimiento'),
@@ -234,7 +239,7 @@ export async function enhanceModel(schedule,game,container){
         return [label+' · final','—',key==='home_win'?'Validación pendiente':'Candidato experimental'];
       }
       const probability=complement?1-p:p;
-      if(experimental)return [label+' · final',(probability*100).toFixed(2)+'%','Experimental'];
+      if(experimental)return [label+' · final',experimentalPercent(probability),'Experimental'];
       return [label+' · final',percent(probability),revisedStatus];
     }
     function totals(side,team,lines){
@@ -245,7 +250,7 @@ export async function enhanceModel(schedule,game,container){
       });
     }
     view.append(node('h3','','Probabilidades por mercado'));
-    if(experimental)view.append(node('p','md-warning','Pronóstico prepartido experimental del marcador base · validación estadística pendiente.'));
+    if(experimental)view.append(node('p','md-warning',experimentalNotice));
     view.append(table(['Resultado','Prob.','Estado'],[
       row(home+' gana','home_win'),row(away+' gana','home_win',true),
       row(home+' -1.5','home_minus_1_5'),row(home+' +1.5','home_plus_1_5'),

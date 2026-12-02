@@ -185,12 +185,15 @@ def main():
             for index,pct in [(0,'49.74%'),(1,'50.26%'),(2,'31.89%'),(4,'32.32%'),(8,'59.00%'),(9,'41.00%'),(14,'61.00%'),(15,'39.00%')]:
                 assert rows.nth(index).locator('td').nth(1).inner_text()==pct
             choose('Resumen')
-            assert root.locator('.md-prob').all_inner_texts()==['—','—']
+            assert root.locator('.md-prob').all_inner_texts()==['50.26%','49.74%']
+            assert 'Pronóstico prepartido experimental del marcador base' in root.inner_text()
             game['publication_verified']=False
-            load();choose('Mercados')
+            load()
+            assert root.locator('.md-prob').all_inner_texts()==['—','—']
+            choose('Mercados')
             assert rows.locator('td:nth-child(2)').all_inner_texts()==['—']*24
             Handler.fixture=copy.deepcopy(original);load()
-            report['checks'].append('Marcador base: porcentajes experimentales de Mercados con publicación prepartido verificada')
+            report['checks'].append('Marcador base: porcentajes experimentales de Resumen y Mercados con publicación prepartido verificada')
 
 
 
