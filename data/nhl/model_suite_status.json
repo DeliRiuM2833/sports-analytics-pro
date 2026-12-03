@@ -4,14 +4,14 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-03",
-  "updated_at": "2026-12-03T15:52:13.128558+00:00",
+  "updated_at": "2026-12-03T19:31:11.023770+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
   "public_predictions_enabled": false,
   "counts": {
     "score": {
-      "captured": 23,
+      "captured": 24,
       "registered": 0,
       "frozen": 0,
       "evaluated": 0,
@@ -19,32 +19,32 @@
       "publication_errors": 0
     },
     "shots": {
-      "captured": 128,
-      "registered": 100,
+      "captured": 129,
+      "registered": 101,
       "frozen": 89,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
     },
     "goals": {
-      "captured": 128,
-      "registered": 100,
+      "captured": 129,
+      "registered": 101,
       "frozen": 89,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
     },
     "assists": {
-      "captured": 128,
-      "registered": 100,
+      "captured": 129,
+      "registered": 101,
       "frozen": 89,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
     },
     "points": {
-      "captured": 128,
-      "registered": 100,
+      "captured": 129,
+      "registered": 101,
       "frozen": 89,
       "evaluated": 2647,
       "evaluated_games": 89,
@@ -72,7 +72,8 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
+        "players_features": "Alineación sin estado verificable",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [
         {
@@ -86,9 +87,9 @@
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         },
         {
-          "side": "away",
-          "player_id": "8479981",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
+          "side": "home",
+          "player_id": "8479772",
+          "reason": "Figura con ausencia o disponibilidad incierta: scratched"
         }
       ],
       "review": null,
@@ -3218,8 +3219,7 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
       },
       "player_rejections": [],
       "review": null,
@@ -4828,15 +4828,10 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
+        "players_features": "Alineación sin estado verificable",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_rejections": [
-        {
-          "side": "home",
-          "player_id": "8480196",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        }
-      ],
+      "player_rejections": [],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -7895,7 +7890,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "score"
       ],
       "registered_channels": [
         "assists",
@@ -7903,9 +7899,7 @@
         "points",
         "shots"
       ],
-      "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
-      },
+      "issues": {},
       "player_rejections": [
         {
           "side": "home",
@@ -10912,8 +10906,124 @@
           }
         }
       ],
-      "score_context": null,
-      "scenario_inputs": null,
+      "score_context": {
+        "home": {
+          "lineup_status": "projected",
+          "lineup_points_change": -0.2844316119284933,
+          "selected_player_ids": [
+            "8482157",
+            "8476459",
+            "8481604",
+            "8481789",
+            "8476468",
+            "8482109",
+            "8480009",
+            "8483690",
+            "8482877",
+            "8479390",
+            "8484136",
+            "8482460",
+            "8478882",
+            "8479323",
+            "8477969",
+            "8480434",
+            "8482666",
+            "8482073"
+          ],
+          "baseline_player_ids": [
+            "8479323",
+            "8476468",
+            "8480434",
+            "8478882",
+            "8477969",
+            "8476459",
+            "8481789",
+            "8482109",
+            "8482157",
+            "8484210",
+            "8482073",
+            "8481604",
+            "8482666",
+            "8485957",
+            "8483690",
+            "8481525",
+            "8480009",
+            "8477416"
+          ],
+          "goalie_status": "confirmed",
+          "goalie": {
+            "player_id": "8482193",
+            "name": "Dylan Garand",
+            "gsax60": -0.13117986181402094,
+            "games": 17,
+            "minutes": 757.4333333333333,
+            "danger_coverage_verified": false
+          }
+        },
+        "away": {
+          "lineup_status": "projected",
+          "lineup_points_change": -0.039859815510787655,
+          "selected_player_ids": [
+            "8486103",
+            "8484801",
+            "8484227",
+            "8475726",
+            "8477505",
+            "8484911",
+            "8478975",
+            "8485402",
+            "8480848",
+            "8476624",
+            "8482859",
+            "8478874",
+            "8477498",
+            "8480891",
+            "8482700",
+            "8476885",
+            "8475200",
+            "8484152"
+          ],
+          "baseline_player_ids": [
+            "8476885",
+            "8484801",
+            "8477498",
+            "8475200",
+            "8480891",
+            "8477505",
+            "8482700",
+            "8484421",
+            "8486103",
+            "8484806",
+            "8484152",
+            "8484911",
+            "8484227",
+            "8480748",
+            "8485402",
+            "8478975",
+            "8480848",
+            "8478874"
+          ],
+          "goalie_status": "confirmed",
+          "goalie": {
+            "player_id": "8477968",
+            "name": "Alex Nedeljkovic",
+            "gsax60": 0.0053564644801824155,
+            "games": 11,
+            "minutes": 526.4666666666667,
+            "danger_coverage_verified": false
+          }
+        }
+      },
+      "scenario_inputs": {
+        "home": {
+          "goalies": 2,
+          "replacements": 0
+        },
+        "away": {
+          "goalies": 0,
+          "replacements": 0
+        }
+      },
       "published_forecasts": {}
     },
     "2026020453": {
@@ -10936,12 +11046,18 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
+        "players_features": "Alineación sin estado verificable",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [
         {
           "side": "home",
-          "player_id": "8477940",
+          "player_id": "8480830",
+          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
+        },
+        {
+          "side": "home",
+          "player_id": "8475791",
           "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
       ],
@@ -13852,7 +13968,7 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
       },
       "player_rejections": [
         {
@@ -23428,18 +23544,2002 @@
         "home_team_id": 22
       },
       "scope_eligible": true,
-      "captured_components": [],
-      "registered_channels": [],
+      "captured_components": [
+        "players"
+      ],
+      "registered_channels": [
+        "assists",
+        "goals",
+        "points",
+        "shots"
+      ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
       },
-      "player_rejections": [],
+      "player_rejections": [
+        {
+          "side": "home",
+          "player_id": "8477406",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8483512",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8480831",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8483573",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8483430",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8480873",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "review": null,
       "frozen": false,
-      "forecasts": {},
+      "forecasts": {
+        "shots": {
+          "generated_at": "2026-12-03T19:30:17.590069+00:00",
+          "publication_verified": false,
+          "training_games": 116,
+          "scenario_count": 72,
+          "extrapolations": 0
+        },
+        "goals": {
+          "generated_at": "2026-12-03T19:30:17.590069+00:00",
+          "publication_verified": false,
+          "training_games": 116,
+          "scenario_count": 72,
+          "extrapolations": 0
+        },
+        "assists": {
+          "generated_at": "2026-12-03T19:30:17.590069+00:00",
+          "publication_verified": false,
+          "training_games": 116,
+          "scenario_count": 72,
+          "extrapolations": 0
+        },
+        "points": {
+          "generated_at": "2026-12-03T19:30:17.590069+00:00",
+          "publication_verified": false,
+          "training_games": 116,
+          "scenario_count": 72,
+          "extrapolations": 0
+        }
+      },
       "experimental_player_forecasts": {},
-      "players": [],
+      "players": [
+        {
+          "player_id": "8481617",
+          "name": "Vasily Podkolzin",
+          "side": "home",
+          "expected_minutes": 21.273333333333333,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 32929.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 6382.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8478402",
+          "name": "Connor McDavid",
+          "side": "home",
+          "expected_minutes": 25.25,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 42936.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 7575.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8477934",
+          "name": "Leon Draisaitl",
+          "side": "home",
+          "expected_minutes": 24.96333333333333,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 40249.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 7489.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8482703",
+          "name": "Colton Dach",
+          "side": "home",
+          "expected_minutes": 12.863333333333333,
+          "sample": {
+            "season": {
+              "appearances": 23,
+              "seconds": 19297.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3859.0,
+              "game_ids": [
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8476454",
+          "name": "Ryan Nugent-Hopkins",
+          "side": "home",
+          "expected_minutes": 20.126666666666665,
+          "sample": {
+            "season": {
+              "appearances": 16,
+              "seconds": 18060.0,
+              "game_ids": [
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 6038.0,
+              "game_ids": [
+                "2026020314",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8477953",
+          "name": "Kasperi Kapanen",
+          "side": "home",
+          "expected_minutes": 20.81,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 33425.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 6243.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8480029",
+          "name": "Alex Formenton",
+          "side": "home",
+          "expected_minutes": 12.916666666666666,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 22589.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3875.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8477450",
+          "name": "Jason Dickinson",
+          "side": "home",
+          "expected_minutes": 12.906666666666666,
+          "sample": {
+            "season": {
+              "appearances": 20,
+              "seconds": 15399.0,
+              "game_ids": [
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3872.0,
+              "game_ids": [
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8478472",
+          "name": "Mathieu Joseph",
+          "side": "home",
+          "expected_minutes": 14.363333333333333,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 23248.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4309.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8483455",
+          "name": "Isaac Howard",
+          "side": "home",
+          "expected_minutes": 8.43,
+          "sample": {
+            "season": {
+              "appearances": 15,
+              "seconds": 8290.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 2529.0,
+              "game_ids": [
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f4",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8486161",
+          "name": "Owen Michaels",
+          "side": "home",
+          "expected_minutes": 9.013333333333332,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 19934.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 2704.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f4",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8479365",
+          "name": "Trent Frederic",
+          "side": "home",
+          "expected_minutes": 8.186666666666666,
+          "sample": {
+            "season": {
+              "appearances": 27,
+              "seconds": 15130.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 2456.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f4",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8475218",
+          "name": "Mattias Ekholm",
+          "side": "home",
+          "expected_minutes": 19.283333333333335,
+          "sample": {
+            "season": {
+              "appearances": 28,
+              "seconds": 34812.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 5785.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8480803",
+          "name": "Evan Bouchard",
+          "side": "home",
+          "expected_minutes": 27.95,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 46366.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 8385.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8478854",
+          "name": "Ryan Shea",
+          "side": "home",
+          "expected_minutes": 22.533333333333335,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 41139.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 6760.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8476473",
+          "name": "Connor Murphy",
+          "side": "home",
+          "expected_minutes": 19.65,
+          "sample": {
+            "season": {
+              "appearances": 30,
+              "seconds": 37314.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 5895.0,
+              "game_ids": [
+                "2026020375",
+                "2026020385",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8482166",
+          "name": "Shakir Mukhamadullin",
+          "side": "home",
+          "expected_minutes": 13.836666666666668,
+          "sample": {
+            "season": {
+              "appearances": 24,
+              "seconds": 21137.0,
+              "game_ids": [
+                "2026020004",
+                "2026020015",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020239",
+                "2026020260",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4151.0,
+              "game_ids": [
+                "2026020359",
+                "2026020375",
+                "2026020385",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8480834",
+          "name": "Ty Emberson",
+          "side": "home",
+          "expected_minutes": 12.106666666666666,
+          "sample": {
+            "season": {
+              "appearances": 24,
+              "seconds": 17859.0,
+              "game_ids": [
+                "2026020028",
+                "2026020055",
+                "2026020072",
+                "2026020104",
+                "2026020117",
+                "2026020133",
+                "2026020148",
+                "2026020163",
+                "2026020176",
+                "2026020187",
+                "2026020200",
+                "2026020220",
+                "2026020230",
+                "2026020276",
+                "2026020283",
+                "2026020295",
+                "2026020314",
+                "2026020326",
+                "2026020335",
+                "2026020349",
+                "2026020359",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3632.0,
+              "game_ids": [
+                "2026020349",
+                "2026020359",
+                "2026020414",
+                "2026020427",
+                "2026020441"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8481656",
+          "name": "Aliaksei Protas",
+          "side": "away",
+          "expected_minutes": 18.203333333333333,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 24857.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 5461.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8479400",
+          "name": "Pierre-Luc Dubois",
+          "side": "away",
+          "expected_minutes": 16.166666666666668,
+          "sample": {
+            "season": {
+              "appearances": 20,
+              "seconds": 19735.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4850.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8476880",
+          "name": "Tom Wilson",
+          "side": "away",
+          "expected_minutes": 18.183333333333334,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 26744.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 5455.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8484186",
+          "name": "Ryan Leonard",
+          "side": "away",
+          "expected_minutes": 14.803333333333335,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 21565.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4441.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8484999",
+          "name": "Ilya Protas",
+          "side": "away",
+          "expected_minutes": 15.276666666666667,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 18514.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4583.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8477949",
+          "name": "Alex Tuch",
+          "side": "away",
+          "expected_minutes": 20.033333333333335,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 28731.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 6010.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8471214",
+          "name": "Alex Ovechkin",
+          "side": "away",
+          "expected_minutes": 11.4,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 19712.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3420.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8478440",
+          "name": "Dylan Strome",
+          "side": "away",
+          "expected_minutes": 13.326666666666666,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 24664.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3998.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8478463",
+          "name": "Anthony Beauvillier",
+          "side": "away",
+          "expected_minutes": 12.386666666666667,
+          "sample": {
+            "season": {
+              "appearances": 24,
+              "seconds": 16973.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3716.0,
+              "game_ids": [
+                "2026020351",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8483491",
+          "name": "Ivan Miroshnichenko",
+          "side": "away",
+          "expected_minutes": 9.716666666666667,
+          "sample": {
+            "season": {
+              "appearances": 8,
+              "seconds": 4904.0,
+              "game_ids": [
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 2915.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f4",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8476432",
+          "name": "Boone Jenner",
+          "side": "away",
+          "expected_minutes": 15.166666666666666,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 23373.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4550.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f4",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8482088",
+          "name": "Justin Sourdif",
+          "side": "away",
+          "expected_minutes": 13.246666666666666,
+          "sample": {
+            "season": {
+              "appearances": 23,
+              "seconds": 18956.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 3974.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "f4",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8480796",
+          "name": "Martin Fehérváry",
+          "side": "away",
+          "expected_minutes": 22.466666666666665,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 31849.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 6740.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8478911",
+          "name": "Matt Roy",
+          "side": "away",
+          "expected_minutes": 24.46333333333333,
+          "sample": {
+            "season": {
+              "appearances": 19,
+              "seconds": 24884.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 7339.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d1",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8484873",
+          "name": "Cole Hutson",
+          "side": "away",
+          "expected_minutes": 19.8,
+          "sample": {
+            "season": {
+              "appearances": 25,
+              "seconds": 29419.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 5940.0,
+              "game_ids": [
+                "2026020363",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8481030",
+          "name": "Jack St. Ivany",
+          "side": "away",
+          "expected_minutes": 15.653333333333334,
+          "sample": {
+            "season": {
+              "appearances": 18,
+              "seconds": 15993.0,
+              "game_ids": [
+                "2026020042",
+                "2026020054",
+                "2026020114",
+                "2026020122",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4696.0,
+              "game_ids": [
+                "2026020351",
+                "2026020363",
+                "2026020392",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d2",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8480043",
+          "name": "Timothy Liljegren",
+          "side": "away",
+          "expected_minutes": 16.643333333333334,
+          "sample": {
+            "season": {
+              "appearances": 24,
+              "seconds": 23754.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020173",
+                "2026020199",
+                "2026020208",
+                "2026020228",
+                "2026020243",
+                "2026020265",
+                "2026020288",
+                "2026020303",
+                "2026020318",
+                "2026020334",
+                "2026020351",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 4993.0,
+              "game_ids": [
+                "2026020351",
+                "2026020392",
+                "2026020406",
+                "2026020422",
+                "2026020439"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d3",
+            "status": "projected"
+          }
+        },
+        {
+          "player_id": "8479576",
+          "name": "Vincent Desharnais",
+          "side": "away",
+          "expected_minutes": 17.9,
+          "sample": {
+            "season": {
+              "appearances": 10,
+              "seconds": 11235.0,
+              "game_ids": [
+                "2026020018",
+                "2026020024",
+                "2026020053",
+                "2026020067",
+                "2026020084",
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020406"
+              ]
+            },
+            "last5": {
+              "appearances": 5,
+              "seconds": 5370.0,
+              "game_ids": [
+                "2026020093",
+                "2026020106",
+                "2026020121",
+                "2026020144",
+                "2026020406"
+              ]
+            }
+          },
+          "lineup": {
+            "group": "d3",
+            "status": "projected"
+          }
+        }
+      ],
       "score_context": null,
       "scenario_inputs": null,
       "published_forecasts": {}
@@ -23464,7 +25564,7 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
       "player_rejections": [
         {
