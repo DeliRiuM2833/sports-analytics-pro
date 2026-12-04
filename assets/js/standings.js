@@ -21,34 +21,44 @@ function abbreviation(team) {
 }
 
 async function readStandings(schedule) {
-  const response = await fetch("data/nhl/standings.json", {
-    cache: "no-store"
-  });
-  if (!response.ok) throw new Error("Archivo pendiente de descargar.");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch("data/nhl/standings.json", {
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error("Archivo pendiente de descargar.");
 
-  const data = await response.json();
-  if (
-    !Array.isArray(data.standings) || !data.standings.length ||
-    !data.as_of_date ||
-    data.date !== schedule.date ||
-    !Number.isFinite(new Date(data.updated_at).getTime())
-  ) {
-    throw new Error("Clasificación pendiente de sincronizar.");
-  }
-
-  for (const team of data.standings) {
+    const data = await response.json();
     if (
-      !abbreviation(team) ||
-      !Number.isInteger(team.divisionSequence) ||
-      team.divisionSequence < 1 ||
-      !Number.isInteger(team.conferenceSequence) ||
-      team.conferenceSequence < 1 ||
-      !Number.isFinite(team.points)
+      !Array.isArray(data.standings) || !data.standings.length ||
+      !data.as_of_date ||
+      data.date !== schedule.date ||
+      !Number.isFinite(new Date(data.updated_at).getTime())
     ) {
-      throw new Error("La clasificación contiene datos incompletos.");
+      throw new Error("Clasificación pendiente de sincronizar.");
     }
+
+    for (const team of data.standings) {
+      if (
+        !abbreviation(team) ||
+        !Number.isInteger(team.divisionSequence) ||
+        team.divisionSequence < 1 ||
+        !Number.isInteger(team.conferenceSequence) ||
+        team.conferenceSequence < 1 ||
+        !Number.isFinite(team.points)
+      ) {
+        throw new Error("La clasificación contiene datos incompletos.");
+      }
+    }
+    return data;
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error("La clasificación no respondió a tiempo.");
+    throw error;
+  } finally {
+    clearTimeout(timer);
   }
-  return data;
 }
 
 function position(team, all) {
