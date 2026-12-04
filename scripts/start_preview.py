@@ -1,3 +1,4 @@
+import argparse
 import fcntl
 import hashlib
 import json
@@ -49,12 +50,49 @@ def stop_legacy_server():
             continue
 
 
+def stop_current_preview():
+    """Stop only this checkout's same-user private preview on port 8001."""
+    ours = []
+    for process in Path("/proc").iterdir():
+        if not process.name.isdigit():
+            continue
+        try:
+            if process.stat().st_uid != os.getuid() or (process / "cwd").resolve() != ROOT:
+                continue
+            args = (process / "cmdline").read_bytes().decode().rstrip("\0").split("\0")
+            expected = [str(ROOT / "scripts/serve_preview.py"), "--port", str(PORT),
+                        "--root", str(ROOT)]
+            if args[1:] == expected:
+                ours.append(int(process.name))
+        except (OSError, UnicodeError):
+            continue
+
+    if not ours and running():
+        raise SystemExit("La vista previa activa no coincide con este proyecto; no se detuvo.")
+    for pid in ours:
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    for _ in range(30):
+        if not running():
+            return
+        time.sleep(0.2)
+    raise SystemExit("La vista previa no se detuvo. No se inició otra instancia.")
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--restart", action="store_true")
+    args = parser.parse_args()
     key = hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]
     lock_path = Path(tempfile.gettempdir()) / f"sap-start-{key}.lock"
 
     with lock_path.open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+
+        if args.restart:
+            stop_current_preview()
 
         if running():
             print(f"Sincronizacion automatica activa: http://localhost:{PORT}")

@@ -1,15 +1,28 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import threading
 from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 SERVICE = "sap-auto-sync-v1"
+LINEUPS_PATH = "/data/nhl/lineups.json"
+
+
+def one_lineup_game(content, game_id):
+    """Keep the published metadata and only the requested game."""
+    doc = json.loads(content)
+    if not isinstance(doc.get("games"), dict):
+        raise ValueError("Invalid lineup snapshot")
+    if game_id not in doc["games"]:
+        raise KeyError(game_id)
+    doc["games"] = {game_id: doc["games"][game_id]}
+    return json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
 class DataStore:
@@ -123,7 +136,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
-        path = unquote(urlsplit(self.path).path)
+        url = urlsplit(self.path)
+        path = unquote(url.path)
 
         if path == "/__data_status":
             return self.respond(
@@ -137,6 +151,17 @@ class Handler(SimpleHTTPRequestHandler):
                 ready = bool(self.store.files)
 
             if content is not None:
+                query = parse_qs(url.query, keep_blank_values=True)
+                if path == LINEUPS_PATH and "game_id" in query:
+                    ids = query["game_id"]
+                    if len(ids) != 1 or not re.fullmatch(r"[0-9]{10}", ids[0]):
+                        return self.send_error(400, "Invalid game id")
+                    try:
+                        content = one_lineup_game(content, ids[0])
+                    except KeyError:
+                        return self.send_error(404, "Game lineups not available")
+                    except (ValueError, TypeError, AttributeError):
+                        return self.send_error(503, "Lineup data not available")
                 return self.respond(
                     content, "application/json; charset=utf-8"
                 )
