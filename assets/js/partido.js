@@ -2,7 +2,7 @@ import { enhanceLineups } from "./lineups.js?v=players-ui-v1";
 import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v2";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
-import { enhanceContext } from "./context.js";
+import { enhanceContext } from "./context.js?v=context-first-v1";
 import { enhanceStandings } from "./standings.js";
 import { enhanceAdvanced } from "./advanced.js?v=special-teams-1794360748";
 import { initializeDataHealth } from "./health.js?v=players-ui-v1";
@@ -99,7 +99,6 @@ async function loadMatch() {
 
     const away = game.awayTeam;
     const home = game.homeTeam;
-    initializeDataHealth(data);
     document.title =
       `${away.abbrev} vs ${home.abbrev} | Sports Analytics Pro`;
 
@@ -148,14 +147,7 @@ async function loadMatch() {
     const rest = node("section", "context-panel");
     rest.append(
       node("h2", "", "Descanso y carga"),
-      row("Al inicio del encuentro", label(away.commonName) || away.abbrev,
-        label(home.commonName) || home.abbrev),
-      row("Dias completos de descanso", "Pendiente", "Pendiente"),
-      row("Back-to-back", "Pendiente", "Pendiente"),
-      row("Partido anterior", "Pendiente", "Pendiente"),
-      row("Resultado anterior", "Pendiente", "Pendiente"),
-      node("p", "context",
-        "Falta conectar el historial de ambos equipos para calcular descanso y carga.")
+      node("p", "muted", "Cargando descanso y carga…")
     );
     card.append(rest);
 
@@ -179,6 +171,7 @@ async function loadMatch() {
 
     container.replaceChildren(card);
     await enhanceContext(data, game, rest, alerts);
+    void initializeDataHealth(data);
     await enhanceStandings(data, game, card, alerts);
     await enhanceAdvanced(data, game, container);
     await enhanceGoalies(data, game, container);

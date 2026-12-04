@@ -8,24 +8,31 @@ function node(tag, className, text) {
 }
 
 async function readContext(schedule) {
-  const response = await fetch("data/nhl/context.json", {
-    cache: "no-store"
-  });
-  if (!response.ok) throw new Error("Contexto pendiente de actualizar.");
-
-  const data = await response.json();
-  if (
-    !data.games ||
-    data.date !== schedule.date ||
-    !Number.isFinite(new Date(data.updated_at).getTime())
-  ) {
-    throw new Error("Calendario y contexto pendientes de sincronizar.");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch("data/nhl/context.json", {
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`No se pudo leer el contexto (HTTP ${response.status}).`);
+    const data = await response.json();
+    if (!data?.games || data.date !== schedule.date) {
+      throw new Error("El calendario y el contexto corresponden a jornadas distintas.");
+    }
+    if (typeof data.updated_at !== "string" ||
+        !Number.isFinite(new Date(data.updated_at).getTime())) {
+      throw new Error("El contexto no contiene una fecha válida.");
+    }
+    return data;
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error("La vista previa tardó demasiado en entregar el contexto.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
   }
-
-  if (!Number.isFinite(new Date(data.updated_at).getTime())) {
-    throw new Error("El contexto no contiene una fecha válida.");
-  }
-  return data;
 }
 
 function row(title, away, home) {
@@ -241,8 +248,6 @@ export async function enhanceContext(schedule, game, rest, alerts) {
     }
 
     const teams = [pair.away, pair.home];
-    renderForm(rest.parentElement, game, teams);
-    renderCalendar(rest.parentElement, game, teams);
     const header = node("div", "comparison");
     header.append(
       node("span", "small muted", "Al inicio del encuentro"),
@@ -316,10 +321,25 @@ export async function enhanceContext(schedule, game, rest, alerts) {
         dateStyle: "short",
         timeStyle: "short"
       }).format(new Date(data.updated_at)) + " · Caracas"));
+    // No dejes que una sección opcional oculte el descanso ya verificado.
+    for (const render of [renderForm, renderCalendar]) {
+      try {
+        render(rest.parentElement, game, teams);
+      } catch (error) {
+        console.warn("Sección de contexto no disponible:", error);
+      }
+    }
   } catch (error) {
+    const message = error instanceof SyntaxError
+      ? "La vista previa no devolvió un archivo de contexto válido."
+      : error.message;
+    rest.replaceChildren(
+      node("h2", "", "Descanso y carga"),
+      node("p", "context", message)
+    );
     alerts.replaceChildren(
       node("h2", "", "Alertas de contexto"),
-      node("p", "context", error.message)
+      node("p", "muted", "No disponibles sin el contexto del partido.")
     );
   }
 }
