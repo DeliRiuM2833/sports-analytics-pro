@@ -3,7 +3,7 @@ import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v2";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
 import { enhanceContext } from "./context.js?v=context-first-v1";
-import { enhanceStandings } from "./standings.js";
+import { enhanceStandings } from "./standings.js?v=context-blocks-v2";
 import { enhanceAdvanced } from "./advanced.js?v=special-teams-1794360748";
 import { initializeDataHealth } from "./health.js?v=players-ui-v1";
 
@@ -71,6 +71,27 @@ function pendingSection(title, explanation) {
     node("p", "muted", explanation)
   );
   return details;
+}
+
+function startMatchBlock(parent, title, render) {
+  const slot = node("div", "match-block-slot");
+  const mount = node("div", "match-block-content");
+  slot.style.display = mount.style.display = "contents";
+  slot.append(mount);
+  parent.append(slot);
+  let timer;
+  const limit = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("La vista previa no respondió a tiempo.")), 20000);
+  });
+  return Promise.race([Promise.resolve().then(() => render(mount)), limit])
+    .catch(error => {
+      console.warn(title + ":", error);
+      // Detach the mount: a late result cannot overwrite the visible message.
+      const pending = pendingSection(title, error.message || "No se pudo cargar este bloque.");
+      pending.open = true;
+      slot.replaceChildren(pending);
+    })
+    .finally(() => clearTimeout(timer));
 }
 
 async function loadMatch() {
@@ -171,21 +192,26 @@ async function loadMatch() {
 
     container.replaceChildren(card);
     await enhanceContext(data, game, rest, alerts);
-    void initializeDataHealth(data);
-    await enhanceStandings(data, game, card, alerts);
-    await enhanceAdvanced(data, game, container);
-    await enhanceGoalies(data, game, container);
-    await enhanceMatchup(data, game, container);
-    await enhanceLineups(data, game, container);
-    try {
-      const { enhanceModel } = await import("./projections.js?v=model-ui-v4");
-      await enhanceModel(data, game, container);
-    } catch (error) {
-      console.warn("Modelo predictivo pendiente de lectura:", error);
-      container.append(pendingSection("Modelo predictivo", "El seguimiento está temporalmente pendiente de lectura."));
-    }
     footer.textContent =
       `Ultima actualizacion de datos: ${formatDate(data.updated_at)} (Caracas) · Fuente: NHL`;
+
+    // Start independent panels in display order, before the file-health fan-out.
+    const blocks = [
+      startMatchBlock(container, "Estadísticas avanzadas", target => enhanceAdvanced(data, game, target)),
+      startMatchBlock(container, "Porteros", target => enhanceGoalies(data, game, target)),
+      startMatchBlock(container, "Matchup táctico", target => enhanceMatchup(data, game, target)),
+      startMatchBlock(container, "Alineaciones y bajas", target => enhanceLineups(data, game, target)),
+      startMatchBlock(container, "Modelo predictivo", async target => {
+        const { enhanceModel } = await import("./projections.js?v=model-ui-v4");
+        await enhanceModel(data, game, target);
+      })
+    ];
+    void enhanceStandings(data, game, card, alerts).catch(error => {
+      console.warn("Clasificación NHL:", error);
+    });
+    void Promise.allSettled(blocks).then(() => initializeDataHealth(data)).catch(error => {
+      console.warn("Vigencia de los datos NHL:", error);
+    });
   } catch (error) {
     const card = node("article", "game");
     card.append(
