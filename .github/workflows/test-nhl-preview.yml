@@ -1,0 +1,27 @@
+name: Probar vista previa NHL
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/serve_preview.py'
+      - 'scripts/start_preview.py'
+      - 'assets/js/lineups.js'
+      - 'tests/test_preview_lineups_by_game.py'
+      - '.github/workflows/test-nhl-preview.yml'
+  push:
+    branches:
+      - dot/nhl-alineaciones-por-partido
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_preview_lineups_by_game.py -v
+      - run: node --input-type=module --check < assets/js/lineups.js

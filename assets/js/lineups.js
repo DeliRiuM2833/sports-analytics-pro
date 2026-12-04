@@ -52,7 +52,7 @@ export async function enhanceLineups(schedule, game, container) {
     const timer = setTimeout(() => controller.abort(), 12000);
     let data;
     try {
-      const response = await fetch('data/nhl/lineups.json',{cache:'no-store',signal:controller.signal});
+      const response = await fetch('data/nhl/lineups.json?game_id='+encodeURIComponent(String(game.id)),{cache:'no-store',signal:controller.signal});
       if (!response.ok) throw new Error('Alineaciones y bajas no disponibles (HTTP '+response.status+').');
       data = await response.json();
     } catch (error) {

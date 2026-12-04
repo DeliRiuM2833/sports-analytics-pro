@@ -1,4 +1,4 @@
-import { enhanceLineups } from "./lineups.js?v=independent-load-v1";
+import { enhanceLineups } from "./lineups.js?v=one-game-v1";
 import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v2";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
