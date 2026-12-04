@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-03",
-  "updated_at": "2026-12-04T01:27:49.909947+00:00",
+  "updated_at": "2026-12-04T03:20:12.057596+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -21,7 +21,7 @@
     "shots": {
       "captured": 129,
       "registered": 101,
-      "frozen": 98,
+      "frozen": 101,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
@@ -29,7 +29,7 @@
     "goals": {
       "captured": 129,
       "registered": 101,
-      "frozen": 98,
+      "frozen": 101,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
@@ -37,7 +37,7 @@
     "assists": {
       "captured": 129,
       "registered": 101,
-      "frozen": 98,
+      "frozen": 101,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
@@ -45,7 +45,7 @@
     "points": {
       "captured": 129,
       "registered": 101,
-      "frozen": 98,
+      "frozen": 101,
       "evaluated": 2647,
       "evaluated_games": 89,
       "publication_errors": 0
@@ -26694,7 +26694,7 @@
       },
       "player_rejections": [],
       "review": null,
-      "frozen": false,
+      "frozen": true,
       "forecasts": {
         "shots": {
           "generated_at": "2026-12-03T13:20:46.587354+00:00",
@@ -29629,7 +29629,7 @@
       },
       "player_rejections": [],
       "review": null,
-      "frozen": false,
+      "frozen": true,
       "forecasts": {
         "shots": {
           "generated_at": "2026-12-03T13:20:46.587354+00:00",
@@ -32488,7 +32488,7 @@
       "issues": {},
       "player_rejections": [],
       "review": null,
-      "frozen": false,
+      "frozen": true,
       "forecasts": {
         "shots": {
           "generated_at": "2026-12-03T13:20:46.587354+00:00",
@@ -35656,19 +35656,9 @@
     "player_games": 116,
     "player_appearances": 3469
   },
-  "latest_training": {
-    "20262027": {
-      "score_games": 20,
-      "player_games": 116,
-      "player_appearances": 3469
-    }
-  },
-  "latest_fit_issues": {
-    "20262027": {
-      "score": "Se requieren 60 partidos distintos"
-    }
-  },
-  "dataset_rejections": 120,
+  "latest_training": {},
+  "latest_fit_issues": {},
+  "dataset_rejections": 121,
   "excluded_appearances": 120,
   "evaluation": {
     "score": {
@@ -36181,7 +36171,7 @@
       }
     }
   },
-  "label_errors": 1,
+  "label_errors": 2,
   "review_cases": 0,
   "minimum_training": {
     "score_games": 60,
@@ -36190,7 +36180,7 @@
   },
   "source_policy": "First eligible pregame component, exact Git sources and publication; missing is not zero; new versions preserve v0.1",
   "closure": {
-    "implementation": "Programación comprobada en Actions para esta versión",
+    "implementation": "Pendiente de comprobar en Actions",
     "data": "Mínimo operativo de evaluación alcanzado: shots, goals, assists, points",
     "validation": "Revisadas y habilitadas: ninguna; pendientes: score, shots, goals, assists, points",
     "activation": "Revisión explícita por versión; suspensión si empeora frente a referencias o cambia el código"
@@ -36207,14 +36197,7 @@
     "xA, con/sin un compañero y cambios históricos de línea siguen sin cobertura contrastada. H2H continúa pendiente.",
     "Las advertencias de MoneyPuck, las discrepancias NHL y la disponibilidad incierta siguen vigentes."
   ],
-  "programming_checks": {
-    "schema_version": 1,
-    "status": "passed",
-    "source_fingerprint": "f7de07ff24e0f3cd388126e68e42da01496f9b0a845f6bc51e805a83ffab6e07",
-    "checked_at": "2026-12-02T01:07:26.763120+00:00",
-    "run_url": "https://github.com/DeliRiuM2833/sports-analytics-pro/actions/runs/46784260454",
-    "scope": "unit tests, numerical and temporal controls, responsive UI and Estado/Vigencia; not statistical validation"
-  },
+  "programming_checks": null,
   "enabled_channels": [],
   "activation_rejections": {}
 }
