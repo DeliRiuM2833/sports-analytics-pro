@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Contexto NBA | Sports Analytics Pro</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/nba-context.css?v=nba-b1-v1">
+  <script type="module" src="assets/js/nba/partido.js?v=nba-b1-v1"></script>
+</head>
+<body class="nba-page">
+  <header class="top"><div class="brand">SPORTS ANALYTICS PRO</div><span class="private">Panel privado</span></header>
+  <main class="main nba-detail">
+    <nav class="nba-nav" aria-label="Navegación"><a href="nba.html">Volver a la jornada NBA</a><a href="index.html">NHL</a></nav>
+    <section class="intro"><p class="eyebrow">SPORTS ANALYTICS PRO · NBA</p><h1>Contexto del partido</h1><p class="muted">Descanso, recorrido, resultados previos y disponibilidad.</p></section>
+    <div id="nba-notice" role="status" hidden></div>
+    <div id="nba-match"><section class="game"><h2>Cargando encuentro</h2></section></div>
+    <nav id="nba-tabs" class="nba-tabs" role="tablist" aria-label="Contexto del partido" hidden>
+      <button type="button" id="nba-tab-summary" role="tab" data-tab="summary" aria-controls="nba-view" aria-selected="true">Resumen</button>
+      <button type="button" id="nba-tab-calendar" role="tab" data-tab="calendar" aria-controls="nba-view" aria-selected="false">Calendario y viajes</button>
+      <button type="button" id="nba-tab-form" role="tab" data-tab="form" aria-controls="nba-view" aria-selected="false">Forma y clasificación</button>
+      <button type="button" id="nba-tab-availability" role="tab" data-tab="availability" aria-controls="nba-view" aria-selected="false">Disponibilidad</button>
+    </nav>
+    <div id="nba-view" role="tabpanel" aria-labelledby="nba-tab-summary" aria-live="polite"></div>
+    <details class="nba-sources"><summary>Fuentes y estado de los datos</summary><div id="nba-health"></div></details>
+    <footer><p id="nba-updated">Actualizado: —</p></footer>
+  </main>
+</body>
+</html>
