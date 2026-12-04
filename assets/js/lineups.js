@@ -1,4 +1,4 @@
-import { loadPlayerStatistics, renderPlayerStatistics, injuryImpact } from './player-statistics.js?v=players-v1';
+import { loadPlayerStatistics, renderPlayerStatistics, injuryImpact } from './player-statistics.js?v=independent-load-v1';
 import { inspectLineups } from './lineups-health.js?v=lineups-v1';
 
 const zone = 'America/Caracas';
@@ -48,9 +48,19 @@ export async function enhanceLineups(schedule, game, container) {
   root.append(node('p','lp-eyebrow','SPORTS ANALYTICS PRO · NHL'),node('h2','','Alineaciones, bajas y análisis individual de jugadores'));
   const body = node('div','lp-content','Cargando alineaciones y bajas…'); root.append(body); container.append(root);
   try {
-    const response = await fetch('data/nhl/lineups.json',{cache:'no-store'});
-    if (!response.ok) throw new Error('Alineaciones y bajas todavía no disponibles.');
-    const data = await response.json();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    let data;
+    try {
+      const response = await fetch('data/nhl/lineups.json',{cache:'no-store',signal:controller.signal});
+      if (!response.ok) throw new Error('Alineaciones y bajas no disponibles (HTTP '+response.status+').');
+      data = await response.json();
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error('El archivo de alineaciones no respondió a tiempo.');
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
     const pair = data.games?.[String(game.id)];
     if (data.schema_version !== 1 || data.mode !== 'production' || data.date !== schedule.date ||
         !pair || pair.game_id !== String(game.id) || pair.start_time_utc !== game.startTimeUTC) {
@@ -59,7 +69,20 @@ export async function enhanceLineups(schedule, game, container) {
     if (pair.status === 'no_pregame_snapshot') throw new Error('Sin captura prepartido. No se reconstruye la alineación después del inicio.');
     const captured = Date.parse(pair.observed_at), start = Date.parse(game.startTimeUTC);
     if (!Number.isFinite(captured) || captured >= start || captured > Date.now() + 5000) throw new Error('Captura fuera del corte prepartido.');
-    const statistics = await loadPlayerStatistics(schedule,game);
+    let statistics = {error:'Cargando rendimiento individual…'};
+    let requestedStatistics = false;
+
+    function requestStatistics() {
+      if (requestedStatistics) return;
+      requestedStatistics = true;
+      void loadPlayerStatistics(schedule,game).then(value => {
+        statistics = value;
+        if (tab !== 'lines') render();
+      }).catch(() => {
+        statistics = {error:'Rendimiento individual no disponible.'};
+        if (tab !== 'lines') render();
+      });
+    }
     const statisticsState={window:'last5',situation:'general',market:'shots'};
     let side = 'away', tab = 'lines', selected = null;
     const regionId = `lp-view-${game.id}`;
@@ -112,6 +135,7 @@ export async function enhanceLineups(schedule, game, container) {
     }
 
     function render() {
+      if (tab !== 'lines') requestStatistics();
       const team = pair[side]; body.replaceChildren();
       if (!team?.players || !Array.isArray(team.groups)) { body.append(node('p','lp-warning','No hay una plantilla y alineación completas para este equipo.')); return; }
       const matchup = node('div','lp-matchup');

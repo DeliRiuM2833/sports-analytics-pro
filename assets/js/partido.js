@@ -1,4 +1,4 @@
-import { enhanceLineups } from "./lineups.js?v=players-ui-v1";
+import { enhanceLineups } from "./lineups.js?v=independent-load-v1";
 import { enhanceMatchup } from "./matchup.js?v=matchup-ui-v2";
 "use strict";
 import { enhanceGoalies } from "./goalies.js?v=goalies-danger-v1";
@@ -202,7 +202,7 @@ async function loadMatch() {
       startMatchBlock(container, "Matchup táctico", target => enhanceMatchup(data, game, target)),
       startMatchBlock(container, "Alineaciones y bajas", target => enhanceLineups(data, game, target)),
       startMatchBlock(container, "Modelo predictivo", async target => {
-        const { enhanceModel } = await import("./projections.js?v=model-ui-v4");
+        const { enhanceModel } = await import("./projections.js?v=independent-load-v1");
         await enhanceModel(data, game, target);
       })
     ];

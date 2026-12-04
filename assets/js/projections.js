@@ -360,18 +360,40 @@ export async function enhanceModel(schedule,game,container){
   }
   async function load(){
     loading=true;root.setAttribute('aria-busy','true');
+    const read=async name=>{
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      try{
+        const response=await fetch('data/nhl/'+name+'.json',{cache:'no-store',signal:controller.signal});
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        return await response.json();
+      }catch(error){
+        console.warn('Archivo del modelo no disponible: '+name,error);
+        return null;
+      }finally{clearTimeout(timer);}
+    };
+    // Re-render each independent result without waiting for unrelated ledgers.
+    // Pair an artifact with its corresponding status before invoking its inspector.
+    const group=async (names,apply)=>{
+      const values=await Promise.all(names.map(read));
+      apply(...values);
+      render();
+    };
     try{
-      const read=async name=>{const response=await fetch('data/nhl/'+name+'.json',{cache:'no-store'});if(!response.ok)throw new Error('No disponible');return response.json();};
-      const results=await Promise.allSettled([read('model_status'),read('model_shadow'),read('model_goals_status'),read('model_goals_shadow'),read('model_totals_status'),read('model_totals_shadow'),read('model_risk'),read('model_suite_status'),read('model_core_score_status')]);
-      coreData=results[8].status==='fulfilled'?results[8].value:null;coreIssue=inspectCoreScore(coreData,schedule);
-      suiteData=results[7].status==='fulfilled'?results[7].value:null;suiteWarning=inspectSuite(suiteData,schedule);
-      totalsData=inspectTotalsView(results[4].status==='fulfilled'?results[4].value:null,results[5].status==='fulfilled'?results[5].value:null,schedule);
-      riskData=results[6].status==='fulfilled'?results[6].value:null;
-      const riskIssue=inspectModelRisk(riskData,schedule);riskWarning=riskIssue===riskPending?null:riskIssue;
-      goalData=inspectGoalsView(results[2].status==='fulfilled'?results[2].value:null,results[3].status==='fulfilled'?results[3].value:null,schedule);
-      data=inspectModelView(results[0].status==='fulfilled'?results[0].value:null,results[1].status==='fulfilled'?results[1].value:null,schedule);
-    }catch{data={trusted:false,warning:'No se pudo leer el seguimiento. Se conservan los demás análisis del partido.'};}
-    loading=false;root.setAttribute('aria-busy','false');render();
+      await Promise.allSettled([
+        group(['model_core_score_status'],value=>{coreData=value;coreIssue=inspectCoreScore(value,schedule);}),
+        group(['model_status','model_shadow'],(status,ledger)=>{data=inspectModelView(status,ledger,schedule);}),
+        group(['model_suite_status'],value=>{suiteData=value;suiteWarning=inspectSuite(value,schedule);}),
+        group(['model_goals_status','model_goals_shadow'],(status,ledger)=>{goalData=inspectGoalsView(status,ledger,schedule);}),
+        group(['model_totals_status','model_totals_shadow'],(status,ledger)=>{totalsData=inspectTotalsView(status,ledger,schedule);}),
+        group(['model_risk'],value=>{
+          riskData=value;
+          const issue=inspectModelRisk(value,schedule);riskWarning=issue===riskPending?null:issue;
+        })
+      ]);
+    }finally{
+      loading=false;root.setAttribute('aria-busy','false');render();
+    }
   }
   render();await load();
 }

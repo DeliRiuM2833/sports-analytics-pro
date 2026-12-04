@@ -31,15 +31,18 @@ function warning(p) {
 }
 
 export async function loadPlayerStatistics(schedule,game) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 16000);
   try {
-    const response=await fetch('data/nhl/players.json',{cache:'no-store'});
+    const response=await fetch('data/nhl/players.json',{cache:'no-store',signal:controller.signal});
     if(!response.ok)throw new Error('Rendimiento individual todavía no disponible.');
     const data=await response.json(),pair=data.games?.[String(game.id)];
     if(data.mode!=='production' || data.calculation_version!==2 || data.official_coverage_policy!=='per_player_team_reference_v1' || data.date!==schedule.date)throw new Error('Rendimiento individual de otra jornada o formato sin validar.');
     const problem=inspectPlayerPair(pair,game);if(problem)throw new Error(problem);
     for(const side of ['away','home'])if(pair[side]?.team_id!==game[`${side}Team`].id)throw new Error('Los equipos no corresponden a la captura individual.');
     return {data,pair};
-  } catch(error){return {error:error.message};}
+  } catch(error){return {error:controller.signal.aborted?'El rendimiento individual no respondió a tiempo.':error.message};}
+  finally {clearTimeout(timer);}
 }
 
 export function injuryImpact(player) {
