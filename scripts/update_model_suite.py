@@ -14,6 +14,7 @@ from build_goals_candidate import registry_label_publications
 from build_model_candidate import assert_fixture,checked_label,identity
 from model_goals import fingerprint
 import model_score_suite as score_model
+import model_winner_ablation as winner_ablation
 import model_player_suite as player_model
 from model_suite_inputs import extract,read_source
 from model_suite_metrics import aggregate
@@ -70,8 +71,8 @@ def publication_map(previous,labels):
     """Primera versión exacta de cada cuerpo; la publicación tardía no se retrofecha."""
     pending={};found={}
     for gid,e in previous['games'].items():
-        for group in ('components','forecasts'):
-            for name,c in e[group].items():
+        for group in ('components','forecasts','experiments'):
+            for name,c in e.get(group,{}).items():
                 if c.get('publication') is None:pending[('suite',gid,group,name)]=c['sha256']
     for gid,c in labels['games'].items():
         if c.get('publication') is None:pending[('labels',gid,'','')]=c['sha256']
@@ -101,8 +102,8 @@ def publication_map(previous,labels):
 
 def attach_publications(ledger,labels,publications):
     for gid,e in ledger['games'].items():
-        for group in ('components','forecasts'):
-            for name,c in e[group].items():
+        for group in ('components','forecasts','experiments'):
+            for name,c in e.get(group,{}).items():
                 if fingerprint(c['body'])!=c['sha256']:raise ValueError('Cuerpo modificado: '+gid+'/'+group+'/'+name)
                 if c.get('publication') is None:c['publication']=copy.deepcopy(publications.get(('suite',gid,group,name)))
     for gid,c in labels['games'].items():
@@ -129,9 +130,9 @@ def refresh_features(previous,registry,schedule,now,extractor=extract):
                 now+timedelta(seconds=90)>=instant(g['startTimeUTC'])):continue
             assert_fixture(record,identity(g))
             e=ledger['games'].setdefault(gid,dict(identity=identity(g),components={},forecasts={},frozen=False,issues={},player_issues=[]))
-            if e.get('frozen') or e.get('review') or {'score','players'}<=set(e['components']):continue
+            if e.get('frozen') or e.get('review') or {'score','players','winner_inputs'}<=set(e['components']):continue
             captured=extractor(record,now)
-            for name,rows in [('score',captured['score']),('players',captured['players'])]:
+            for name,rows in [('score',captured['score']),('players',captured['players']),('winner_inputs',captured.get('winner_inputs'))]:
                 # Primera entrada elegible por componente; ningún registro se reconstruye tras el inicio.
                 if name not in e['components'] and rows:
                     e['components'][name]=stamp_component(dict(generated_at=now.isoformat(),suite_version=VERSION,
@@ -142,7 +143,7 @@ def refresh_features(previous,registry,schedule,now,extractor=extract):
 
 
 def data_rows(ledger,registry,labels,label_publications,now):
-    scores=[];players=[];rejections=[]
+    scores=[];players=[];winner_inputs=[];rejections=[]
     for gid,e in ledger['games'].items():
         record=registry['games'].get(gid)
         if e.get('review') or not record:continue
@@ -152,7 +153,7 @@ def data_rows(ledger,registry,labels,label_publications,now):
             try:
                 assert_fixture(e['identity'],record)
                 if record.get('fixture_change_detected') or record.get('result_discrepancy'):raise ValueError('Referencia en revisión')
-                if name=='score':
+                if name in {'score','winner_inputs'}:
                     y,label_at=checked_label(record,read_source)
                     if y is None:continue
                     result=record['result']
@@ -163,7 +164,7 @@ def data_rows(ledger,registry,labels,label_publications,now):
                         label_at=max(instant(label_at),instant(proof['available_at'])).isoformat()
                     if instant(label_at)>now:continue
                     row=c['body']['rows']
-                    scores.append({**row,'goals':dict(home=result['home_final_score'],away=result['away_final_score']),
+                    (scores if name=='score' else winner_inputs).append({**row,'goals':dict(home=result['home_final_score'],away=result['away_final_score']),
                         'label_available_at':label_at,'input_available_at':max(available,instant(row['input_available_at'])).isoformat(),
                         'input_sha256':c['sha256'],'result_sha256':fingerprint(result)})
                 else:
@@ -181,7 +182,7 @@ def data_rows(ledger,registry,labels,label_publications,now):
                             'input_available_at':max(available,instant(row['input_available_at'])).isoformat(),
                             'input_sha256':c['sha256'],'result_sha256':saved['sha256']})
             except (KeyError,TypeError,ValueError) as error:rejections.append(dict(game_id=gid,kind=name,reason=str(error)))
-    return dict(scores=scores,players=players,rejections=rejections)
+    return dict(scores=scores,players=players,winner_inputs=winner_inputs,rejections=rejections)
 
 
 def before(rows,cutoff,season,target_day):
@@ -438,6 +439,11 @@ def main():
     labels=collect(labels,registry,[gid for gid,e in ledger['games'].items() if 'players' in e['components']],datetime.now(timezone.utc))
     rows=data_rows(ledger,registry,labels,registry_label_publications(registry),datetime.now(timezone.utc))
     ledger=add_forecasts(ledger,rows,schedule,datetime.now(timezone.utc),git('rev-parse','HEAD').decode().strip())
+    winner=winner_ablation.compare(ledger,rows,schedule,datetime.now(timezone.utc),
+        git('rev-parse','HEAD').decode().strip(),instant=instant,day=day,before=before,
+        stamp=stamp_component,valid_publication=valid_publication,engine=score_model)
+    atomic_json(ROOT/'data/nhl/model_winner_ablation.json',winner)
+    atomic_json(OUT/'winner-ablation.json',winner)
     evaluation=evaluate(ledger,rows)
     state=status(ledger,labels,rows,evaluation,schedule,datetime.now(timezone.utc))
     checks=current_checks();state['programming_checks']=checks
@@ -459,6 +465,13 @@ def main():
     text='# Modelos ampliados NHL\n\nSeguimiento experimental. La revisión estadística y la activación de recomendaciones se comprueban por separado.\n\n'
     text+='| Salida | Entradas capturadas | Pronósticos | Evaluados |\n| --- | ---: | ---: | ---: |\n'
     for k,c in state['counts'].items():text+=f"| {k} | {c['captured']} | {c['registered']} | {c['evaluated']} |\n"
+    text+='\n## Ganador final experimental: prueba emparejada\n\n'
+    text+=f"Evaluados: {winner['overall']['games']} | Jornadas: {winner['dates']}\n\n"
+    text+='| Variante | Brier |\n| --- | ---: |\n'
+    for key,label in winner_ablation.LABELS.items():
+        value=winner['overall']['brier'].get(key)
+        text+=f"| {label} | {'—' if value is None else format(value,'.4f')} |\n"
+    text+=f"\nCobertura: {winner['coverage']}\n"
     text+='\nLas versiones anteriores se conservan. Las pruebas de programación no sustituyen la validación estadística.\n'
     (OUT/'summary.md').write_text(text,encoding='utf-8')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
@@ -467,3 +480,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

@@ -126,7 +126,7 @@ def extract(entry,now,reader=read_source):
             docs[name]=doc;pairs[name]=pair;available[name]=stamp
         except (KeyError,ValueError,TypeError,AttributeError) as error:issues[name]=str(error)
     base={k:entry[k] for k in ('game_id','season','game_type','start_time_utc','home_team_id','away_team_id')}
-    gid=entry['game_id'];players=[];rosters={};lineups={};score=None;scenario={};player_issues=[]
+    gid=entry['game_id'];players=[];rosters={};lineups={};score=None;winner_inputs=None;scenario={};player_issues=[]
     needed={'context','advanced','players','lineups'}
     if needed<=set(docs):
         try:
@@ -150,7 +150,8 @@ def extract(entry,now,reader=read_source):
                         'definition':'participation_conditional_official_counts_ot_no_so'})
         except (KeyError,TypeError,ValueError) as error:issues['players_features']=str(error)
     else:issues['players_features']='Referencias necesarias ausentes: '+', '.join(sorted(needed-set(docs)))
-    if set(SOURCES)<=set(docs) and len(rosters)==2 and len(lineups)==2:
+    winner_sources=tuple(n for n in SOURCES if n!='special_teams')
+    if set(winner_sources)<=set(docs) and len(rosters)==2 and len(lineups)==2:
         try:
             context_ids={s:pairs['context'][s]['form']['game_ids'] for s in ('home','away')}
             score_x={};meta={};scenarios={};goalie={}
@@ -169,7 +170,7 @@ def extract(entry,now,reader=read_source):
                 if starter.get('identity_status')!='matched' or starter.get('status') not in {'confirmed','projected'} or pid not in pool:
                     raise ValueError('Titular y resumen de portero sin cobertura verificable: '+side)
                 goalie[side]=pool[pid];meta[side]=dict(lineup_status=pairs['lineups'][side]['lineup_status'],lineup_points_change=delta,
-                    selected_player_ids=selected,baseline_player_ids=[p['player_id'] for p in usual],goalie_status=starter['status'],goalie=pool[pid])
+                    selected_player_ids=selected,listed_availability={p:str(v.get('status')) for p,v in listed.items()},baseline_player_ids=[p['player_id'] for p in usual],goalie_status=starter['status'],goalie=pool[pid])
                 scenarios[side]=dict(goalies=[g for p,g in pool.items() if p!=pid],replacements=[])
                 replacements=[p for p in candidates if p['player_id'] not in selected and p['player_id'] not in listed]
                 for removed in selected:
@@ -181,10 +182,18 @@ def extract(entry,now,reader=read_source):
             for side,opponent in [('home','away'),('away','home')]:
                 crossed=.5*(pairs['advanced'][side]['periods']['season']['metrics']['xgf_per60']+pairs['advanced'][opponent]['periods']['season']['metrics']['xga_per60'])
                 score_x[side]=[crossed,x[1] if side=='home' else -x[1],goalie[opponent]['gsax60'],
-                              pp_input(pairs['special_teams'],side,gid,context_ids),meta[side]['lineup_points_change']]
+                              0.,meta[side]['lineup_points_change']]
+            winner_inputs={**base,'score_x':{side:list(values) for side,values in score_x.items()},
+                'samples':samples,'context':meta,
+                'sources':{n:{k:refs[n][k] for k in ('commit','file_sha256')} for n in winner_sources},
+                'input_available_at':max(available[n] for n in winner_sources).isoformat(),
+                'definition':'official_final_score_including_ot_so'}
+            for side in ('home','away'):
+                score_x[side][3]=pp_input(pairs['special_teams'],side,gid,context_ids)
             score={**base,'score_x':score_x,'samples':samples,'context':meta,'scenarios':scenarios,
                 'sources':{n:{k:refs[n][k] for k in ('commit','file_sha256')} for n in SOURCES},
                 'input_available_at':max(available.values()).isoformat(),'definition':'official_final_score_including_ot_so'}
         except (KeyError,TypeError,ValueError) as error:issues['score_features']=str(error)
     else:issues['score_features']='Faltan fuentes o plantillas verificadas para el modelo ampliado'
-    return dict(identity=base,score=score,players=players,issues=issues,player_issues=player_issues)
+    return dict(identity=base,score=score,winner_inputs=winner_inputs,players=players,issues=issues,player_issues=player_issues)
+
