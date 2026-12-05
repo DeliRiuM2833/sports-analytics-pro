@@ -1,3 +1,4 @@
+import {loadLineups} from "./lineups.js?v=nba-b3-v1";
 import {loadPerformance} from "./performance.js?v=nba-b2-v2";
 import {el,val,yes,when,loadData,gameHeader,saveButton,table,panel} from "./shared.js?v=nba-b1-v1";
 const root=document.getElementById("nba-view"),tabs=document.getElementById("nba-tabs");
@@ -109,4 +110,5 @@ try {
   const click=event=>{const b=event.target.closest("button");if(!b)return;if(b.dataset.tab)active=b.dataset.tab;if(b.dataset.team)selected=b.dataset.team;if(b.dataset.period)period=b.dataset.period;render();};
   tabs.addEventListener("click",click);root.addEventListener("click",click);render();
   void loadPerformance(document.getElementById("nba-performance"),game,data.date);
+  void loadLineups(document.getElementById("nba-lineups"),game,data.date);
 }catch(error){document.getElementById("nba-match").replaceChildren(panel("Encuentro no disponible",el("p","",error.message)));}
