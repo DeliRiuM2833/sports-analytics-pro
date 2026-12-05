@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-05",
-  "updated_at": "2026-12-05T15:03:41.508697+00:00",
+  "updated_at": "2026-12-05T16:01:49.631586+00:00",
   "timezone": "America/Caracas",
   "time_unit": "seconds",
   "calculation_version": 2,
@@ -12,7 +12,7 @@
     "nhl": [
       {
         "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-        "checked_at": "2026-12-05T15:03:39.929174+00:00",
+        "checked_at": "2026-12-05T16:01:46.953397+00:00",
         "total": 975,
         "pages": 10,
         "season": 20262027,
@@ -22,7 +22,7 @@
     "moneypuck": [
       {
         "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-        "checked_at": "2026-12-05T15:03:40.071082+00:00",
+        "checked_at": "2026-12-05T16:01:47.077081+00:00",
         "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
         "records": 2925
       }
@@ -30,7 +30,7 @@
     "moneypuck_shots": [
       {
         "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-        "checked_at": "2026-12-05T15:03:41.488660+00:00",
+        "checked_at": "2026-12-05T16:01:49.615132+00:00",
         "available": false,
         "error": "Contador de disparos fuera de rango: 2"
       }
@@ -54,7 +54,7 @@
       "reference_start_time_utc": "2026-12-05T18:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -62,7 +62,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -72,7 +72,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -80,7 +80,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -91,7 +91,7 @@
         "abbrev": "DET",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/DET/20262027",
-          "checked_at": "2026-12-05T15:03:40.162347+00:00"
+          "checked_at": "2026-12-05T16:01:47.253900+00:00"
         },
         "goalies": {
           "8476434": {
@@ -2151,9 +2151,22 @@
                   "2026020066"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {},
-                "counter_differences": {},
-                "counter_agreement": true,
+                "counter_mismatches": {
+                  "2026020450": [
+                    "ongoal"
+                  ]
+                },
+                "counter_differences": {
+                  "2026020450": {
+                    "ongoal": {
+                      "moneypuck": 25.0,
+                      "nhl": 26,
+                      "difference": -1.0,
+                      "unit": "tiros"
+                    }
+                  }
+                },
+                "counter_agreement": false,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 11,
@@ -2523,9 +2536,22 @@
                   "2026020149"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {},
-                "counter_differences": {},
-                "counter_agreement": true,
+                "counter_mismatches": {
+                  "2026020450": [
+                    "ongoal"
+                  ]
+                },
+                "counter_differences": {
+                  "2026020450": {
+                    "ongoal": {
+                      "moneypuck": 25.0,
+                      "nhl": 26,
+                      "difference": -1.0,
+                      "unit": "tiros"
+                    }
+                  }
+                },
+                "counter_agreement": false,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 9,
@@ -2862,9 +2888,22 @@
                   "2026020316"
                 ],
                 "unexpected_game_ids": [],
-                "counter_mismatches": {},
-                "counter_differences": {},
-                "counter_agreement": true,
+                "counter_mismatches": {
+                  "2026020450": [
+                    "ongoal"
+                  ]
+                },
+                "counter_differences": {
+                  "2026020450": {
+                    "ongoal": {
+                      "moneypuck": 25.0,
+                      "nhl": 26,
+                      "difference": -1.0,
+                      "unit": "tiros"
+                    }
+                  }
+                },
+                "counter_agreement": false,
                 "metric_source": "MoneyPuck",
                 "coverage_verified": true,
                 "starts": 5,
@@ -3151,7 +3190,7 @@
                 "starts": 2,
                 "relief_appearances": 0,
                 "seconds": 7096,
-                "shots_against": 41,
+                "shots_against": 42,
                 "game_ids": [
                   "2026020450",
                   "2026020436"
@@ -3162,7 +3201,7 @@
                 "starts": 3,
                 "relief_appearances": 0,
                 "seconds": 10677,
-                "shots_against": 67,
+                "shots_against": 68,
                 "game_ids": [
                   "2026020450",
                   "2026020436",
@@ -3185,7 +3224,7 @@
                 "home_or_away": "H",
                 "started": true,
                 "seconds": 3586,
-                "shots_against": 25,
+                "shots_against": 26,
                 "goals_against": 4,
                 "xga": 3.684,
                 "gsax": -0.31599999999999984,
@@ -3197,8 +3236,15 @@
                 },
                 "metric_source": "MoneyPuck",
                 "moneypuck_appearance_matched": true,
-                "moneypuck_verified": true,
-                "counter_differences": {}
+                "moneypuck_verified": false,
+                "counter_differences": {
+                  "ongoal": {
+                    "moneypuck": 25.0,
+                    "nhl": 26,
+                    "difference": -1.0,
+                    "unit": "tiros"
+                  }
+                }
               },
               {
                 "player_id": "8480193",
@@ -3309,7 +3355,7 @@
         "abbrev": "BOS",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/BOS/20262027",
-          "checked_at": "2026-12-05T15:03:40.202028+00:00"
+          "checked_at": "2026-12-05T16:01:47.346343+00:00"
         },
         "goalies": {
           "8480022": {
@@ -5785,7 +5831,7 @@
       "reference_start_time_utc": "2026-12-05T18:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -5793,7 +5839,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -5803,7 +5849,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -5811,7 +5857,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -5822,7 +5868,7 @@
         "abbrev": "FLA",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/FLA/20262027",
-          "checked_at": "2026-12-05T15:03:40.241984+00:00"
+          "checked_at": "2026-12-05T16:01:47.438032+00:00"
         },
         "goalies": {
           "8474593": {
@@ -8324,7 +8370,7 @@
         "abbrev": "MTL",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/MTL/20262027",
-          "checked_at": "2026-12-05T15:03:40.282116+00:00"
+          "checked_at": "2026-12-05T16:01:47.527087+00:00"
         },
         "goalies": {
           "8482487": {
@@ -10783,7 +10829,7 @@
       "reference_start_time_utc": "2026-12-05T19:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -10791,7 +10837,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -10801,7 +10847,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -10809,7 +10855,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -10820,7 +10866,7 @@
         "abbrev": "CBJ",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/CBJ/20262027",
-          "checked_at": "2026-12-05T15:03:40.326081+00:00"
+          "checked_at": "2026-12-05T16:01:47.552209+00:00"
         },
         "goalies": {
           "8482982": {
@@ -13266,7 +13312,7 @@
         "abbrev": "NSH",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/NSH/20262027",
-          "checked_at": "2026-12-05T15:03:40.381548+00:00"
+          "checked_at": "2026-12-05T16:01:47.648874+00:00"
         },
         "goalies": {
           "8481020": {
@@ -15708,7 +15754,7 @@
       "reference_start_time_utc": "2026-12-05T20:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -15716,7 +15762,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -15726,7 +15772,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -15734,7 +15780,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -15745,7 +15791,7 @@
         "abbrev": "NJD",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/NJD/20262027",
-          "checked_at": "2026-12-05T15:03:40.412494+00:00"
+          "checked_at": "2026-12-05T16:01:47.764855+00:00"
         },
         "goalies": {
           "8474596": {
@@ -18221,7 +18267,7 @@
         "abbrev": "PIT",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/PIT/20262027",
-          "checked_at": "2026-12-05T15:03:40.445283+00:00"
+          "checked_at": "2026-12-05T16:01:47.859168+00:00"
         },
         "goalies": {
           "8483703": {
@@ -20672,7 +20718,7 @@
       "reference_start_time_utc": "2026-12-05T20:30:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -20680,7 +20726,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -20690,7 +20736,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -20698,7 +20744,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -20709,7 +20755,7 @@
         "abbrev": "WSH",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/WSH/20262027",
-          "checked_at": "2026-12-05T15:03:40.478368+00:00"
+          "checked_at": "2026-12-05T16:01:47.952471+00:00"
         },
         "goalies": {
           "8479292": {
@@ -24280,7 +24326,7 @@
         "abbrev": "CGY",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/CGY/20262027",
-          "checked_at": "2026-12-05T15:03:40.517771+00:00"
+          "checked_at": "2026-12-05T16:01:47.971839+00:00"
         },
         "goalies": {
           "8482445": {
@@ -26749,7 +26795,7 @@
       "reference_start_time_utc": "2026-12-06T00:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -26757,7 +26803,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -26767,7 +26813,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -26775,7 +26821,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -26786,7 +26832,7 @@
         "abbrev": "TBL",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/TBL/20262027",
-          "checked_at": "2026-12-05T15:03:40.545117+00:00"
+          "checked_at": "2026-12-05T16:01:48.069337+00:00"
         },
         "goalies": {
           "8483710": {
@@ -29240,7 +29286,7 @@
         "abbrev": "OTT",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/OTT/20262027",
-          "checked_at": "2026-12-05T15:03:40.592006+00:00"
+          "checked_at": "2026-12-05T16:01:48.166731+00:00"
         },
         "goalies": {
           "8481035": {
@@ -31746,7 +31792,7 @@
       "reference_start_time_utc": "2026-12-06T00:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -31754,7 +31800,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -31764,7 +31810,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -31772,7 +31818,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -31783,7 +31829,7 @@
         "abbrev": "COL",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/COL/20262027",
-          "checked_at": "2026-12-05T15:03:40.631056+00:00"
+          "checked_at": "2026-12-05T16:01:48.261350+00:00"
         },
         "goalies": {
           "8478406": {
@@ -33104,6 +33150,768 @@
               }
             ]
           },
+          "8484996": {
+            "id": "8484996",
+            "name": "Ilya Nabokov",
+            "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8484996.png",
+            "sweater_number": 30,
+            "metric_source": "MoneyPuck",
+            "workload_source": "NHL",
+            "periods": {
+              "season": {
+                "sample_games": 0,
+                "requested_games": null,
+                "small_sample": true,
+                "window_satisfied": true,
+                "game_ids": [],
+                "expected_game_ids": [],
+                "source_game_ids": [],
+                "unexpected_game_ids": [],
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
+                "metric_source": "MoneyPuck",
+                "coverage_verified": true,
+                "starts": 0,
+                "relief_appearances": 0,
+                "first_game_date": null,
+                "last_game_date": null,
+                "situations": {
+                  "all": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "all",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "5on5": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "5on5",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "4on5": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "4on5",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "last10": {
+                "sample_games": 0,
+                "requested_games": 10,
+                "small_sample": true,
+                "window_satisfied": false,
+                "game_ids": [],
+                "expected_game_ids": [],
+                "source_game_ids": [],
+                "unexpected_game_ids": [],
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
+                "metric_source": "MoneyPuck",
+                "coverage_verified": true,
+                "starts": 0,
+                "relief_appearances": 0,
+                "first_game_date": null,
+                "last_game_date": null,
+                "situations": {
+                  "all": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "all",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "5on5": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "5on5",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "4on5": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "4on5",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "last5": {
+                "sample_games": 0,
+                "requested_games": 5,
+                "small_sample": true,
+                "window_satisfied": false,
+                "game_ids": [],
+                "expected_game_ids": [],
+                "source_game_ids": [],
+                "unexpected_game_ids": [],
+                "counter_mismatches": {},
+                "counter_differences": {},
+                "counter_agreement": true,
+                "metric_source": "MoneyPuck",
+                "coverage_verified": true,
+                "starts": 0,
+                "relief_appearances": 0,
+                "first_game_date": null,
+                "last_game_date": null,
+                "situations": {
+                  "all": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "all",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "5on5": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "5on5",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "4on5": {
+                    "status": "no_appearances",
+                    "game_ids": [],
+                    "rows_available": 0,
+                    "situation_appearances": 0,
+                    "missing_game_ids": [],
+                    "missing_fields": {},
+                    "sample_minutes": 0.0,
+                    "totals": {
+                      "icetime": 0.0,
+                      "xGoals": 0.0,
+                      "goals": 0.0,
+                      "ongoal": 0.0
+                    },
+                    "metrics": {
+                      "gsax": null,
+                      "gsax_per60": null,
+                      "sv_pct": null,
+                      "gaa": null,
+                      "xga_per60": null
+                    },
+                    "coverage_verified": true,
+                    "metric_source": "MoneyPuck",
+                    "quality": {
+                      "totals": {
+                        "lowDangerShots": null,
+                        "mediumDangerShots": null,
+                        "highDangerShots": null,
+                        "lowDangerxGoals": null,
+                        "mediumDangerxGoals": null,
+                        "highDangerxGoals": null,
+                        "lowDangerGoals": null,
+                        "mediumDangerGoals": null,
+                        "highDangerGoals": null,
+                        "flurryAdjustedxGoals": null
+                      },
+                      "shot_denominator_verified": true,
+                      "note": "Intentos sin bloqueo en los contadores originales; SV% por peligro usa solo tiros a puerta del detalle de disparos MoneyPuck.",
+                      "danger": {
+                        "version": 1,
+                        "coverage_verified": true,
+                        "status": "no_appearances",
+                        "game_ids": [],
+                        "situation": "4on5",
+                        "issues": {},
+                        "definition": "MoneyPuck xGoal: bajo <0.08; medio >=0.08 y <0.20; alto >=0.20",
+                        "denominator": "shotWasOnGoal=1: SHOT o GOAL; excluye MISS, portería vacía y shootout",
+                        "source": "MoneyPuck shot data",
+                        "tiers": {
+                          "low": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "medium": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          },
+                          "high": {
+                            "attempts": 0,
+                            "shots_on_goal": 0,
+                            "goals_against": 0,
+                            "saves": 0,
+                            "sv_pct": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "workload": {
+              "last7": {
+                "appearances": 0,
+                "starts": 0,
+                "relief_appearances": 0,
+                "seconds": 0,
+                "shots_against": 0,
+                "game_ids": []
+              },
+              "last14": {
+                "appearances": 0,
+                "starts": 0,
+                "relief_appearances": 0,
+                "seconds": 0,
+                "shots_against": 0,
+                "game_ids": []
+              },
+              "last_appearance_date": null,
+              "full_rest_days": null,
+              "appeared_previous_day": false,
+              "note": "Carga NHL por fechas anteriores al corte; no incluye el partido analizado."
+            },
+            "recent_games": []
+          },
           "8475809": {
             "id": "8475809",
             "name": "Scott Wedgewood",
@@ -34321,7 +35129,7 @@
         "abbrev": "NYR",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/NYR/20262027",
-          "checked_at": "2026-12-05T15:03:40.666201+00:00"
+          "checked_at": "2026-12-05T16:01:48.349956+00:00"
         },
         "goalies": {
           "8482193": {
@@ -37831,7 +38639,7 @@
       "reference_start_time_utc": "2026-12-06T00:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -37839,7 +38647,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -37849,7 +38657,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -37857,7 +38665,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -37868,7 +38676,7 @@
         "abbrev": "TOR",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/TOR/20262027",
-          "checked_at": "2026-12-05T15:03:40.695837+00:00"
+          "checked_at": "2026-12-05T16:01:48.441616+00:00"
         },
         "goalies": {
           "8475683": {
@@ -40333,7 +41141,7 @@
         "abbrev": "CAR",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/CAR/20262027",
-          "checked_at": "2026-12-05T15:03:40.755404+00:00"
+          "checked_at": "2026-12-05T16:01:48.462016+00:00"
         },
         "goalies": {
           "8483548": {
@@ -42783,7 +43591,7 @@
       "reference_start_time_utc": "2026-12-06T00:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -42791,7 +43599,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -42801,7 +43609,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -42809,7 +43617,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -42820,7 +43628,7 @@
         "abbrev": "WPG",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/WPG/20262027",
-          "checked_at": "2026-12-05T15:03:40.797903+00:00"
+          "checked_at": "2026-12-05T16:01:48.737637+00:00"
         },
         "goalies": {
           "8482076": {
@@ -45350,7 +46158,7 @@
         "abbrev": "VGK",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/VGK/20262027",
-          "checked_at": "2026-12-05T15:03:40.834476+00:00"
+          "checked_at": "2026-12-05T16:01:48.824157+00:00"
         },
         "goalies": {
           "8479394": {
@@ -47828,7 +48636,7 @@
       "reference_start_time_utc": "2026-12-06T01:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -47836,7 +48644,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -47846,7 +48654,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -47854,7 +48662,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -47865,7 +48673,7 @@
         "abbrev": "PHI",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/PHI/20262027",
-          "checked_at": "2026-12-05T15:03:40.983588+00:00"
+          "checked_at": "2026-12-05T16:01:48.914869+00:00"
         },
         "goalies": {
           "8478435": {
@@ -50431,7 +51239,7 @@
         "abbrev": "MIN",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/MIN/20262027",
-          "checked_at": "2026-12-05T15:03:41.024483+00:00"
+          "checked_at": "2026-12-05T16:01:49.002939+00:00"
         },
         "goalies": {
           "8479406": {
@@ -52708,7 +53516,7 @@
       "reference_start_time_utc": "2026-12-06T03:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -52716,7 +53524,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -52726,7 +53534,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -52734,7 +53542,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -52745,7 +53553,7 @@
         "abbrev": "UTA",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/UTA/20262027",
-          "checked_at": "2026-12-05T15:03:41.062373+00:00"
+          "checked_at": "2026-12-05T16:01:49.103762+00:00"
         },
         "goalies": {
           "8482657": {
@@ -55343,7 +56151,7 @@
         "abbrev": "LAK",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/LAK/20262027",
-          "checked_at": "2026-12-05T15:03:41.091002+00:00"
+          "checked_at": "2026-12-05T16:01:49.125240+00:00"
         },
         "goalies": {
           "8476341": {
@@ -57830,7 +58638,7 @@
       "reference_start_time_utc": "2026-12-06T03:00:00Z",
       "cutoff_date": "2026-12-05",
       "cutoff_exclusive": true,
-      "observed_at": "2026-12-05T15:03:41.508697+00:00",
+      "observed_at": "2026-12-05T16:01:49.631586+00:00",
       "frozen": false,
       "status": "ok",
       "danger_version": 1,
@@ -57838,7 +58646,7 @@
         "nhl": [
           {
             "url": "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=true&start=900&limit=100&sort=%5B%7B%22property%22%3A+%22gameId%22%2C+%22direction%22%3A+%22ASC%22%7D%2C+%7B%22property%22%3A+%22playerId%22%2C+%22direction%22%3A+%22ASC%22%7D%5D&cayenneExp=seasonId%3D20262027+and+gameTypeId%3D2",
-            "checked_at": "2026-12-05T15:03:39.929174+00:00",
+            "checked_at": "2026-12-05T16:01:46.953397+00:00",
             "total": 975,
             "pages": 10,
             "season": 20262027,
@@ -57848,7 +58656,7 @@
         "moneypuck": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/seasonPlayersSummary/goalies/2026.zip",
-            "checked_at": "2026-12-05T15:03:40.071082+00:00",
+            "checked_at": "2026-12-05T16:01:47.077081+00:00",
             "last_modified": "Sat, 05 Dec 2026 12:20:22 GMT",
             "records": 2925
           }
@@ -57856,7 +58664,7 @@
         "moneypuck_shots": [
           {
             "url": "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip",
-            "checked_at": "2026-12-05T15:03:41.488660+00:00",
+            "checked_at": "2026-12-05T16:01:49.615132+00:00",
             "available": false,
             "error": "Contador de disparos fuera de rango: 2"
           }
@@ -57867,7 +58675,7 @@
         "abbrev": "DAL",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/DAL/20262027",
-          "checked_at": "2026-12-05T15:03:41.144820+00:00"
+          "checked_at": "2026-12-05T16:01:49.221427+00:00"
         },
         "goalies": {
           "8479193": {
@@ -60316,7 +61124,7 @@
         "abbrev": "VAN",
         "roster_source": {
           "url": "https://api-web.nhle.com/v1/roster/VAN/20262027",
-          "checked_at": "2026-12-05T15:03:41.172291+00:00"
+          "checked_at": "2026-12-05T16:01:49.323567+00:00"
         },
         "goalies": {
           "8477967": {
@@ -63600,6 +64408,22 @@
   "coverage_verified": true,
   "source_discrepancies": [
     {
+      "player_id": "8480193",
+      "name": "Daniil Tarasov",
+      "game_id": "2026020450",
+      "fields": [
+        "ongoal"
+      ],
+      "values": {
+        "ongoal": {
+          "moneypuck": 25.0,
+          "nhl": 26,
+          "difference": -1.0,
+          "unit": "tiros"
+        }
+      }
+    },
+    {
       "player_id": "8480280",
       "name": "Jeremy Swayman",
       "game_id": "2026020386",
@@ -63872,6 +64696,6 @@
       }
     }
   ],
-  "source_discrepancy_count": 17,
-  "coverage_retry_checked_at": "2026-12-05T15:03:41.774839+00:00"
+  "source_discrepancy_count": 18,
+  "coverage_retry_checked_at": "2026-12-05T16:01:49.901864+00:00"
 }
