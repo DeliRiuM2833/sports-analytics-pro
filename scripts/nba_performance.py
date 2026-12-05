@@ -105,8 +105,8 @@ def make_windows(target, team, history, boxes):
     return out
 
 
-def collect_boxes(context, fetch, read_cache, write_cache, parser):
-    """Fetch pre-target final games once across the teams in the daily slate."""
+def collect_history(context, fetch):
+    """Identify the pregame final-game universe once per slate."""
     target_games=context["games"]
     season=context["season"]["year"]
     team_types=sorted({(g[s+"Team"]["id"],g["season_type"]) for g in target_games for s in ("away","home")})
@@ -135,6 +135,11 @@ def collect_boxes(context, fetch, read_cache, write_cache, parser):
                 if (e["id"]!=g["id"] and e["status"]=="final" and e["time_valid"]
                         and e["season_type"]==g["season_type"] and instant(e["startTimeUTC"]) < instant(g["startTimeUTC"])):
                     candidates[e["id"]]=e
+    return histories, candidates
+
+
+def collect_boxes(context, fetch, read_cache, write_cache, parser):
+    histories, candidates = collect_history(context, fetch)
     def box(g):
         try:
             cached=read_cache(g)
