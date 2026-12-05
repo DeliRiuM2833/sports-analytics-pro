@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-05",
-  "updated_at": "2026-12-05T14:50:16.386827+00:00",
+  "updated_at": "2026-12-05T15:30:17.028832+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -73,6 +73,7 @@
       ],
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Titular y resumen de portero sin cobertura verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [
@@ -1495,6 +1496,7 @@
       "registered_channels": [],
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 9/18 (3 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [],
@@ -1528,6 +1530,7 @@
       ],
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "away: Cobertura insuficiente de alineación: 12/18 (6 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [
@@ -2988,6 +2991,7 @@
       "registered_channels": [],
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 14/18 (12 F, 2 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [],
@@ -3010,7 +3014,9 @@
         "home_team_id": 20
       },
       "scope_eligible": true,
-      "captured_components": [],
+      "captured_components": [
+        "winner_inputs"
+      ],
       "registered_channels": [],
       "issues": {
         "players_features": "Alineación sin estado verificable",
@@ -3047,6 +3053,7 @@
       ],
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "away: Cobertura insuficiente de alineación: 13/18 (7 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [],
@@ -4664,7 +4671,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -6166,7 +6174,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -9224,7 +9233,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -10870,7 +10880,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -14059,7 +14070,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -15626,7 +15638,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -15654,34 +15667,1128 @@
       "forecasts": {
         "shots": {
           "generated_at": "2026-12-05T14:48:41.756740+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 130,
           "scenario_count": 70,
           "extrapolations": 0
         },
         "goals": {
           "generated_at": "2026-12-05T14:48:41.756740+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 130,
           "scenario_count": 70,
           "extrapolations": 0
         },
         "assists": {
           "generated_at": "2026-12-05T14:48:41.756740+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 130,
           "scenario_count": 70,
           "extrapolations": 0
         },
         "points": {
           "generated_at": "2026-12-05T14:48:41.756740+00:00",
-          "publication_verified": false,
+          "publication_verified": true,
           "training_games": 130,
           "scenario_count": 70,
           "extrapolations": 0
         }
       },
-      "experimental_player_forecasts": {},
+      "experimental_player_forecasts": {
+        "shots": {
+          "8482055": {
+            "mean": 1.4952696380870047,
+            "probabilities": {
+              "1.5": 0.440590123779088,
+              "2.5": 0.1899666868514879,
+              "3.5": 0.06505014824120316
+            },
+            "conditional_on_participation": true
+          },
+          "8482079": {
+            "mean": 1.9152689716546683,
+            "probabilities": {
+              "1.5": 0.5705744460715723,
+              "2.5": 0.30040339992894344,
+              "3.5": 0.12791999269012386
+            },
+            "conditional_on_participation": true
+          },
+          "8478444": {
+            "mean": 1.7130073444951317,
+            "probabilities": {
+              "1.5": 0.510783234096823,
+              "2.5": 0.24621431855820608,
+              "3.5": 0.09514482007728493
+            },
+            "conditional_on_participation": true
+          },
+          "8483499": {
+            "mean": 1.6916294722862055,
+            "probabilities": {
+              "1.5": 0.5041504427624887,
+              "2.5": 0.24056880927190163,
+              "3.5": 0.09194132274989554
+            },
+            "conditional_on_participation": true
+          },
+          "8484406": {
+            "mean": 0.9281860458457744,
+            "probabilities": {
+              "1.5": 0.2378457816638869,
+              "2.5": 0.06757740459496366,
+              "3.5": 0.014897160713569934
+            },
+            "conditional_on_participation": true
+          },
+          "8483476": {
+            "mean": 1.4632958801827274,
+            "probabilities": {
+              "1.5": 0.42981570067346964,
+              "2.5": 0.1819976263717047,
+              "3.5": 0.06112057065150798
+            },
+            "conditional_on_participation": true
+          },
+          "8478498": {
+            "mean": 1.8607111171119546,
+            "probabilities": {
+              "1.5": 0.5549821480325384,
+              "2.5": 0.2856852576575974,
+              "3.5": 0.11865735174948655
+            },
+            "conditional_on_participation": true
+          },
+          "8484901": {
+            "mean": 0.8351272886537067,
+            "probabilities": {
+              "1.5": 0.20388644194459427,
+              "2.5": 0.05260551354810061,
+              "3.5": 0.010492569695840856
+            },
+            "conditional_on_participation": true
+          },
+          "8481032": {
+            "mean": 0.9192859064297646,
+            "probabilities": {
+              "1.5": 0.23458163577846278,
+              "2.5": 0.06606979921259347,
+              "3.5": 0.014432947072060331
+            },
+            "conditional_on_participation": true
+          },
+          "8481133": {
+            "mean": 0.8917037191409961,
+            "probabilities": {
+              "1.5": 0.22448337392134451,
+              "2.5": 0.0614978039234226,
+              "3.5": 0.013052857612268553
+            },
+            "conditional_on_participation": true
+          },
+          "8481163": {
+            "mean": 0.4765917058929815,
+            "probabilities": {
+              "1.5": 0.0831901372642293,
+              "2.5": 0.012675087541951827,
+              "3.5": 0.001472791595862284
+            },
+            "conditional_on_participation": true
+          },
+          "8481024": {
+            "mean": 1.5325466906273093,
+            "probabilities": {
+              "1.5": 0.45300810676489184,
+              "2.5": 0.19936628571806914,
+              "3.5": 0.06979364123473825
+            },
+            "conditional_on_participation": true
+          },
+          "8476467": {
+            "mean": 1.1607987505371005,
+            "probabilities": {
+              "1.5": 0.32316029408703145,
+              "2.5": 0.11212486277312834,
+              "3.5": 0.030468307777049355
+            },
+            "conditional_on_participation": true
+          },
+          "8479425": {
+            "mean": 1.9969083159059837,
+            "probabilities": {
+              "1.5": 0.5931566756037285,
+              "2.5": 0.32248675659893705,
+              "3.5": 0.1423190858901813
+            },
+            "conditional_on_participation": true
+          },
+          "8483678": {
+            "mean": 0.9009053383772582,
+            "probabilities": {
+              "1.5": 0.22784893790395622,
+              "2.5": 0.06300609041686953,
+              "3.5": 0.013503489985394643
+            },
+            "conditional_on_participation": true
+          },
+          "8484240": {
+            "mean": 1.203139773679674,
+            "probabilities": {
+              "1.5": 0.33850725362052225,
+              "2.5": 0.12119450356848739,
+              "3.5": 0.03404196593004968
+            },
+            "conditional_on_participation": true
+          },
+          "8474568": {
+            "mean": 0.8006615761366075,
+            "probabilities": {
+              "1.5": 0.19144569648546877,
+              "2.5": 0.0475177681671362,
+              "3.5": 0.009105247521325244
+            },
+            "conditional_on_participation": true
+          },
+          "8480027": {
+            "mean": 2.9387901484550762,
+            "probabilities": {
+              "1.5": 0.7915209122262148,
+              "2.5": 0.5629574478946534,
+              "3.5": 0.33905742880320094
+            },
+            "conditional_on_participation": true
+          },
+          "8478449": {
+            "mean": 1.5871907696621335,
+            "probabilities": {
+              "1.5": 0.4709213214801336,
+              "2.5": 0.21333661766871873,
+              "3.5": 0.07705792957017463
+            },
+            "conditional_on_participation": true
+          },
+          "8484938": {
+            "mean": 1.4609877039315193,
+            "probabilities": {
+              "1.5": 0.42903360783094585,
+              "2.5": 0.1814258611114176,
+              "3.5": 0.06084190332627733
+            },
+            "conditional_on_participation": true
+          },
+          "8484829": {
+            "mean": 1.244620174207728,
+            "probabilities": {
+              "1.5": 0.3534364937671587,
+              "2.5": 0.1303301068580227,
+              "3.5": 0.03776920347745417
+            },
+            "conditional_on_participation": true
+          },
+          "8482740": {
+            "mean": 2.5055183620393415,
+            "probabilities": {
+              "1.5": 0.7138330680595004,
+              "2.5": 0.45760164702358547,
+              "3.5": 0.24360413691127897
+            },
+            "conditional_on_participation": true
+          },
+          "8478420": {
+            "mean": 2.0359031759168142,
+            "probabilities": {
+              "1.5": 0.6036248663260265,
+              "2.5": 0.3330404822507816,
+              "3.5": 0.149412613286686
+            },
+            "conditional_on_participation": true
+          },
+          "8475794": {
+            "mean": 1.9947608331040692,
+            "probabilities": {
+              "1.5": 0.5925742046225679,
+              "2.5": 0.3219054987933591,
+              "3.5": 0.14193238774833478
+            },
+            "conditional_on_participation": true
+          },
+          "8479351": {
+            "mean": 1.1582797158268188,
+            "probabilities": {
+              "1.5": 0.3222442043333359,
+              "2.5": 0.11159374180119075,
+              "3.5": 0.03026302250768375
+            },
+            "conditional_on_participation": true
+          },
+          "8473994": {
+            "mean": 1.2051264667843946,
+            "probabilities": {
+              "1.5": 0.3392248113875078,
+              "2.5": 0.12162652108493537,
+              "3.5": 0.03421536816138077
+            },
+            "conditional_on_participation": true
+          },
+          "8481641": {
+            "mean": 0.8537097709224665,
+            "probabilities": {
+              "1.5": 0.21063058265215404,
+              "2.5": 0.055452970119237284,
+              "3.5": 0.01129408876998007
+            },
+            "conditional_on_participation": true
+          },
+          "8480840": {
+            "mean": 0.8120835808612392,
+            "probabilities": {
+              "1.5": 0.19555786998919503,
+              "2.5": 0.049175745510643465,
+              "3.5": 0.009550905570437515
+            },
+            "conditional_on_participation": true
+          },
+          "8474102": {
+            "mean": 0.9847121456418788,
+            "probabilities": {
+              "1.5": 0.25861725109697664,
+              "2.5": 0.07751095758204088,
+              "3.5": 0.018065101956594175
+            },
+            "conditional_on_participation": true
+          },
+          "8476902": {
+            "mean": 1.5645041534597874,
+            "probabilities": {
+              "1.5": 0.46352697942603854,
+              "2.5": 0.20751049803495433,
+              "3.5": 0.07399754853811703
+            },
+            "conditional_on_participation": true
+          },
+          "8480036": {
+            "mean": 2.145901259222716,
+            "probabilities": {
+              "1.5": 0.6320472851090169,
+              "2.5": 0.36274725748147146,
+              "3.5": 0.17011683468325084
+            },
+            "conditional_on_participation": true
+          },
+          "8481581": {
+            "mean": 1.9091753125908135,
+            "probabilities": {
+              "1.5": 0.5688527799270038,
+              "2.5": 0.29875729713818727,
+              "3.5": 0.12687075454395233
+            },
+            "conditional_on_participation": true
+          },
+          "8480878": {
+            "mean": 1.3348844533958046,
+            "probabilities": {
+              "1.5": 0.3854850663319423,
+              "2.5": 0.1509950253762735,
+              "3.5": 0.04665598866031747
+            },
+            "conditional_on_participation": true
+          },
+          "8477335": {
+            "mean": 0.6225488737599486,
+            "probabilities": {
+              "1.5": 0.1293807876059907,
+              "2.5": 0.025401373179705727,
+              "3.5": 0.0038239507312715112
+            },
+            "conditional_on_participation": true
+          },
+          "8474574": {
+            "mean": 0.9042946664872956,
+            "probabilities": {
+              "1.5": 0.22908948852569144,
+              "2.5": 0.06356595097804352,
+              "3.5": 0.013671933583894335
+            },
+            "conditional_on_participation": true
+          }
+        },
+        "goals": {
+          "8482055": {
+            "mean": 0.16525356132482957,
+            "probabilities": {
+              "0.5": 0.1523212617083496
+            },
+            "conditional_on_participation": true
+          },
+          "8482079": {
+            "mean": 0.21285741910135475,
+            "probabilities": {
+              "0.5": 0.19172862694020176
+            },
+            "conditional_on_participation": true
+          },
+          "8478444": {
+            "mean": 0.20792335702350861,
+            "probabilities": {
+              "0.5": 0.18773071093766786
+            },
+            "conditional_on_participation": true
+          },
+          "8483499": {
+            "mean": 0.1852774432502621,
+            "probabilities": {
+              "0.5": 0.1691262684376258
+            },
+            "conditional_on_participation": true
+          },
+          "8484406": {
+            "mean": 0.12593256564396377,
+            "probabilities": {
+              "0.5": 0.11832570008254975
+            },
+            "conditional_on_participation": true
+          },
+          "8483476": {
+            "mean": 0.17729052041813118,
+            "probabilities": {
+              "0.5": 0.16246357225853897
+            },
+            "conditional_on_participation": true
+          },
+          "8478498": {
+            "mean": 0.18692923062525874,
+            "probabilities": {
+              "0.5": 0.17049756232288665
+            },
+            "conditional_on_participation": true
+          },
+          "8484901": {
+            "mean": 0.10040461281166692,
+            "probabilities": {
+              "0.5": 0.0955286167196839
+            },
+            "conditional_on_participation": true
+          },
+          "8481032": {
+            "mean": 0.13237919126880926,
+            "probabilities": {
+              "0.5": 0.1239912427796318
+            },
+            "conditional_on_participation": true
+          },
+          "8481133": {
+            "mean": 0.08989467193818212,
+            "probabilities": {
+              "0.5": 0.08597254705863774
+            },
+            "conditional_on_participation": true
+          },
+          "8481163": {
+            "mean": 0.0766905584042355,
+            "probabilities": {
+              "0.5": 0.07382359322625433
+            },
+            "conditional_on_participation": true
+          },
+          "8481024": {
+            "mean": 0.15225202589591774,
+            "probabilities": {
+              "0.5": 0.14122817927200304
+            },
+            "conditional_on_participation": true
+          },
+          "8476467": {
+            "mean": 0.16311420435402554,
+            "probabilities": {
+              "0.5": 0.1505058330580257
+            },
+            "conditional_on_participation": true
+          },
+          "8479425": {
+            "mean": 0.243484029720912,
+            "probabilities": {
+              "0.5": 0.21610800509375883
+            },
+            "conditional_on_participation": true
+          },
+          "8483678": {
+            "mean": 0.1160314586289476,
+            "probabilities": {
+              "0.5": 0.10955278939154145
+            },
+            "conditional_on_participation": true
+          },
+          "8484240": {
+            "mean": 0.14887304572314378,
+            "probabilities": {
+              "0.5": 0.13832149827368226
+            },
+            "conditional_on_participation": true
+          },
+          "8474568": {
+            "mean": 0.0970435657302987,
+            "probabilities": {
+              "0.5": 0.09248353134567569
+            },
+            "conditional_on_participation": true
+          },
+          "8480027": {
+            "mean": 0.3037092200390423,
+            "probabilities": {
+              "0.5": 0.2619245471982767
+            },
+            "conditional_on_participation": true
+          },
+          "8478449": {
+            "mean": 0.20041250528228252,
+            "probabilities": {
+              "0.5": 0.18160690803414573
+            },
+            "conditional_on_participation": true
+          },
+          "8484938": {
+            "mean": 0.1592628424664365,
+            "probabilities": {
+              "0.5": 0.14722781523518033
+            },
+            "conditional_on_participation": true
+          },
+          "8484829": {
+            "mean": 0.14591924784006688,
+            "probabilities": {
+              "0.5": 0.13577251139667848
+            },
+            "conditional_on_participation": true
+          },
+          "8482740": {
+            "mean": 0.26638904808296315,
+            "probabilities": {
+              "0.5": 0.23385899617626024
+            },
+            "conditional_on_participation": true
+          },
+          "8478420": {
+            "mean": 0.292079520024542,
+            "probabilities": {
+              "0.5": 0.2532908447179424
+            },
+            "conditional_on_participation": true
+          },
+          "8475794": {
+            "mean": 0.17021954348893123,
+            "probabilities": {
+              "0.5": 0.15652038419038306
+            },
+            "conditional_on_participation": true
+          },
+          "8479351": {
+            "mean": 0.13581168695011456,
+            "probabilities": {
+              "0.5": 0.12699298437582765
+            },
+            "conditional_on_participation": true
+          },
+          "8473994": {
+            "mean": 0.15827090869975619,
+            "probabilities": {
+              "0.5": 0.1463815020358995
+            },
+            "conditional_on_participation": true
+          },
+          "8481641": {
+            "mean": 0.11862028073609583,
+            "probabilities": {
+              "0.5": 0.11185501750030702
+            },
+            "conditional_on_participation": true
+          },
+          "8480840": {
+            "mean": 0.10114122343118397,
+            "probabilities": {
+              "0.5": 0.09619461462497872
+            },
+            "conditional_on_participation": true
+          },
+          "8474102": {
+            "mean": 0.11340981660435344,
+            "probabilities": {
+              "0.5": 0.10721529286276389
+            },
+            "conditional_on_participation": true
+          },
+          "8476902": {
+            "mean": 0.1947408230698275,
+            "probabilities": {
+              "0.5": 0.17695205454487437
+            },
+            "conditional_on_participation": true
+          },
+          "8480036": {
+            "mean": 0.2931307586265252,
+            "probabilities": {
+              "0.5": 0.25407540175585586
+            },
+            "conditional_on_participation": true
+          },
+          "8481581": {
+            "mean": 0.22695766338892948,
+            "probabilities": {
+              "0.5": 0.20304547807044065
+            },
+            "conditional_on_participation": true
+          },
+          "8480878": {
+            "mean": 0.17554562914951924,
+            "probabilities": {
+              "0.5": 0.1610008865159513
+            },
+            "conditional_on_participation": true
+          },
+          "8477335": {
+            "mean": 0.09407654027374496,
+            "probabilities": {
+              "0.5": 0.08978690838470188
+            },
+            "conditional_on_participation": true
+          },
+          "8474574": {
+            "mean": 0.1176851017112627,
+            "probabilities": {
+              "0.5": 0.11102405445261679
+            },
+            "conditional_on_participation": true
+          }
+        },
+        "assists": {
+          "8482055": {
+            "mean": 0.24052684070795627,
+            "probabilities": {
+              "0.5": 0.21378645736317836
+            },
+            "conditional_on_participation": true
+          },
+          "8482079": {
+            "mean": 0.2813040685711588,
+            "probabilities": {
+              "0.5": 0.2452012100063932
+            },
+            "conditional_on_participation": true
+          },
+          "8478444": {
+            "mean": 0.41806685854029885,
+            "probabilities": {
+              "0.5": 0.3416817872413253
+            },
+            "conditional_on_participation": true
+          },
+          "8483499": {
+            "mean": 0.24035088941659147,
+            "probabilities": {
+              "0.5": 0.21364810990421276
+            },
+            "conditional_on_participation": true
+          },
+          "8484406": {
+            "mean": 0.21731244718428477,
+            "probabilities": {
+              "0.5": 0.19532148951160908
+            },
+            "conditional_on_participation": true
+          },
+          "8483476": {
+            "mean": 0.27981505701841963,
+            "probabilities": {
+              "0.5": 0.24407646871952468
+            },
+            "conditional_on_participation": true
+          },
+          "8478498": {
+            "mean": 0.2522068643043369,
+            "probabilities": {
+              "0.5": 0.2229160294939856
+            },
+            "conditional_on_participation": true
+          },
+          "8484901": {
+            "mean": 0.21800490848683424,
+            "probabilities": {
+              "0.5": 0.19587850536289683
+            },
+            "conditional_on_participation": true
+          },
+          "8481032": {
+            "mean": 0.18876158207654015,
+            "probabilities": {
+              "0.5": 0.17201611063642405
+            },
+            "conditional_on_participation": true
+          },
+          "8481133": {
+            "mean": 0.15915901758490972,
+            "probabilities": {
+              "0.5": 0.14713927166769455
+            },
+            "conditional_on_participation": true
+          },
+          "8481163": {
+            "mean": 0.11424958728537281,
+            "probabilities": {
+              "0.5": 0.10796471256988949
+            },
+            "conditional_on_participation": true
+          },
+          "8481024": {
+            "mean": 0.21589374029381278,
+            "probabilities": {
+              "0.5": 0.19417907638108836
+            },
+            "conditional_on_participation": true
+          },
+          "8476467": {
+            "mean": 0.2785703547073941,
+            "probabilities": {
+              "0.5": 0.2431349831400954
+            },
+            "conditional_on_participation": true
+          },
+          "8479425": {
+            "mean": 0.48046243490354956,
+            "probabilities": {
+              "0.5": 0.3815026890799754
+            },
+            "conditional_on_participation": true
+          },
+          "8483678": {
+            "mean": 0.1600369525712161,
+            "probabilities": {
+              "0.5": 0.14788769935604598
+            },
+            "conditional_on_participation": true
+          },
+          "8484240": {
+            "mean": 0.24835784805215505,
+            "probabilities": {
+              "0.5": 0.21991925704902163
+            },
+            "conditional_on_participation": true
+          },
+          "8474568": {
+            "mean": 0.18869305607992432,
+            "probabilities": {
+              "0.5": 0.17195937027115074
+            },
+            "conditional_on_participation": true
+          },
+          "8480027": {
+            "mean": 0.5025120929456732,
+            "probabilities": {
+              "0.5": 0.3949910894909816
+            },
+            "conditional_on_participation": true
+          },
+          "8478449": {
+            "mean": 0.35099281339654814,
+            "probabilities": {
+              "0.5": 0.2960111868741241
+            },
+            "conditional_on_participation": true
+          },
+          "8484938": {
+            "mean": 0.21466910440166828,
+            "probabilities": {
+              "0.5": 0.19319163465049957
+            },
+            "conditional_on_participation": true
+          },
+          "8484829": {
+            "mean": 0.24575643923146648,
+            "probabilities": {
+              "0.5": 0.2178873063020678
+            },
+            "conditional_on_participation": true
+          },
+          "8482740": {
+            "mean": 0.45518610345860044,
+            "probabilities": {
+              "0.5": 0.3656700940266972
+            },
+            "conditional_on_participation": true
+          },
+          "8478420": {
+            "mean": 0.5301496772901104,
+            "probabilities": {
+              "0.5": 0.4114831245254366
+            },
+            "conditional_on_participation": true
+          },
+          "8475794": {
+            "mean": 0.292101322704562,
+            "probabilities": {
+              "0.5": 0.2533071248012475
+            },
+            "conditional_on_participation": true
+          },
+          "8479351": {
+            "mean": 0.22297397585953233,
+            "probabilities": {
+              "0.5": 0.1998643281332739
+            },
+            "conditional_on_participation": true
+          },
+          "8473994": {
+            "mean": 0.22684924494924708,
+            "probabilities": {
+              "0.5": 0.20295906882058168
+            },
+            "conditional_on_participation": true
+          },
+          "8481641": {
+            "mean": 0.15760131373607073,
+            "probabilities": {
+              "0.5": 0.14580973198294317
+            },
+            "conditional_on_participation": true
+          },
+          "8480840": {
+            "mean": 0.1834144066277169,
+            "probabilities": {
+              "0.5": 0.16757687740904906
+            },
+            "conditional_on_participation": true
+          },
+          "8474102": {
+            "mean": 0.1596842531649533,
+            "probabilities": {
+              "0.5": 0.14758710684725598
+            },
+            "conditional_on_participation": true
+          },
+          "8476902": {
+            "mean": 0.3383357558196101,
+            "probabilities": {
+              "0.5": 0.287044131374692
+            },
+            "conditional_on_participation": true
+          },
+          "8480036": {
+            "mean": 0.5391789216667743,
+            "probabilities": {
+              "0.5": 0.41677306917290036
+            },
+            "conditional_on_participation": true
+          },
+          "8481581": {
+            "mean": 0.4420865838898805,
+            "probabilities": {
+              "0.5": 0.35730601389892225
+            },
+            "conditional_on_participation": true
+          },
+          "8480878": {
+            "mean": 0.35063249983081124,
+            "probabilities": {
+              "0.5": 0.2957574844511602
+            },
+            "conditional_on_participation": true
+          },
+          "8477335": {
+            "mean": 0.14994451145153007,
+            "probabilities": {
+              "0.5": 0.13924426281359853
+            },
+            "conditional_on_participation": true
+          },
+          "8474574": {
+            "mean": 0.20273872230373582,
+            "probabilities": {
+              "0.5": 0.18350845541149374
+            },
+            "conditional_on_participation": true
+          }
+        },
+        "points": {
+          "8482055": {
+            "mean": 0.40578040203278587,
+            "probabilities": {
+              "0.5": 0.33354349614981027,
+              "1.5": 0.06310850808011549
+            },
+            "conditional_on_participation": true
+          },
+          "8482079": {
+            "mean": 0.49416148767251356,
+            "probabilities": {
+              "0.5": 0.3899177456279931,
+              "1.5": 0.08843859120492142
+            },
+            "conditional_on_participation": true
+          },
+          "8478444": {
+            "mean": 0.6259902155638075,
+            "probabilities": {
+              "0.5": 0.46526833334572626,
+              "1.5": 0.13053154206802328
+            },
+            "conditional_on_participation": true
+          },
+          "8483499": {
+            "mean": 0.42562833266685357,
+            "probabilities": {
+              "0.5": 0.34664087075498745,
+              "1.5": 0.06855271394176535
+            },
+            "conditional_on_participation": true
+          },
+          "8484406": {
+            "mean": 0.34324501282824854,
+            "probabilities": {
+              "0.5": 0.2905356376065313,
+              "1.5": 0.04701553343559987
+            },
+            "conditional_on_participation": true
+          },
+          "8483476": {
+            "mean": 0.4571055774365508,
+            "probabilities": {
+              "0.5": 0.3668865059656402,
+              "1.5": 0.07748679669219184
+            },
+            "conditional_on_participation": true
+          },
+          "8478498": {
+            "mean": 0.43913609492959566,
+            "probabilities": {
+              "0.5": 0.35540695218545104,
+              "1.5": 0.07234287834940394
+            },
+            "conditional_on_participation": true
+          },
+          "8484901": {
+            "mean": 0.31840952129850114,
+            "probabilities": {
+              "0.5": 0.272695119420144,
+              "1.5": 0.041114320556648536
+            },
+            "conditional_on_participation": true
+          },
+          "8481032": {
+            "mean": 0.3211407733453494,
+            "probabilities": {
+              "0.5": 0.27467886208012704,
+              "1.5": 0.041748670924810216
+            },
+            "conditional_on_participation": true
+          },
+          "8481133": {
+            "mean": 0.24905368952309184,
+            "probabilities": {
+              "0.5": 0.22046188076870768,
+              "1.5": 0.026315036050262544
+            },
+            "conditional_on_participation": true
+          },
+          "8481163": {
+            "mean": 0.19094014568960832,
+            "probabilities": {
+              "0.5": 0.17381796277259487,
+              "1.5": 0.0160666442182567
+            },
+            "conditional_on_participation": true
+          },
+          "8481024": {
+            "mean": 0.3681457661897305,
+            "probabilities": {
+              "0.5": 0.307983698243071,
+              "1.5": 0.053220826616982755
+            },
+            "conditional_on_participation": true
+          },
+          "8476467": {
+            "mean": 0.4416845590614197,
+            "probabilities": {
+              "0.5": 0.357047583015072,
+              "1.5": 0.07306542822161007
+            },
+            "conditional_on_participation": true
+          },
+          "8479425": {
+            "mean": 0.7239464646244615,
+            "probabilities": {
+              "0.5": 0.5151649090987561,
+              "1.5": 0.16417025911492134
+            },
+            "conditional_on_participation": true
+          },
+          "8483678": {
+            "mean": 0.27606841120016373,
+            "probabilities": {
+              "0.5": 0.24123897876643496,
+              "1.5": 0.03176902915387093
+            },
+            "conditional_on_participation": true
+          },
+          "8484240": {
+            "mean": 0.39723089377529885,
+            "probabilities": {
+              "0.5": 0.327821194188448,
+              "1.5": 0.06081100637911226
+            },
+            "conditional_on_participation": true
+          },
+          "8474568": {
+            "mean": 0.285736621810223,
+            "probabilities": {
+              "0.5": 0.2485394918061719,
+              "1.5": 0.03381970477107397
+            },
+            "conditional_on_participation": true
+          },
+          "8480027": {
+            "mean": 0.8062213129847156,
+            "probabilities": {
+              "0.5": 0.553457774426979,
+              "1.5": 0.19344591502238095
+            },
+            "conditional_on_participation": true
+          },
+          "8478449": {
+            "mean": 0.5514053186788307,
+            "probabilities": {
+              "0.5": 0.4238604185165424,
+              "1.5": 0.1061739889851684
+            },
+            "conditional_on_participation": true
+          },
+          "8484938": {
+            "mean": 0.37393194686810477,
+            "probabilities": {
+              "0.5": 0.31197626759437347,
+              "1.5": 0.05470221384447784
+            },
+            "conditional_on_participation": true
+          },
+          "8484829": {
+            "mean": 0.39167568707153333,
+            "probabilities": {
+              "0.5": 0.32407671092065704,
+              "1.5": 0.059333992262854865
+            },
+            "conditional_on_participation": true
+          },
+          "8482740": {
+            "mean": 0.7215751515415636,
+            "probabilities": {
+              "0.5": 0.5140138490821955,
+              "1.5": 0.16333831858657932
+            },
+            "conditional_on_participation": true
+          },
+          "8478420": {
+            "mean": 0.8222291973146525,
+            "probabilities": {
+              "0.5": 0.5605490610451529,
+              "1.5": 0.19921966824913845
+            },
+            "conditional_on_participation": true
+          },
+          "8475794": {
+            "mean": 0.4623208661934932,
+            "probabilities": {
+              "0.5": 0.370179780499578,
+              "1.5": 0.07900075107396703
+            },
+            "conditional_on_participation": true
+          },
+          "8479351": {
+            "mean": 0.35878566280964685,
+            "probabilities": {
+              "0.5": 0.30147594500918745,
+              "1.5": 0.05085552895082652
+            },
+            "conditional_on_participation": true
+          },
+          "8473994": {
+            "mean": 0.38512015364900326,
+            "probabilities": {
+              "0.5": 0.3196311175107171,
+              "1.5": 0.05760734894844367
+            },
+            "conditional_on_participation": true
+          },
+          "8481641": {
+            "mean": 0.27622159447216654,
+            "probabilities": {
+              "0.5": 0.24135519936058303,
+              "1.5": 0.0318011228899443
+            },
+            "conditional_on_participation": true
+          },
+          "8480840": {
+            "mean": 0.2845556300589009,
+            "probabilities": {
+              "0.5": 0.2476514988916069,
+              "1.5": 0.033566497134838474
+            },
+            "conditional_on_participation": true
+          },
+          "8474102": {
+            "mean": 0.2730940697693067,
+            "probabilities": {
+              "0.5": 0.23897880482662331,
+              "1.5": 0.03114842945602399
+            },
+            "conditional_on_participation": true
+          },
+          "8476902": {
+            "mean": 0.5330765788894376,
+            "probabilities": {
+              "0.5": 0.4132031371277658,
+              "1.5": 0.10039547296478049
+            },
+            "conditional_on_participation": true
+          },
+          "8480036": {
+            "mean": 0.8323096802932994,
+            "probabilities": {
+              "0.5": 0.5649566859376305,
+              "1.5": 0.20286592429664208
+            },
+            "conditional_on_participation": true
+          },
+          "8481581": {
+            "mean": 0.66904424727881,
+            "probabilities": {
+              "0.5": 0.4878021215598126,
+              "1.5": 0.1451190775209941
+            },
+            "conditional_on_participation": true
+          },
+          "8480878": {
+            "mean": 0.5261781289803305,
+            "probabilities": {
+              "0.5": 0.4091411537767469,
+              "1.5": 0.09824415157951905
+            },
+            "conditional_on_participation": true
+          },
+          "8477335": {
+            "mean": 0.24402105172527502,
+            "probabilities": {
+              "0.5": 0.21652885932996052,
+              "1.5": 0.025345407587256483
+            },
+            "conditional_on_participation": true
+          },
+          "8474574": {
+            "mean": 0.3204238240149985,
+            "probabilities": {
+              "0.5": 0.27415865711798915,
+              "1.5": 0.04158179840355366
+            },
+            "conditional_on_participation": true
+          }
+        }
+      },
       "players": [
         {
           "player_id": "8482055",

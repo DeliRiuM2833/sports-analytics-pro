@@ -1302748,6 +1302748,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Titular y resumen de portero sin cobertura verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": [
@@ -1302782,6 +1302783,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 9/18 (3 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": []
@@ -1308808,6 +1308810,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "away: Cobertura insuficiente de alineación: 12/18 (6 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": [
@@ -1308842,6 +1308845,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 14/18 (12 F, 2 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": []
@@ -1308855,14 +1308859,261 @@
         "away_team_id": 15,
         "home_team_id": 20
       },
-      "components": {},
+      "components": {
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020468",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-05T20:30:00Z",
+              "away_team_id": 15,
+              "home_team_id": 20
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020468",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-05T20:30:00Z",
+              "home_team_id": 20,
+              "away_team_id": 15,
+              "score_x": {
+                "home": [
+                  2.488562,
+                  0,
+                  -0.3666838945652608,
+                  0.0,
+                  -0.37778594786536424
+                ],
+                "away": [
+                  2.913844,
+                  0,
+                  -0.01813552361396314,
+                  0.0,
+                  -0.5750207241837231
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 30,
+                  "minutes": 1484.966667,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 26,
+                  "minutes": 1246.15,
+                  "rest_days": 1
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "disputed",
+                  "lineup_points_change": -0.37778594786536424,
+                  "verified_slots": 15,
+                  "total_slots": 18,
+                  "excluded_units": [
+                    "f2"
+                  ],
+                  "selected_player_ids": [
+                    "8480797",
+                    "8474150",
+                    "8482679",
+                    "8484860",
+                    "8481028",
+                    "8476458",
+                    "8484958",
+                    "8484154",
+                    "8483609",
+                    "8478136",
+                    "8480727",
+                    "8477810",
+                    "8483495",
+                    "8482165",
+                    "8484768"
+                  ],
+                  "listed_availability": {
+                    "8476456": "unavailable",
+                    "8479423": "scratched",
+                    "8480860": "unavailable",
+                    "8481167": "scratched",
+                    "8482747": "disputed"
+                  },
+                  "baseline_player_ids": [
+                    "8474150",
+                    "8480797",
+                    "8482679",
+                    "8481068",
+                    "8483609",
+                    "8476458",
+                    "8484860",
+                    "8480028",
+                    "8481028",
+                    "8480727",
+                    "8480860",
+                    "8478136",
+                    "8483495",
+                    "8484768",
+                    "8482165"
+                  ],
+                  "goalie_status": "confirmed",
+                  "goalie": {
+                    "player_id": "8482445",
+                    "name": "Devin Cooley",
+                    "gsax60": -0.01813552361396314,
+                    "games": 13,
+                    "minutes": 608.75,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                },
+                "away": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.5750207241837231,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8481656",
+                    "8479400",
+                    "8476880",
+                    "8484186",
+                    "8484999",
+                    "8477949",
+                    "8471214",
+                    "8478440",
+                    "8478463",
+                    "8483491",
+                    "8476432",
+                    "8482088",
+                    "8480796",
+                    "8478911",
+                    "8484873",
+                    "8481030",
+                    "8480043",
+                    "8479576"
+                  ],
+                  "listed_availability": {
+                    "8479345": "unavailable",
+                    "8479385": "unavailable",
+                    "8480873": "unavailable",
+                    "8483430": "scratched",
+                    "8483532": "scratched",
+                    "8483573": "scratched"
+                  },
+                  "baseline_player_ids": [
+                    "8478911",
+                    "8480796",
+                    "8479345",
+                    "8484873",
+                    "8477949",
+                    "8476880",
+                    "8481656",
+                    "8479576",
+                    "8480043",
+                    "8484999",
+                    "8484186",
+                    "8481030",
+                    "8479400",
+                    "8476432",
+                    "8479385",
+                    "8482088",
+                    "8478440",
+                    "8478463"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8480313",
+                    "name": "Logan Thompson",
+                    "gsax60": -0.3666838945652608,
+                    "games": 19,
+                    "minutes": 838.4333333333333,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {
+                      "2026020439": [
+                        "ongoal"
+                      ]
+                    }
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "720a6db7bfc6675b136c8e161d146d3383d47a69549fce8235d755cf57260fb4",
+          "publication": null
+        }
+      },
       "forecasts": {},
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_issues": []
+      "player_issues": [],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020468",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-05T20:30:00Z",
+              "away_team_id": 15,
+              "home_team_id": 20
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "720a6db7bfc6675b136c8e161d146d3383d47a69549fce8235d755cf57260fb4",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.4059185863874434,
+              "xg_lineups": 0.43233339185364406,
+              "xg_lineups_goalies": 0.37386246831052333,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "491c36a44d9985b6d52caaf1bb9de132abf86a676a16d774f3fbb6f8d0b32834",
+          "publication": null
+        }
+      }
     },
     "2026020469": {
       "identity": {
@@ -1315620,6 +1315871,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "away: Cobertura insuficiente de alineación: 13/18 (7 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": []
@@ -1317138,6 +1317390,220 @@
             "committed_at": "2026-12-05T11:42:09Z",
             "sha256": "4fdf966b05a1c6823171f9dbb7963f9734273c61485a5e74b138e4f33f496a95"
           }
+        },
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020470",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "away_team_id": 21,
+              "home_team_id": 3
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020470",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "home_team_id": 3,
+              "away_team_id": 21,
+              "score_x": {
+                "home": [
+                  2.4873089999999998,
+                  0,
+                  0.14331261243610063,
+                  0.0,
+                  -1.814153945019095
+                ],
+                "away": [
+                  2.595606,
+                  0,
+                  0.1730331916848512,
+                  0.0,
+                  -1.701456551401293
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 28,
+                  "minutes": 1356.216667,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 28,
+                  "minutes": 1359.966667,
+                  "rest_days": 1
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -1.814153945019095,
+                  "verified_slots": 17,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8481789",
+                    "8476468",
+                    "8482109",
+                    "8480009",
+                    "8476459",
+                    "8482877",
+                    "8482157",
+                    "8483690",
+                    "8484136",
+                    "8479390",
+                    "8478446",
+                    "8482460",
+                    "8478882",
+                    "8477969",
+                    "8480434",
+                    "8482666",
+                    "8482073"
+                  ],
+                  "listed_availability": {
+                    "8477416": "unavailable",
+                    "8478048": "unavailable",
+                    "8479323": "doubtful",
+                    "8480813": "unavailable",
+                    "8481604": "doubtful",
+                    "8483669": "unavailable",
+                    "8484210": "unavailable",
+                    "8485957": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8476459",
+                    "8476468",
+                    "8481789",
+                    "8482109",
+                    "8482157",
+                    "8484210",
+                    "8481604",
+                    "8480009",
+                    "8483690",
+                    "8484136",
+                    "8477416",
+                    "8479390",
+                    "8479323",
+                    "8477969",
+                    "8480434",
+                    "8478882",
+                    "8482073"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8476914",
+                    "name": "Joonas Korpisalo",
+                    "gsax60": 0.1730331916848512,
+                    "games": 6,
+                    "minutes": 290.23333333333335,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                },
+                "away": {
+                  "lineup_status": "partial",
+                  "lineup_points_change": -1.701456551401293,
+                  "verified_slots": 15,
+                  "total_slots": 18,
+                  "excluded_units": [
+                    "f4"
+                  ],
+                  "selected_player_ids": [
+                    "8477476",
+                    "8475754",
+                    "8486171",
+                    "8476455",
+                    "8475172",
+                    "8478462",
+                    "8475768",
+                    "8480448",
+                    "8481186",
+                    "8476967",
+                    "8480069",
+                    "8478038",
+                    "8484258",
+                    "8478454",
+                    "8470613"
+                  ],
+                  "listed_availability": {
+                    "8476312": "unavailable",
+                    "8477492": "unavailable",
+                    "8478406": "doubtful",
+                    "8480039": "disputed",
+                    "8482742": "unavailable",
+                    "8482768": "doubtful"
+                  },
+                  "baseline_player_ids": [
+                    "8475754",
+                    "8477476",
+                    "8477492",
+                    "8480039",
+                    "8476455",
+                    "8475172",
+                    "8486171",
+                    "8478462",
+                    "8475768",
+                    "8480069",
+                    "8478038",
+                    "8484258",
+                    "8476967",
+                    "8470613",
+                    "8478454"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8478406",
+                    "name": "Mackenzie Blackwood",
+                    "gsax60": 0.14331261243610063,
+                    "games": 20,
+                    "minutes": 935.7166666666667,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {
+                      "2026020440": [
+                        "ongoal"
+                      ]
+                    }
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "84918dc549b77766933fdfdcc7ae074fc894f83d9fadb64778f3e0f0d9d438e0",
+          "publication": null
         }
       },
       "forecasts": {
@@ -1321978,7 +1322444,40 @@
           "player_id": "8479323",
           "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
-      ]
+      ],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020470",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "away_team_id": 21,
+              "home_team_id": 3
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "84918dc549b77766933fdfdcc7ae074fc894f83d9fadb64778f3e0f0d9d438e0",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.48566577121988674,
+              "xg_lineups": 0.7398247221884167,
+              "xg_lineups_goalies": 0.7464908163838867,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "7708ff0acd2e9ebda7f948e63377792bedd10c54d606b074d11a492820764a37",
+          "publication": null
+        }
+      }
     },
     "2026020471": {
       "identity": {
@@ -1325123,6 +1325622,212 @@
             "committed_at": "2026-12-05T11:42:09Z",
             "sha256": "b39e0038b28cd3f9745504961aa8e447c7ed7e7592058a2f6b99cf07eb9f98c7"
           }
+        },
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020471",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "away_team_id": 10,
+              "home_team_id": 12
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020471",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "home_team_id": 12,
+              "away_team_id": 10,
+              "score_x": {
+                "home": [
+                  2.8979855,
+                  0,
+                  0.020461442127065226,
+                  0.0,
+                  -1.0142563950223078
+                ],
+                "away": [
+                  2.194511,
+                  0,
+                  0.4753786658072834,
+                  0.0,
+                  -0.37364546421803
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 28,
+                  "minutes": 1352.5,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 30,
+                  "minutes": 1486.966667,
+                  "rest_days": 1
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -1.0142563950223078,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8477478",
+                    "8478427",
+                    "8482093",
+                    "8475791",
+                    "8482702",
+                    "8482809",
+                    "8476873",
+                    "8473533",
+                    "8476921",
+                    "8480762",
+                    "8480829",
+                    "8475235",
+                    "8476958",
+                    "8478970",
+                    "8480817",
+                    "8480336",
+                    "8476906",
+                    "8482100"
+                  ],
+                  "listed_availability": {
+                    "8477940": "doubtful",
+                    "8480830": "doubtful"
+                  },
+                  "baseline_player_ids": [
+                    "8478970",
+                    "8476958",
+                    "8478427",
+                    "8480336",
+                    "8482809",
+                    "8482093",
+                    "8480817",
+                    "8476906",
+                    "8479976",
+                    "8480830",
+                    "8482100",
+                    "8482702",
+                    "8477940",
+                    "8475791",
+                    "8473533",
+                    "8476921",
+                    "8476873",
+                    "8477478"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8481611",
+                    "name": "Pyotr Kochetkov",
+                    "gsax60": 0.4753786658072834,
+                    "games": 17,
+                    "minutes": 827.4666666666667,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                },
+                "away": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.37364546421803,
+                  "verified_slots": 17,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8477426",
+                    "8479318",
+                    "8478458",
+                    "8475166",
+                    "8477939",
+                    "8484158",
+                    "8476925",
+                    "8480893",
+                    "8479520",
+                    "8476927",
+                    "8479772",
+                    "8476931",
+                    "8478178",
+                    "8476853",
+                    "8479442",
+                    "8477541",
+                    "8475171"
+                  ],
+                  "listed_availability": {
+                    "8475690": "unavailable",
+                    "8477425": "unavailable",
+                    "8483546": "unavailable",
+                    "8486067": "doubtful"
+                  },
+                  "baseline_player_ids": [
+                    "8479318",
+                    "8478458",
+                    "8477426",
+                    "8477939",
+                    "8484158",
+                    "8480893",
+                    "8475166",
+                    "8486067",
+                    "8476925",
+                    "8476927",
+                    "8482691",
+                    "8478178",
+                    "8476931",
+                    "8475171",
+                    "8476853",
+                    "8479442",
+                    "8475690"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8476932",
+                    "name": "Anthony Stolarz",
+                    "gsax60": 0.020461442127065226,
+                    "games": 14,
+                    "minutes": 692.0333333333333,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "af6beae09633a9471b278cb1e2325f30e9c158ad8fc8ae512a36910313febd9d",
+          "publication": null
         }
       },
       "forecasts": {
@@ -1334912,7 +1335617,40 @@
           "player_id": "8486067",
           "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
-      ]
+      ],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020471",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "away_team_id": 10,
+              "home_team_id": 12
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "af6beae09633a9471b278cb1e2325f30e9c158ad8fc8ae512a36910313febd9d",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.8697557809048932,
+              "xg_lineups": 0.8846175378643353,
+              "xg_lineups_goalies": 0.8912699455940097,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "89eacd4f9e09630d7aa51d16e089b6cdd9c9fe430a3433699383af0bae4db703",
+          "publication": null
+        }
+      }
     },
     "2026020472": {
       "identity": {
@@ -1336586,6 +1337324,213 @@
             "committed_at": "2026-12-05T11:42:09Z",
             "sha256": "4828b15f2892c5d39082703417ddf88364977b074366753dff3ef74bbcbdd0a0"
           }
+        },
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020472",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "away_team_id": 52,
+              "home_team_id": 54
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020472",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "home_team_id": 54,
+              "away_team_id": 52,
+              "score_x": {
+                "home": [
+                  2.499082,
+                  -1,
+                  -0.053239264636049104,
+                  0.0,
+                  -0.8289965241325774
+                ],
+                "away": [
+                  2.3588615,
+                  1,
+                  -0.22221674269510527,
+                  0.0,
+                  -0.3268284288418517
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 30,
+                  "minutes": 1525.15,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 30,
+                  "minutes": 1516.433333,
+                  "rest_days": 2
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.8289965241325774,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8477964",
+                    "8478403",
+                    "8483890",
+                    "8484803",
+                    "8476448",
+                    "8478483",
+                    "8479353",
+                    "8476881",
+                    "8478109",
+                    "8481534",
+                    "8475343",
+                    "8483553",
+                    "8475188",
+                    "8477447",
+                    "8478450",
+                    "8478397",
+                    "8478468",
+                    "8479639"
+                  ],
+                  "listed_availability": {
+                    "8475913": "disputed",
+                    "8478396": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8477447",
+                    "8478403",
+                    "8478483",
+                    "8475188",
+                    "8478396",
+                    "8478397",
+                    "8475913",
+                    "8476448",
+                    "8478468",
+                    "8478450",
+                    "8478109",
+                    "8476881",
+                    "8477964",
+                    "8479639",
+                    "8479353",
+                    "8484803",
+                    "8483890",
+                    "8475343"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8479394",
+                    "name": "Carter Hart",
+                    "gsax60": -0.22221674269510527,
+                    "games": 16,
+                    "minutes": 811.1,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                },
+                "away": {
+                  "lineup_status": "partial",
+                  "lineup_points_change": -0.3268284288418517,
+                  "verified_slots": 15,
+                  "total_slots": 18,
+                  "excluded_units": [
+                    "f4"
+                  ],
+                  "selected_player_ids": [
+                    "8478398",
+                    "8476460",
+                    "8480014",
+                    "8482149",
+                    "8480289",
+                    "8482110",
+                    "8480113",
+                    "8476392",
+                    "8486025",
+                    "8477504",
+                    "8483510",
+                    "8480049",
+                    "8480145",
+                    "8479983",
+                    "8481567"
+                  ],
+                  "listed_availability": {
+                    "8476331": "unavailable",
+                    "8476480": "unavailable",
+                    "8482765": "disputed"
+                  },
+                  "baseline_player_ids": [
+                    "8478398",
+                    "8476460",
+                    "8480014",
+                    "8482149",
+                    "8482110",
+                    "8480289",
+                    "8486025",
+                    "8476392",
+                    "8480113",
+                    "8477504",
+                    "8480145",
+                    "8480049",
+                    "8479983",
+                    "8483510",
+                    "8476331"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8479973",
+                    "name": "Stuart Skinner",
+                    "gsax60": -0.053239264636049104,
+                    "games": 21,
+                    "minutes": 982.7333333333333,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {
+                      "2026020447": [
+                        "ongoal"
+                      ]
+                    }
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "92ae679f50fa2aa8c492cd7fd8bc6ec93819c3dac6f2e936cf346b4a6fabbb1b",
+          "publication": null
         }
       },
       "forecasts": {
@@ -1341691,7 +1342636,40 @@
           "player_id": "8482125",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
-      ]
+      ],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020472",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T00:00:00Z",
+              "away_team_id": 52,
+              "home_team_id": 54
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "92ae679f50fa2aa8c492cd7fd8bc6ec93819c3dac6f2e936cf346b4a6fabbb1b",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.55298623597935,
+              "xg_lineups": 0.5856643682288039,
+              "xg_lineups_goalies": 0.536683461857405,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "938db7107e4e25c02267d385568d024e2f6f89b02e5e4e5f6b2d7f72b424c3d6",
+          "publication": null
+        }
+      }
     },
     "2026020473": {
       "identity": {
@@ -1344981,6 +1345959,215 @@
             "committed_at": "2026-12-05T11:42:09Z",
             "sha256": "edad225c5c85a4495fc87ed208e85b0205f3aa6747be7575a82ef0de5a411b5c"
           }
+        },
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020473",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T01:00:00Z",
+              "away_team_id": 4,
+              "home_team_id": 30
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020473",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T01:00:00Z",
+              "home_team_id": 30,
+              "away_team_id": 4,
+              "score_x": {
+                "home": [
+                  2.5893610000000002,
+                  0,
+                  -0.13552259399793037,
+                  0.0,
+                  -0.29698340277922064
+                ],
+                "away": [
+                  2.216346,
+                  0,
+                  0.6940692057961835,
+                  0.0,
+                  -0.008610114633845534
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 31,
+                  "minutes": 1506.533333,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 31,
+                  "minutes": 1496.666667,
+                  "rest_days": 1
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.29698340277922064,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8478864",
+                    "8478493",
+                    "8481557",
+                    "8476399",
+                    "8477451",
+                    "8485702",
+                    "8478508",
+                    "8477446",
+                    "8481553",
+                    "8475220",
+                    "8481477",
+                    "8473422",
+                    "8480800",
+                    "8482122",
+                    "8476463",
+                    "8474716",
+                    "8482641",
+                    "8474567"
+                  ],
+                  "listed_availability": {
+                    "8476874": "unavailable",
+                    "8483525": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8482122",
+                    "8480800",
+                    "8476463",
+                    "8478864",
+                    "8481557",
+                    "8474716",
+                    "8478493",
+                    "8476874",
+                    "8482641",
+                    "8476399",
+                    "8483525",
+                    "8485702",
+                    "8477451",
+                    "8477446",
+                    "8481553",
+                    "8474567",
+                    "8478508",
+                    "8483766"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8482661",
+                    "name": "Jesper Wallstedt",
+                    "gsax60": 0.6940692057961835,
+                    "games": 26,
+                    "minutes": 1262.9,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                },
+                "away": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.008610114633845534,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8482159",
+                    "8477989",
+                    "8485406",
+                    "8478439",
+                    "8480220",
+                    "8484387",
+                    "8481533",
+                    "8484142",
+                    "8480015",
+                    "8478047",
+                    "8476461",
+                    "8478569",
+                    "8477948",
+                    "8477499",
+                    "8481546",
+                    "8482142",
+                    "8476372",
+                    "8484148"
+                  ],
+                  "listed_availability": {
+                    "8483733": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8477948",
+                    "8482142",
+                    "8481546",
+                    "8477499",
+                    "8478439",
+                    "8477989",
+                    "8481533",
+                    "8482159",
+                    "8484142",
+                    "8484387",
+                    "8485406",
+                    "8480015",
+                    "8476461",
+                    "8484148",
+                    "8476372",
+                    "8480220",
+                    "8478047",
+                    "8483460"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8478435",
+                    "name": "Dan Vladar",
+                    "gsax60": -0.13552259399793037,
+                    "games": 15,
+                    "minutes": 724.75,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {
+                      "2026020326": [
+                        "ongoal"
+                      ]
+                    }
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "43b0aa206ef22058c8cef29fac88359e77163170c27a5f4452f8989dbcde7c0c",
+          "publication": null
         }
       },
       "forecasts": {
@@ -1355081,7 +1356268,40 @@
           "player_id": "8483733",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
-      ]
+      ],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020473",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T01:00:00Z",
+              "away_team_id": 4,
+              "home_team_id": 30
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "43b0aa206ef22058c8cef29fac88359e77163170c27a5f4452f8989dbcde7c0c",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.6576067982246003,
+              "xg_lineups": 0.594097299370244,
+              "xg_lineups_goalies": 0.5695939376927961,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "43e93af59457c553b16b378b50fcfe562e369f314126fcb27cf381e8b40efcdf",
+          "publication": null
+        }
+      }
     },
     "2026020474": {
       "identity": {
@@ -1356682,6 +1357902,221 @@
             "committed_at": "2026-12-05T11:42:09Z",
             "sha256": "96cefc8adb1c12bf76ae288374772b7f5c4eae736c1f70e1b69bb78a0a4c3b95"
           }
+        },
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020474",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T03:00:00Z",
+              "away_team_id": 68,
+              "home_team_id": 26
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020474",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T03:00:00Z",
+              "home_team_id": 26,
+              "away_team_id": 68,
+              "score_x": {
+                "home": [
+                  2.24421,
+                  0,
+                  -0.32314478555864584,
+                  0.0,
+                  -0.4545513748237493
+                ],
+                "away": [
+                  2.542699,
+                  0,
+                  -0.12468368003431282,
+                  0.0,
+                  -1.7169954631785558
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 26,
+                  "minutes": 1279.116667,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 31,
+                  "minutes": 1545.266667,
+                  "rest_days": 1
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.4545513748237493,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8478550",
+                    "8482155",
+                    "8477960",
+                    "8477942",
+                    "8482124",
+                    "8475692",
+                    "8479675",
+                    "8475287",
+                    "8476469",
+                    "8481732",
+                    "8476872",
+                    "8470621",
+                    "8479998",
+                    "8474563",
+                    "8475208",
+                    "8482730",
+                    "8476441",
+                    "8476879"
+                  ],
+                  "listed_availability": {
+                    "8476979": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8479998",
+                    "8474563",
+                    "8482730",
+                    "8482155",
+                    "8482124",
+                    "8476979",
+                    "8478550",
+                    "8475208",
+                    "8477960",
+                    "8475287",
+                    "8476441",
+                    "8475692",
+                    "8477942",
+                    "8479675",
+                    "8476879",
+                    "8476469",
+                    "8476872",
+                    "8481732"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8476341",
+                    "name": "Anton Forsberg",
+                    "gsax60": -0.12468368003431282,
+                    "games": 10,
+                    "minutes": 466.3,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                },
+                "away": {
+                  "lineup_status": "partial",
+                  "lineup_points_change": -1.7169954631785558,
+                  "verified_slots": 16,
+                  "total_slots": 18,
+                  "excluded_units": [
+                    "d3"
+                  ],
+                  "selected_player_ids": [
+                    "8479343",
+                    "8476389",
+                    "8478474",
+                    "8475314",
+                    "8483431",
+                    "8482699",
+                    "8480855",
+                    "8480849",
+                    "8477070",
+                    "8485594",
+                    "8478831",
+                    "8484388",
+                    "8484386",
+                    "8477346",
+                    "8481708",
+                    "8479369"
+                  ],
+                  "listed_availability": {
+                    "8477220": "unavailable",
+                    "8477951": "disputed",
+                    "8478507": "unavailable",
+                    "8479410": "disputed",
+                    "8479619": "unavailable",
+                    "8479977": "doubtful",
+                    "8483472": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8476389",
+                    "8479343",
+                    "8482699",
+                    "8483431",
+                    "8475314",
+                    "8478474",
+                    "8477951",
+                    "8480849",
+                    "8479977",
+                    "8480855",
+                    "8478831",
+                    "8485594",
+                    "8484386",
+                    "8479410",
+                    "8477346",
+                    "8479369"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8478872",
+                    "name": "Karel Vejmelka",
+                    "gsax60": -0.32314478555864584,
+                    "games": 20,
+                    "minutes": 940.8166666666667,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {
+                      "2026020447": [
+                        "ongoal"
+                      ],
+                      "2026020177": [
+                        "ongoal"
+                      ]
+                    }
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "128e2f948e26eae1ae44d1ebe17656f2521c3d41d23f97a6cfa76b0dfbf44d1f",
+          "publication": null
         }
       },
       "forecasts": {
@@ -1361781,7 +1363216,40 @@
         "players_features": "Alineación sin estado verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_issues": []
+      "player_issues": [],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020474",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T03:00:00Z",
+              "away_team_id": 68,
+              "home_team_id": 26
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "128e2f948e26eae1ae44d1ebe17656f2521c3d41d23f97a6cfa76b0dfbf44d1f",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.32199290224234445,
+              "xg_lineups": 0.43584813261484207,
+              "xg_lineups_goalies": 0.3632205581273389,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "8a22cfe1bcaa36c4f8fce7223ad5ffe14dffa3cb0d31732c58c8bd4e07b383cd",
+          "publication": null
+        }
+      }
     },
     "2026020475": {
       "identity": {
@@ -1364882,6 +1366350,223 @@
             ]
           },
           "sha256": "da79f3478e72718fff2166a5a4779c211556e754bd3c47635a4c4febde342069",
+          "publication": {
+            "commit": "6aeddd6d7912fae70f47e76e1bd12134d32b0ae4",
+            "committed_at": "2026-12-05T14:50:33Z",
+            "sha256": "da79f3478e72718fff2166a5a4779c211556e754bd3c47635a4c4febde342069"
+          }
+        },
+        "winner_inputs": {
+          "body": {
+            "generated_at": "2026-12-05T15:29:24.051929+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020475",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T03:00:00Z",
+              "away_team_id": 25,
+              "home_team_id": 23
+            },
+            "kind": "winner_inputs",
+            "rows": {
+              "game_id": "2026020475",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T03:00:00Z",
+              "home_team_id": 23,
+              "away_team_id": 25,
+              "score_x": {
+                "home": [
+                  2.1673975,
+                  -1,
+                  0.2551324828263002,
+                  0.0,
+                  -1.5818630808120826
+                ],
+                "away": [
+                  2.676562,
+                  1,
+                  -0.6833545870527342,
+                  0.0,
+                  0.13332697461862608
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 31,
+                  "minutes": 1510.583333,
+                  "rest_days": 0
+                },
+                "away": {
+                  "games": 28,
+                  "minutes": 1378.516667,
+                  "rest_days": 1
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -1.5818630808120826,
+                  "verified_slots": 17,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8482055",
+                    "8482079",
+                    "8478444",
+                    "8483499",
+                    "8484406",
+                    "8483476",
+                    "8478498",
+                    "8484901",
+                    "8481032",
+                    "8481133",
+                    "8481163",
+                    "8481024",
+                    "8476467",
+                    "8479425",
+                    "8483678",
+                    "8484240",
+                    "8474568"
+                  ],
+                  "listed_availability": {
+                    "8477967": "unavailable",
+                    "8478465": "unavailable",
+                    "8480012": "unavailable",
+                    "8480078": "disputed",
+                    "8484798": "disputed"
+                  },
+                  "baseline_player_ids": [
+                    "8480012",
+                    "8478444",
+                    "8482079",
+                    "8482055",
+                    "8480078",
+                    "8478498",
+                    "8483499",
+                    "8484406",
+                    "8483476",
+                    "8481024",
+                    "8481032",
+                    "8484901",
+                    "8479425",
+                    "8484798",
+                    "8476467",
+                    "8484240",
+                    "8478465"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8480947",
+                    "name": "Kevin Lankinen",
+                    "gsax60": -0.6833545870527342,
+                    "games": 11,
+                    "minutes": 444.3666666666667,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {
+                      "2026020015": [
+                        "ongoal"
+                      ]
+                    }
+                  }
+                },
+                "away": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": 0.13332697461862608,
+                  "verified_slots": 18,
+                  "total_slots": 18,
+                  "excluded_units": [],
+                  "selected_player_ids": [
+                    "8480027",
+                    "8478449",
+                    "8484938",
+                    "8484829",
+                    "8482740",
+                    "8478420",
+                    "8475794",
+                    "8479351",
+                    "8473994",
+                    "8481641",
+                    "8480840",
+                    "8474102",
+                    "8476902",
+                    "8480036",
+                    "8481581",
+                    "8480878",
+                    "8477335",
+                    "8474574"
+                  ],
+                  "listed_availability": {
+                    "8475168": "unavailable",
+                    "8476889": "unavailable",
+                    "8478476": "unavailable",
+                    "8483425": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8480036",
+                    "8481581",
+                    "8476902",
+                    "8478420",
+                    "8480027",
+                    "8482740",
+                    "8480878",
+                    "8475794",
+                    "8478449",
+                    "8484829",
+                    "8479351",
+                    "8484938",
+                    "8483425",
+                    "8474574",
+                    "8473994",
+                    "8480840",
+                    "8474102",
+                    "8478476"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8479979",
+                    "name": "Jake Oettinger",
+                    "gsax60": 0.2551324828263002,
+                    "games": 22,
+                    "minutes": 1019.0,
+                    "danger_coverage_verified": false,
+                    "shot_count_discrepancy": {}
+                  }
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+                  "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+                },
+                "advanced": {
+                  "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+                  "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+                },
+                "goalies": {
+                  "commit": "6d54d6cbb260b27d08acf7c83159df23315fddd6",
+                  "file_sha256": "7270217743b0fca0bee7dae7b5ab1424169ff0f350a8195508c77a1524c037fa"
+                },
+                "goalie_starters": {
+                  "commit": "5e77dcd18ffa7b507f8da07072ad25d973dcaa69",
+                  "file_sha256": "f1483b7f06a227bc0ee4a53b2a8ae076bb357b63e19224814cc4a9ed26a4bc88"
+                },
+                "lineups": {
+                  "commit": "760011321078e69e35bf17d0d604c45f0d642e1e",
+                  "file_sha256": "5c66713270a2544973f750212adfac5fb999cbae1a163fe040adddfd728514fa"
+                },
+                "players": {
+                  "commit": "2533a4156a8f01b7de6aa0e0fb65002be34a00b1",
+                  "file_sha256": "a35e36d4364f06c11c660186000b22d7c1ae0d00b2b407cc940c41f7eee8ac5a"
+                }
+              },
+              "input_available_at": "2026-12-05T15:28:56+00:00",
+              "definition": "official_final_score_including_ot_so",
+              "lineup_policy": "supported_slots_matched_reference_v1"
+            }
+          },
+          "sha256": "de0ae1f207b86ee2cd58c6dda4e018ab0c428c8e0c21f8d2a2d16216e525f1ad",
           "publication": null
         }
       },
@@ -1367549,7 +1369234,11 @@
             "confidence": null
           },
           "sha256": "3f5538afb21706f4d7d212f0a582cf97a1da89166122e89ef0f9aeafd078dc9c",
-          "publication": null
+          "publication": {
+            "commit": "6aeddd6d7912fae70f47e76e1bd12134d32b0ae4",
+            "committed_at": "2026-12-05T14:50:33Z",
+            "sha256": "3f5538afb21706f4d7d212f0a582cf97a1da89166122e89ef0f9aeafd078dc9c"
+          }
         },
         "goals": {
           "body": {
@@ -1369864,7 +1371553,11 @@
             "confidence": null
           },
           "sha256": "bba4b63eddd2ac1226a6a92beeacf781953c04db3fed5ba8009d890e8d8b5351",
-          "publication": null
+          "publication": {
+            "commit": "6aeddd6d7912fae70f47e76e1bd12134d32b0ae4",
+            "committed_at": "2026-12-05T14:50:33Z",
+            "sha256": "bba4b63eddd2ac1226a6a92beeacf781953c04db3fed5ba8009d890e8d8b5351"
+          }
         },
         "assists": {
           "body": {
@@ -1372179,7 +1373872,11 @@
             "confidence": null
           },
           "sha256": "aa32d2391a4d0b0f438fef4bd7a72bf190267a6e6e6688c3b699c6d7cc5e0b01",
-          "publication": null
+          "publication": {
+            "commit": "6aeddd6d7912fae70f47e76e1bd12134d32b0ae4",
+            "committed_at": "2026-12-05T14:50:33Z",
+            "sha256": "aa32d2391a4d0b0f438fef4bd7a72bf190267a6e6e6688c3b699c6d7cc5e0b01"
+          }
         },
         "points": {
           "body": {
@@ -1374679,7 +1376376,11 @@
             "confidence": null
           },
           "sha256": "ec7109a6dca7e6ddaf09ebedff53d113a029163990caf4e28fc724930cb00327",
-          "publication": null
+          "publication": {
+            "commit": "6aeddd6d7912fae70f47e76e1bd12134d32b0ae4",
+            "committed_at": "2026-12-05T14:50:33Z",
+            "sha256": "ec7109a6dca7e6ddaf09ebedff53d113a029163990caf4e28fc724930cb00327"
+          }
         }
       },
       "frozen": false,
@@ -1374697,7 +1376398,40 @@
           "player_id": "8475168",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
-      ]
+      ],
+      "experiments": {
+        "nhl-winner-xg-lineups-goalies-v1": {
+          "body": {
+            "identity": {
+              "game_id": "2026020475",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-06T03:00:00Z",
+              "away_team_id": 25,
+              "home_team_id": 23
+            },
+            "version": "nhl-winner-xg-lineups-goalies-v1",
+            "generated_at": "2026-12-05T15:29:55.475798+00:00",
+            "training_cutoff": "2026-12-05T15:29:55.475798+00:00",
+            "source_head": "760011321078e69e35bf17d0d604c45f0d642e1e",
+            "input_sha256": "de0ae1f207b86ee2cd58c6dda4e018ab0c428c8e0c21f8d2a2d16216e525f1ad",
+            "training_games": 24,
+            "model_training_hashes": {
+              "xg": "03acd3785b2e0047dc0695173c8c01f7ba2cd7a1dee6b0bbaf05115121219d1e",
+              "xg_lineups": "8b24dfdc38490ba46ebe9e370cc1df6dddb72673168aeeb868a9f3830879850a",
+              "xg_lineups_goalies": "3c0a33fb4ba169078dba06370688a0ed51404e5b9f2d080ceb64ee248bc1d090"
+            },
+            "probabilities": {
+              "xg": 0.24979321904632087,
+              "xg_lineups": 0.3352654938615483,
+              "xg_lineups_goalies": 0.301050744034519,
+              "coin_flip": 0.5
+            }
+          },
+          "sha256": "49c2ae4e65f40d60c74cd35b3fede2329250588e82d0ee256b1c93e56585161f",
+          "publication": null
+        }
+      }
     }
   },
   "models": {
@@ -1395807,7 +1397541,7 @@
       "role": "points"
     }
   },
-  "updated_at": "2026-12-05T14:48:41.756740+00:00",
+  "updated_at": "2026-12-05T15:29:32.588456+00:00",
   "schedule_current": true,
   "latest_training": {
     "20262027": {
