@@ -441,7 +441,7 @@ def main():
     ledger=add_forecasts(ledger,rows,schedule,datetime.now(timezone.utc),git('rev-parse','HEAD').decode().strip())
     winner=winner_ablation.compare(ledger,rows,schedule,datetime.now(timezone.utc),
         git('rev-parse','HEAD').decode().strip(),instant=instant,day=day,before=before,
-        stamp=stamp_component,valid_publication=valid_publication,engine=score_model)
+        stamp=stamp_component,valid_publication=valid_publication,engine=score_model,capture_at=now)
     atomic_json(ROOT/'data/nhl/model_winner_ablation.json',winner)
     atomic_json(OUT/'winner-ablation.json',winner)
     evaluation=evaluate(ledger,rows)

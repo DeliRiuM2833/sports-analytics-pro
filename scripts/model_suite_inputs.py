@@ -72,12 +72,18 @@ def selected_lineup(side):
     return selected,groups,listed
 
 
-def goalie_values(side,gid):
+def goalie_values(side,gid,*,winner=False):
     values={}
     for pid,g in side['goalies'].items():
         try:
             season=g['periods']['season'];verified_window(season,gid,3)
-            if season.get('counter_agreement') is not True:raise ValueError('Contadores de portero discrepantes')
+            if season.get('counter_agreement') is not True:
+                differences=season.get('counter_mismatches')
+                # GSAx 5v5 does not use the shot counter. Keep discrepancies in metadata;
+                # an unclear discrepancy or a discrepancy in date, goals or minutes still blocks.
+                if not (winner and isinstance(differences,dict) and differences and
+                        all(fields==['ongoal'] for fields in differences.values())):
+                    raise ValueError('Contadores de portero discrepantes')
             s=season['situations']['5on5'];minutes=s['sample_minutes'];t=s['totals'];rate=s['metrics']['gsax_per60']
             if (s.get('coverage_verified') is not True or not finite(minutes) or minutes<150 or not finite(rate) or
                 not all(finite(t.get(k)) and t[k]>=0 for k in ('xGoals','goals','icetime')) or
@@ -85,9 +91,81 @@ def goalie_values(side,gid):
                 not math.isclose(rate,(t['xGoals']-t['goals'])*60/minutes,rel_tol=1e-5,abs_tol=1e-5)):
                 raise ValueError('Resumen 5v5 de portero no verificado')
             values[str(pid)]=dict(player_id=str(pid),name=g['name'],gsax60=rate,games=season['sample_games'],minutes=minutes,
-                danger_coverage_verified=s.get('quality',{}).get('danger',{}).get('coverage_verified') is True)
+                danger_coverage_verified=s.get('quality',{}).get('danger',{}).get('coverage_verified') is True,
+                **({'shot_count_discrepancy':season.get('counter_mismatches',{})} if winner else {}))
         except (KeyError,TypeError,ValueError):continue
     return values
+
+
+def winner_lineup(side, roster):
+    """Use supported units only; unavailable slots contribute no inferred difference."""
+    if side.get('lineup_status') not in {'confirmed','projected','partial','disputed'}:
+        raise ValueError('Sin alineación prepartido contrastada')
+    groups={}; skipped=[]; seen=set(); processed=set()
+    listed={str(p['player_id']):str(p.get('status')) for p in side.get('injuries',[])
+            if p.get('player_id') and p.get('status') not in {'available','healthy'}}
+    slots={'f1':3,'f2':3,'f3':3,'f4':3,'d1':2,'d2':2,'d3':2}
+    for group in side['groups']:
+        name=group['group']
+        if name not in slots:continue
+        if name in processed:raise ValueError('Unidades repetidas')
+        processed.add(name)
+        if group.get('status') not in {'projected','confirmed'} or len(group['players'])!=slots[name]:
+            skipped.append(name);continue
+        for p in group['players']:
+            if p.get('identity_status')!='matched' or not p.get('player_id'):continue
+            pid=str(p['player_id'])
+            if pid in seen:raise ValueError('Jugadores repetidos')
+            seen.add(pid)
+            if pid in listed or pid not in roster or 'points' not in roster[pid]['rates']:continue
+            if (roster[pid].get('position')=='D')!=(name.startswith('d')):continue
+            groups[pid]=name
+    forwards=sum(name.startswith('f') for name in groups.values())
+    defense=len(groups)-forwards
+    if len(groups)<15 or forwards<9 or defense<4:
+        raise ValueError(f'Cobertura insuficiente de alineación: {len(groups)}/18 ({forwards} F, {defense} D)')
+    candidates=[p for p in roster.values() if 'points' in p['rates'] and p.get('position') not in {'G',None}]
+    ranked=sorted(candidates,key=lambda p:(-p['expected_minutes'],p['player_id']))
+    if len(groups)==18:
+        usual=ranked[:18] # same reference as the original complete-lineup experiment
+    else:
+        usual=[p for p in ranked if p['position']!='D'][:forwards]+[p for p in ranked if p['position']=='D'][:defense]
+    if len(usual)!=len(groups):raise ValueError('Plantilla de referencia incompleta')
+    def contribution(p):return p['rates']['points']*p['expected_minutes']/60
+    delta=sum(contribution(roster[pid]) for pid in groups)-sum(map(contribution,usual))
+    return dict(lineup_status=side['lineup_status'],lineup_points_change=delta,verified_slots=len(groups),
+                total_slots=18,excluded_units=skipped,selected_player_ids=list(groups),
+                listed_availability=listed,baseline_player_ids=[p['player_id'] for p in usual])
+
+
+def winner_features(entry, docs, pairs, available, refs):
+    base={k:entry[k] for k in ('game_id','season','game_type','start_time_utc','home_team_id','away_team_id')}
+    gid=entry['game_id']; x,samples=feature_values(entry,docs['context'],docs['advanced'])
+    context={}; score_x={}
+    for side in ('home','away'):
+        roster={}
+        for pid,p in pairs['players'][side]['players'].items():
+            try:
+                roster[str(pid)]=official_player(p,gid)
+            except (KeyError,TypeError,ValueError):continue
+        try: data=winner_lineup(pairs['lineups'][side],roster)
+        except (KeyError,TypeError,ValueError) as error:raise ValueError(f'{side}: {error}') from error
+        pool=goalie_values(pairs['goalies'][side],gid,winner=True)
+        starter=pairs['goalie_starters'][side];pid=str(starter.get('player_id'))
+        if starter.get('identity_status')!='matched' or starter.get('status') not in {'confirmed','projected'} or pid not in pool:
+            raise ValueError(f'{side}: Titular y resumen de portero sin cobertura verificable')
+        context[side]={**data,'goalie_status':starter['status'],'goalie':pool[pid]}
+    for side,opponent in [('home','away'),('away','home')]:
+        crossed=.5*(pairs['advanced'][side]['periods']['season']['metrics']['xgf_per60']+
+                    pairs['advanced'][opponent]['periods']['season']['metrics']['xga_per60'])
+        score_x[side]=[crossed,x[1] if side=='home' else -x[1],context[opponent]['goalie']['gsax60'],
+                       0.,context[side]['lineup_points_change']]
+    sources=tuple(n for n in SOURCES if n!='special_teams')
+    return {**base,'score_x':score_x,'samples':samples,'context':context,
+        'sources':{n:{k:refs[n][k] for k in ('commit','file_sha256')} for n in sources},
+        'input_available_at':max(available[n] for n in sources).isoformat(),
+        'definition':'official_final_score_including_ot_so','lineup_policy':'supported_slots_matched_reference_v1'}
+
 
 
 def pp_input(pair,side,gid,context_ids):
@@ -151,6 +229,11 @@ def extract(entry,now,reader=read_source):
         except (KeyError,TypeError,ValueError) as error:issues['players_features']=str(error)
     else:issues['players_features']='Referencias necesarias ausentes: '+', '.join(sorted(needed-set(docs)))
     winner_sources=tuple(n for n in SOURCES if n!='special_teams')
+    missing=set(winner_sources)-set(docs)
+    if missing:issues['winner_features']='Referencias necesarias ausentes: '+', '.join(sorted(missing))
+    else:
+        try:winner_inputs=winner_features(entry,docs,pairs,available,refs)
+        except (KeyError,TypeError,ValueError) as error:issues['winner_features']=str(error)
     if set(winner_sources)<=set(docs) and len(rosters)==2 and len(lineups)==2:
         try:
             context_ids={s:pairs['context'][s]['form']['game_ids'] for s in ('home','away')}
@@ -183,11 +266,6 @@ def extract(entry,now,reader=read_source):
                 crossed=.5*(pairs['advanced'][side]['periods']['season']['metrics']['xgf_per60']+pairs['advanced'][opponent]['periods']['season']['metrics']['xga_per60'])
                 score_x[side]=[crossed,x[1] if side=='home' else -x[1],goalie[opponent]['gsax60'],
                               0.,meta[side]['lineup_points_change']]
-            winner_inputs={**base,'score_x':{side:list(values) for side,values in score_x.items()},
-                'samples':samples,'context':meta,
-                'sources':{n:{k:refs[n][k] for k in ('commit','file_sha256')} for n in winner_sources},
-                'input_available_at':max(available[n] for n in winner_sources).isoformat(),
-                'definition':'official_final_score_including_ot_so'}
             for side in ('home','away'):
                 score_x[side][3]=pp_input(pairs['special_teams'],side,gid,context_ids)
             score={**base,'score_x':score_x,'samples':samples,'context':meta,'scenarios':scenarios,
