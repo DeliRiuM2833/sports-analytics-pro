@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 
 from nba_context import CARACAS, annotate_opponents, instant, normalize_event, parse_injuries, parse_standings, team_context
 
+from nba_official_injuries import INDEX as OFFICIAL_INDEX, FILE as OFFICIAL_FILE, enrich
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 STANDINGS = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
@@ -112,7 +114,7 @@ def build(today, fetcher=fetch):
                "standings": {"status": "pending", "source": "ESPN", "url": STANDINGS},
                "injuries": {"status": "pending", "source": "ESPN", "url": BASE + "/injuries"},
                "official_injuries": {"status": "pending", "source": "NBA",
-                                     "url": f"https://official.nba.com/nba-injury-report-{season-1}-{str(season)[-2:]}-season/"}}
+                                     "url": OFFICIAL_INDEX}}
     warnings = []
     standings, injuries = {}, {}
     for name, parser, url in (("standings", parse_standings, STANDINGS + f"?season={season}"),
@@ -156,6 +158,16 @@ def validate(document, today=None):
             c = context[side]
             if c["team_id"] != game[side + "Team"]["id"] or c["cutoff"] != game["startTimeUTC"]:
                 raise ValueError("Contexto de equipo incorrecto")
+            injury = c.get("official_availability")
+            if injury is not None:
+                if (not OFFICIAL_FILE.fullmatch(injury["url"])
+                        or instant(injury["published_at"]) >= instant(c["cutoff"])
+                        or injury["state"] not in {"unknown", "clear", "not_submitted", "reported"}
+                        or (injury["state"] == "reported") != bool(injury["players"])):
+                    raise ValueError("Reporte de lesiones NBA inválido o posterior al corte")
+                if any(not p["player"] or p["status"] not in {"Available", "Out", "Doubtful", "Probable", "Questionable"}
+                       for p in injury["players"]):
+                    raise ValueError("Estado de disponibilidad oficial inválido")
             for window in c["windows"].values():
                 if window["wins"] + window["losses"] != window["n"]:
                     raise ValueError("Muestra NBA inconsistente")
@@ -176,7 +188,9 @@ def main():
         print(f"NBA: {len(document['games'])} encuentros, cobertura y cortes verificados")
         return
     try:
-        document = validate(build(today), today)
+        document = build(today)
+        enrich(document, datetime.now(timezone.utc))
+        document = validate(document, today)
         atomic_json(args.output_dir / "context.json", document)
         atomic_json(args.output_dir / "status.json", {"status": "partial" if document["warnings"] else "ok",
                     "attempted_at": datetime.now(timezone.utc).isoformat(), "date": today.isoformat(),
