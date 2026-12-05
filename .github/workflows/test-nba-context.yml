@@ -37,9 +37,12 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_nba_context.py -v
           python -m unittest discover -s tests -p test_nba_sync.py -v
+          python -m unittest discover -s tests -p test_nba_official_injuries.py -v
           python -m unittest discover -s tests -p test_preview_lineups_by_game.py -v
           for file in assets/js/nba/*.js; do node --input-type=module --check < "$file"; done
-      - name: Descargar datos ESPN y validar la jornada
+      - name: Instalar lector de boletines PDF
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Descargar datos ESPN, reporte NBA y validar la jornada
         run: |
           python scripts/update_nba_context.py
           python scripts/update_nba_context.py --validate data/nba/context.json
@@ -56,3 +59,4 @@ jobs:
             diagnostics/nba-context-ui/
             data/nba/status.json
           if-no-files-found: ignore
+

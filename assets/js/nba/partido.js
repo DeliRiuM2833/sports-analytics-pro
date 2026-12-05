@@ -65,15 +65,35 @@ function form(){
   standings.append(el("p","nba-note","La clasificación es la actual al descargar y no cambia con la ventana. Puede incorporar resultados del día; no representa una clasificación histórica prepartido."));root.append(standings);
 }
 function availability(){
-  root.append(el("h2","","Disponibilidad · Avisos actuales de ESPN"),el("p","nba-note","Resumen provisional. El reporte oficial NBA, los quintetos y las restricciones de minutos se integrarán en Alineaciones, bajas y rotaciones. Si el encuentro ya empezó, estos avisos no reconstruyen su previa."));
+  root.append(el("h2","","Disponibilidad · Reporte oficial NBA"),
+    el("p","nba-note","Se muestra el último reporte encontrado antes del inicio. No confirma el quinteto ni los minutos; el reporte puede seguir cambiando hasta el partido."));
   const cols=el("div","nba-cols");
-  const labels={Out:"Baja", "Day-To-Day":"Día a día",Questionable:"Cuestionable",Doubtful:"Dudoso",Probable:"Probable"};
-  for(const side of ["away","home"]){const c=context[side],p=panel(game[side+"Team"].name);
-    if(!Array.isArray(c.availability)||!c.availability.length)p.append(el("p","nba-warn",Array.isArray(c.availability)?"La fuente no lista avisos para este equipo. La disponibilidad completa sigue sin confirmar.":"— · No se pudo verificar un reporte para este equipo."));
-    else for(const injury of c.availability){const box=el("div","nba-entry");box.append(el("h3","",injury.player||"Jugador sin identificar"),el("p","nba-warn",labels[injury.status]||injury.status||"Estado por verificar"),el("p","nba-note",`Aviso: ${when(injury.reported_at)} · Caracas`));if(injury.detail){const d=el("details"),s=el("summary","","Detalle original de la fuente");d.append(s,el("p","nba-note",injury.detail));box.append(d);}p.append(box);}
+  const labels={Out:"Baja",Available:"Disponible","Day-To-Day":"Día a día",Questionable:"Cuestionable",Doubtful:"Dudoso",Probable:"Probable"};
+  for(const side of ["away","home"]){
+    const c=context[side],p=panel(game[side+"Team"].name),official=c.official_availability;
+    if(official){
+      p.append(el("p","nba-note",`Publicado: ${when(official.published_at)} · Caracas`));
+      if(typeof official.url==="string" && /^https:\/\/ak-static\.cms\.nba\.com\/referee\/injury\/Injury-Report_[0-9_AMP-]+\.pdf$/.test(official.url)){
+        const link=el("a","nba-source-link","Abrir reporte oficial (PDF)");link.href=official.url;link.target="_blank";link.rel="noopener noreferrer";p.append(link);
+      }
+    }
+    if(official?.state==="clear")p.append(el("p","muted","El reporte no lista jugadores para este equipo."));
+    else if(official?.state==="reported"){
+      for(const entry of official.players){
+        const box=el("div","nba-entry");box.append(el("h3","",entry.player),el("p",entry.status==="Available"?"muted":"nba-warn",labels[entry.status]||"Estado por verificar"));p.append(box);
+      }
+    }else{
+      p.append(el("p","nba-warn",official?.state==="not_submitted"?"El equipo aún no había enviado su reporte.":"— · No hay reporte oficial verificable para este equipo."));
+      if(Array.isArray(c.availability)&&c.availability.length){
+        const espn=el("details"),title=el("summary","","Avisos actuales de ESPN · Provisionales");
+        espn.append(title,el("p","nba-note","Estos avisos no sustituyen el reporte oficial ni reconstruyen la previa."));
+        for(const entry of c.availability)espn.append(el("p","",`${entry.player||"Jugador sin identificar"} · ${labels[entry.status]||entry.status||"Estado por verificar"}`));
+        p.append(espn);
+      }
+    }
     cols.append(p);
   }
-  root.append(cols,panel("Alineaciones, bajas y rotaciones",el("p","","El detalle de quintetos, sustitutos y minutos previstos corresponde a esa sección. El calendario no permite confirmar una lesión ni una restricción de minutos.")));
+  root.append(cols,el("p","nba-note","Los quintetos, sustitutos y minutos previstos se mostrarán en Alineaciones, bajas y rotaciones."));
 }
 function render(){
   tabs.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===active)));
