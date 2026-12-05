@@ -105,7 +105,8 @@ def make_windows(target, team, history, boxes):
     return out
 
 
-def build(context, fetch, read_cache=lambda g:None, write_cache=lambda g,b:None):
+def collect_boxes(context, fetch, read_cache, write_cache, parser):
+    """Fetch pre-target final games once across the teams in the daily slate."""
     target_games=context["games"]
     season=context["season"]["year"]
     team_types=sorted({(g[s+"Team"]["id"],g["season_type"]) for g in target_games for s in ("away","home")})
@@ -138,15 +139,20 @@ def build(context, fetch, read_cache=lambda g:None, write_cache=lambda g,b:None)
         try:
             cached=read_cache(g)
             if cached is None:
-                cached=parse_box(fetch(f"{BASE}/summary?event={g['id']}"),g)
+                cached=parser(fetch(f"{BASE}/summary?event={g['id']}"),g)
                 write_cache(g,cached)
             return g["id"],cached
         except (KeyError, ValueError, TypeError, OSError):
             return g["id"],None
     with ThreadPoolExecutor(max_workers=6) as pool:
         boxes=dict(pool.map(box,candidates.values()))
+    return histories, boxes
+
+
+def build(context, fetch, read_cache=lambda g:None, write_cache=lambda g,b:None):
+    histories, boxes = collect_boxes(context, fetch, read_cache, write_cache, parse_box)
     result={}
-    for g in target_games:
+    for g in context["games"]:
         row={"cutoff":g["startTimeUTC"],"teams":{}}
         for side in ("away","home"):
             tid=g[side+"Team"]["id"]
