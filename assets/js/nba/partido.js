@@ -1,4 +1,4 @@
-import {loadRotation} from "./rotation.js?v=nba-b3-rot-v1";
+import {loadRotation} from "./rotation.js?v=nba-b3-rot-v2";
 import {loadLineups} from "./lineups.js?v=nba-b3-v1";
 import {loadPerformance} from "./performance.js?v=nba-b2-v2";
 import {el,val,yes,when,loadData,gameHeader,saveButton,table,panel} from "./shared.js?v=nba-b1-v1";
