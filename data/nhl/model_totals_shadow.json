@@ -16330,6 +16330,111 @@
       "publication_status": "published_before_start",
       "frozen": false,
       "result": null
+    },
+    "2026020475": {
+      "prediction": {
+        "game_id": "2026020475",
+        "start_time_utc": "2026-12-06T03:00:00Z",
+        "class_probabilities": [
+          0.2562352331441864,
+          0.20523138021064766,
+          0.05772001783819305,
+          0.480813368806973
+        ],
+        "totals_probabilities": {
+          "4.5": {
+            "over": 0.7437647668558137,
+            "under": 0.2562352331441864
+          },
+          "5.5": {
+            "over": 0.538533386645166,
+            "under": 0.4614666133548341
+          },
+          "6.5": {
+            "over": 0.480813368806973,
+            "under": 0.5191866311930271
+          }
+        },
+        "extrapolation": [],
+        "confidence": null,
+        "probability_interval": null,
+        "model_version": "nhl-totals-final-context-5v5-v0.1",
+        "scope": "official_final_total_including_ot_so",
+        "training_sha256": "c49a8cd837992c015bd027a7eb30ab3ecf54a5a79a79a6d91fcd684fe4fa377d",
+        "generated_at": "2026-12-05T14:48:25.871953+00:00",
+        "baseline_uniform": {
+          "4.5": {
+            "over": 0.75,
+            "under": 0.25
+          },
+          "5.5": {
+            "over": 0.5,
+            "under": 0.5
+          },
+          "6.5": {
+            "over": 0.25,
+            "under": 0.75
+          }
+        },
+        "baseline_constant": {
+          "4.5": {
+            "over": 0.7895001043781471,
+            "under": 0.21049989562185295
+          },
+          "5.5": {
+            "over": 0.5679278426478451,
+            "under": 0.43207215735215493
+          },
+          "6.5": {
+            "over": 0.4561064652604657,
+            "under": 0.5438935347395344
+          }
+        },
+        "sources": {
+          "context": {
+            "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+            "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+          },
+          "advanced": {
+            "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+            "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+          }
+        },
+        "samples": {
+          "home": {
+            "games": 31,
+            "minutes": 1510.583333,
+            "rest_days": 0
+          },
+          "away": {
+            "games": 28,
+            "minutes": 1378.516667,
+            "rest_days": 1
+          }
+        },
+        "status": "experimental_shadow_prediction",
+        "caveats": [
+          "Sin porteros, PP/PK, bajas, alineaciones ni sensibilidad cuantificada.",
+          "No son recomendaciones ni probabilidades activadas en la página."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "home_team_id": 23,
+        "away_team_id": 25,
+        "model_id": "ca33c4f51715717e783dbeaadde9e3c64c49e5470360d65de0e9aaed4a57aea0",
+        "training_cutoff": "2026-12-05T14:48:25.871953+00:00",
+        "input_available_at": "2026-12-05T14:21:31+00:00",
+        "features": [
+          4.8439595,
+          1
+        ],
+        "source_head": "8cd76a59a25d859c697aa7c5c6a583ff63ec5c55"
+      },
+      "prediction_sha256": "451d151a9308b5bc20fd083033f71593db04b466c187186dd8da095b618386fe",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
     }
   },
   "models": {
@@ -20981,9 +21086,9 @@
       "season": 20262027
     }
   },
-  "updated_at": "2026-12-05T13:54:57.384489+00:00",
+  "updated_at": "2026-12-05T14:48:25.889275+00:00",
   "latest_candidate_issues": [],
-  "latest_candidate_generated_at": "2026-12-05T13:54:57.367743+00:00",
+  "latest_candidate_generated_at": "2026-12-05T14:48:25.871953+00:00",
   "latest_training_games": 176,
   "latest_training_coverage": [
     {
@@ -20995,7 +21100,7 @@
         "6": 19,
         "7_or_more": 81
       },
-      "training_cutoff": "2026-12-05T13:54:57.367743+00:00"
+      "training_cutoff": "2026-12-05T14:48:25.871953+00:00"
     }
   ]
 }

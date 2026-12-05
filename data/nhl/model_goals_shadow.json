@@ -16142,6 +16142,85 @@
       "publication_status": "published_before_start",
       "frozen": false,
       "result": null
+    },
+    "2026020475": {
+      "prediction": {
+        "game_id": "2026020475",
+        "start_time_utc": "2026-12-06T03:00:00Z",
+        "expected_goals": {
+          "home": 2.6816721527549268,
+          "away": 3.395657747328203,
+          "total": 6.07732990008313
+        },
+        "extrapolation": [],
+        "confidence": null,
+        "prediction_interval": null,
+        "over_under_probabilities": null,
+        "model_version": "nhl-goals-final-context-5v5-v0.1",
+        "training_sha256": "9804ed978bf9bcc0af7e1d454e7814454ec8cb78480eeaab7ed3cca926ee6b34",
+        "generated_at": "2026-12-05T14:48:17.787777+00:00",
+        "status": "experimental_shadow_prediction",
+        "scope": "official_final_score_including_ot_so",
+        "sources": {
+          "context": {
+            "commit": "da9412fdacfeb245325e06bbeedb2b6b43fff9a2",
+            "file_sha256": "6aa15de00d7b94c7ea5d1ce4e0a751a11aa08cdf23a81058ac893bcf60263516"
+          },
+          "advanced": {
+            "commit": "7af38881ee16a80bf69e86d2ff23a31fe0dad125",
+            "file_sha256": "89ec0c1ab8bf634e7dea04a6f93b82f1b2281714c6bac81d06743b16c8dbc555"
+          }
+        },
+        "samples": {
+          "home": {
+            "games": 31,
+            "minutes": 1510.583333,
+            "rest_days": 0
+          },
+          "away": {
+            "games": 28,
+            "minutes": 1378.516667,
+            "rest_days": 1
+          }
+        },
+        "caveats": [
+          "Sin porteros, PP/PK, bajas ni alineaciones.",
+          "No equivale a marcador exacto, distribución ni probabilidad de over/under."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "home_team_id": 23,
+        "away_team_id": 25,
+        "model_id": "31a3cd20db37b0c859cf0cba1bb068f77b0e820d9b3ef458af643188b6d94822",
+        "training_cutoff": "2026-12-05T14:48:17.787777+00:00",
+        "input_available_at": "2026-12-05T14:21:31+00:00",
+        "features": {
+          "home": [
+            2.1673975,
+            -1
+          ],
+          "away": [
+            2.676562,
+            1
+          ]
+        },
+        "source_head": "8cd76a59a25d859c697aa7c5c6a583ff63ec5c55",
+        "baseline_mean": {
+          "home": 3.028409090909091,
+          "away": 3.2613636363636362,
+          "total": 6.2897727272727275
+        },
+        "baseline_median": {
+          "home": 3.0,
+          "away": 3.0,
+          "total": 6.0
+        }
+      },
+      "prediction_sha256": "23d13a9fb2b669d69b5d582ecaa940ca84e8adb06274123dd7a59dc50eb98c3d",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
     }
   },
   "models": {
@@ -20570,8 +20649,8 @@
       "season": 20262027
     }
   },
-  "updated_at": "2026-12-05T13:54:48.868373+00:00",
+  "updated_at": "2026-12-05T14:48:17.805604+00:00",
   "latest_candidate_issues": [],
-  "latest_candidate_generated_at": "2026-12-05T13:54:48.849928+00:00",
+  "latest_candidate_generated_at": "2026-12-05T14:48:17.787777+00:00",
   "latest_training_games": 176
 }
