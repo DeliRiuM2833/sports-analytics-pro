@@ -1,0 +1,56 @@
+/* Scoped to the NBA performance section so Context and NHL are unchanged. */
+.nba-page #nba-performance {
+  --perf-away:#6fe7d4;
+  --perf-home:#a9c6ff;
+  --perf-surface:#111c2b;
+  padding:clamp(13px, 3.3vw, 26px);
+  border-color:#344b62;
+  background:radial-gradient(ellipse at 0 0, #1a333d 0%, transparent 53%),var(--panel);
+}
+#nba-performance .perf-eyebrow {margin:0 0 5px;color:#9cbdca;font-size:.66rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+#nba-performance .perf-head h2 {margin:0;font-size:clamp(1.25rem, 3vw, 1.75rem);line-height:1.15}
+#nba-performance .perf-caption {margin:6px 0 0;color:#b0bdce;font-size:.79rem;line-height:1.4}
+#nba-performance .perf-matchup {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0}
+#nba-performance .perf-team {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:9px;background:var(--perf-surface);border:1px solid #354b61;border-radius:10px;min-width:0}
+#nba-performance .perf-away {--perf-side:var(--perf-away)}
+#nba-performance .perf-home {--perf-side:var(--perf-home)}
+#nba-performance .perf-ticker {display:grid;place-items:center;min-width:2rem;min-height:2rem;border-radius:7px;background:#203344;color:var(--perf-side);font-size:.65rem;font-weight:850}
+#nba-performance .perf-team strong {display:block;font-size:.84rem;color:var(--perf-side)}
+#nba-performance .perf-sample {display:block;color:#b0bdce;font-size:.67rem;line-height:1.25;margin-top:3px}
+#nba-performance .nba-performance-controls {display:flex;flex-wrap:wrap;align-items:end;gap:9px 16px;margin:0}
+#nba-performance .perf-filter {display:grid;gap:3px;flex:1 1 230px;min-width:0}
+#nba-performance .perf-control-label {font-size:.69rem;color:#bdd0df;font-weight:650}
+#nba-performance .nba-switch {gap:4px;flex-wrap:wrap;margin:0}
+#nba-performance .nba-switch button {flex:1 1 auto;min-width:0;padding:6px 8px;font-size:.76rem;font-weight:650;line-height:1.2;border-radius:8px;background:#111a28}
+#nba-performance .nba-switch button[aria-pressed="true"] {color:#b5fff0;background:#204147;border-color:#58cbb7}
+#nba-performance .perf-views {margin:13px 0;padding:5px;background:#101925;border:1px solid #344457;border-radius:11px}
+#nba-performance .perf-views button {border-color:transparent}
+#nba-performance select {display:block;width:100%;min-height:44px;padding:6px 8px;font:inherit;font-size:.77rem;color:var(--text);color-scheme:dark;background:#111a28;border:1px solid #435771;border-radius:8px}
+#nba-performance :is(button,select,a):focus-visible {outline:2px solid #b8fff2;outline-offset:2px}
+#nba-performance .perf-kpis {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#nba-performance .perf-kpi {min-width:0;background:#142235;border:1px solid #344b62;border-radius:10px;padding:9px 8px}
+#nba-performance .perf-kpi h3 {font-size:.78rem;margin:0;line-height:1.2}
+#nba-performance .perf-kpi p {font-size:.68rem;color:#b0bdce;margin:3px 0 7px;line-height:1.25}
+#nba-performance .perf-scores {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-variant-numeric:tabular-nums}
+#nba-performance .perf-score {color:var(--perf-side);display:flex;flex-direction:column;gap:2px;min-width:0}
+#nba-performance .perf-score strong {font-size:clamp(.84rem, 3.2vw, 1.35rem);line-height:1.12;white-space:nowrap}
+#nba-performance .perf-score small {font-size:.59rem;font-weight:700}
+#nba-performance section.nba-panel {background:#141e2e;border-color:#354559;padding:clamp(10px, 2.4vw, 17px);margin:10px 0 0}
+#nba-performance section.nba-panel h2 {font-size:1rem;margin:0 0 6px}
+#nba-performance :is(th,td) {padding:8px 4px;font-size:.74rem}
+#nba-performance thead th:first-child {width:48%}
+#nba-performance .perf-compare thead th:nth-child(2) {color:var(--perf-away)}
+#nba-performance .perf-compare thead th:nth-child(3) {color:var(--perf-home)}
+#nba-performance tr:last-child > * {border-bottom:0}
+@media(max-width:360px){
+  #nba-performance .perf-team {gap:5px;padding:7px}
+  #nba-performance .perf-kpis {grid-template-columns:1fr}
+  #nba-performance .perf-kpi {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px 8px}
+  #nba-performance .perf-kpi p {grid-column:1;margin:2px 0}
+  #nba-performance .perf-scores {grid-column:2;grid-row:1 / span 2}
+}
+#nba-performance .nba-switch.perf-views {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.78fr);
+}
+#nba-performance .perf-views button {padding-inline:2px;font-size:clamp(.65rem,2.7vw,.76rem)}

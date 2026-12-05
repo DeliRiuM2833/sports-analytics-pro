@@ -17,7 +17,9 @@ function toggles(options,current,onChange,label){
 }
 
 export async function loadPerformance(root, game, date){
-  const heading=el("h2","","Rendimiento de los equipos");
+  const heading=el("header","perf-head");
+  heading.append(el("p","perf-eyebrow","Comparativa NBA"),el("h2","","Rendimiento de los equipos"),
+    el("p","perf-caption","Datos prepartido · Posesiones y ratings estimados."));
   root.hidden=false;
   root.replaceChildren(heading,el("p","nba-note","Cargando estadísticas del encuentro…"));
   let doc, item;
@@ -31,7 +33,29 @@ export async function loadPerformance(root, game, date){
     root.replaceChildren(heading,el("p","nba-warn","Sin datos verificados de rendimiento para esta jornada. El contexto del partido sigue disponible."));return;
   }
   let period="season", loc="all", tab="summary";
-  const names=[game.awayTeam.name,game.homeTeam.name];
+  const teams=[game.awayTeam,game.homeTeam];
+  const names=teams.map(t=>t.name);
+  const sides=["away","home"];
+  const abbreviations=teams.map((t,i)=>t.abbrev || (i===0?"VIS":"LOC"));
+  function teamTile(i,window) {
+    const tile=el("div","perf-team perf-"+sides[i]);
+    const ticker=el("span","perf-ticker",abbreviations[i]);ticker.setAttribute("aria-hidden","true");
+    const info=el("div");
+    info.append(el("strong","",names[i]), el("span","perf-sample",(game.neutral?"Sede neutral":i===0?"Visitante":"Local")+" · "+
+      (window?window.verified+"/"+window.expected+" PJ":"Sin muestra")));
+    tile.append(ticker,info); return tile;
+  }
+  function ratingCard(label,detail,key,stats) {
+    const card=el("section","perf-kpi");
+    const scores=el("div","perf-scores");
+    stats.forEach((st,i)=>{
+      const value=st?.[key],score=el("div","perf-score perf-"+sides[i]);
+      score.append(el("small","",abbreviations[i]),el("strong","",key==="net"&&value>0?"+"+show(value):show(value)));
+      scores.append(score);
+    });
+    card.append(el("h3","",label),el("p","",detail),scores);
+    return card;
+  }
   function render(){
     const windows=["away","home"].map(side=>item.teams[side].windows?.[loc]?.[period]);
     const stats=windows.map(w=>w?.stats);
@@ -41,25 +65,33 @@ export async function loadPerformance(root, game, date){
       ["Libres · anotados / intentados",...stats.map(s=>volume(s,prefix,"ft"))],
       pair("eFG% · Eficiencia de campo",prefix+"efg",true),pair("TS% · Incluye libres",prefix+"ts",true),
       pair("FTA/FGA · Libres por intento de campo",prefix+"ftr",true)];}
-    const grid=(title,rows)=>panel(title,table(["Estadística",...names],rows));
+    const grid=(title,rows)=>{
+      const result=panel(title,table(["Estadística",...names],rows));result.classList.add("perf-compare");return result;
+    };
     const controls=el("div","nba-performance-controls");
-    controls.append(toggles(periods,period,k=>{period=k;render();document.querySelector("#nba-performance [aria-label='Período estadístico'] [aria-pressed=true]")?.focus();},"Período estadístico"));
-    const label=el("label","nba-note","Condición de los equipos ");
+    const range=el("div","perf-filter");
+    range.append(el("span","perf-control-label","Período"),toggles(periods,period,k=>{period=k;render();root.querySelector("[aria-label='Período estadístico'] [aria-pressed=true]")?.focus();},"Período estadístico"));
+    controls.append(range);
+    const label=el("label","perf-filter");
+    label.append(el("span","perf-control-label","Condición de los equipos"));
     const select=el("select");select.setAttribute("aria-label","Condición de los equipos");
-    for(const [k,v] of [["all","Todos sus partidos"],["split",names[0]+" visitante / "+names[1]+" local"]]){
-      const option=el("option","",v);option.value=k;select.append(option);
-    }
-    select.value=loc;select.onchange=()=>{loc=select.value;render();root.querySelector("select")?.focus();};label.append(select);controls.append(label);
-    const samples=windows.map((w,i)=>names[i]+": "+(w?w.verified+"/"+w.expected+" partidos verificados":"sin cobertura verificada"));
+    for(const [key,label] of [["all","Todos sus partidos"],["split","Visitante / local"]]){const o=el("option","",label);o.value=key;o.selected=loc===key;select.append(o);}
+    select.onchange=()=>{loc=select.value;render();root.querySelector("select")?.focus();};label.append(select);controls.append(label);
+    const matchup=el("div","perf-matchup");windows.forEach((w,i)=>matchup.append(teamTile(i,w)));
     const tabBar=toggles(tabs,tab,k=>{tab=k;render();root.querySelector("[aria-label='Vistas de rendimiento'] [aria-pressed=true]")?.focus();},"Vistas de rendimiento");
+    tabBar.classList.add("perf-views");
     const view=el("div");view.setAttribute("aria-live","polite");
-    root.replaceChildren(heading,el("p","nba-note","Comparativa con partidos previos al encuentro. Las posesiones y los ratings son estimados."),controls,
-      el("p","nba-note",samples.join(" · ")),tabBar,view);
+    root.replaceChildren(heading,matchup,controls,tabBar,view);
     if(windows.some(w=>!w?.stats))view.append(el("p","nba-warn","Si no está completa la muestra de un equipo, se muestra —. No se sustituye por partidos más antiguos."));
-    if(tab==="summary")view.append(grid("Eficiencia y ritmo",[
-      pair("ORtg · Puntos anotados por 100 posesiones","ortg"),pair("DRtg · Puntos recibidos por 100 posesiones","drtg"),
-      pair("Net Rating · Diferencia por 100 posesiones","net"),pair("Pace · Posesiones por 48 minutos","pace"),
-      pair("Puntos anotados por partido","points"),pair("Puntos recibidos por partido","opp_points")]));
+    if(tab==="summary"){
+      const kpis=el("div","perf-kpis");
+      kpis.append(ratingCard("Ataque","Puntos a favor por 100","ortg",stats),
+        ratingCard("Defensa","Puntos en contra por 100","drtg",stats),
+        ratingCard("Balance","Diferencia por 100","net",stats));
+      view.append(kpis,grid("Eficiencia y ritmo",[
+        pair("Ritmo · Posesiones por 48 min","pace"),
+        pair("Puntos anotados por partido","points"),pair("Puntos recibidos por partido","opp_points")]));
+    }
     if(tab==="shooting")view.append(grid("Tiro a favor · Por partido",shooting("")),grid("Tiro permitido · Por partido",shooting("opp_")));
     if(tab==="poss")view.append(grid("Cuidado del balón y rebote",[
       pair("TOV% · Pérdidas propias","tov",true),pair("TOV% · Pérdidas del rival","opp_tov",true),
