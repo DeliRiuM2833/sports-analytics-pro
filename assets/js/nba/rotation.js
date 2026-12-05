@@ -19,25 +19,77 @@ function choices(label, options, active, selection) {
   return group;
 }
 
-function history(date, row) {
+function rowTitle(player) {
+  const role = player.starts > player.bench ? ["start", "Titular habitual"]
+    : player.bench > player.starts ? ["bench", "Banco habitual"] : ["mixed", "Rol mixto"];
+  const label = el("div", "nba-rot-player");
+  label.append(el("strong", "nba-rot-name", player.name),
+    el("span", `nba-rot-badge nba-rot-${role[0]}`, role[1]));
+  return label;
+}
+
+function minutesTable(players) {
+  const t = table(["Jugador", "Min/PJ", "Titular", "Banco"],
+    players.map(p => [p.name, decimal.format(p.minutes), p.starts, p.bench]));
+  t.classList.add("nba-rot-table");
+  const scale = Math.max(48, ...players.map(p => p.minutes));
+  for (const [index, p] of players.entries()) {
+    const cells = t.tBodies[0].rows[index].cells;
+    cells[0].replaceChildren(rowTitle(p));
+    const meter = el("span", "nba-rot-meter");
+    meter.setAttribute("aria-hidden", "true");
+    const fill = el("span");
+    fill.style.width = `${100 * p.minutes / scale}%`;
+    meter.append(fill);
+    cells[1].replaceChildren(el("strong", "nba-rot-minutes", decimal.format(p.minutes)), meter);
+    for (const [i, key, role] of [[2,"starts","start"],[3,"bench","bench"]]) {
+      cells[i].replaceChildren(el("span", `nba-rot-count ${p[key] ? "nba-rot-"+ role : "nba-rot-zero"}`, p[key]));
+    }
+  }
+  return t;
+}
+
+function scorecard(label, value, note, emphasis = false) {
+  const item = el("div", `nba-rot-score${emphasis ? " nba-rot-score-focus" : ""}`);
+  item.append(el("span", "nba-rot-kicker", label), el("strong", "nba-rot-value", value),
+    el("span", "nba-rot-detail", note));
+  return item;
+}
+
+function history(row) {
   const fragment = document.createDocumentFragment();
   if (!row?.verified) {
     fragment.append(el("p", "nba-warn", row?.expected === 0 ? "No hay partidos previos en esta ventana." : "— · Aún no hay box scores verificados para esta selección."));
     return fragment;
   }
-  fragment.append(el("p", row.verified < row.expected ? "nba-warn" : "nba-note",
-    `${row.verified} de ${row.expected} partidos verificados · Minutos por aparición · ${date}`));
+  const leader = row.players[0];
   const reserves = row.players.filter(p => p.bench > 0);
   const first = reserves.filter(p => p.first > 0).sort((a,b) => b.first - a.first || b.minutes - a.minutes);
+  const summary = el("div", "nba-rot-scoreboard");
+  if (leader) summary.append(scorecard("Más minutos por aparición", min(leader.minutes), leader.name, true));
+  summary.append(scorecard("Cobertura de la muestra", `${row.verified} de ${row.expected}`,
+    "Partidos con acta verificada"));
+  if (row.verified < row.expected) summary.lastChild.classList.add("nba-rot-partial");
+  fragment.append(summary);
   const firstBox = panel("Primeros en entrar desde el banco");
-  firstBox.append(el("p", "nba-note", `Primer cambio registrado en el primer cuarto: ${row.first_sample} de ${row.verified} partidos. Si entran juntos, cuentan ambos.`));
+  firstBox.classList.add("nba-rot-surface");
+  firstBox.append(el("p", "nba-rot-detail",
+    `Primer cambio anotado en el 1.er cuarto · ${row.first_sample} de ${row.verified} partidos verificados. Si entran juntos, cuentan ambos.`));
   if (first.length) {
-    for (const p of first.slice(0, 4)) firstBox.append(el("p", "", `${p.name} · ${p.first} de ${row.first_sample} partidos`));
+    const grid = el("ul", "nba-rot-reserves");
+    for (const p of first.slice(0, 4)) {
+      const item = el("li", "nba-rot-reserve");
+      item.append(el("strong", "nba-rot-name", p.name),
+        el("span", "nba-rot-count nba-rot-bench", `${p.first} de ${row.first_sample} partidos`));
+      grid.append(item);
+    }
+    firstBox.append(grid);
   } else firstBox.append(el("p", "muted", "— · Sin primeros cambios verificables."));
-  const rotation = panel("Minutos y rol",
-    table(["Jugador", "Min/PJ", "Titular", "Banco"], row.players.map(p => [p.name, decimal.format(p.minutes), p.starts, p.bench])),
-    el("p", "nba-note", "Titular y Banco indican cuántos partidos jugó en cada rol. El promedio cuenta solo sus apariciones; no proyecta minutos para hoy."));
+  const rotation = panel("Minutos y rol", minutesTable(row.players),
+    el("p", "nba-note", "Titular y Banco cuentan las apariciones en cada rol. Min/PJ es el promedio de los partidos que jugó, no una proyección para hoy."));
+  rotation.classList.add("nba-rot-surface", "nba-rot-minutes-panel");
   const absences = panel("¿Quién jugó más cuando faltó un compañero?");
+  absences.classList.add("nba-rot-surface", "nba-rot-absences");
   if (!row.absences.length) absences.append(el("p", "muted", row.official_known
     ? "El reporte oficial previo no lista bajas para comparar."
     : "— · No hay un reporte oficial previo verificable para cruzar las bajas."));
@@ -63,7 +115,11 @@ export async function loadRotation(root, game, date) {
   const content = el("div");
   content.setAttribute("aria-live", "polite");
   root.hidden = false;
-  root.replaceChildren(el("h2", "", "Rotación y minutos"), el("p", "nba-note", "Historial previo al partido · ESPN"), content);
+  const heading = el("header", "nba-rot-heading");
+  const title = el("div");
+  title.append(el("p", "nba-rot-kicker", "NBA · HISTORIAL PREPARTIDO"), el("h2", "", "Rotación y minutos"));
+  heading.append(title, el("span", "nba-rot-source", "Datos de ESPN"));
+  root.replaceChildren(heading, content);
   content.append(el("p", "muted", "Cargando historial…"));
   let row, report;
   try {
@@ -80,12 +136,12 @@ export async function loadRotation(root, game, date) {
     return;
   }
   const teamOptions = sides.map(s => [s, game[s + "Team"].name]);
-  const controls = el("div"), current = {team: "away", range: "five"};
+  const controls = el("div", "nba-rot-controls"), current = {team: "away", range: "five"};
   root.insertBefore(controls, content);
   function refresh(selection) {
     controls.replaceChildren(choices("Equipo", teamOptions, current.team, "rotationTeam"),
       choices("Período", ranges, current.range, "rotationRange"));
-    content.replaceChildren(history(date, row.teams[current.team].windows?.[current.range]));
+    content.replaceChildren(history(row.teams[current.team].windows?.[current.range]));
     if (selection) {
       [...controls.querySelectorAll("button")].find(b => b.dataset[selection] === current[
         selection === "rotationTeam" ? "team" : "range"])?.focus({preventScroll:true});
