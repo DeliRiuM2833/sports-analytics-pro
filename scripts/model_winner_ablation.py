@@ -61,7 +61,7 @@ def report(observations, coverage, coverage_by_day, issues):
 
 
 def compare(ledger, rows, schedule, now, source_head, *, instant, day, before,
-            stamp, valid_publication, engine):
+            stamp, valid_publication, engine, capture_at=None):
     current = {str(g['id']): g for g in schedule['games']}
     # Existing certified score rows can warm up the model; no historical forecast is counted.
     historical = {r['game_id']: r for r in rows['scores']}
@@ -82,7 +82,10 @@ def compare(ledger, rows, schedule, now, source_head, *, instant, day, before,
             continue
         if existing:
             count('forecast_registered')
-            if not valid_publication(existing, ident['start_time_utc']):
+            if (not valid_publication(existing, ident['start_time_utc']) or
+                not source or not valid_publication(source, ident['start_time_utc']) or
+                existing['body'].get('input_sha256') != source['sha256'] or
+                instant(source['publication']['committed_at'])>instant(existing['publication']['committed_at'])):
                 count('publication_pending' if now<start else 'publication_missing_or_late')
                 continue
             probs=existing['body']['probabilities']
@@ -96,9 +99,15 @@ def compare(ledger, rows, schedule, now, source_head, *, instant, day, before,
                                      'home_win':int(r['goals']['home']>r['goals']['away'])})
             continue
         g=current.get(gid)
-        if (not source or not valid_publication(source,ident['start_time_utc']) or
-            instant(source['publication']['committed_at'])>=now or
-            not ledger.get('schedule_current') or e.get('frozen') or not g or
+        # Source snapshots used by the extractor already have verified pregame commits.
+        # The new derived input and its forecast may be written together; neither
+        # counts unless Git subsequently proves both were published before the game.
+        fresh=(source and source.get('publication') is None and capture_at is not None and
+               source['body'].get('generated_at')==capture_at.isoformat() and capture_at<=now and
+               instant(source['body']['rows']['input_available_at'])<capture_at)
+        published=(source and valid_publication(source,ident['start_time_utc']) and
+                   instant(source['publication']['committed_at'])<now)
+        if (not (published or fresh) or not ledger.get('schedule_current') or e.get('frozen') or not g or
             g.get('gameState') not in {'FUT','PRE'} or (start-now).total_seconds()<=90):
             if source and now>=start: count('no_pregame_forecast')
             continue

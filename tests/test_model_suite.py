@@ -13,7 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import model_score_suite as score
 import model_player_suite as player
 from model_goals import fingerprint
-from model_suite_inputs import official_player,selected_lineup,pp_input,read_source
+from model_suite_inputs import official_player,selected_lineup,pp_input,read_source,winner_lineup,goalie_values
 from model_suite_metrics import aggregate
 from model_suite_results import parse_boxscore,collect,VERSION as RESULTS_VERSION
 from model_suite_checks import activation,eligibility,comparative_guard
@@ -120,6 +120,39 @@ class PlayerTests(unittest.TestCase):
         ids,groups,listed=selected_lineup(s);self.assertEqual(ids,['1']);self.assertEqual(groups['1']['status'],'projected');self.assertEqual(listed,{})
         s['groups'][0]['players']*=2
         with self.assertRaises(ValueError):selected_lineup(s)
+
+
+class WinnerInputTests(unittest.TestCase):
+    def test_partial_lineup_uses_only_supported_slots_and_matched_counts(self):
+        groups=[];roster={}
+        for unit in ('f1','f2','f3','f4','d1','d2','d3'):
+            players=[]
+            for _ in range(3 if unit[0]=='f' else 2):
+                pid=str(len(roster)+1)
+                roster[pid]=dict(player_id=pid,expected_minutes=15,position=unit[0].upper(),rates={'points':2})
+                players.append(dict(player_id=pid,identity_status='matched'))
+            groups.append(dict(group=unit,status='projected',players=players))
+        side=dict(lineup_status='disputed',groups=groups,injuries=[])
+        groups[3]['status']='disputed'
+        out=winner_lineup(side,roster)
+        self.assertEqual(out['verified_slots'],15)
+        self.assertEqual(len(out['baseline_player_ids']),15)
+        self.assertEqual(out['excluded_units'],['f4'])
+        self.assertEqual(out['lineup_points_change'],0.)
+        side['injuries']=[dict(player_id='1',status='out')]
+        with self.assertRaisesRegex(ValueError,'14/18'):winner_lineup(side,roster)
+
+    def test_shots_only_difference_does_not_change_verified_gsax(self):
+        ids=['7','8','9']
+        d=dict(sample_games=3,game_ids=ids,expected_game_ids=ids,coverage_verified=True,
+               counter_agreement=False,counter_mismatches={'7':['ongoal']},
+               situations={'5on5':dict(coverage_verified=True,sample_minutes=180,
+                   totals=dict(xGoals=9,goals=6,icetime=10800),metrics=dict(gsax_per60=1.))})
+        side=dict(goalies={'1':dict(name='A',periods={'season':d})})
+        self.assertEqual(goalie_values(side,'10'),{})
+        self.assertEqual(goalie_values(side,'10',winner=True)['1']['gsax60'],1.)
+        d['counter_mismatches']['7']=['goals']
+        self.assertEqual(goalie_values(side,'10',winner=True),{})
 
 
 class ResultsTests(unittest.TestCase):

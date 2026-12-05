@@ -37,13 +37,17 @@ class WinnerAblationTests(unittest.TestCase):
         schedule={'games':[{'id':1,'gameState':'PRE'}]}
         engine=SimpleNamespace(FEATURES=list('ABCDE'),fit=Mock(return_value={'training_sha256':'hash'}),
                                predict=Mock(return_value={'probabilities':{'home_win':.6}}))
-        def run(at):
+        def run(at, capture_at=None):
             return compare(ledger,rows,schedule,at,'head',instant=datetime.fromisoformat,
                            day=lambda x:x[:10],before=lambda *a:[],
                            stamp=lambda body:{'body':body,'publication':None},
                            valid_publication=lambda c,start:bool(c.get('publication')) and c['publication']['committed_at']<start,
-                           engine=engine)
-        self.assertEqual(run(now)['coverage']['forecast_registered'],1)
+                           engine=engine,capture_at=capture_at)
+        source['publication']=None
+        source['body']['generated_at']=now.isoformat()
+        row['input_available_at']=(now-timedelta(minutes=1)).isoformat()
+        self.assertEqual(run(now)['coverage'].get('forecast_registered',0),0)
+        self.assertEqual(run(now, capture_at=now)['coverage']['forecast_registered'],1)
         first=entry['experiments'][VERSION]
         self.assertIs(first,entry['experiments'][VERSION])
         self.assertEqual(run(now+timedelta(minutes=2))['overall']['games'],0)
@@ -52,6 +56,8 @@ class WinnerAblationTests(unittest.TestCase):
         rows['winner_inputs'].append({'game_id':'1','goals':{'home':4,'away':2}})
         self.assertEqual(run(now+timedelta(hours=2))['overall']['games'],0)
         first['publication']={'committed_at':(now+timedelta(minutes=2)).isoformat()}
+        self.assertEqual(run(now+timedelta(hours=2))['overall']['games'],0)
+        source['publication']=dict(first['publication'])
         self.assertEqual(run(now+timedelta(hours=2))['overall']['games'],1)
         self.assertIs(first,entry['experiments'][VERSION])
 
