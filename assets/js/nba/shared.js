@@ -16,7 +16,7 @@ export function today() {
   return new Intl.DateTimeFormat("en-CA", {timeZone:ZONE,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 }
 export function safeLink(url) {
-  try { const u = new URL(url); return u.protocol === "https:" && ["site.api.espn.com","www.espn.com","official.nba.com"].includes(u.hostname) ? u.href : null; }
+  try { const u = new URL(url); return u.protocol === "https:" && ["site.api.espn.com","www.espn.com","official.nba.com","www.nba.com"].includes(u.hostname) ? u.href : null; }
   catch { return null; }
 }
 export function notice(text) {
@@ -49,11 +49,12 @@ export function renderHealth(data, status) {
     box.append(el("h3", "", label));
     const stale = source.updated_at && Date.now() - new Date(source.updated_at).getTime() > 4 * 3600000;
     box.append(el("p", source.status !== "ok" || stale ? "nba-warn" : "muted",
-      source.status === "ok" ? (stale ? "Datos antiguos" : "Descargado") : source.status === "error" ? "Error de consulta · —" : "Pendiente de integrar"));
+      source.status === "ok" ? (stale ? "Datos antiguos" : "Descargado") : source.status === "partial" ? "Cobertura parcial" : source.status === "error" ? "Error de consulta · —" : "Pendiente de integrar"));
     if (source.updated_at) box.append(el("p", "nba-note", `${when(source.updated_at)} · Caracas`));
     if (key === "calendar" && source.teams) box.append(el("p", "nba-note", `${source.teams}/30 equipos · ${source.season_games} encuentros de calendario`));
     if (key === "calendar") box.append(el("p", "nba-note", "Carga: todos los tipos de competición descargados. Forma: competición del encuentro, antes de su inicio."));
     if (key === "injuries") box.append(el("p", "nba-note", "Avisos actuales; no confirman quintetos ni reconstruyen la previa de partidos iniciados."));
+    if (key === "official_injuries" && Number.isInteger(source.total_teams)) box.append(el("p","nba-note",`${source.covered_teams}/${source.total_teams} equipos con reporte verificado`));
     const href = safeLink(source.url);
     if (href) { const a = el("a", "nba-source-link", "Consultar fuente"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; box.append(a); }
     root.append(box);

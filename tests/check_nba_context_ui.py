@@ -19,9 +19,14 @@ def fixture():
     target = event(900015, 15, state="scheduled")
     games = [event(900000+i, d) for i,d in enumerate([7,9,11,13,14])] + [target]
     before = annotate_opponents(games)
-    return {"schema_version":1,"sport":"NBA","date":"2026-11-15","updated_at":datetime.now(timezone.utc).isoformat(),
+    doc = {"schema_version":1,"sport":"NBA","date":"2026-11-15","updated_at":datetime.now(timezone.utc).isoformat(),
             "sources":{"calendar":{"status":"ok","source":"ESPN","teams":30,"season_games":82}},"games":[target],
             "contexts":{target["id"]:{side:team_context(target,target[side+"Team"]["id"],games,before,{}, {}) for side in ("away","home")}}}
+    doc["contexts"][target["id"]]["away"]["official_availability"]={
+        "state":"reported","published_at":"2026-11-15T18:00:00+00:00",
+        "url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-15_01_00PM.pdf",
+        "players":[{"player":"Ejemplo, Jugador","status":"Questionable"}]}
+    return doc
 
 
 def main():
@@ -63,8 +68,11 @@ def main():
                 if page.get_by_role("button",name="Últimos 10",exact=True).get_attribute("aria-pressed") != "true":
                     raise AssertionError("Ventana no seleccionada")
                 page.get_by_role("tab",name="Disponibilidad",exact=True).click()
-                page.get_by_role("heading",name="Disponibilidad · Avisos actuales de ESPN",exact=True).wait_for()
-                page.get_by_text("— · No se pudo verificar un reporte para este equipo.",exact=True).first.wait_for()
+                page.get_by_role("heading",name="Disponibilidad · Reporte oficial NBA",exact=True).wait_for()
+                page.get_by_text("— · No hay reporte oficial verificable para este equipo.",exact=True).first.wait_for()
+                page.get_by_role("heading",name="Ejemplo, Jugador",exact=True).wait_for()
+                page.get_by_text("Cuestionable",exact=True).wait_for()
+                page.get_by_role("link",name="Abrir reporte oficial (PDF)",exact=True).wait_for()
                 page.get_by_role("tab",name="Resumen",exact=True).click()
                 overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                 if overflow:
