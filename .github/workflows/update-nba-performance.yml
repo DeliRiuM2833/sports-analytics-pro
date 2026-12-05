@@ -11,6 +11,7 @@ on:
       - 'scripts/*nba*performance.py'
       - 'tests/*nba*performance*.py'
       - 'assets/js/nba/performance.js'
+      - 'assets/css/nba-performance.css'
       - 'assets/js/nba/partido.js'
       - 'nba-partido.html'
       - 'data/nba/performance.json'
@@ -38,7 +39,13 @@ jobs:
       - run: |
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
-          python tests/check_nba_performance_ui.py
+          NBA_UI_SNAPSHOTS=diagnostics/nba-ui python tests/check_nba_performance_ui.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vistas-nba-rendimiento
+          path: diagnostics/nba-ui
+          retention-days: 7
+          if-no-files-found: error
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

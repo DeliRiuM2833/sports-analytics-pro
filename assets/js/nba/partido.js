@@ -1,4 +1,4 @@
-import {loadPerformance} from "./performance.js?v=nba-b2-v1";
+import {loadPerformance} from "./performance.js?v=nba-b2-v2";
 import {el,val,yes,when,loadData,gameHeader,saveButton,table,panel} from "./shared.js?v=nba-b1-v1";
 const root=document.getElementById("nba-view"),tabs=document.getElementById("nba-tabs");
 let active="summary",selected="away",period="five",game,context;
