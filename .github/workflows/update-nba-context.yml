@@ -1,0 +1,82 @@
+name: Actualizar y probar NBA - Contexto
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 */2 * * *"
+
+permissions:
+  contents: write
+
+# Same publication lock as the existing workflows that commit data to main.
+concurrency:
+  group: nhl-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Probar cálculos, corte prepartido y sincronización
+        run: |
+          python -m unittest discover -s tests -p test_nba_context.py -v
+          python -m unittest discover -s tests -p test_nba_sync.py -v
+          for file in assets/js/nba/*.js; do node --input-type=module --check < "$file"; done
+
+      - name: Consultar NBA y verificar cobertura de los 30 equipos
+        id: data
+        run: |
+          python scripts/update_nba_context.py
+          python scripts/update_nba_context.py --validate data/nba/context.json
+
+      - name: Preparar prueba de interfaz
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+
+      - name: Probar jornada, pestañas y seguimiento en móvil y escritorio
+        run: python tests/check_nba_context_ui.py
+
+      - name: Guardar los datos verificados o el estado de descarga fallida
+        if: always() && steps.data.outcome != 'skipped'
+        env:
+          VERIFIED: ${{ job.status == 'success' }}
+          DATA_RESULT: ${{ steps.data.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$VERIFIED" = "true" ]; then
+            git add data/nba/context.json data/nba/status.json
+          elif [ "$DATA_RESULT" = "failure" ] && [ -f data/nba/status.json ]; then
+            git add data/nba/status.json
+          else
+            echo "Los datos nuevos no se publican porque falló su validación."
+            exit 0
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar contexto y estado NBA" -- data/nba
+            git push origin HEAD:main
+          fi
+
+      - name: Guardar informe y capturas de la prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nba-contexto-pruebas
+          path: |
+            diagnostics/nba-context-ui/
+            data/nba/status.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,52 @@
+.nba-page .nba-nav, .nba-page .nba-tabs, .nba-page .nba-switch {display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.nba-page .nba-nav a, .nba-page button {border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:9px 13px;min-height:44px;font:inherit;cursor:pointer;text-decoration:none}
+.nba-page .nba-nav a[aria-current], .nba-page button[aria-selected="true"], .nba-page button[aria-pressed="true"] {color:var(--mint);background:#163238;border-color:var(--mint)}
+.nba-page button:disabled {cursor:default;opacity:.6}
+.nba-page .nba-tabs button {flex:1;min-width:130px}
+.nba-page .nba-match {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;margin:24px 0}
+.nba-page .nba-team {min-width:0;overflow-wrap:anywhere}
+.nba-page .nba-team img {width:70px;height:70px;object-fit:contain;display:block;margin:0 auto 8px}
+.nba-page .nba-team strong {display:block;font-size:20px;font-weight:500}
+.nba-page .nba-score {font-size:24px}
+.nba-page .nba-note {color:var(--sub);font-size:12px;margin:12px 0}
+.nba-page .nba-warn {color:#f8c76b}
+.nba-page .nba-panel {background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;overflow-wrap:anywhere}
+.nba-page .nba-panel h2,.nba-page .nba-panel h3 {margin-bottom:10px}
+.nba-page .nba-cols {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nba-page .nba-cols>.nba-panel {margin:0}
+.nba-page .nba-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.nba-page .nba-metric {background:var(--raised);border-radius:10px;padding:14px 9px;text-align:center;overflow-wrap:anywhere}
+.nba-page .nba-metric strong {display:block;font-size:24px;font-weight:500}
+.nba-page table {width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.nba-page th,.nba-page td {padding:13px 7px;border-bottom:1px solid var(--line);text-align:center;overflow-wrap:anywhere}
+.nba-page th {font-weight:500}
+.nba-page th:first-child {width:44%;text-align:left}
+.nba-page thead th {color:var(--sub);font-size:12px}
+.nba-page .nba-event {display:grid;grid-template-columns:85px minmax(0,1fr) auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.nba-page .nba-result {display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:4px;color:var(--mint)}
+.nba-page .nba-result.loss {color:#f0afa7}
+.nba-page .nba-entry {padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.nba-page .nba-entry a {color:var(--mint)}
+.nba-page .nba-entry button {margin-top:8px}
+.nba-page .nba-source-link {color:var(--mint)}
+.nba-page .nba-detail {max-width:920px}
+.nba-page .nba-sources {border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+.nba-page summary {min-height:44px;cursor:pointer}
+.nba-page #nba-notice {border-left:3px solid #f8c76b;padding:12px;margin:14px 0;background:var(--panel)}
+.nba-page .nba-save-message {margin-top:8px;font-size:12px;color:#f8c76b}
+.nba-page [hidden] {display:none!important}
+.nba-page .nba-context-line {border-left:3px solid var(--mint);padding-left:12px;margin:16px 0}
+@media(max-width:540px){
+ .nba-page .main {padding:16px}
+ .nba-page .nba-cols {grid-template-columns:1fr}
+ .nba-page .nba-team img {width:52px;height:52px}
+ .nba-page .nba-team strong {font-size:17px}
+ .nba-page .nba-score {font-size:19px}
+ .nba-page .nba-match {gap:7px}
+ .nba-page .nba-tabs button {flex:1 1 40%;min-width:0;padding:8px}
+ .nba-page th,.nba-page td {padding:11px 4px;font-size:12px}
+ .nba-page th:first-child {width:40%}
+ .nba-page .nba-event {grid-template-columns:62px minmax(0,1fr) auto;gap:7px}
+ .nba-page .nba-metric {padding:12px 5px}
+ .nba-page .nba-metric strong {font-size:20px}
+}

@@ -12,6 +12,8 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 SERVICE = "sap-auto-sync-v1"
 LINEUPS_PATH = "/data/nhl/lineups.json"
+SPORT_DATA_ROOTS = ("data/nhl", "data/nba")
+SPORT_DATA_PREFIXES = tuple("/" + path + "/" for path in SPORT_DATA_ROOTS)
 
 
 def one_lineup_game(content, game_id):
@@ -36,7 +38,8 @@ class DataStore:
 
         if not self.refresh(fetch=False):
             files = {}
-            for path in sorted((self.root / "data/nhl").rglob("*.json")):
+            paths = (path for directory in SPORT_DATA_ROOTS for path in (self.root / directory).rglob("*.json"))
+            for path in sorted(paths):
                 content = path.read_bytes()
                 json.loads(content)
                 files["/" + path.relative_to(self.root).as_posix()] = content
@@ -70,14 +73,13 @@ class DataStore:
                 "rev-parse", "refs/remotes/origin/main"
             ).decode().strip()
 
-            revision = self.git(
-                "rev-parse", commit + ":data/nhl"
-            ).decode().strip()
+            roots = self.git("ls-tree", commit, "--", *SPORT_DATA_ROOTS)
+            revision = hashlib.sha256(roots).hexdigest()
 
             if revision != self.revision:
                 names = self.git(
                     "ls-tree", "-r", "-z", "--name-only",
-                    commit, "--", "data/nhl",
+                    commit, "--", *SPORT_DATA_ROOTS,
                 ).decode().split("\0")
 
                 files = {}
@@ -88,7 +90,7 @@ class DataStore:
                         files["/" + name] = content
 
                 if not files:
-                    raise ValueError("No NHL JSON files")
+                    raise ValueError("No sports JSON files")
 
                 with self.lock:
                     self.files, self.revision = files, revision
@@ -145,7 +147,7 @@ class Handler(SimpleHTTPRequestHandler):
                 "application/json; charset=utf-8",
             )
 
-        if path.startswith("/data/nhl/") and path.endswith(".json"):
+        if path.startswith(SPORT_DATA_PREFIXES) and path.endswith(".json"):
             with self.store.lock:
                 content = self.store.files.get(path)
                 ready = bool(self.store.files)
@@ -170,7 +172,7 @@ class Handler(SimpleHTTPRequestHandler):
 
         page = "index.html" if path == "/" else path.lstrip("/")
 
-        if page in {"index.html", "partido.html"}:
+        if page in {"index.html", "partido.html", "nba.html", "nba-partido.html"}:
             source = self.store.root / page
             if source.is_file():
                 revision = self.store.status()["revision"]
@@ -226,3 +228,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
