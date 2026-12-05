@@ -1,0 +1,74 @@
+name: Actualizar rotación NBA
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '26 1-23/2 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-rotation.yml'
+      - 'scripts/*nba*rotation.py'
+      - 'scripts/nba_performance.py'
+      - 'tests/*nba*rotation*.py'
+      - 'assets/js/nba/rotation.js'
+      - 'assets/js/nba/partido.js'
+      - 'nba-partido.html'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m unittest discover -s tests -p 'test_nba*.py' -v
+          node --input-type=module --check < assets/js/nba/rotation.js
+          node --input-type=module --check < assets/js/nba/partido.js
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/check_nba_rotation_ui.py
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: nhl-data-update
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: .nba-rotation-cache-v1
+          key: nba-rotation-v1-${{ github.run_id }}
+          restore-keys: nba-rotation-v1-
+      - name: Validar y recopilar los box scores previos
+        run: |
+          python -m unittest discover -s tests -p test_nba_rotation.py -v
+          python scripts/update_nba_rotation.py
+      - name: Publicar únicamente el informe de rotación
+        run: |
+          set -e
+          git add data/nba/rotation.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar rotación NBA" -- data/nba/rotation.json
+          git push origin HEAD:main

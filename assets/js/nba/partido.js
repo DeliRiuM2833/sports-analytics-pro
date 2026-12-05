@@ -1,3 +1,4 @@
+import {loadRotation} from "./rotation.js?v=nba-b3-rot-v1";
 import {loadLineups} from "./lineups.js?v=nba-b3-v1";
 import {loadPerformance} from "./performance.js?v=nba-b2-v2";
 import {el,val,yes,when,loadData,gameHeader,saveButton,table,panel} from "./shared.js?v=nba-b1-v1";
@@ -111,4 +112,5 @@ try {
   tabs.addEventListener("click",click);root.addEventListener("click",click);render();
   void loadPerformance(document.getElementById("nba-performance"),game,data.date);
   void loadLineups(document.getElementById("nba-lineups"),game,data.date);
+  void loadRotation(document.getElementById("nba-rotation"),game,data.date);
 }catch(error){document.getElementById("nba-match").replaceChildren(panel("Encuentro no disponible",el("p","",error.message)));}
