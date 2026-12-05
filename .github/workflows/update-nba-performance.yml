@@ -1,0 +1,77 @@
+name: Actualizar y probar NBA - Rendimiento
+
+on:
+  workflow_dispatch:
+  schedule:
+    # After the context job normally publishes. Do not write NHL data.
+    - cron: '15 1-23/2 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-performance.yml'
+      - 'scripts/*nba*performance.py'
+      - 'tests/*nba*performance*.py'
+      - 'assets/js/nba/performance.js'
+      - 'assets/js/nba/partido.js'
+      - 'nba-partido.html'
+      - 'data/nba/performance.json'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m unittest discover -s tests -p test_nba_performance.py -v
+          python -m unittest discover -s tests -p test_nba_context.py -v
+          node --input-type=module --check < assets/js/nba/performance.js
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/check_nba_performance_ui.py
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: nhl-data-update
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: .nba-box-cache-v1
+          key: nba-box-v1-${{ github.run_id }}
+          restore-keys: nba-box-v1-
+      - name: Descargar y validar estadísticas
+        run: |
+          python -m unittest discover -s tests -p test_nba_performance.py -v
+          python scripts/update_nba_performance.py
+      - name: Publicar únicamente el informe NBA
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba/performance.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar rendimiento NBA" -- data/nba/performance.json
+            git push origin HEAD:main
+          fi

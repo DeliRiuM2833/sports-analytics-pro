@@ -1,3 +1,4 @@
+import {loadPerformance} from "./performance.js?v=nba-b2-v1";
 import {el,val,yes,when,loadData,gameHeader,saveButton,table,panel} from "./shared.js?v=nba-b1-v1";
 const root=document.getElementById("nba-view"),tabs=document.getElementById("nba-tabs");
 let active="summary",selected="away",period="five",game,context;
@@ -87,4 +88,5 @@ try {
   document.title=`${game.awayTeam.name} vs ${game.homeTeam.name} | NBA`;
   const click=event=>{const b=event.target.closest("button");if(!b)return;if(b.dataset.tab)active=b.dataset.tab;if(b.dataset.team)selected=b.dataset.team;if(b.dataset.period)period=b.dataset.period;render();};
   tabs.addEventListener("click",click);root.addEventListener("click",click);render();
+  void loadPerformance(document.getElementById("nba-performance"),game,data.date);
 }catch(error){document.getElementById("nba-match").replaceChildren(panel("Encuentro no disponible",el("p","",error.message)));}
