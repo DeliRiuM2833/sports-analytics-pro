@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from nba_context import CARACAS, annotate_opponents, instant, normalize_event, parse_injuries, parse_standings, team_context
+from nba_context import CARACAS, annotate_opponents, instant, normalize_event, pending_opponent, parse_injuries, parse_standings, team_context
 
 from nba_official_injuries import INDEX as OFFICIAL_INDEX, FILE as OFFICIAL_FILE, enrich
 
@@ -76,6 +76,8 @@ def build(today, fetcher=fetch):
             raise ValueError("Cobertura de competición NBA incorrecta")
         events = []
         for event in payload["events"]:
+            if pending_opponent(event):
+                continue
             game = normalize_event(event, stype)
             if team_id not in (game["homeTeam"]["id"], game["awayTeam"]["id"]):
                 raise ValueError("Partido ajeno al equipo consultado")
@@ -102,7 +104,11 @@ def build(today, fetcher=fetch):
             if old is None or game["status"] == "final" or old["status"] != "final":
                 merged[game["id"]] = game
     # Daily scores/status take precedence and cover games around Caracas midnight via the full schedules.
+    unresolved=0
     for event in daily["events"]:
+        if pending_opponent(event):
+            unresolved+=1
+            continue
         game = normalize_event(event, phase)
         merged[game["id"]] = game
     all_games = sorted(merged.values(), key=lambda g: (instant(g["startTimeUTC"]), g["id"]))
@@ -115,7 +121,7 @@ def build(today, fetcher=fetch):
                "injuries": {"status": "pending", "source": "ESPN", "url": BASE + "/injuries"},
                "official_injuries": {"status": "pending", "source": "NBA",
                                      "url": OFFICIAL_INDEX}}
-    warnings = []
+    warnings = ([f"{unresolved} partido(s) con rival por definir en ESPN; no se incluyen hasta confirmarse."] if unresolved else [])
     standings, injuries = {}, {}
     for name, parser, url in (("standings", parse_standings, STANDINGS + f"?season={season}"),
                               ("injuries", parse_injuries, BASE + "/injuries")):

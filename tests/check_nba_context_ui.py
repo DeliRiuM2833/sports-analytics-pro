@@ -64,8 +64,8 @@ def main():
                 page.get_by_role("button",name="Celtics",exact=True).click()
                 page.get_by_role("heading",name="Carga incluyendo este partido",exact=True).wait_for()
                 page.get_by_role("tab",name="Forma y clasificación",exact=True).click()
-                page.get_by_role("button",name="Últimos 10",exact=True).click()
-                if page.get_by_role("button",name="Últimos 10",exact=True).get_attribute("aria-pressed") != "true":
+                page.locator("#nba-view").get_by_role("button",name="Últimos 10",exact=True).click()
+                if page.locator("#nba-view").get_by_role("button",name="Últimos 10",exact=True).get_attribute("aria-pressed") != "true":
                     raise AssertionError("Ventana no seleccionada")
                 page.get_by_role("tab",name="Disponibilidad",exact=True).click()
                 page.get_by_role("heading",name="Disponibilidad · Reporte oficial NBA",exact=True).wait_for()

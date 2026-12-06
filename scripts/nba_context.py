@@ -44,6 +44,25 @@ def number(value):
         return None
 
 
+def pending_opponent(event):
+    """An explicit ESPN TBD placeholder is not a usable matchup or workload game."""
+    comps=event.get("competitions",[])
+    if len(comps)!=1:
+        return False
+    comp=comps[0]
+    status=(comp.get("status") or event.get("status") or {}).get("type",{})
+    if status.get("name")!="STATUS_SCHEDULED" or status.get("state")!="pre" or status.get("completed") is not False:
+        return False
+    entries=comp.get("competitors",[])
+    if len(entries)!=2 or {row.get("homeAway") for row in entries}!={"away","home"}:
+        return False
+    teams=[row.get("team",{}) for row in entries]
+    return bool(all(str(t.get("id","")).isdigit() or
+                    str(t.get("id",""))=="-1" and t.get("abbreviation")=="TBD"
+                    for t in teams)
+                and any(str(t.get("id",""))=="-1" for t in teams))
+
+
 def normalize_event(event, default_type=2):
     comps = event.get("competitions", [])
     if len(comps) != 1:
