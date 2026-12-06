@@ -94,10 +94,15 @@ def capture(game, context, performance, now):
         "reference":points,"performance_at":doc["performance_at"]},sort_keys=True,allow_nan=False).encode()).hexdigest()
     return doc
 
+def publication_in_time(record,published):
+    # Git stores seconds, whereas the capture timer records fractional seconds.
+    return published is not None and (
+        instant(record["captured_at"]).replace(microsecond=0)<=published
+        <=instant(record["game"]["start"])-timedelta(minutes=2))
+
 def compare(record, final, published):
     g=record["game"]
-    if (final["status"]!="final" or identity(final)!=g or not published or
-            not instant(record["captured_at"])<=published<=instant(g["start"])-timedelta(minutes=2)):
+    if (final["status"]!="final" or identity(final)!=g or not publication_in_time(record,published)):
         return None
     actual={s:final[s+"Team"]["score"] for s in SIDES}
     if (any(type(n) is not int or n<1 or n>300 for n in actual.values()) or actual["away"]==actual["home"]):

@@ -7,7 +7,7 @@ import re
 import subprocess
 
 from nba_context import CARACAS,instant,normalize_event,pending_opponent
-from nba_model import VERSION,LEAD,capture,compare,aggregate,identity
+from nba_model import VERSION,LEAD,capture,compare,aggregate,identity,publication_in_time
 from update_nba_context import BASE,ROOT,atomic_json,fetch
 
 def now():
@@ -79,8 +79,7 @@ def run(data, clock=now, request=fetch, evidence=proof, preview=False):
             continue
         if row is not None:
             pub=evidence(file)
-            if (row.get("version")!=VERSION or not pub
-                    or not instant(row["captured_at"])<=pub<=instant(row["game"]["start"])-timedelta(minutes=2)):
+            if row.get("version")!=VERSION or not publication_in_time(row,pub):
                 status[gid]={"state":"publication_unverified"}
                 continue
         if row is None:

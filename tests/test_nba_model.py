@@ -45,6 +45,9 @@ class Model(unittest.TestCase):
         self.assertIsNone(compare(r,f,None))
         self.assertIsNone(compare(r,f,datetime(2026,12,6,20,29,tzinfo=timezone.utc)))
         self.assertIsNone(compare(r,dict(f,startTimeUTC="2026-12-06T21:00Z"),NOW))
+        high_resolution={**r,"captured_at":(NOW+timedelta(microseconds=734_000)).isoformat()}
+        self.assertIsNotNone(compare(high_resolution,f,NOW))
+        self.assertIsNone(compare(high_resolution,f,NOW-timedelta(seconds=1)))
         e=compare(r,f,NOW+timedelta(minutes=1))
         self.assertEqual(e["errors"]["baseline"],{"brier":.25,"mae_team":6.5,"mae_total":13})
         self.assertEqual(aggregate([e])["games"],1)
