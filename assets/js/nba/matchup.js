@@ -3,7 +3,9 @@ import {el, panel, table, when} from "./shared.js?v=nba-b1-v1";
 const periods=[["season","Temporada"],["ten","Últimos 10"],["five","Últimos 5"]];
 const views=[["summary","Resumen"],["zones","Zonas"],["styles","Estilos"],["control","Rebote y balón"],["pace","Ritmo"]];
 const zones=[["rim","Área restringida"],["paint","Resto de la pintura"],["mid","Media distancia"],["corner","Triple de esquina"],["arc","Triple por encima del arco"],["unknown","Sin zona verificable"]];
+const styles=[["transition","Transición"],["handler","Pick-and-roll · Manejador"],["roll","Pick-and-roll · Continuador"],["isolation","Aislamiento"],["post","Poste bajo"]];
 const n=new Intl.NumberFormat("es-VE",{maximumFractionDigits:1,minimumFractionDigits:1});
+const ppp=new Intl.NumberFormat("es-VE",{maximumFractionDigits:2,minimumFractionDigits:2});
 const pct=new Intl.NumberFormat("es-VE",{style:"percent",maximumFractionDigits:1,minimumFractionDigits:1});
 const fmt=(x,f=n)=>Number.isFinite(x)?f.format(x):"—";
 const ratio=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b>0?a/b:null;
@@ -37,13 +39,21 @@ function fast(t){
   return f?.[1]>0?`${fmt(ratio(...f))} · ${f[1]} PJ`:"—";
 }
 
+function styleCell(v){
+  if(!v||!Number.isFinite(v.freq)||!Number.isFinite(v.ppp)||!Number.isInteger(v.poss)||v.poss<10||!Number.isInteger(v.games))return "—";
+  return `${fmt(v.freq,pct)} frec. · ${fmt(v.ppp,ppp)} PPP · ${v.poss} pos. · ${v.games} PJ`;
+}
+
 export async function loadMatchup(root,game,date){
   const heading=el("header","mt-head");
   heading.append(el("p","mt-kicker","COMPARATIVA NBA"),el("h2","","Matchup táctico"),
     el("p","nba-note","Dónde encuentra tiros cada ataque y qué permite la defensa rival."));
   root.hidden=false;root.replaceChildren(heading,el("p","nba-note","Cargando comparación…"));
-  const [zd,pd]=await Promise.all([doc("matchup"),doc("performance")]);
+  const [zd,pd,sd]=await Promise.all([doc("matchup"),doc("performance"),doc("styles")]);
   const shots=valid(zd,game,date),perf=valid(pd,game,date);
+  const stored=valid(sd,game,date);
+  const style=stored?.phase===game.season_type&&stored.date===date&&
+    Date.parse(stored.captured_at)<Date.parse(game.startTimeUTC)?stored:null;
   const names=Object.fromEntries(["away","home"].map(k=>[k,game[k+"Team"].name]));
   let side="away",window="season",tab="summary";
   function change(key,k){
@@ -90,11 +100,15 @@ export async function loadMatchup(root,game,date){
         el("p","nba-note","Formato: anotados/intentos · % de todos los tiros · % de acierto. Zona aproximada según las coordenadas NBA. Los tiros sin ubicación cuentan en el total, pero no se asignan a otra zona."));
     }
     if(tab==="styles"){
-      out.append(panel("Transición y tipos de jugada",table(columns,[
-        ["Puntos de contraataque por partido",fast(a),fast(d)],
-        ...["Transición · frecuencia y PPP","Pick-and-roll · Manejador","Pick-and-roll · Continuador","Aislamiento","Poste bajo"].map(k=>[k,"—","—"])
-      ])),
-      el("p","nba-note","Los puntos de contraataque son del acta NBA. No equivalen a frecuencia ni a puntos por posesión (PPP). El desglose de jugadas no tiene cobertura verificada."));
+      const src=el("a","nba-source-link","Ver NBA Stats · Synergy");src.href="https://www.nba.com/stats/teams/transition";src.target="_blank";src.rel="noopener noreferrer";
+      const notes=el("p","nba-note",style?
+        `Temporada hasta antes del partido. Captura: ${when(style.captured_at)} · Caracas. Los Últimos 5/10 no cambian esta tabla.`:
+        "Sin captura de temporada verificable antes de este partido. No se usan cifras publicadas después del inicio.");
+      out.append(panel("Contraataque · ventana seleccionada",table(columns,[
+        ["Puntos de contraataque por partido",fast(a),fast(d)]
+      ])),panel("Tipos de jugada · Temporada",notes,table(columns,styles.map(([key,label])=>[
+        label,styleCell(style?.teams[side]?.offensive?.[key]),styleCell(style?.teams[rival]?.defensive?.[key])
+      ])),el("p","nba-note","Frec. = porcentaje de posesiones clasificadas; PPP = puntos por posesión; pos. y PJ muestran la muestra. En defensa, son la frecuencia y los puntos que concede el equipo."),src));
     }
     if(tab==="control"){
       out.append(panel("Rebote, pérdidas y tiros libres",table(columns,[
@@ -121,6 +135,8 @@ export async function loadMatchup(root,game,date){
   render();
   const health=document.getElementById("nba-health");
   if(health){
+    health.append(panel("Tipos de jugada · NBA Stats",el("p",style?"nba-note":"nba-warn",
+      style?`Captura para este partido: ${when(style.captured_at)} · Caracas`:"Aún no hay captura prepartido verificable.")));
     const status=shots? Object.values(shots.teams).every(t=>t.windows?.season?.verified===t.windows?.season?.expected && t.windows?.season)
       ?"Cobertura completa de tiros":"Cobertura parcial de tiros":"No disponible para esta jornada";
     health.append(panel("Matchup táctico",el("p",shots?"nba-note":"nba-warn",status),

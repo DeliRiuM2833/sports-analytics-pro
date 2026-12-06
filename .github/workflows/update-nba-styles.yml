@@ -1,0 +1,24 @@
+name: Probar tipos de jugada NBA
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-styles.yml'
+      - 'scripts/update_nba_styles.py'
+      - 'tests/test_nba_styles.py'
+      - 'assets/js/nba/matchup.js'
+      - 'data/nba/styles.json'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_nba_styles.py -v

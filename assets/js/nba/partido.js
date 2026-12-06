@@ -1,4 +1,4 @@
-import {loadMatchup} from "./matchup.js?v=nba-b4-v1";
+import {loadMatchup} from "./matchup.js?v=nba-b4-estilos-v1";
 import {loadOnOff} from "./onoff.js?v=nba-b3-onoff-v1";
 import {loadRotation} from "./rotation.js?v=nba-b3-rot-v2";
 import {loadLineups} from "./lineups.js?v=nba-b3-v1";
