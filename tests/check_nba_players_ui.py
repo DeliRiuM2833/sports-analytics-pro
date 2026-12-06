@@ -1,0 +1,64 @@
+"""Smoke-test the supported NBA entry point with an isolated fixture."""
+import json
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]
+FIELDS=["pts","reb","ast","tov","stl","blk","oreb","dreb","pf","fgm","fga","tpm","tpa","ftm","fta","usage_num","usage_den"]
+
+def run():
+    context=json.loads((ROOT/"data/nba/context.json").read_text())
+    game=context["games"][0]
+    side_fixture=lambda side: {"team_id":game[side+"Team"]["id"],"expected":4,"verified":3,
+          "games":[[str(i),f"2026-01-0{i}","DAL",False] for i in range(1,4)],
+          "players":[{"id":"101","name":"Fixture Player","status":"Questionable","pos":"F",
+                      "rows":[[i,1800,1,p,4,3,0,0,0,0,4,0,0,0,0,0,0,10,100] for i,p in enumerate([20,19,18])]},
+                     {"id":"102","name":"No Appearance","status":"Out","rows":[]}]}
+    report={"schema_version":1,"date":context["date"],"fields":FIELDS,"updated_at":context["updated_at"],
+            "games":{game["id"]:{"cutoff":game["startTimeUTC"],"teams":{s:side_fixture(s) for s in ("home","away")}}}}
+    server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as api:
+            exe=os.getenv("SAP_CHROMIUM")
+            browser=api.chromium.launch(executable_path=exe,args=["--no-sandbox","--no-zygote","--single-process"] if exe else [])
+            for width in (390,820):
+                page=browser.new_page(viewport={"width":width,"height":1000})
+                page.route("https://a.espncdn.com/**",lambda route:route.abort())
+                page.route("**/data/nba/players.json",lambda route:route.fulfill(json=report))
+                page.goto(f"http://127.0.0.1:{server.server_port}/nba-partido.html?id={game['id']}")
+                panel=page.locator("#nba-players")
+                expect(panel.get_by_role("heading",name="Fixture Player")).to_be_visible()
+                panel.get_by_role("button",name="Líneas",exact=True).click()
+                panel.get_by_label("Escribir otra línea").fill("19,5")
+                panel.get_by_role("button",name="Aplicar").click()
+                expect(panel.locator(".np-result")).to_contain_text("1 de 3")
+                panel.get_by_label("Escribir otra línea").fill("19")
+                panel.get_by_role("button",name="Aplicar").click()
+                expect(panel.locator(".np-result")).to_contain_text("1 igualaron")
+                panel.get_by_label("Escribir otra línea").fill("19,2")
+                panel.get_by_role("button",name="Aplicar").click()
+                expect(panel.get_by_role("alert")).to_be_visible()
+                panel.get_by_label("Estadística",exact=True).select_option("pra")
+                expect(panel.locator(".np-result")).to_contain_text("0 de 3")
+                expect(panel.locator(".np-game strong")).to_have_text(["27","26","25"])
+                expect(panel).to_contain_text("Muestra parcial")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                panel.get_by_label("Seleccionar jugador").select_option("102")
+                expect(panel).to_contain_text("Sin apariciones verificadas")
+                page.close()
+            stale=browser.new_page()
+            stale.route("**/data/nba/players.json",lambda route:route.fulfill(json={**report,"date":"1999-01-01"}))
+            stale.goto(f"http://127.0.0.1:{server.server_port}/nba-partido.html?id={game['id']}")
+            expect(stale.locator("#nba-players")).to_contain_text("Aún no hay datos")
+            expect(stale.locator("#nba-view")).to_be_visible()
+            browser.close()
+    finally:
+        server.shutdown()
+
+if __name__=="__main__":run()

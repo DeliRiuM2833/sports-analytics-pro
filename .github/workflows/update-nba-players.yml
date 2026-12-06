@@ -1,0 +1,76 @@
+name: Actualizar jugadores NBA
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '34 1-23/2 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-players.yml'
+      - 'scripts/*nba*players.py'
+      - 'scripts/nba_performance.py'
+      - 'scripts/nba_rotation.py'
+      - 'tests/*nba*players*.py'
+      - 'assets/js/nba/players.js'
+      - 'assets/css/nba-players.css'
+      - 'assets/js/nba/partido.js'
+      - 'nba-partido.html'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m unittest discover -s tests -p 'test_nba_players.py' -v
+          node --input-type=module --check < assets/js/nba/players.js
+          node --input-type=module --check < assets/js/nba/partido.js
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/check_nba_players_ui.py
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: nhl-data-update
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: .nba-players-cache-v2
+          key: nba-players-v2-${{ github.run_id }}
+          restore-keys: nba-players-v2-
+      - name: Actualizar solo la jornada vigente de Caracas
+        run: |
+          python -m unittest discover -s tests -p test_nba_players.py -v
+          python scripts/update_nba_players.py --require-today
+      - name: Publicar únicamente el historial individual
+        run: |
+          set -e
+          test -f data/nba/players.json || exit 0
+          git add data/nba/players.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar jugadores NBA" -- data/nba/players.json
+          git push origin HEAD:main
