@@ -7,6 +7,8 @@
   <title>NBA | Sports Analytics Pro</title>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/nba-context.css?v=nba-b1-v1">
+  <link rel="stylesheet" href="assets/css/decisions.css?v=decisions-v2">
+  <script type="module" src="assets/js/nba/decisions.js?v=nba-b7-v1"></script>
   <script type="module" src="assets/js/nba/home.js?v=nba-b1-v1"></script>
 </head>
 <body class="nba-page">
@@ -14,12 +16,33 @@
   <main class="main">
     <section class="intro"><p class="eyebrow">NBA</p><h1>Jornada NBA</h1><p class="muted">Encuentros, calendario y contexto previo.</p></section>
     <nav class="nba-nav" aria-label="Deportes"><a href="index.html">NHL</a><a href="nba.html" aria-current="page">NBA</a></nav>
+    <nav class="dc-switch" aria-label="Secciones NBA">
+      <a id="nba-nav-jornada" href="#jornada" aria-current="location">Jornada</a>
+      <a id="nba-nav-decisiones" href="#decisiones">Centro de decisiones</a>
+    </nav>
     <div id="nba-notice" role="status" hidden></div>
     <div class="layout">
-      <section aria-labelledby="games-heading">
+      <section id="jornada-panel" aria-labelledby="games-heading">
         <div class="section-head"><h2 id="games-heading">Partidos de la jornada</h2><span id="nba-date" class="date">Hora de Caracas</span></div>
         <p class="nba-note">Consulta cada 2 horas. Los marcadores guardados no son un servicio en vivo.</p>
         <div id="nba-games" aria-live="polite"><article class="game"><h3>Cargando jornada</h3><p class="muted">Consultando los datos guardados.</p></article></div>
+      </section>
+      <section id="decision-panel" aria-labelledby="nba-dc-title" hidden>
+        <div id="sap-decisions">
+          <p class="eyebrow">NBA · ANÁLISIS PERSONAL</p>
+          <h2 id="nba-dc-title">Centro de decisiones</h2>
+          <p class="dc-muted">Pronósticos, fiabilidad y seguimiento</p>
+          <nav class="dc-switch" aria-label="Liga del Centro de decisiones"><a href="index.html#decisiones">NHL</a><a href="nba.html#decisiones" aria-current="page">NBA</a></nav>
+          <div class="dc-box dc-callout">
+            <span class="dc-tag">Sin jugada</span>
+            <h3>Modelo en evaluación</h3>
+            <p>Los pronósticos son experimentales. No se muestran recomendaciones, cuotas mínimas ni props de jugadores.</p>
+          </div>
+          <div id="nba-dc-status" class="dc-grid" aria-live="polite"></div>
+          <h3>Pronósticos antes del partido</h3>
+          <p id="nba-dc-note" class="dc-muted" role="status">Consultando registros de la jornada…</p>
+          <div id="nba-dc-games" class="dc-grid dc-game-grid"></div>
+        </div>
       </section>
       <aside aria-label="Seguimiento y datos NBA">
         <section class="side"><h2>Mi seguimiento · NBA</h2><div id="nba-following"></div></section>
