@@ -26,7 +26,11 @@ jobs:
           python-version: "3.12"
 
       - name: Probar cálculos, cobertura y relevos
-        run: python -m unittest discover -s tests -p 'test_goalie*.py' -v
+        run: |
+          # La evaluación del modelo de porteros usa su propio workflow y dependencias.
+          for suite in metrics pipeline danger consensus starters; do
+            python -m unittest discover -s tests -p "test_goalie_${suite}.py" -v
+          done
 
       - name: Probar Estado de los datos
         run: |

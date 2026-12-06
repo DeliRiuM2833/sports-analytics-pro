@@ -76,6 +76,13 @@ def index_shots(rows, season, wanted_pairs):
         # Sin una identidad NHL no se puede atribuir este disparo de forma segura.
         if str(raw_pid).strip() in ('', 'NA', 'NaN', 'nan'):
             raise ValueError('Disparo sin portero identificado y sin portería vacía')
+        # MoneyPuck sometimes logs an unattributed miss with ID 0 and no empty-net flag.
+        # Never assign it to a goalie. Per-goalie attempts, shots and goals still have to
+        # reconcile against that goalie's summary before publishing any rates.
+        if (str(raw_pid).strip() == '0' and row.get('event') == 'MISS'
+                and integer(row.get('shotWasOnGoal'), 0, 1) == 0
+                and integer(row.get('goal'), 0, 1) == 0):
+            continue
         pid = str(integer(raw_pid, 1))
         if (pid, gid) not in wanted_pairs:
             continue
