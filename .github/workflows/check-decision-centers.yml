@@ -1,0 +1,27 @@
+name: Verificar centros de decisiones
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'nba.html'
+      - 'assets/css/decisions.css'
+      - 'assets/js/decisions*.js'
+      - 'assets/js/home.js'
+      - 'assets/js/nba/decisions.js'
+      - 'tests/check_decision_centers.py'
+      - '.github/workflows/check-decision-centers.yml'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/check_decision_centers.py
