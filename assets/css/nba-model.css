@@ -1,0 +1,23 @@
+#nba-model{--mc:#19263b;--ml:#33506b;--mt:#62e7cb;min-width:0}
+#nba-model .np6-header h2{font-size:clamp(24px,4vw,36px);margin:2px 0 4px}
+#nba-model h3{margin:0 0 8px;font-size:clamp(16px,3vw,22px)}
+#nba-model .np6-badge{display:inline-block;background:#382c1d;color:#ffcf88;border:1px solid #6a4e2a;font-size:11px;letter-spacing:.05em;border-radius:999px;padding:4px 9px}
+#nba-model .np6-tabs,#nba-model .np6-score,#nba-model .np6-pair{display:grid;gap:8px;margin:12px 0}
+#nba-model .np6-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#nba-model .np6-score{grid-template-columns:repeat(3,minmax(0,1fr))}
+#nba-model .np6-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#nba-model .np6-tabs button,#nba-model .np6-card,#nba-model .np6-tile{background:var(--mc);border:1px solid var(--ml);border-radius:10px;min-width:0}
+#nba-model .np6-tabs button{min-height:44px;color:#e4edf6;padding:6px 4px;font:inherit}
+#nba-model .np6-tabs button[aria-selected=true],#nba-model .np6-total{color:var(--mt);border-color:#4c9f90;background:#19393b}
+#nba-model .np6-card{padding:clamp(10px,2vw,17px);margin:12px 0;background:#111b2b}
+#nba-model .np6-tile{padding:10px 6px;text-align:center;overflow-wrap:anywhere}
+#nba-model .np6-tile span,#nba-model .np6-tile strong{display:block}
+#nba-model .np6-tile span{font-size:13px}
+#nba-model .np6-tile strong{font-size:clamp(19px,4vw,35px);font-variant-numeric:tabular-nums}
+#nba-model .np6-track{height:9px;background:#415774;border-radius:20px;overflow:hidden}
+#nba-model .np6-track span{display:block;height:100%;background:var(--mt)}
+#nba-model .np6-dist{display:grid;grid-template-columns:85px 1fr 50px;gap:8px;margin:9px 0;align-items:center;font-size:13px}
+#nba-model .np6-dist span:last-child{text-align:right}
+#nba-model table{width:100%;table-layout:fixed}
+#nba-model table :is(th,td){white-space:normal;overflow-wrap:anywhere;padding:8px 4px}
+@media(max-width:500px){#nba-model .np6-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
