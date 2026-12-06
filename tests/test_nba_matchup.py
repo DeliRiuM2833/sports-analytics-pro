@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "scripts"))
+from nba_context import pending_opponent, normalize_event
 from nba_matchup import STATS, build, parse_page, summarize, zone
 
 
@@ -65,6 +66,25 @@ class Tactical(unittest.TestCase):
             if mutation=="wrong-id": pp["playByPlay"]["gameId"]="0022601234"
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 parse_page(pp,ev,page["game"]["gameId"])
+
+    def test_tbd_does_not_invalidate_the_rest_of_an_espn_schedule(self):
+        event={"id":"401937080","date":"2026-12-08T05:00Z","competitions":[{
+            "status":{"type":{"name":"STATUS_SCHEDULED","state":"pre","completed":False}},
+            "competitors":[{"homeAway":"away","team":{"id":"24","abbreviation":"SA"}},
+                           {"homeAway":"home","team":{"id":"-1","abbreviation":"TBD"}}]}]}
+        self.assertTrue(pending_opponent(event))
+        invalid=copy.deepcopy(event)
+        invalid["competitions"][0]["competitors"][1]["team"]["id"]="bad"
+        self.assertFalse(pending_opponent(invalid))
+        with self.assertRaises(ValueError):
+            normalize_event(invalid)
+        resolved=copy.deepcopy(event)
+        resolved["competitions"][0]["competitors"][1]["team"].update(id="6",abbreviation="DAL")
+        self.assertFalse(pending_opponent(resolved))
+        self.assertEqual(normalize_event(resolved)["homeTeam"]["id"],"6")
+        live=copy.deepcopy(event)
+        live["competitions"][0]["status"]["type"].update(name="STATUS_IN_PROGRESS",state="in")
+        self.assertFalse(pending_opponent(live))
 
     def test_cutoff_and_fixed_windows(self):
         from unittest.mock import patch

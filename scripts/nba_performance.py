@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 
-from nba_context import instant, normalize_event, number
+from nba_context import instant, normalize_event, number, pending_opponent
 from update_nba_context import BASE
 
 SOURCE = "https://www.espn.com/nba/scoreboard"
@@ -119,6 +119,8 @@ def collect_history(context, fetch):
                 raise ValueError("Calendario incompleto")
             results={}
             for row in payload["events"]:
+                if pending_opponent(row):
+                    continue
                 event=normalize_event(row,phase)
                 if team not in (event["awayTeam"]["id"],event["homeTeam"]["id"]) or event["id"] in results:
                     raise ValueError("Calendario ambiguo")
