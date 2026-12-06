@@ -3,7 +3,7 @@
   "risk_version": "nhl-model-risk-context-v0.1",
   "kind": "context_only",
   "date": "2026-12-06",
-  "updated_at": "2026-12-06T10:27:31.010985+00:00",
+  "updated_at": "2026-12-06T11:23:07.813397+00:00",
   "games": {
     "2026020476": {
       "game_id": "2026020476",
@@ -13,17 +13,17 @@
       "neutral_site": false,
       "phase": 2,
       "input_refs": [
+        "advanced",
+        "context",
         "goalie_starters",
-        "lineups"
+        "lineups",
+        "players",
+        "special_teams"
       ],
       "input_rejections": {
-        "context": "different_date",
-        "advanced": "different_date",
-        "special_teams": "different_date",
-        "goalies": "different_date",
-        "players": "different_date"
+        "goalies": "different_date"
       },
-      "capture_at": "2026-12-06T10:27:04.260764+00:00",
+      "capture_at": "2026-12-06T11:22:42.123220+00:00",
       "models": {
         "winner": {
           "available": true,
@@ -58,14 +58,14 @@
       },
       "goalie_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:26:56.854088+00:00",
+        "updated_at": "2026-12-06T11:22:36.026694+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
       },
       "lineup_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:27:01.854555+00:00",
+        "updated_at": "2026-12-06T11:22:39.944679+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
@@ -82,17 +82,17 @@
       "neutral_site": false,
       "phase": 2,
       "input_refs": [
+        "advanced",
+        "context",
         "goalie_starters",
-        "lineups"
+        "lineups",
+        "players",
+        "special_teams"
       ],
       "input_rejections": {
-        "context": "different_date",
-        "advanced": "different_date",
-        "special_teams": "different_date",
-        "goalies": "different_date",
-        "players": "different_date"
+        "goalies": "different_date"
       },
-      "capture_at": "2026-12-06T10:27:04.260764+00:00",
+      "capture_at": "2026-12-06T11:22:42.123220+00:00",
       "models": {
         "winner": {
           "available": true,
@@ -127,14 +127,14 @@
       },
       "goalie_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:26:56.854088+00:00",
+        "updated_at": "2026-12-06T11:22:36.026694+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
       },
       "lineup_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:27:01.854555+00:00",
+        "updated_at": "2026-12-06T11:22:39.944679+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
@@ -151,17 +151,17 @@
       "neutral_site": false,
       "phase": 2,
       "input_refs": [
+        "advanced",
+        "context",
         "goalie_starters",
-        "lineups"
+        "lineups",
+        "players",
+        "special_teams"
       ],
       "input_rejections": {
-        "context": "different_date",
-        "advanced": "different_date",
-        "special_teams": "different_date",
-        "goalies": "different_date",
-        "players": "different_date"
+        "goalies": "different_date"
       },
-      "capture_at": "2026-12-06T10:27:04.260764+00:00",
+      "capture_at": "2026-12-06T11:22:42.123220+00:00",
       "models": {
         "winner": {
           "available": true,
@@ -196,14 +196,14 @@
       },
       "goalie_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:26:56.854088+00:00",
+        "updated_at": "2026-12-06T11:22:36.026694+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
       },
       "lineup_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:27:01.854555+00:00",
+        "updated_at": "2026-12-06T11:22:39.944679+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
@@ -220,59 +220,98 @@
       "neutral_site": false,
       "phase": 2,
       "input_refs": [
+        "advanced",
+        "context",
         "goalie_starters",
-        "lineups"
+        "lineups",
+        "players",
+        "special_teams"
       ],
       "input_rejections": {
-        "context": "different_date",
-        "advanced": "different_date",
-        "special_teams": "different_date",
-        "goalies": "different_date",
-        "players": "different_date"
+        "goalies": "different_date"
       },
-      "capture_at": "2026-12-06T10:27:04.260764+00:00",
+      "capture_at": "2026-12-06T11:22:42.123220+00:00",
       "models": {
         "winner": {
           "available": true,
           "version": "nhl-winner-context-5v5-v0.1",
-          "registered": false,
-          "training_games": null,
-          "publication": "unknown",
-          "frozen": null,
-          "samples": null,
-          "extrapolation": null
+          "registered": true,
+          "training_games": 188,
+          "publication": "awaiting_commit_verification",
+          "frozen": false,
+          "samples": {
+            "away": {
+              "games": 31,
+              "minutes": 1505.65
+            },
+            "home": {
+              "games": 30,
+              "minutes": 1480.566667
+            }
+          },
+          "extrapolation": null,
+          "generated_at": "2026-12-06T11:22:55.219359+00:00",
+          "input_available_at": "2026-12-06T10:46:19+00:00",
+          "training_cutoff": "2026-12-06T11:22:55.219359+00:00",
+          "review": false
         },
         "goals": {
           "available": true,
           "version": "nhl-goals-final-context-5v5-v0.1",
-          "registered": false,
-          "training_games": null,
-          "publication": "unknown",
-          "frozen": null,
-          "samples": null,
-          "extrapolation": null
+          "registered": true,
+          "training_games": 188,
+          "publication": "awaiting_commit_verification",
+          "frozen": false,
+          "samples": {
+            "away": {
+              "games": 31,
+              "minutes": 1505.65
+            },
+            "home": {
+              "games": 30,
+              "minutes": 1480.566667
+            }
+          },
+          "extrapolation": 0,
+          "generated_at": "2026-12-06T11:23:00.600604+00:00",
+          "input_available_at": "2026-12-06T10:46:19+00:00",
+          "training_cutoff": "2026-12-06T11:23:00.600604+00:00",
+          "review": false
         },
         "totals": {
           "available": true,
           "version": "nhl-totals-final-context-5v5-v0.1",
-          "registered": false,
-          "training_games": null,
-          "publication": "unknown",
-          "frozen": null,
-          "samples": null,
-          "extrapolation": null
+          "registered": true,
+          "training_games": 188,
+          "publication": "awaiting_commit_verification",
+          "frozen": false,
+          "samples": {
+            "away": {
+              "games": 31,
+              "minutes": 1505.65
+            },
+            "home": {
+              "games": 30,
+              "minutes": 1480.566667
+            }
+          },
+          "extrapolation": 0,
+          "generated_at": "2026-12-06T11:23:06.796342+00:00",
+          "input_available_at": "2026-12-06T10:46:19+00:00",
+          "training_cutoff": "2026-12-06T11:23:06.796342+00:00",
+          "review": false
         }
       },
       "goalie_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:26:56.854088+00:00",
+        "updated_at": "2026-12-06T11:22:36.026694+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
       },
       "lineup_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:27:01.854555+00:00",
+        "updated_at": "2026-12-06T11:22:39.944679+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
@@ -289,17 +328,17 @@
       "neutral_site": false,
       "phase": 2,
       "input_refs": [
+        "advanced",
+        "context",
         "goalie_starters",
-        "lineups"
+        "lineups",
+        "players",
+        "special_teams"
       ],
       "input_rejections": {
-        "context": "different_date",
-        "advanced": "different_date",
-        "special_teams": "different_date",
-        "goalies": "different_date",
-        "players": "different_date"
+        "goalies": "different_date"
       },
-      "capture_at": "2026-12-06T10:27:04.260764+00:00",
+      "capture_at": "2026-12-06T11:22:42.123220+00:00",
       "models": {
         "winner": {
           "available": true,
@@ -334,14 +373,14 @@
       },
       "goalie_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:26:56.854088+00:00",
+        "updated_at": "2026-12-06T11:22:36.026694+00:00",
         "reason": null,
         "away": "confirmed",
         "home": "projected"
       },
       "lineup_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:27:01.854555+00:00",
+        "updated_at": "2026-12-06T11:22:39.944679+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
@@ -358,59 +397,98 @@
       "neutral_site": false,
       "phase": 2,
       "input_refs": [
+        "advanced",
+        "context",
         "goalie_starters",
-        "lineups"
+        "lineups",
+        "players",
+        "special_teams"
       ],
       "input_rejections": {
-        "context": "different_date",
-        "advanced": "different_date",
-        "special_teams": "different_date",
-        "goalies": "different_date",
-        "players": "different_date"
+        "goalies": "different_date"
       },
-      "capture_at": "2026-12-06T10:27:04.260764+00:00",
+      "capture_at": "2026-12-06T11:22:42.123220+00:00",
       "models": {
         "winner": {
           "available": true,
           "version": "nhl-winner-context-5v5-v0.1",
-          "registered": false,
-          "training_games": null,
-          "publication": "unknown",
-          "frozen": null,
-          "samples": null,
-          "extrapolation": null
+          "registered": true,
+          "training_games": 188,
+          "publication": "awaiting_commit_verification",
+          "frozen": false,
+          "samples": {
+            "away": {
+              "games": 29,
+              "minutes": 1421.966667
+            },
+            "home": {
+              "games": 27,
+              "minutes": 1324.2
+            }
+          },
+          "extrapolation": null,
+          "generated_at": "2026-12-06T11:22:55.219359+00:00",
+          "input_available_at": "2026-12-06T10:46:19+00:00",
+          "training_cutoff": "2026-12-06T11:22:55.219359+00:00",
+          "review": false
         },
         "goals": {
           "available": true,
           "version": "nhl-goals-final-context-5v5-v0.1",
-          "registered": false,
-          "training_games": null,
-          "publication": "unknown",
-          "frozen": null,
-          "samples": null,
-          "extrapolation": null
+          "registered": true,
+          "training_games": 188,
+          "publication": "awaiting_commit_verification",
+          "frozen": false,
+          "samples": {
+            "away": {
+              "games": 29,
+              "minutes": 1421.966667
+            },
+            "home": {
+              "games": 27,
+              "minutes": 1324.2
+            }
+          },
+          "extrapolation": 0,
+          "generated_at": "2026-12-06T11:23:00.600604+00:00",
+          "input_available_at": "2026-12-06T10:46:19+00:00",
+          "training_cutoff": "2026-12-06T11:23:00.600604+00:00",
+          "review": false
         },
         "totals": {
           "available": true,
           "version": "nhl-totals-final-context-5v5-v0.1",
-          "registered": false,
-          "training_games": null,
-          "publication": "unknown",
-          "frozen": null,
-          "samples": null,
-          "extrapolation": null
+          "registered": true,
+          "training_games": 188,
+          "publication": "awaiting_commit_verification",
+          "frozen": false,
+          "samples": {
+            "away": {
+              "games": 29,
+              "minutes": 1421.966667
+            },
+            "home": {
+              "games": 27,
+              "minutes": 1324.2
+            }
+          },
+          "extrapolation": 0,
+          "generated_at": "2026-12-06T11:23:06.796342+00:00",
+          "input_available_at": "2026-12-06T10:46:19+00:00",
+          "training_cutoff": "2026-12-06T11:23:06.796342+00:00",
+          "review": false
         }
       },
       "goalie_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:26:56.854088+00:00",
+        "updated_at": "2026-12-06T11:22:36.026694+00:00",
         "reason": null,
         "away": "projected",
         "home": "projected"
       },
       "lineup_context": {
         "available": true,
-        "updated_at": "2026-12-06T10:27:01.854555+00:00",
+        "updated_at": "2026-12-06T11:22:39.944679+00:00",
         "reason": null,
         "away": "projected",
         "home": "unknown"
