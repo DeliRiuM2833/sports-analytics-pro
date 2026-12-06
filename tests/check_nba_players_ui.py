@@ -28,13 +28,17 @@ def run():
             exe=os.getenv("SAP_CHROMIUM")
             browser=api.chromium.launch(executable_path=exe,args=["--no-sandbox","--no-zygote","--single-process"] if exe else [])
             page=browser.new_page()
-            page.route("https://a.espncdn.com/**",lambda route:route.abort())
+            # Exercise real browser image load and missing-photo fallback locally.
+            png=bytes.fromhex("89504e470d0a1a0a0000000d4948445200000001000000010802000000907753de0000000c49444154789c63606060000000040001f61738550000000049454e44ae426082")
+            page.route("https://a.espncdn.com/**",lambda route:route.fulfill(content_type="image/png",body=png)
+                       if route.request.url.endswith("/101.png") else route.abort())
             page.route("**/data/nba/players.json",lambda route:route.fulfill(json=report))
             for width in (390,820):
                 page.set_viewport_size({"width":width,"height":1000})
                 page.goto(f"http://127.0.0.1:{server.server_port}/nba-partido.html?id={game['id']}")
                 panel=page.locator("#nba-players")
                 expect(panel.get_by_role("heading",name="Fixture Player")).to_be_visible()
+                expect(panel.locator(".np-avatar img")).to_be_visible()
                 panel.get_by_role("button",name="Líneas",exact=True).click()
                 panel.get_by_label("Escribir otra línea").fill("19,5")
                 panel.get_by_role("button",name="Aplicar").click()
@@ -52,6 +56,7 @@ def run():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 panel.get_by_label("Seleccionar jugador").select_option("102")
                 expect(panel).to_contain_text("Sin apariciones verificadas")
+                expect(panel.locator(".np-avatar")).to_have_text("NA")
             page.unroute("**/data/nba/players.json")
             stale=page
             stale.route("**/data/nba/players.json",lambda route:route.fulfill(json={**report,"date":"1999-01-01"}))

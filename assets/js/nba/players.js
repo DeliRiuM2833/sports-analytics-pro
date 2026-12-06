@@ -113,7 +113,7 @@ export async function loadPlayers(root,game,date){
     const who=el("div","np-card np-person");
     const face=el("div","np-avatar",person.name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join(""));
     if(/^\d+$/.test(person.id)){
-      const portrait=el("img");portrait.alt="";portrait.loading="lazy";portrait.referrerPolicy="no-referrer";
+      const portrait=el("img");portrait.alt="";portrait.referrerPolicy="no-referrer";
       portrait.addEventListener("load",()=>face.replaceChildren(portrait),{once:true});
       portrait.src=`https://a.espncdn.com/i/headshots/nba/players/full/${person.id}.png`;
     }
