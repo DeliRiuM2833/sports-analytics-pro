@@ -21,6 +21,10 @@ def run():
                      {"id":"102","name":"No Appearance","status":"Out","rows":[]}]}
     report={"schema_version":1,"date":context["date"],"fields":FIELDS,"updated_at":context["updated_at"],
             "games":{game["id"]:{"cutoff":game["startTimeUTC"],"teams":{s:side_fixture(s) for s in ("home","away")}}}}
+    tracking={"schema_version":1,"date":context["date"],"updated_at":context["updated_at"],
+              "games":{game["id"]:{"cutoff":game["startTimeUTC"],"teams":{
+              k:{"team_id":side_fixture(k)["team_id"],"players":{"101":{"1":[0,12],"3":[8,None]}}}
+              for k in ("away","home")}}}}
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
@@ -33,12 +37,17 @@ def run():
             page.route("https://a.espncdn.com/**",lambda route:route.fulfill(content_type="image/png",body=png)
                        if route.request.url.endswith("/101.png") else route.abort())
             page.route("**/data/nba/players.json",lambda route:route.fulfill(json=report))
+            page.route("**/data/nba/player_tracking.json",lambda route:route.fulfill(json=tracking))
             for width in (390,820):
                 page.set_viewport_size({"width":width,"height":1000})
                 page.goto(f"http://127.0.0.1:{server.server_port}/nba-partido.html?id={game['id']}")
                 panel=page.locator("#nba-players")
                 expect(panel.get_by_role("heading",name="Fixture Player")).to_be_visible()
                 expect(panel.locator(".np-avatar img")).to_be_visible()
+                panel.get_by_role("button",name="Oportunidades",exact=True).click()
+                expect(panel.get_by_role("row",name="Asistencias potenciales 4,0 2 de 3")).to_be_visible()
+                expect(panel.get_by_role("row",name="Oportunidades de rebote 12,0 1 de 3")).to_be_visible()
+                expect(panel.get_by_role("row",name="Rebotes logrados 4,0 1 de 3")).to_be_visible()
                 panel.get_by_role("button",name="Líneas",exact=True).click()
                 panel.get_by_label("Escribir otra línea").fill("19,5")
                 panel.get_by_role("button",name="Aplicar").click()

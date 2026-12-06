@@ -88,6 +88,16 @@ export async function loadPlayers(root,game,date){
   const ht=Object.values(match.teams);
   healthLine.textContent=`Jugadores · ${ht.every(t=>t.verified===t.expected)?"Cobertura completa":"Cobertura parcial"} · ${when(d.updated_at)} Caracas`;
   let side="away", period="ten", view="summary", key="pts", line=24.5, id=null;
+  let tracking, trackingPending;
+  async function loadTracking(){
+    try{
+      const r=await fetch("data/nba/player_tracking.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+      if(!r.ok)return null;
+      const x=await r.json(),v=x.games?.[game.id];
+      return x.schema_version===1&&x.date===date&&v?.cutoff===game.startTimeUTC&&
+        ["away","home"].every(s=>v.teams?.[s]?.team_id===game[s+"Team"].id)?{v,updated:x.updated_at}:null;
+    }catch{return null;}
+  }
   const header=el("header","np-header");header.append(el("p","eyebrow","ANÁLISIS INDIVIDUAL"),el("h2","","Jugadores"),note("Producción, oportunidades y cambios de rol."));
   const teams=el("div"), profile=el("div"), controls=el("div"), body=el("div","np-body"), footer=el("footer","np-footer");
   footer.append(note(`Actualizado: ${when(d.updated_at)} · Caracas · ESPN`));
@@ -151,10 +161,28 @@ export async function loadPlayers(root,game,date){
     }
     if(view==="chances"){
       const card=panel("Oportunidades de producción");
-      card.append(note(nrows(rows)),statsTable([
-        ["Asistencias logradas",display(avg(rows,"ast"))],["Asistencias potenciales","—"],
-        ["Rebotes logrados",display(avg(rows,"reb"))],["Oportunidades de rebote","—"]
-      ]),note("Los guiones son datos de seguimiento aún no conectados; no significan cero."));body.append(card);
+      if(tracking===undefined&&!trackingPending){
+        trackingPending=loadTracking().then(x=>{tracking=x;if(view==="chances")render();});
+      }
+      const observed=tracking?.v.teams[side]?.players?.[person.id]??{};
+      const trackingRows=i=>rows.flatMap(row=>{
+        const v=observed[row.game[0]]?.[i];
+        return Number.isSafeInteger(v)&&v>=0&&v<=200?[{...row,tracked:v}]:[];
+      });
+      const pass=trackingRows(0),reb=trackingRows(1);
+      const count=xs=>`${xs.length} de ${rows.length}`;
+      card.append(note(nrows(rows)),table(["Estadística","Promedio","Muestra"],[
+        ["Asistencias potenciales",display(avg(pass,"tracked")),count(pass)],
+        ["Asistencias logradas",display(avg(pass.length?pass:rows,"ast")),count(pass.length?pass:rows)],
+        ["Oportunidades de rebote",display(avg(reb,"tracked")),count(reb)],
+        ["Rebotes logrados",display(avg(reb.length?reb:rows,"reb")),count(reb.length?reb:rows)]
+      ]));
+      if(tracking===undefined)card.append(note("Consultando cobertura de seguimiento…"));
+      else card.append(note(tracking
+        ? `Seguimiento: NBA Stats · ${when(tracking.updated)} Caracas. Cuando hay seguimiento, lo comparamos con lo logrado en esos mismos partidos. Muestra parcial si falta algún registro.`
+        : "Seguimiento verificado aún no disponible para este encuentro."));
+      card.append(note("Un guion significa que no hay datos verificados, no que el jugador hizo cero."));
+      body.append(card);
     }
     if(view==="form"){
       const card=panel("Forma reciente y rol");
