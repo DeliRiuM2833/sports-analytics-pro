@@ -1,9 +1,10 @@
-import {readDecisionView,inspectDecisions,decisionsDetail,decisionsPending,decisionsReady} from "./decisions-health.js?v=decisions-v1";
-import {inspectCoreScore,coreScoreDetail,corePending,coreReviewed} from './core-score-health.js?v=core-score-v1';
-import {inspectSuite,suiteStatusDetail,suitePending} from './suite-model-health.js?v=suite-v1';
-import {inspectTotalsStatus,totalsStatusDetail,totalsPending} from './totals-model-health.js?v=totals-shadow-v1';
-import {inspectModelRisk,riskStatusDetail,riskPending} from './risk-model-health.js?v=model-risk-v1';
-import {inspectGoalsStatus,goalsStatusDetail,goalsPending} from './goals-model-health.js?v=goals-shadow-v1';
+import {healthKind,healthLabels,healthGroupNotes} from "./health-display.js?v=nhl-vigencia-v1";
+import {readDecisionView,inspectDecisions,decisionsDetail} from "./decisions-health.js?v=decisions-v1";
+import {inspectCoreScore,coreScoreDetail} from './core-score-health.js?v=core-score-v1';
+import {inspectSuite,suiteStatusDetail} from './suite-model-health.js?v=suite-v1';
+import {inspectTotalsStatus,totalsStatusDetail} from './totals-model-health.js?v=totals-shadow-v1';
+import {inspectModelRisk,riskStatusDetail} from './risk-model-health.js?v=model-risk-v1';
+import {inspectGoalsStatus,goalsStatusDetail} from './goals-model-health.js?v=goals-shadow-v1';
 import { inspectModelStatus, modelStatusDetail } from './model-health.js?v=model-registry-v1';
 import { inspectPlayers } from './players-health.js?v=players-v1';
 import { inspectLineups } from "./lineups-health.js?v=lineups-v1";
@@ -234,7 +235,9 @@ export async function initializeDataHealth(schedule) {
   const panel = document.querySelector("aside .side:nth-child(2)");
   const entry = node("div", "entry");
   const lines = node("div");
-  entry.append(node("h3", "", "Vigencia de los datos"), lines);
+  const heading=node("h3", "", "Vigencia de los datos");
+  heading.id="nhl-data-vigencia";
+  entry.append(heading, lines);
   panel?.append(entry);
 
   const results = await Promise.allSettled([
@@ -289,13 +292,17 @@ export async function initializeDataHealth(schedule) {
   } : null]);
 
   function render() {
+    const open = new Map([...lines.querySelectorAll("details")].map(d=>[d.dataset.kind,d.open]));
     lines.replaceChildren();
+    const groups = {review:[],partial:[],monitor:[],ok:[]};
     const problems = [];
 
     for (const [name, data] of records) {
       const problem = inspect(name, data, schedule);
       const line = node("p", "health-line");
-      line.dataset.state = problem ? "warning" : "ok";
+      const kind=healthKind(name,problem);
+      line.dataset.state = kind === "review" ? "warning" : kind;
+      if(kind==="review")problems.push(name);
       const queried = Object.values(data?.games || {}).map(pair => Date.parse(pair.checked_at))
         .filter(Number.isFinite);
       const labelData = name === "Centro de decisiones" ? data?.data : name === "Titulares de porteros"
@@ -364,16 +371,31 @@ export async function initializeDataHealth(schedule) {
         detail.style.display = "block";
         line.firstElementChild.append(detail);
       }
-      lines.append(line);
-      if (problem && !(name === "Centro de decisiones" && [decisionsPending,decisionsReady].includes(problem)) && !(name === "Marcador base" && [corePending,coreReviewed].includes(problem)) && !(["Marcador ampliado", "Props modeladas", "Escenarios del modelo"].includes(name) && problem === suitePending) && !(name === "Modelo predictivo" && ["Validación pendiente · acumulando historial", "Validación pendiente · seguimiento experimental"].includes(problem)) && !(name === "Proyección de goles" && problem === goalsPending) && !(name === "Totales de goles" && problem === totalsPending) && !(name === "Riesgo del modelo" && problem === riskPending)) {
-        problems.push(`${name}: ${problem}`);
-      }
+      groups[kind].push(line);
+    }
+
+    for(const [kind,items] of Object.entries(groups)){
+      if(!items.length)continue;
+      const details=node("details");
+      details.dataset.kind=kind;
+      details.open=open.has(kind)?open.get(kind):kind==="review";
+      details.append(node("summary","",`${healthLabels[kind]} (${items.length})`));
+      if(healthGroupNotes[kind])details.append(node("p","small muted",healthGroupNotes[kind]));
+      const list=node("div");
+      list.append(...items);
+      details.append(list);
+      lines.append(details);
     }
 
     notice.hidden = problems.length === 0;
-    notice.textContent = problems.length
-      ? "Revisar datos. " + problems.join(". ") + "."
-      : "";
+    notice.replaceChildren();
+    if(problems.length){
+      const shown=problems.slice(0,2).join(", ");
+      notice.append(document.createTextNode(`Revisar actualización de datos: ${shown}${problems.length>2?` y ${problems.length-2} más`:""}. `));
+      const link=node("a","","Ver detalles");
+      link.href="#nhl-data-vigencia";
+      notice.append(link);
+    }
   }
 
   render();

@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Preparar Python
         uses: actions/setup-python@v5
@@ -54,7 +57,7 @@ jobs:
             git add -- "${retry_paths[@]}"
             if ! git diff --cached --quiet -- "${retry_paths[@]}"; then
               git commit -m "Reintentar cobertura estadística NHL incompleta" -- "${retry_paths[@]}"
-              git push origin HEAD:main
+              bash scripts/push_nhl_coverage_commit.sh "${retry_paths[@]}"
             fi
           fi
 

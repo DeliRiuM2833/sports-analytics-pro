@@ -102,6 +102,16 @@ class GoalieDangerTests(unittest.TestCase):
         self.assertEqual(result['tiers']['high']['sv_pct'], 100)
         self.assertEqual(result['tiers']['high']['shots_on_goal'], 1)
 
+    def test_zero_goalie_id_unattributed_miss_does_not_invalidate_other_shots(self):
+        rows = [shot(1), shot(2, 'MISS', goalieIdForShot='0')]
+        verified = danger(rows, summary(high=(1, 0), shots=1))
+        self.assertEqual(verified['tiers']['high']['sv_pct'], 100)
+        missing = danger(rows, summary(high=(2, 0), shots=1))
+        self.assertFalse(missing['coverage_verified'])
+        self.assertIsNone(missing['tiers']['high']['sv_pct'])
+        with self.assertRaises(ValueError):
+            index_shots([shot(goalieIdForShot='0')], '2026', {(PID, GID)})
+
     def test_regular_overtime_is_in_general_not_in_five_on_five(self):
         rows = [shot(1, period='4', homeSkatersOnIce='3', awaySkatersOnIce='3')]
         index = index_shots(rows, '2026', {(PID, GID)})
