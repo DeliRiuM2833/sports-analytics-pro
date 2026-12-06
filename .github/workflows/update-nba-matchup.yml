@@ -1,0 +1,76 @@
+name: Actualizar matchup táctico NBA
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '56 1-23/2 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-matchup.yml'
+      - 'scripts/*nba*matchup.py'
+      - 'scripts/nba_performance.py'
+      - 'scripts/nba_lineups.py'
+      - 'tests/*nba*matchup*.py'
+      - 'data/nba/matchup.json'
+      - 'assets/js/nba/matchup.js'
+      - 'assets/css/nba-matchup.css'
+      - 'assets/js/nba/partido.js'
+      - 'nba-partido.html'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m unittest discover -s tests -p 'test_nba*.py' -v
+          node --input-type=module --check < assets/js/nba/matchup.js
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/check_nba_matchup_ui.py
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    permissions:
+      contents: write
+    concurrency:
+      group: nhl-data-update
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: .nba-matchup-cache-v2
+          key: nba-matchup-v2-${{ github.run_id }}
+          restore-keys: nba-matchup-v2-
+      - name: Validar y generar el cruce táctico
+        run: |
+          python -m unittest discover -s tests -p test_nba_matchup.py -v
+          python scripts/update_nba_matchup.py
+      - name: Publicar únicamente el informe táctico NBA
+        run: |
+          set -e
+          git add data/nba/matchup.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar matchup táctico NBA" -- data/nba/matchup.json
+          git push origin HEAD:main
