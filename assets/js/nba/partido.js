@@ -1,3 +1,4 @@
+import {loadPlayers} from "./players.js?v=nba-b5-v1";
 import {loadMatchup} from "./matchup.js?v=nba-b4-estilos-v1";
 import {loadOnOff} from "./onoff.js?v=nba-b3-onoff-v1";
 import {loadRotation} from "./rotation.js?v=nba-b3-rot-v2";
@@ -117,4 +118,6 @@ try {
   void loadRotation(document.getElementById("nba-rotation"),game,data.date);
   void loadOnOff(document.getElementById("nba-onoff"),game,data.date);
   void loadMatchup(document.getElementById("nba-matchup"),game,data.date);
+  void loadPlayers(document.getElementById("nba-players"),game,data.date);
 }catch(error){document.getElementById("nba-match").replaceChildren(panel("Encuentro no disponible",el("p","",error.message)));}
+
