@@ -2,12 +2,12 @@
   "version": "nhl-winner-xg-lineups-goalies-v1",
   "experimental": true,
   "coverage": {
-    "tracked": 169,
-    "missing_verified_inputs": 158,
+    "tracked": 173,
+    "missing_verified_inputs": 162,
     "input_captured": 11,
     "forecast_registered": 11,
     "published_before_start": 11,
-    "evaluated": 8
+    "evaluated": 10
   },
   "coverage_by_day": {
     "2026-11-14": {
@@ -100,7 +100,11 @@
       "input_captured": 4,
       "forecast_registered": 4,
       "published_before_start": 4,
-      "evaluated": 1
+      "evaluated": 3
+    },
+    "2026-12-07": {
+      "tracked": 4,
+      "missing_verified_inputs": 4
     }
   },
   "fit_issues": {},
@@ -108,24 +112,24 @@
   "training_minimum": 20,
   "dates": 2,
   "overall": {
-    "games": 8,
+    "games": 10,
     "brier": {
-      "xg": 0.18388211296772647,
-      "xg_lineups": 0.22423561994872665,
-      "xg_lineups_goalies": 0.24658765907887545,
+      "xg": 0.1768661470109436,
+      "xg_lineups": 0.21541626456694843,
+      "xg_lineups_goalies": 0.22670104986639372,
       "coin_flip": 0.25
     },
     "calibration": {
       "xg": [
         {
-          "n": 2,
-          "predicted": 0.2858930606443327,
-          "observed": 0.5
+          "n": 3,
+          "predicted": 0.30819859357791224,
+          "observed": 0.3333333333333333
         },
         {
-          "n": 4,
-          "predicted": 0.4954092477814175,
-          "observed": 0.5
+          "n": 5,
+          "predicted": 0.4795451632924264,
+          "observed": 0.4
         },
         {
           "n": 1,
@@ -145,9 +149,9 @@
           "observed": 0
         },
         {
-          "n": 5,
-          "predicted": 0.5039065175478984,
-          "observed": 0.8
+          "n": 7,
+          "predicted": 0.48116465903925065,
+          "observed": 0.5714285714285714
         },
         {
           "n": 1,
@@ -162,9 +166,9 @@
       ],
       "xg_lineups_goalies": [
         {
-          "n": 4,
-          "predicted": 0.3579117582601743,
-          "observed": 0.5
+          "n": 6,
+          "predicted": 0.3663693481433144,
+          "observed": 0.3333333333333333
         },
         {
           "n": 2,
@@ -184,9 +188,9 @@
       ],
       "coin_flip": [
         {
-          "n": 8,
+          "n": 10,
           "predicted": 0.5,
-          "observed": 0.625
+          "observed": 0.5
         }
       ]
     }
@@ -277,40 +281,45 @@
       }
     },
     "2026-12-06": {
-      "games": 1,
+      "games": 3,
       "brier": {
-        "xg": 0.21430752028752875,
-        "xg_lineups": 0.2792177667663264,
-        "xg_lineups_goalies": 0.3678261626805286,
+        "xg": 0.17063736221838433,
+        "xg_lineups": 0.21316515094866578,
+        "xg_lineups_goalies": 0.22071179623782072,
         "coin_flip": 0.25
       },
       "calibration": {
         "xg": [
           {
             "n": 1,
-            "predicted": 0.5370663975389897,
-            "observed": 1
+            "predicted": 0.35280965944507137,
+            "observed": 0
+          },
+          {
+            "n": 2,
+            "predicted": 0.4765776114377259,
+            "observed": 0.5
           }
         ],
         "xg_lineups": [
           {
-            "n": 1,
-            "predicted": 0.4715893956719582,
-            "observed": 1
+            "n": 3,
+            "predicted": 0.44006980706907345,
+            "observed": 0.3333333333333333
           }
         ],
         "xg_lineups_goalies": [
           {
-            "n": 1,
-            "predicted": 0.39351326256831587,
-            "observed": 1
+            "n": 3,
+            "predicted": 0.38669410612916844,
+            "observed": 0.3333333333333333
           }
         ],
         "coin_flip": [
           {
-            "n": 1,
+            "n": 3,
             "predicted": 0.5,
-            "observed": 1
+            "observed": 0.3333333333333333
           }
         ]
       }
@@ -404,6 +413,28 @@
         "coin_flip": 0.5
       },
       "home_win": 1
+    },
+    {
+      "game_id": "2026020478",
+      "date": "2026-12-06",
+      "probabilities": {
+        "xg": 0.41608882533646224,
+        "xg_lineups": 0.43430281542595467,
+        "xg_lineups_goalies": 0.36754973583642503,
+        "coin_flip": 0.5
+      },
+      "home_win": 0
+    },
+    {
+      "game_id": "2026020479",
+      "date": "2026-12-06",
+      "probabilities": {
+        "xg": 0.35280965944507137,
+        "xg_lineups": 0.41431721010930755,
+        "xg_lineups_goalies": 0.3990193199827644,
+        "coin_flip": 0.5
+      },
+      "home_win": 0
     }
   ],
   "coverage_note": "Cohorte común: requiere alineaciones y porteros verificables en ambos equipos."
