@@ -37183,14 +37183,37 @@
       },
       "publication_status": "published_before_start",
       "prediction": null,
-      "result": null,
+      "result": {
+        "game_id": "2026020477",
+        "start_time_utc": "2026-12-06T22:00:00Z",
+        "away_team_id": 18,
+        "home_team_id": 19,
+        "season": 20262027,
+        "game_type": 2,
+        "away_final_score": 4,
+        "home_final_score": 5,
+        "home_win_including_ot_so": 1,
+        "finish": "OT",
+        "document_updated_at": "2026-12-07T01:41:49.496404+00:00",
+        "committed_at": "2026-12-07T01:41:49.496404+00:00",
+        "goals_definition": "Marcador final tal como se recibió de NHL; este diagnóstico no deduce goles reglamentarios ni reglas de liquidación.",
+        "source": "NHL schedule",
+        "observed_at": "2026-12-07T01:41:49.496404+00:00"
+      },
       "prediction_ref": {
         "path": "data/nhl/model_shadow.json",
         "game_id": "2026020477",
         "version": "nhl-winner-context-5v5-v0.1"
       },
       "last_result_check": "2026-12-07T00:30:24.529759+00:00",
-      "result_error": "Resultado final aún no disponible o discrepante; permanece pendiente."
+      "result_error_history": [
+        {
+          "message": "Resultado final aún no disponible o discrepante; permanece pendiente.",
+          "last_check": "2026-12-07T00:30:24.529759+00:00",
+          "resolved_at": "2026-12-07T01:41:49.496404+00:00",
+          "resolution": "accepted_final_result_already_present"
+        }
+      ]
     },
     "2026020478": {
       "game_id": "2026020478",
@@ -37566,7 +37589,7 @@
       "away_team_id": 52,
       "home_team_id": 24,
       "kind": "prospective_inputs",
-      "frozen": false,
+      "frozen": true,
       "capture": {
         "captured_at": "2026-12-07T00:30:24.529759+00:00",
         "inputs": {
@@ -37728,8 +37751,11 @@
         "rejections": {},
         "quality": "Pendiente de revisión por variable; las referencias no certifican cobertura completa."
       },
-      "capture_publication": null,
-      "publication_status": "awaiting_commit_verification",
+      "capture_publication": {
+        "commit": "12fe1daa1f63e8aca380ea5e4961bd9fd364c292",
+        "committed_at": "2026-12-07T00:33:10Z"
+      },
+      "publication_status": "published_before_start",
       "prediction": null,
       "result": null,
       "prediction_ref": {
@@ -37746,7 +37772,7 @@
       "away_team_id": 7,
       "home_team_id": 55,
       "kind": "prospective_inputs",
-      "frozen": false,
+      "frozen": true,
       "capture": {
         "captured_at": "2026-12-07T00:30:24.529759+00:00",
         "inputs": {
@@ -37908,8 +37934,11 @@
         "rejections": {},
         "quality": "Pendiente de revisión por variable; las referencias no certifican cobertura completa."
       },
-      "capture_publication": null,
-      "publication_status": "awaiting_commit_verification",
+      "capture_publication": {
+        "commit": "12fe1daa1f63e8aca380ea5e4961bd9fd364c292",
+        "committed_at": "2026-12-07T00:33:10Z"
+      },
+      "publication_status": "published_before_start",
       "prediction": null,
       "result": null,
       "prediction_ref": {
@@ -37940,7 +37969,7 @@
       "model_predictions_evaluated": null
     }
   },
-  "updated_at": "2026-12-07T00:30:25.056985+00:00",
+  "updated_at": "2026-12-07T01:54:52.925899+00:00",
   "predictions_status": "Experimental predictions stored separately in model_shadow.json",
   "prediction_registry_path": "data/nhl/model_shadow.json"
 }
