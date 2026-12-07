@@ -1,4 +1,5 @@
 """Mobile smoke test for cross-league decision navigation and NBA safeguards."""
+import hashlib
 import json
 import os
 import threading
@@ -75,9 +76,42 @@ def main():
             page.reload(wait_until="domcontentloaded")
             expect(page.get_by_text("63 %",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            nhl_game={"id":2026020479,"startTimeUTC":"2026-12-07T00:00:00Z","gameState":"FUT",
+                "awayTeam":{"abbrev":"EDM","id":22},"homeTeam":{"abbrev":"CHI","id":16}}
+            nhl_schedule=json.dumps({"date":DAY,"updated_at":DAY+"T16:55:00Z","games":[nhl_game]})
+            sources=dict.fromkeys(("model_core_score_status","model_suite_status","model_suite_checks","model_suite_reviews"))
+            sources["schedule"]={"sha256":hashlib.sha256(nhl_schedule.encode()).hexdigest()}
+            version="nhl-player-counts-usage-v0.1"
+            channels={"core_score":"nhl-final-score-context-5v5-v0.1","score":"nhl-final-score-enriched-v0.2",
+                "shots":version,"goals":version,"assists":version,"points":version}
+            nhl={"schema_version":1,"version":"nhl-decisions-v1","date":DAY,"updated_at":DAY+"T16:55:00Z",
+                "confidence":None,"external_odds":False,"joint_probabilities":None,"candidates":[],"games":{},"limitations":[],
+                "source_files":sources,"counts":{"candidates":0,"candidate_games":0,"enabled_channels":0},
+                "price_policy":{"version":"nhl-binary-price-v1","target_return":"0.08","uncertainty_adjustment":None},
+                "channels":{key:{"model_version":v,"enabled":False,"reason":"Pendiente"} for key,v in channels.items()}}
+            def nhl_route(route):
+                name=route.request.url.rsplit("/",1)[-1]
+                if name=="schedule.json":route.fulfill(body=nhl_schedule,content_type="application/json")
+                elif name=="model_decisions.json":route.fulfill(json=nhl)
+                else:route.fulfill(status=404,body="")
+            page.route("**/data/nhl/*.json",nhl_route)
             page.get_by_role("navigation",name="Liga del Centro de decisiones").get_by_role("link",name="NHL").click()
             expect(page.get_by_role("heading",name="Centro de decisiones",exact=True)).to_be_visible()
             expect(page.locator("#nav-decisions")).to_have_attribute("aria-selected","true")
+            expect(page.get_by_text("Modelo en evaluación",exact=True)).to_be_visible()
+            expect(page.get_by_text("Sin jugada",exact=True)).to_be_visible()
+            expect(page.locator(".dc-game-tile")).to_have_count(1)
+            expect(page.locator(".dc-game-tile a")).to_have_attribute("href","partido.html?id=2026020479")
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.get_by_role("tab",name="Seguimiento",exact=True).click()
+            expect(page.get_by_role("heading",name="Banca y exposición")).to_be_visible()
+            page.get_by_role("tab",name="Combinadas",exact=True).click()
+            expect(page.get_by_role("button",name="Combinada no habilitada")).to_be_disabled()
+            nhl["updated_at"]=DAY+"T13:00:00Z"
+            page.reload(wait_until="domcontentloaded")
+            expect(page.get_by_text("Datos por verificar",exact=True)).to_be_visible()
+            expect(page.locator(".dc-game-tile")).to_have_count(1)
+
             page.get_by_role("navigation",name="Liga del Centro de decisiones").get_by_role("link",name="NBA").click()
             expect(page.get_by_text("63 %",exact=True)).to_be_visible()
             b.close()

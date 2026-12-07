@@ -18,7 +18,7 @@ function marketLabel(c,g) {
 export function initializeDecisionCenter(initialSchedule=null) {
   const host=document.getElementById('decision-panel'),jornada=document.getElementById('jornada-panel');
   if(!host||!jornada||document.getElementById('sap-decisions'))return;
-  host.innerHTML='<section id="sap-decisions" aria-label="Centro de decisiones"><p class="eyebrow">NHL · ANÁLISIS PERSONAL</p><h2>Centro de decisiones</h2><p class="dc-muted">Valor, prioridades y seguimiento</p><nav class="dc-switch" aria-label="Liga del Centro de decisiones"><a href="index.html#decisiones" aria-current="page">NHL</a><a href="nba.html#decisiones">NBA</a></nav><p id="dc-status" role="status">Leyendo las salidas publicadas del modelo…</p><div class="dc-tabs" role="tablist" aria-label="Centro de decisiones"></div><div id="dc-content" role="tabpanel"></div><p id="dc-message" role="alert" class="dc-error"></p><p id="dc-updated" class="dc-muted"></p></section>';
+  host.innerHTML='<section id="sap-decisions" class="dc-nhl" aria-label="Centro de decisiones"><p class="eyebrow">NHL · ANÁLISIS PERSONAL</p><h2>Centro de decisiones</h2><p class="dc-muted">Pronósticos, fiabilidad y seguimiento</p><nav class="dc-switch" aria-label="Liga del Centro de decisiones"><a href="index.html#decisiones" aria-current="page">NHL</a><a href="nba.html#decisiones">NBA</a></nav><div id="dc-status" class="dc-box dc-callout" role="status"><h3>Consultando el modelo</h3></div><div id="dc-overview" class="dc-grid dc-overview"></div><div class="dc-tabs" role="tablist" aria-label="Centro de decisiones"></div><div id="dc-content" role="tabpanel"></div><p id="dc-message" role="alert" class="dc-error"></p><p id="dc-updated" class="dc-muted"></p></section>';
   const root=host.querySelector('#sap-decisions'),content=root.querySelector('#dc-content'),notice=root.querySelector('#dc-status'),message=root.querySelector('#dc-message');
   const nav=root.querySelector('.dc-tabs');
   nav.innerHTML=tabs.map(([id,label])=>`<button type="button" role="tab" id="dc-tab-${id}" data-tab="${id}" aria-controls="dc-content" aria-selected="${id==='ranking'}">${label}</button>`).join('');
@@ -48,12 +48,32 @@ export function initializeDecisionCenter(initialSchedule=null) {
   window.addEventListener('hashchange',hashNavigation);
   const side=document.querySelector('aside .side');
   if(side){const a=document.createElement('a');a.className='follow-link';a.href='#decisiones/seguimiento';a.textContent='Ver seguimiento completo';side.append(a);}
+  function todayGames(now=Date.now()){
+    const stamp=Date.parse(schedule?.updated_at);
+    if(schedule?.date!==caracasDate(now)||!Number.isFinite(stamp)||stamp>now+5000||now-stamp>3*3600000||!Array.isArray(schedule.games))return null;
+    return schedule.games.filter(g=>/^\d{6,15}$/.test(String(g.id))&&Number.isFinite(Date.parse(g.startTimeUTC))&&g.gameScheduleState!=='PPD');
+  }
   function heading(){
-    const status=inspectDecisions(view,schedule);
-    notice.className=status===decisionsReady?'':'dc-notice';
-    notice.textContent=status===decisionsReady?'Candidatas disponibles para comparar manualmente. Sin cuota de mercado, edge, confianza ni stake automático.':`${status}. Precios y recomendaciones: —.`;
+    const status=inspectDecisions(view,schedule),eligible=all(),games=todayGames();
+    const ready=status===decisionsReady&&eligible.length>0;
+    const valid=status===decisionsPending||status===decisionsReady;
+    const error=!!view&&!valid;
+    const badge=ready?'Comparación manual':error?'Datos por verificar':view?'Sin jugada':'Cargando';
+    const title=ready?'Opciones verificadas':error?'No se confirmó la vigencia':valid&&status===decisionsReady?'No quedan opciones prepartido':valid?'Modelo en evaluación':'Consultando el modelo';
+    const copy=ready?'Compara tus opciones manualmente. Sin cuotas de la casa ni recomendación automática.':error?status+'. No se muestran cuotas ni recomendaciones.':valid&&status===decisionsReady?'No se muestran opciones de partidos que ya empezaron.':valid?'Las pruebas siguen en curso. No se muestran recomendaciones ni cuotas mínimas.':'Verificando la jornada y el estado del registro.';
+    notice.classList.toggle('dc-callout-warning',error);
+    notice.innerHTML=`<span class="dc-tag">${esc(badge)}</span><h3>${esc(title)}</h3><p>${esc(copy)}</p>`;
+    root.querySelector('#dc-overview').innerHTML=`<div class="dc-box">${stat('Partidos de hoy',games===null?'—':games.length)}</div><div class="dc-box">${stat('Partidos con opciones verificadas',valid?new Set(eligible.map(c=>c.game_id)).size:'—')}</div>`;
     const stamp=Date.parse(view?.data?.updated_at);
-    root.querySelector('#dc-updated').textContent=Number.isFinite(stamp)?'Actualizado: '+new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',dateStyle:'short',timeStyle:'short'}).format(new Date(stamp))+' · Caracas · '+(view?.decision_checks?.source_fingerprint===view?.data?.source_fingerprint?'Comprobación de programación registrada; validación por separado.':'Programación pendiente de comprobar en Actions.'):'Actualización: — · Consultar Estado/Vigencia.';
+    root.querySelector('#dc-updated').textContent=Number.isFinite(stamp)?'Última publicación del Centro: '+new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',dateStyle:'short',timeStyle:'short'}).format(new Date(stamp))+' · Caracas':'';
+  }
+  function upcomingCards(){
+    const now=Date.now(),games=todayGames(now);
+    if(games===null)return '<p class="dc-muted">No se pudo verificar el calendario de hoy.</p>';
+    const upcoming=games.filter(g=>['FUT','PRE'].includes(g.gameState)&&Date.parse(g.startTimeUTC)>now).sort((a,b)=>Date.parse(a.startTimeUTC)-Date.parse(b.startTimeUTC));
+    if(!upcoming.length)return '<p class="dc-muted">No quedan partidos de hoy por empezar.</p>';
+    const clock=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',hour:'numeric',minute:'2-digit'});
+    return '<div class="dc-grid dc-game-grid">'+upcoming.map(g=>`<article class="dc-box dc-game-tile"><span class="dc-label">${esc(clock.format(new Date(g.startTimeUTC)))} · Caracas</span><h4>${esc(teams(g))}</h4><p class="dc-muted">Sin recomendación verificada</p><a class="dc-match-link" href="partido.html?id=${encodeURIComponent(g.id)}">Ver partido</a></article>`).join('')+'</div>';
   }
   function pending(label){return `<div class="dc-box"><h3>${esc(label)}</h3><span class="dc-tag">Validación pendiente</span><div class="dc-grid">${stat('Probabilidad','—')}${stat('Cuota justa','—')}${stat('Cuota mínima','—')}</div><p>No hay una salida habilitada y publicada para mostrar aquí.</p><p class="dc-muted">Las capturas experimentales y las frecuencias descriptivas no se convierten en recomendaciones.</p></div>`;}
   function card(c){const g=getGame(c);return `<article class="dc-box" data-decision-candidate="${esc(c.id)}"><p class="dc-muted">${esc(teams(g))} · ${esc(names[c.channel])}</p><h4>${esc(marketLabel(c,g))}</h4><span class="dc-tag">${priority(c)==='Descartada'?'Descartada por revisión manual':'Comparar manualmente'}</span><div class="dc-grid">${stat('Probabilidad aprobada',pct(c.probability))}${stat('Cuota justa',c.fair_odds)}${stat('Cuota mínima · EV objetivo 8%',c.minimum_odds)}</div><p class="dc-muted">${c.player_id===null?'Final oficial con OT/SO.':'Condicional a participar; OT incluido y SO excluido.'} Confianza: —.</p><label>Tu prioridad de revisión<select data-priority="${esc(c.id)}" ${prioritiesAvailable?'':'disabled'}><option value="">Sin clasificar</option>${priorityValues.map(v=>`<option ${v===priority(c)?'selected':''}>${v}</option>`).join('')}</select></label><button type="button" data-open="${esc(c.id)}">Ver análisis</button></article>`;}
@@ -61,6 +81,10 @@ export function initializeDecisionCenter(initialSchedule=null) {
   function render(){
     heading();nav.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));content.setAttribute('aria-labelledby','dc-tab-'+tab);
     if(tab==='ranking'){
+      if(!all().length){
+        content.innerHTML='<h3>Partidos por empezar</h3>'+upcomingCards()+quality();
+        return;
+      }
       const order=c=>({Alta:0,Media:1,'':2,Descartada:3}[priority(c)]);
       const candidates=all().filter(c=>c.player_id===null&&c.channel===source).filter(c=>priorityFilter==='all'||priorityFilter===priority(c)).filter(c=>market==='all'||market==='winner'&&c.market.endsWith('_win')||market==='puck'&&/_(minus|plus)_/.test(c.market)||market==='total'&&c.market.startsWith('total_')||market==='team'&&!c.market.startsWith('total_')&&/_(over|under)_/.test(c.market)).sort((a,b)=>order(a)-order(b)||Number(a.minimum_odds)-Number(b.minimum_odds)||a.id.localeCompare(b.id));
       const games=new Set(),top=[];for(const c of candidates)if(priority(c)!=='Descartada'&&!games.has(c.game_id)&&top.length<3){games.add(c.game_id);top.push(c);}
@@ -131,7 +155,8 @@ export function initializeDecisionCenter(initialSchedule=null) {
   function scheduleExpiry(){
     clearTimeout(expiryTimer);
     const now=Date.now(),times=[Date.parse(view?.data?.updated_at)+90*60000,Date.parse(schedule?.updated_at)+3*3600000,
-      ...(view?.data?.candidates||[]).map(c=>Date.parse(getGame(c)?.startTimeUTC)-90000)].filter(v=>Number.isFinite(v)&&v>now);
+      ...(view?.data?.candidates||[]).map(c=>Date.parse(getGame(c)?.startTimeUTC)-90000),
+      ...(todayGames(now)||[]).map(g=>Date.parse(g.startTimeUTC))].filter(v=>Number.isFinite(v)&&v>now);
     if(times.length)expiryTimer=setTimeout(()=>{if(tab==='track')heading();else render();scheduleExpiry();},Math.min(...times)-now+1);
   }
   async function refresh(){if(loading)return;loading=true;try{view=await readDecisionView();schedule=view.schedule||initialSchedule;if(tab==='track')heading();else render();scheduleExpiry();}finally{loading=false;root.setAttribute('aria-busy','false');}}

@@ -1,4 +1,4 @@
-import { initializeDecisionCenter } from "./decisions.js?v=decisions-v2";
+import { initializeDecisionCenter } from "./decisions.js?v=nhl-centro-v3";
 "use strict";
 import { initializeFollowing } from "./following.js";
 import { updateContextStatus } from "./context.js";

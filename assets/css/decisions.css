@@ -38,3 +38,18 @@
 #sap-decisions .dc-game-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 #sap-decisions .dc-grid .dc-box{margin:0}
 #sap-decisions .dc-match-link{display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
+
+/* NHL overview uses the same cards as NBA without affecting the NBA panel. */
+#sap-decisions.dc-nhl .dc-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sap-decisions.dc-nhl .dc-overview .dc-label{display:block;margin-top:4px}
+#sap-decisions.dc-nhl .dc-callout h3{margin-top:10px}
+#sap-decisions.dc-nhl .dc-callout-warning{background:#252a3b;border-left-color:#e5bb70}
+#sap-decisions.dc-nhl .dc-callout-warning .dc-tag{border-color:#8d754f;color:#f3d49c}
+#sap-decisions.dc-nhl .dc-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#sap-decisions.dc-nhl .dc-tabs button{min-width:0;padding:8px 4px;font-size:.9rem}
+#sap-decisions.dc-nhl .dc-game-tile h4{font-size:1.07rem}
+#sap-decisions.dc-nhl details{border:1px solid #304057;border-radius:12px;padding:0 12px;margin:12px 0}
+@media(max-width:600px){
+  #sap-decisions.dc-nhl .dc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sap-decisions.dc-nhl .dc-game-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+}
