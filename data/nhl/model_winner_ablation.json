@@ -2,12 +2,12 @@
   "version": "nhl-winner-xg-lineups-goalies-v1",
   "experimental": true,
   "coverage": {
-    "tracked": 173,
-    "missing_verified_inputs": 159,
+    "tracked": 183,
+    "missing_verified_inputs": 169,
     "input_captured": 14,
     "forecast_registered": 14,
     "published_before_start": 14,
-    "evaluated": 11
+    "evaluated": 13
   },
   "coverage_by_day": {
     "2026-11-14": {
@@ -107,19 +107,24 @@
       "missing_verified_inputs": 1,
       "input_captured": 3,
       "forecast_registered": 3,
-      "published_before_start": 3
+      "published_before_start": 3,
+      "evaluated": 2
+    },
+    "2026-12-08": {
+      "tracked": 10,
+      "missing_verified_inputs": 10
     }
   },
   "fit_issues": {},
   "review_threshold_met": false,
   "training_minimum": 20,
-  "dates": 2,
+  "dates": 3,
   "overall": {
-    "games": 11,
+    "games": 13,
     "brier": {
-      "xg": 0.19180022141723502,
-      "xg_lineups": 0.23048574704355493,
-      "xg_lineups_goalies": 0.2436077301871147,
+      "xg": 0.22142241376736935,
+      "xg_lineups": 0.27101024915945243,
+      "xg_lineups_goalies": 0.2920930539775999,
       "coin_flip": 0.25
     },
     "calibration": {
@@ -130,14 +135,14 @@
           "observed": 0.3333333333333333
         },
         {
-          "n": 6,
-          "predicted": 0.46894217942904004,
-          "observed": 0.5
+          "n": 7,
+          "predicted": 0.4617512958380048,
+          "observed": 0.42857142857142855
         },
         {
-          "n": 1,
-          "predicted": 0.6576067982246003,
-          "observed": 1
+          "n": 2,
+          "predicted": 0.7139845139560823,
+          "observed": 0.5
         },
         {
           "n": 1,
@@ -152,9 +157,9 @@
           "observed": 0.5
         },
         {
-          "n": 7,
-          "predicted": 0.48116465903925065,
-          "observed": 0.5714285714285714
+          "n": 8,
+          "predicted": 0.48417936053077815,
+          "observed": 0.5
         },
         {
           "n": 1,
@@ -162,9 +167,9 @@
           "observed": 0
         },
         {
-          "n": 1,
-          "predicted": 0.8846175378643353,
-          "observed": 1
+          "n": 2,
+          "predicted": 0.8702339517140678,
+          "observed": 0.5
         }
       ],
       "xg_lineups_goalies": [
@@ -174,9 +179,9 @@
           "observed": 0.42857142857142855
         },
         {
-          "n": 2,
-          "predicted": 0.5531386997751006,
-          "observed": 1
+          "n": 3,
+          "predicted": 0.5511304867015322,
+          "observed": 0.6666666666666666
         },
         {
           "n": 1,
@@ -184,16 +189,16 @@
           "observed": 0
         },
         {
-          "n": 1,
-          "predicted": 0.8912699455940097,
-          "observed": 1
+          "n": 2,
+          "predicted": 0.8979044926616033,
+          "observed": 0.5
         }
       ],
       "coin_flip": [
         {
-          "n": 11,
+          "n": 13,
           "predicted": 0.5,
-          "observed": 0.5454545454545454
+          "observed": 0.46153846153846156
         }
       ]
     }
@@ -331,6 +336,60 @@
           }
         ]
       }
+    },
+    "2026-12-07": {
+      "games": 2,
+      "brier": {
+        "xg": 0.3843444716931082,
+        "xg_lineups": 0.4938950107968886,
+        "xg_lineups_goalies": 0.5587623348252683,
+        "coin_flip": 0.25
+      },
+      "calibration": {
+        "xg": [
+          {
+            "n": 1,
+            "predicted": 0.4186059942917934,
+            "observed": 0
+          },
+          {
+            "n": 1,
+            "predicted": 0.7703622296875642,
+            "observed": 0
+          }
+        ],
+        "xg_lineups": [
+          {
+            "n": 1,
+            "predicted": 0.5052822709714707,
+            "observed": 0
+          },
+          {
+            "n": 1,
+            "predicted": 0.8558503655638002,
+            "observed": 0
+          }
+        ],
+        "xg_lineups_goalies": [
+          {
+            "n": 1,
+            "predicted": 0.5471140605543956,
+            "observed": 0
+          },
+          {
+            "n": 1,
+            "predicted": 0.9045390397291969,
+            "observed": 0
+          }
+        ],
+        "coin_flip": [
+          {
+            "n": 2,
+            "predicted": 0.5,
+            "observed": 0
+          }
+        ]
+      }
     }
   },
   "observations": [
@@ -454,6 +513,28 @@
         "coin_flip": 0.5
       },
       "home_win": 1
+    },
+    {
+      "game_id": "2026020483",
+      "date": "2026-12-07",
+      "probabilities": {
+        "xg": 0.7703622296875642,
+        "xg_lineups": 0.8558503655638002,
+        "xg_lineups_goalies": 0.9045390397291969,
+        "coin_flip": 0.5
+      },
+      "home_win": 0
+    },
+    {
+      "game_id": "2026020484",
+      "date": "2026-12-07",
+      "probabilities": {
+        "xg": 0.4186059942917934,
+        "xg_lineups": 0.5052822709714707,
+        "xg_lineups_goalies": 0.5471140605543956,
+        "coin_flip": 0.5
+      },
+      "home_win": 0
     }
   ],
   "coverage_note": "Cohorte común: requiere alineaciones y porteros verificables en ambos equipos."
