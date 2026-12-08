@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-08",
-  "updated_at": "2026-12-08T15:48:38.917242+00:00",
+  "updated_at": "2026-12-08T16:50:16.001907+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -1695,7 +1695,7 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
       "player_rejections": [
         {
@@ -9389,13 +9389,18 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
       },
       "player_rejections": [
         {
           "side": "away",
           "player_id": "8483733",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8478569",
+          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
       ],
       "review": null,
@@ -12607,9 +12612,14 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: away"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
       "player_rejections": [
+        {
+          "side": "home",
+          "player_id": "8482148",
+          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
+        },
         {
           "side": "away",
           "player_id": "8482067",
@@ -18870,6 +18880,7 @@
       "registered_channels": [],
       "issues": {
         "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Titular y resumen de portero sin cobertura verificable",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [],
