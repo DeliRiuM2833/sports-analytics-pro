@@ -1,0 +1,20 @@
+name: Probar cobertura del cruce táctico de fútbol
+on:
+  push:
+    branches: [futbol-bloque-4-prueba]
+    paths: ['scripts/probe_futbol_tactics.py', '.github/workflows/verify-futbol-tactics.yml', 'assets/js/futbol/tactics.mjs', 'tests/futbol_tactics.test.mjs']
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    if: github.ref == 'refs/heads/futbol-bloque-4-prueba'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Medir cobertura con una muestra de finales de las nueve competiciones
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/probe_futbol_tactics.py
