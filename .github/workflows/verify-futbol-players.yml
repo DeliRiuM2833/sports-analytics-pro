@@ -1,0 +1,20 @@
+name: Probar cobertura de jugadores y porteros de fútbol
+on:
+  push:
+    branches: [futbol-bloque-5-cobertura]
+    paths: ['scripts/probe_futbol_players.py', '.github/workflows/verify-futbol-players.yml']
+permissions:
+  contents: read
+jobs:
+  cobertura:
+    if: github.ref == 'refs/heads/futbol-bloque-5-cobertura'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Medir cobertura real con la clave gratuita existente
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/probe_futbol_players.py
