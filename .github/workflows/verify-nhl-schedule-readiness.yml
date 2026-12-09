@@ -1,0 +1,25 @@
+name: Probar calendario NHL antes del flujo en vivo
+on:
+  push:
+    branches: [nhl-calendario-antes-de-resultados]
+  pull_request:
+    paths:
+      - '.github/workflows/update-nhl-live.yml'
+      - 'scripts/ensure_nhl_schedule.py'
+      - 'tests/test_ensure_nhl_schedule.py'
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar cambio de día, fallos y calendario válido
+        run: |
+          python -m unittest discover -s tests -p test_ensure_nhl_schedule.py -v
+          python -m unittest discover -s tests -p test_goalie_starters.py -v
+          python -m unittest discover -s tests -p test_model_winner_ablation.py -v
+          bash -n scripts/publish_nhl_schedule.sh
