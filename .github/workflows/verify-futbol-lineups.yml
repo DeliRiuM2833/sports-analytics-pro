@@ -1,0 +1,24 @@
+name: Probar alineaciones de fútbol
+on:
+  push:
+    branches: [futbol-bloque-3-prueba]
+    paths:
+      - 'scripts/probe_futbol_lineups.py'
+      - 'scripts/update_futbol_lineups.py'
+      - 'tests/*lineup*futbol*'
+      - 'tests/*futbol*lineup*'
+      - '.github/workflows/verify-futbol-lineups.yml'
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Comprobar formato real sin publicar
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/probe_futbol_lineups.py
