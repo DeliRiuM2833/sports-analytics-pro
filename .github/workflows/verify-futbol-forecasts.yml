@@ -39,6 +39,14 @@ jobs:
           assert a and all(b.get(k)==v for k,v in a.items()),"Se modificó un pronóstico ya guardado"
           print(f"{len(a)} pronósticos conservados sin cambiar su hora ni sus cifras.")
           PY
+      - name: Probar publicación sin escritura
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/pronosticos"
+          mkdir -p "$folder"
+          cp build/futbol/forecasts.json "$folder/"
+          (cd "$folder"; sha256sum forecasts.json > forecasts.sha256)
+          bash scripts/publish_futbol_forecasts.sh "$folder/forecasts.json" --dry-run
       - name: Abrir la ficha real en tablet y pantalla estrecha
         run: python scripts/check_futbol_forecasts_browser.py
       - uses: actions/upload-artifact@v4
