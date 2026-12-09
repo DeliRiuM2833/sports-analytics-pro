@@ -1,0 +1,98 @@
+name: Actualizar jugadores y porteros de fútbol
+on:
+  schedule:
+    - cron: '37 13,15 * * *'
+  workflow_dispatch:
+  push:
+    branches: [futbol-automatizar-jugadores]
+    paths:
+      - '.github/workflows/update-futbol-player-form.yml'
+      - 'assets/js/futbol/**'
+      - 'scripts/*futbol*player*'
+      - 'tests/*futbol*player*'
+permissions:
+  contents: read
+concurrency:
+  group: futbol-jugadores-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/futbol-automatizar-jugadores'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    outputs:
+      capture: ${{ steps.capture.outputs.capture }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar selección, caché y cálculo
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol_player_form.py'
+          node --test tests/futbol*.test.mjs
+          bash -n scripts/publish_futbol_player_form.sh
+      - uses: actions/download-artifact@v4
+        if: github.ref == 'refs/heads/futbol-automatizar-jugadores'
+        continue-on-error: true
+        with:
+          name: futbol-jugadores-y-porteros-prueba
+          path: ${{ runner.temp }}/preview-seed/
+          github-token: ${{ github.token }}
+          run-id: 48361464434
+      - name: Generar y validar captura
+        id: capture
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          set -euo pipefail
+          prev=data/futbol/player-form.json
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then extra=(--daily)
+          else
+            extra=()
+            if [[ -f "$RUNNER_TEMP/preview-seed/player-form.json" ]]; then
+              prev="$RUNNER_TEMP/preview-seed/player-form.json"
+            fi
+          fi
+          folder="$RUNNER_TEMP/jugadores"
+          mkdir -p "$folder"
+          python scripts/update_futbol_player_form.py "${extra[@]}" --previous "$prev" --output "$folder/player-form.json"
+          if [[ ! -f "$folder/player-form.json" ]]; then
+            echo 'capture=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          (cd "$folder"; sha256sum player-form.json > player-form.sha256)
+          bash scripts/publish_futbol_player_form.sh "$folder/player-form.json" --dry-run
+          echo 'capture=true' >> "$GITHUB_OUTPUT"
+      - name: Repetir desde caché sin clave y probar la ficha real
+        if: github.ref == 'refs/heads/futbol-automatizar-jugadores'
+        run: |
+          set -euo pipefail
+          mkdir -p build/futbol
+          python scripts/update_futbol_player_form.py --cache-only --previous "$RUNNER_TEMP/jugadores/player-form.json" --output build/futbol/player-form.json
+          python scripts/check_futbol_players_browser.py
+          cp build/futbol/vista-tablet.png "$RUNNER_TEMP/jugadores/"
+      - uses: actions/upload-artifact@v4
+        if: steps.capture.outputs.capture == 'true'
+        with:
+          name: futbol-jugadores-captura-validada
+          path: ${{ runner.temp }}/jugadores/
+          retention-days: 7
+          if-no-files-found: error
+  publicar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.preparar.outputs.capture == 'true'
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: futbol-jugadores-captura-validada
+          path: ${{ runner.temp }}/jugadores/
+      - name: Publicar solo la captura de jugadores
+        run: bash scripts/publish_futbol_player_form.sh "$RUNNER_TEMP/jugadores/player-form.json"
