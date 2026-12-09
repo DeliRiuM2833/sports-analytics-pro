@@ -1,12 +1,12 @@
-# Fútbol: contexto y calendario (rama de prueba)
+# Fútbol: contexto y calendario 
 
-La entrada es `futbol.html`. La captura guardada usa ESPN para nueve competiciones: Premier, LaLiga, Serie A, Bundesliga, Ligue 1, Champions, Europa League, Conference League y MLS. No es un servicio de resultados en vivo, no se generan pronósticos ni se publican cambios a la rama principal.
+La entrada es `futbol.html`. La captura guardada usa ESPN para nueve competiciones: Premier, LaLiga, Serie A, Bundesliga, Ligue 1, Champions, Europa League, Conference League y MLS. No es un servicio de resultados en vivo, no se generan pronósticos ni afecta las actualizaciones de NHL o NBA.
 
 ## Validar una actualización
 
 - En local: `python scripts/update_futbol_context.py`. Opcionalmente, `--date AAAA-MM-DD` fija la fecha en Caracas; `--pilot` limita la consulta a las tres competiciones iniciales.
 - El proceso valida los nueve calendarios y tablas antes de sustituir la captura de forma atómica. Si falta una competición, conserva la captura anterior. Si faltan fechas aisladas, se indican en la ficha y en el resumen. No se guardan credenciales.
-- En GitHub Actions, **Probar actualización de contexto fútbol** se ejecuta al cambiar componentes de fútbol en la rama `futbol-bloque-1-prueba`. Descarga a un archivo temporal, valida las nueve y deja un artefacto privado de siete días, sin permisos de escritura. No existe aún una tarea diaria que publique datos.
+- En GitHub Actions, **Probar actualización de contexto fútbol** se ejecuta al cambiar componentes de fútbol en la rama `futbol-bloque-1-prueba`. Descarga a un archivo temporal, valida las nueve y deja un artefacto privado de siete días, sin permisos de escritura. En la rama principal, **Actualizar calendario y contexto de fútbol** corre a las 06:17 de Caracas y al incorporarse su configuración. Solo publica `data/futbol/context.json` si pasan las comprobaciones. Si una descarga queda incompleta, conserva la captura anterior. Si se publica otra actualización de fútbol mientras corre, no la sobrescribe. En Codespaces el servidor de vista previa lee ese archivo de `main` junto con los archivos deportivos ya sincronizados. Los datos nuevos se muestran al volver a abrir Fútbol.
 
 ## Interpretación
 

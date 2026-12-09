@@ -121,8 +121,8 @@ function init(data) {
    if(!days.includes(day)) day=days.find(d=>d>=data.date)??days.at(-1)??'';
    const index=days.indexOf(day);
    state.textContent=group?.source_ok
-     ? (group.failed_days.length?'Captura parcial: faltan algunas fechas. ':'')+'Vista de prueba con datos guardados. La forma y la carga reflejan solo partidos disponibles en la captura.'
-     : 'Competición incluida en el selector. Todavía no se ha conectado en esta prueba.';
+     ? (group.failed_days.length?'Captura parcial: faltan algunas fechas. ':'')+(Date.now()-Date.parse(data.updated_at)>30*3600000?'Se conserva la última actualización disponible. ':'')+'La forma y la carga reflejan solo partidos guardados.'
+     : 'Competición incluida en el selector. Todavía no hay datos guardados.';
    byId('date').textContent=day?dayLabel(day):'Sin fechas cargadas';
    prev.disabled=index<=0;next.disabled=index<0||index>=days.length-1;
    prev.onclick=()=>{day=days[index-1];render();if(prev.disabled)next.focus();};
