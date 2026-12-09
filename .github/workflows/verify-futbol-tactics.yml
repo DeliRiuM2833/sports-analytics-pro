@@ -9,17 +9,15 @@ jobs:
   comprobar:
     if: github.ref == 'refs/heads/futbol-bloque-4-prueba'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Medir cobertura con una muestra de finales de las nueve competiciones
-        env:
-          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
-        run: python scripts/probe_futbol_tactics.py
       - name: Verificar cálculo y ventanas prepartido
-        run: node --test tests/futbol_tactics.test.mjs tests/futbol_performance.test.mjs
+        run: |
+          python -m unittest discover -s tests -p test_futbol_tactics_history.py -v
+          node --test tests/futbol_tactics.test.mjs tests/futbol_performance.test.mjs
       - name: Preparar captura privada
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}

@@ -15,18 +15,17 @@ snap=json.loads((out/"tactics.json").read_text())
 history=json.loads((root/"data/futbol/history.json").read_text())
 codes=list(ctx["competitions"])
 chosen=None
-for code in ("uefa.champions","eng.1","esp.1",*codes):
-    club=history["competitions"][code]["teams"]
-    events=snap["competitions"][code]["events"]
+options=[]
+for code in codes:
     for g in ctx["competitions"][code]["games"]:
-        if str(g.get("start",""))[:10]<ctx["date"] or g.get("complete") or g.get("dateTBD"):continue
-        mapped=[club.get(g[s]["id"]) for s in ("home","away")]
-        if not all(mapped):continue
-        if all(any(c in (row["home"],row["away"]) and all("open_xg" in row["metrics"][s] for s in ("home","away")) for row in events.values()) for c in mapped):
-            chosen=code,g;break
-    if chosen:break
-assert chosen, "No se halló un ejemplo táctico real con datos de los dos equipos"
-code,g=chosen
+        match=snap["fixture_coverage"].get(code,{}).get(g["id"])
+        if not match:continue
+        minimum=min(match["open_xg_last5"].values())
+        if minimum>=3:
+            options.append((-minimum,g["start"],code,g))
+assert options, "No se halló un ejemplo táctico real con al menos 3 partidos por equipo."
+score, _, code, g=min(options,key=lambda row:row[:3])
+print("Últimos cinco: ambos equipos " + str(-score) + "/5 o mejor.")
 chrome=shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium")
 assert chrome, "No se encontró Chrome"
 with TemporaryDirectory() as temp:
@@ -61,7 +60,7 @@ const timer=setInterval(async()=>{
    const scope=document.querySelector(".ft-tactics");
    if(scope?.querySelectorAll(".ft-pair strong").length===4 &&
       [...scope.querySelectorAll(".ft-pair strong")].every(el=>el.textContent!=="Sin datos") &&
-      scope.textContent.includes("Balón parado y disciplina")){
+      scope.textContent.includes("Balón parado y disciplina")&&scope.textContent.includes("de 5 partidos")){
      document.body.dataset.test = document.documentElement.scrollWidth <= window.innerWidth ? "ok" : "overflow";
      clearInterval(verify);
    }

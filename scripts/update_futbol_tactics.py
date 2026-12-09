@@ -1,7 +1,7 @@
 """Build a private tactical snapshot from verified 90-minute PitchAPI finals."""
 import collections
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import math
 import os
@@ -121,20 +121,64 @@ def capture(get, task):
                 result[side].update({"ppda":vals[side]} if endpoint=="advanced" else vals[side])
     return code,mid,{k:row[k] for k in ("start","home","away")}|{"regulation":True,"metrics":result},errors
 
+def stamp(raw):
+    try:
+        t=datetime.fromisoformat(raw)
+        return t if t.tzinfo is not None else None
+    except (ValueError,TypeError):
+        return None
+
+def select_jobs(history, context, now, *, days=7, cap=660):
+    """Collect exact historical windows for each upcoming team, most recent five first."""
+    if context.get("schema_version")!=1 or context.get("source")!="ESPN":
+        raise ValueError("No hay calendario de fútbol verificable.")
+    ranked={}
+    probes=[]
+    horizon=now+timedelta(days=days)
+    for code,league in history["competitions"].items():
+        team_ids=league["teams"]
+        finals=collections.defaultdict(list)
+        for mid,row in league["events"].items():
+            t=stamp(row.get("start"))
+            if not ident(mid,"m") or not t:continue
+            for side in SIDES:
+                finals[row[side]].append((t,mid,row))
+        for rows in finals.values():
+            rows.sort(key=lambda x:(x[0],x[1]),reverse=True)
+        upcoming=context.get("competitions",{}).get(code,{}).get("games",[])
+        for g in upcoming:
+            t=stamp(g.get("start"))
+            if not t or not now<t<=horizon or g.get("complete") or g.get("dateTBD") or g.get("state")!="pre":
+                continue
+            ids=[team_ids.get(g.get(s,{}).get("id")) for s in SIDES]
+            if any(not ident(q,"t") for q in ids) or ids[0]==ids[1]:
+                continue
+            parts={}
+            for side,club in zip(SIDES,ids):
+                last=[(mt,mid,row) for mt,mid,row in finals[club] if mt<now and mt<t][:10]
+                parts[side]=[mid for _,mid,row in last[:5] if row.get("status")=="verified"]
+                for i,(_,mid,row) in enumerate(last):
+                    if row.get("status")!="verified":continue
+                    key=(code,mid)
+                    priority=(i>=5,t,i,code,mid)
+                    if key not in ranked or priority<ranked[key][0]:
+                        ranked[key]=(priority,row)
+            probes.append((code,str(g["id"]),t,parts))
+    selected=sorted(ranked,key=lambda k:ranked[k][0])[:cap]
+    return [(code,mid,ranked[(code,mid)][1]) for code,mid in selected],probes
+
 def main():
     k=os.environ.get("PITCHAPI_KEY")
     if not k:raise SystemExit("Falta el secreto de PitchAPI.")
     history=json.loads(Path("data/futbol/history.json").read_text())
     assert history["source"]=="PitchAPI" and history["schema_version"]==1
-    groups,jobs={},[]
-    for code,league in history["competitions"].items():
-        groups[code]={"season":league["season"],"league_id":league["league_id"],"events":{}}
-        selection=sorted(((mid,row) for mid,row in league["events"].items()
-                          if ident(mid,"m") and row.get("status")=="verified"),
-                         key=lambda t:t[1]["start"],reverse=True)[:24]
-        jobs.extend((code,mid,row) for mid,row in selection)
-    assert 0<len(jobs)<=216
-    request=http_api(k,max_calls=720)
+    now=datetime.now(timezone.utc)
+    context=json.loads(Path("data/futbol/context.json").read_text())
+    groups={code:{"season":l["season"],"league_id":l["league_id"],"events":{}}
+            for code,l in history["competitions"].items()}
+    jobs,probes=select_jobs(history,context,now)
+    if not 0<len(jobs)<=660:raise SystemExit("Sin muestra histórica para próximos partidos.")
+    request=http_api(k,max_calls=len(jobs)*3+96)
     lock=Lock()
     next_call=0.0
     def get(path):
@@ -163,6 +207,21 @@ def main():
     fields=("finales","open_xg","set_xg","corners","yellow_cards","ppda","fast_break_xg","wide_shots")
     lines=["| Liga | "+" | ".join(fields)+" |","| --- | "+" | ".join(["---:"]*len(fields))+" |"]
     for code,c in count.items():lines.append("| "+code+" | "+" | ".join(str(c[k]) for k in fields)+" |")
+    fixtures={}
+    coverage=collections.Counter()
+    for code,gid,t,sides in probes:
+        counts={}
+        for side,ids in sides.items():
+            items=groups[code]["events"]
+            counts[side]=sum(mid in items and "open_xg" in items[mid]["metrics"]["home"]
+                             and "open_xg" in items[mid]["metrics"]["away"] for mid in ids)
+        fixtures.setdefault(code,{})[gid]={"start":t.isoformat(),"open_xg_last5":counts}
+        coverage["fixtures"]+=1
+        coverage["both_five"]+=int(min(counts.values())==5)
+        coverage["both_three"]+=int(min(counts.values())>=3)
+    lines += ["",f"Próximos cruces con equipos vinculados: {coverage['fixtures']}.",
+              f"Cinco partidos de xG para ambos equipos: {coverage['both_five']}.",
+              f"Al menos tres partidos de xG para ambos equipos: {coverage['both_three']}."]
     lines += ["","Incidencias HTTP o de formato: "+(", ".join(f"{k}: {v}" for k,v in sorted(errors.items())) or "ninguna")]
     report="\n".join(lines)+"\n"
     print(report,end="")
@@ -171,6 +230,6 @@ def main():
     dir=Path("build/futbol")
     dir.mkdir(parents=True,exist_ok=True)
     (dir/"tactics.json").write_text(json.dumps({"schema_version":1,"source":"PitchAPI",
-        "updated_at":datetime.now(timezone.utc).isoformat(),"competitions":groups},
+        "updated_at":datetime.now(timezone.utc).isoformat(),"competitions":groups,"coverage":dict(coverage),"fixture_coverage":fixtures},
         ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 if __name__=="__main__":main()

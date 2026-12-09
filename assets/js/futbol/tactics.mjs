@@ -63,7 +63,7 @@ export function renderTactics(history,tactical,code,game,{size,onPeriod,pending}
   const us=data?.[side].stats.open_xg, them=data?.[other].stats.open_xg;
   const pairs=el('div',undefined,'ft-pair');
   for(const [label,value,n] of [['xG generado',us?.for,us?.n],['xG concedido por el rival',them?.against,them?.n]]){
-   const cell=el('div');cell.append(el('small',label),el('strong',finite(value)?fmt(value,2):'Sin datos'),el('small',(n??0)+' partidos'));
+   const cell=el('div');cell.append(el('small',label),el('strong',finite(value)?fmt(value,2):'Sin datos'),el('small',size?(n??0)+' de '+size+' partidos':(n??0)===1?'1 partido':(n??0)+' partidos'));
    pairs.append(cell);
   }
   card.append(pairs);return card;
@@ -101,6 +101,6 @@ export function renderTactics(history,tactical,code,game,{size,onPeriod,pending}
   }
   section.append(note);
  }
- section.append(el('p','Promedios en tiempo reglamentario y anteriores al partido elegido. La vista previa no contiene la temporada completa. Menos pases por acción indica mayor presión.','muted'));
+ section.append(el('p','Promedios en tiempo reglamentario y anteriores al partido elegido. La captura prioriza los próximos cruces; el historial de temporada puede estar incompleto. Menos pases por acción indica mayor presión.','muted'));
  return section;
 }
