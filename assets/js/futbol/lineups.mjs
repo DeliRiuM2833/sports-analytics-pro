@@ -25,7 +25,12 @@ export function formationRows(team){
  players.sort((a,b)=>a.slot-b.slot);
  return [players.splice(0,1),...digits.map(x=>players.splice(0,x))];
 }
-function dots(team,side){
+export function portraitUrl(map,player){
+ const approved=/^https:\/\/cdn\.pitchapi\.dev\/images\/players\/[0-9a-f]{64}\.webp$/;
+ if(!player||typeof map?.[player.id]!=='string'||!approved.test(map[player.id]))return null;
+ return map[player.id];
+}
+function dots(team,side,portraits){
  const rows=formationRows(team);
  if(!rows.length)return null;
  const block=dom('div',undefined,'lu-half lu-'+crestColors[side]);
@@ -36,7 +41,15 @@ function dots(team,side){
   for(const person of group){
    const mark=dom('div',undefined,'lu-mark');
    mark.title=person.name;
-   mark.append(dom('span',String(person.shirt??'—'),'lu-shirt'),dom('small',clean(person.short)||person.name,'lu-name'));
+   const icon=dom('span',String(person.shirt??'—'),'lu-shirt');
+   const url=portraitUrl(portraits,person);
+   if(url){
+    const image=dom('img',undefined,'lu-portrait');
+    image.alt='';image.decoding='async';image.referrerPolicy='no-referrer';
+    image.addEventListener('error',()=>image.remove(),{once:true});
+    image.src=url;icon.append(image);
+   }
+   mark.append(icon,dom('small',clean(person.short)||person.name,'lu-name'));
    line.append(mark);
   }
   block.append(line);
@@ -79,7 +92,7 @@ export function renderLineups(snap,code,game,{pending=false,failed=false}={}){
  const pitch=dom('div',undefined,'lu-pitch');
  for(const side of sides){
   const team=row?.[side];
-  const diagram=dots(team,side);
+  const diagram=dots(team,side,snap?.portraits);
   if(diagram)pitch.append(diagram);
   else pitch.append(dom('div',sideStatus(team)==='missing'?'Once sin datos':'Posiciones sin datos. Consulta la lista.','lu-empty'));
  }

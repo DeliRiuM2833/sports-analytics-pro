@@ -56,6 +56,9 @@ const timer=setInterval(async()=>{
  const verify=setInterval(()=>{
    const scope=document.querySelector(".lu-block");
    if(scope?.querySelectorAll(".lu-shirt").length===22 && scope.textContent.includes("Proyectado")&&scope.textContent.includes("Sin datos de bajas")){
+     const loaded=[...scope.querySelectorAll(".lu-portrait")].filter(img=>img.complete&&img.naturalWidth>0).length;
+     if(loaded<10)return;
+     document.body.dataset.loadedPortraits=String(loaded);
      document.body.dataset.test = document.documentElement.scrollWidth <= window.innerWidth ? "ok" : "overflow";
      clearInterval(verify);
    }
@@ -75,10 +78,12 @@ const timer=setInterval(async()=>{
             except OSError: time.sleep(.15)
         def run(w,h,*flags):
             return subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage","--virtual-time-budget=8500",f"--window-size={w},{h}",*flags,url],capture_output=True,text=True,check=True,timeout=30).stdout
-        for w,h in [(1200,1310),(520,1680)]:
+        for w,h in [(1200,1480),(520,1680)]:
             dom=run(w,h,"--dump-dom")
             assert 'data-test="ok"' in dom, f"La ficha no se verificó en {w}: "+str([x for x in ("missing-match","missing-tab","overflow") if x in dom])
-        run(1200,1310,f"--screenshot={out}/vista-tablet.png")
+            count=dom.split('data-loaded-portraits="',1)[1].split('"',1)[0]
+            print(f'{w} px: {count} fotos cargadas.')
+        run(1200,1480,f"--screenshot={out}/vista-tablet.png")
         assert (out/"vista-tablet.png").stat().st_size>10000
         print("Navegación y cancha verificadas a 1200 px y 520 px: "+payload[2])
     finally:
