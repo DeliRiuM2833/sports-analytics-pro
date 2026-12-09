@@ -13,7 +13,15 @@ if [[ "${2:-}" == "--dry-run" ]]; then
   exit 0
 fi
 : "${GITHUB_SHA:?Falta la revisión de origen}"
-[[ "${GITHUB_REF:-}" == refs/heads/main && "${GITHUB_EVENT_NAME:-}" =~ ^(schedule|workflow_dispatch)$ ]] || exit 1
+[[ "${GITHUB_REF:-}" == refs/heads/main ]] || exit 1
+if [[ "${GITHUB_EVENT_NAME:-}" == push && "${2:-}" == --bootstrap ]]; then
+  if git cat-file -e "$GITHUB_SHA:$target" 2>/dev/null; then
+    echo 'La captura inicial ya existe.'
+    exit 0
+  fi
+elif [[ ! "${GITHUB_EVENT_NAME:-}" =~ ^(schedule|workflow_dispatch)$ || -n "${2:-}" ]]; then
+  exit 1
+fi
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 for attempt in 1 2 3; do

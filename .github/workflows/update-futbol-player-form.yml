@@ -4,7 +4,7 @@ on:
     - cron: '37 13,15 * * *'
   workflow_dispatch:
   push:
-    branches: [futbol-automatizar-jugadores]
+    branches: [main, futbol-automatizar-jugadores]
     paths:
       - '.github/workflows/update-futbol-player-form.yml'
       - 'assets/js/futbol/**'
@@ -35,13 +35,12 @@ jobs:
           node --test tests/futbol*.test.mjs
           bash -n scripts/publish_futbol_player_form.sh
       - uses: actions/download-artifact@v4
-        if: github.ref == 'refs/heads/futbol-automatizar-jugadores'
-        continue-on-error: true
+        if: github.ref == 'refs/heads/futbol-automatizar-jugadores' || (github.ref == 'refs/heads/main' && github.event_name == 'push')
         with:
-          name: futbol-jugadores-y-porteros-prueba
+          name: futbol-jugadores-captura-validada
           path: ${{ runner.temp }}/preview-seed/
           github-token: ${{ github.token }}
-          run-id: 48361464434
+          run-id: 48403172839
       - name: Generar y validar captura
         id: capture
         env:
@@ -49,12 +48,15 @@ jobs:
         run: |
           set -euo pipefail
           prev=data/futbol/player-form.json
-          if [[ "$GITHUB_REF" == refs/heads/main ]]; then extra=(--daily)
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != push ]]; then
+            extra=(--daily)
+          elif [[ "$GITHUB_REF" == refs/heads/main && -f "$prev" ]]; then
+            echo 'capture=false' >> "$GITHUB_OUTPUT"
+            exit 0
           else
-            extra=()
-            if [[ -f "$RUNNER_TEMP/preview-seed/player-form.json" ]]; then
-              prev="$RUNNER_TEMP/preview-seed/player-form.json"
-            fi
+            prev="$RUNNER_TEMP/preview-seed/player-form.json"
+            (cd "$(dirname "$prev")"; sha256sum --check --strict player-form.sha256)
+            extra=(--cache-only)
           fi
           folder="$RUNNER_TEMP/jugadores"
           mkdir -p "$folder"
@@ -82,7 +84,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   publicar:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.preparar.outputs.capture == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') && needs.preparar.outputs.capture == 'true'
     needs: preparar
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -95,4 +97,7 @@ jobs:
           name: futbol-jugadores-captura-validada
           path: ${{ runner.temp }}/jugadores/
       - name: Publicar solo la captura de jugadores
-        run: bash scripts/publish_futbol_player_form.sh "$RUNNER_TEMP/jugadores/player-form.json"
+        run: |
+          mode=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then mode=(--bootstrap); fi
+          bash scripts/publish_futbol_player_form.sh "$RUNNER_TEMP/jugadores/player-form.json" "${mode[@]}"
