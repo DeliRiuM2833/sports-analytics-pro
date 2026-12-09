@@ -1,5 +1,6 @@
 import { renderLineups } from "./lineups.mjs";
 import { renderTactics } from "./tactics.mjs";
+import { renderForecasts } from "./forecasts.mjs";
 import { renderPlayerForm } from "./player-form.mjs";
 import savedCrests from "./crests.mjs";
 import { renderPerformance } from "./performance.mjs";
@@ -128,6 +129,16 @@ function init(data) {
    })
    .catch(()=>{performanceFailed=true}).finally(()=>{performancePending=false;if(activeSection==="performance")render()});
  }
+ let forecastData=null, forecastPending=false, forecastTried=false;
+ function ensureForecasts(){
+   if(forecastPending||forecastTried)return;
+   forecastPending=true;
+   fetch('data/futbol/forecasts.json',{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error();return r.json();})
+    .then(doc=>{forecastData=doc;})
+    .catch(()=>{})
+    .finally(()=>{forecastPending=false;forecastTried=!!forecastData;if(activeSection==='forecasts')render();});
+ }
  let players=null, loadingPlayers=false, playersTried=false, playerWindow=5, playerSide='both', playerPicked='';
  function ensurePlayers(){
    if(playersTried||loadingPlayers)return;
@@ -202,8 +213,8 @@ function init(data) {
    if(g.home.aggregate!==null&&g.away.aggregate!==null)match.append(el('p','Global según la fuente: '+g.home.aggregate+'–'+g.away.aggregate));
    const subnav=el('nav',undefined,'fp-nav');
    subnav.setAttribute('aria-label','Secciones del partido');
-   for(const [on,label] of [['context','Contexto y calendario'],['performance','Rendimiento de equipos'],['lineups','Alineaciones y bajas'],['tactics','Cruce táctico'],['players','Jugadores y porteros']]){
-     subnav.append(button(label,()=>{activeSection=on;if(on==='performance')ensurePerformance();if(on==='lineups')ensureLineups();if(on==='tactics')ensureTactics();if(on==='players')ensurePlayers();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},activeSection===on));
+   for(const [on,label] of [['context','Contexto y calendario'],['performance','Rendimiento de equipos'],['lineups','Alineaciones y bajas'],['tactics','Cruce táctico'],['players','Jugadores y porteros'],['forecasts','Pronósticos']]){
+     subnav.append(button(label,()=>{activeSection=on;if(on==='performance')ensurePerformance();if(on==='lineups')ensureLineups();if(on==='tactics')ensureTactics();if(on==='players')ensurePlayers();if(on==='forecasts')ensureForecasts();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},activeSection===on));
    }
    match.append(subnav);
    if(activeSection==='lineups'){
@@ -217,6 +228,10 @@ function init(data) {
        setSide:s=>{playerSide=s;playerPicked='';render();match.querySelector('.fpl-teams [aria-pressed=true]')?.focus()},
        setSelected:p=>{playerPicked=p;render();match.querySelector('.fpl-select select')?.focus()}
      }));
+     return;
+   }
+   if(activeSection==='forecasts'){
+     match.append(renderForecasts(forecastData,code,g,{pending:forecastPending}));
      return;
    }
    if(activeSection==='tactics'){

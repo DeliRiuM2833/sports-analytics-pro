@@ -1,0 +1,49 @@
+name: Probar pronósticos de fútbol en privado
+on:
+  push:
+    branches: [futbol-bloque-6-pronosticos]
+    paths:
+      - '.github/workflows/verify-futbol-forecasts.yml'
+      - 'futbol.html'
+      - 'assets/js/futbol/**'
+      - 'scripts/*futbol*forecast*'
+      - 'tests/*futbol*forecast*'
+permissions:
+  contents: read
+concurrency:
+  group: verificacion-pronosticos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar cronología, identidad y probabilidades
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol_forecasts.py' -v
+          node --test tests/futbol*.test.mjs
+      - name: Generar registro de prueba sin publicar
+        run: |
+          set -euo pipefail
+          python scripts/update_futbol_forecasts.py
+          python scripts/update_futbol_forecasts.py --verify build/futbol/forecasts.json
+          python scripts/update_futbol_forecasts.py --previous build/futbol/forecasts.json --output "$RUNNER_TEMP/replay.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          a=json.loads(Path("build/futbol/forecasts.json").read_text())["forecasts"]
+          b=json.loads((Path(os.environ["RUNNER_TEMP"])/"replay.json").read_text())["forecasts"]
+          assert a and all(b.get(k)==v for k,v in a.items()),"Se modificó un pronóstico ya guardado"
+          print(f"{len(a)} pronósticos conservados sin cambiar su hora ni sus cifras.")
+          PY
+      - name: Abrir la ficha real en tablet y pantalla estrecha
+        run: python scripts/check_futbol_forecasts_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-pronosticos-prueba-privada
+          path: build/futbol/
+          if-no-files-found: error
+          retention-days: 7
