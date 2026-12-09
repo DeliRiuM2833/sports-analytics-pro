@@ -1,0 +1,5 @@
+# Jugadores y porteros: prueba privada
+
+La vista lista jugadores con minutos en partidos verificados de la competición seleccionada; no pretende confirmar titulares ni estimar probabilidades. Usa estadísticas de [PitchAPI](https://pitchapi.dev/docs/player-stats), el [catálogo de métricas](https://pitchapi.dev/docs/metrics) y la serie completa de [tiros](https://pitchapi.dev/docs/shots) si puede reconciliar su cantidad con el histórico. No se añade un cero por ausencia de datos. Cada promedio por 90 usa solamente los minutos de apariciones con dato válido. xAG (xG de tiros asistidos) no equivale a xA. Una foto inválida o ausente deja las iniciales.
+
+En porteros se muestra el de más minutos en la ventana, no un titular confirmado. El porcentaje usa únicamente partidos con el mismo conjunto de paradas y tiros recibidos, así que el total de paradas de toda la muestra puede ser distinto. Goles evitados viene de la medición publicada por el proveedor cuando existe. La prueba conserva la muestra en un artefacto privado y no modifica el Bloque 3, el Bloque 4 ni la rama principal.

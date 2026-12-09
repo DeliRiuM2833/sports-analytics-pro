@@ -1,3 +1,4 @@
+import { renderPlayerForm } from "./player-form.mjs";
 import savedCrests from "./crests.mjs";
 import { renderPerformance } from "./performance.mjs";
 const competitions = [
@@ -111,7 +112,7 @@ function card(data,game,side,code,n) {
  return a;
 }
 function init(data) {
- let code='eng.1', day='', picked='', tab=5, showPerformance=false, period=5, split=false;
+ let code='eng.1', day='', picked='', tab=5, activeSection="context", period=5, split=false;
  let performance=null, performancePending=false, performanceFailed=false;
  function ensurePerformance(){
    if(performance||performancePending||performanceFailed)return;
@@ -123,7 +124,16 @@ function init(data) {
      const valid=data=>data?.schema_version===1&&data.source==='PitchAPI'&&Number.isFinite(Date.parse(data.updated_at));
      performance={...d,xg:valid(xg)?xg:null,history:valid(history)?history:null};
    })
-   .catch(()=>{performanceFailed=true}).finally(()=>{performancePending=false;if(showPerformance)render()});
+   .catch(()=>{performanceFailed=true}).finally(()=>{performancePending=false;if(activeSection==="performance")render()});
+ }
+ let players=null, loadingPlayers=false, playersTried=false, playerWindow=5, playerSide='both', playerPicked='';
+ function ensurePlayers(){
+   if(playersTried||loadingPlayers)return;
+   loadingPlayers=true;
+   const read=path=>fetch(path,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).catch(()=>null);
+   Promise.all([read('data/futbol/history.json'),read('data/futbol/player-form.json')])
+    .then(([history,snapshot])=>{players={history,snapshot};})
+    .finally(()=>{loadingPlayers=false;playersTried=true;if(activeSection==='players')render();});
  }
  const comp=byId('competitions'), state=byId('data-state'), match=byId('match');
  const prev=byId('prev'), next=byId('next');
@@ -171,11 +181,20 @@ function init(data) {
    if(g.home.aggregate!==null&&g.away.aggregate!==null)match.append(el('p','Global según la fuente: '+g.home.aggregate+'–'+g.away.aggregate));
    const subnav=el('nav',undefined,'fp-nav');
    subnav.setAttribute('aria-label','Secciones del partido');
-   for(const [on,label] of [[false,'Contexto y calendario'],[true,'Rendimiento de equipos']]){
-     subnav.append(button(label,()=>{showPerformance=on;if(on)ensurePerformance();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},showPerformance===on));
+   for(const [on,label] of [['context','Contexto y calendario'],['performance','Rendimiento de equipos'],['players','Jugadores y porteros']]){
+     subnav.append(button(label,()=>{activeSection=on;if(on==='performance')ensurePerformance();if(on==='players')ensurePlayers();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},activeSection===on));
    }
    match.append(subnav);
-   if(showPerformance){
+   if(activeSection==='players'){
+     match.append(renderPlayerForm(players?.history,players?.snapshot,code,g,{
+       size:playerWindow,side:playerSide,selected:playerPicked,pending:loadingPlayers,
+       setSize:n=>{playerWindow=n;render();match.querySelector('.fpl-range [aria-pressed=true]')?.focus()},
+       setSide:s=>{playerSide=s;playerPicked='';render();match.querySelector('.fpl-teams [aria-pressed=true]')?.focus()},
+       setSelected:p=>{playerPicked=p;render();match.querySelector('.fpl-select select')?.focus()}
+     }));
+     return;
+   }
+   if(activeSection==='performance'){
      const set=(change,n)=>{change(n);render();match.querySelectorAll('.fp-controls [aria-pressed=true]')[n===true||n===false?1:0]?.focus()};
      match.append(renderPerformance(data,performance,code,g,{
        windowSize:period,split,onPeriod:n=>set(v=>{period=v},n),onSplit:n=>set(v=>{split=v},n),

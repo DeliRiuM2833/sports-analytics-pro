@@ -1,0 +1,34 @@
+name: Probar ficha de jugadores y porteros de fútbol
+on:
+  push:
+    branches: [futbol-bloque-5-cobertura]
+    paths:
+      - '.github/workflows/verify-futbol-player-form.yml'
+      - 'assets/js/futbol/player-form.mjs'
+      - 'scripts/update_futbol_player_form.py'
+      - 'scripts/check_futbol_players_browser.py'
+permissions:
+  contents: read
+jobs:
+  probar:
+    if: github.ref == 'refs/heads/futbol-bloque-5-cobertura'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar identidad, ventanas y datos ausentes
+        run: node --test tests/futbol_player_form.test.mjs tests/futbol_performance.test.mjs
+      - name: Obtener una muestra privada con la clave existente
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/update_futbol_player_form.py
+      - name: Probar jugadores y porteros en tablet y pantalla estrecha
+        run: python scripts/check_futbol_players_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-jugadores-y-porteros-prueba
+          path: build/futbol/
+          retention-days: 7
+          if-no-files-found: error
