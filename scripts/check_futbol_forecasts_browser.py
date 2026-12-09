@@ -63,7 +63,19 @@ const timer=setInterval(async()=>{
    const totals=[...scope?.querySelectorAll(".fb6-three:first-of-type strong")??[]].slice(0,3);
    if(totals.length===3 && totals.reduce((n,e)=>n+parseInt(e.textContent,10),0)===100 &&
       scope.textContent.includes("Hándicap asiático")&&scope.textContent.includes("Guardado antes del inicio")){
-     document.body.dataset.test = document.documentElement.scrollWidth<=window.innerWidth?"ok":"overflow";
+     const lines=[...scope.querySelectorAll('.fb6-total-line')];
+     const selects=lines.map(row=>row.querySelector('select'));
+     let controls=selects.length===3 && selects.every((select,i)=>select.options.length===(i===0?6:4));
+     for(const line of lines){
+       const select=line.querySelector('select'),initial=select.value,read=()=>[...line.querySelectorAll('strong')].map(n=>parseInt(n.textContent,10));
+       select.value="0";select.dispatchEvent(new Event('change'));
+       const low=read();
+       select.value=String(select.options.length-1);select.dispatchEvent(new Event('change'));
+       const high=read();
+       controls=controls&&low[0]+low[1]===100&&high[0]+high[1]===100&&low[0]>high[0];
+       select.value=initial;select.dispatchEvent(new Event('change'));
+     }
+     document.body.dataset.test = controls&&document.documentElement.scrollWidth<=window.innerWidth?"ok":"overflow";
      clearInterval(verify);
    }
  },50);

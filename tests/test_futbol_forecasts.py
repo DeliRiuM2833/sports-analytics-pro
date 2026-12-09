@@ -31,6 +31,11 @@ class ForecastTests(unittest.TestCase):
         self.assertTrue(.50<m["over_2_5"]<.51)
         self.assertTrue(.48<m["home_over_1_5"]<.50)
         self.assertTrue(.26<m["home_minus_1_5"]<.28)
+        self.assertEqual([len(m["totals"][k]) for k in ("match","home","away")],[6,4,4])
+        self.assertAlmostEqual(m["totals"]["match"][2],m["over_2_5"])
+        self.assertAlmostEqual(m["totals"]["home"][1],m["home_over_1_5"])
+        self.assertAlmostEqual(m["totals"]["away"][1],m["away_over_1_5"])
+        self.assertTrue(all(all(a>b for a,b in zip(v,v[1:])) for v in m["totals"].values()))
     def test_freeze_and_result(self):
         c,h=input_data(); d=build(c,h,None,NOW);validate(d,NOW)
         self.assertEqual(len(d["forecasts"]),1)

@@ -14,6 +14,11 @@ export function findForecast(doc,code,game){
     !Number.isFinite(Date.parse(r.captured_at))||Date.parse(r.captured_at)+900000>start||Date.parse(r.captured_at)>Date.now()||
     r.teams?.[0]!==String(game.home.id)||r.teams?.[1]!==String(game.away.id))return null;
  const p=r.markets?.p_1x2;
+ const tables=r.markets?.totals;
+ if(!['match','home','away'].every(k=>{
+  const v=tables?.[k];
+  return Array.isArray(v)&&v.length===(k==='match'?6:4)&&v.every((x,i)=>finite(x,0,1)&&(i===0||x<=v[i-1]+1e-9));
+ }))return null;
  if(p?.length!==3||!p.every(x=>finite(x,0,1))||Math.abs(p.reduce((a,b)=>a+b,0)-1)>1e-8||
     r.expected?.length!==2||!r.expected.every(x=>finite(x,.2,4.5))||!probabilityKeys.every(k=>finite(r.markets[k],0,1)))return null;
  return {r,k};
@@ -32,6 +37,23 @@ function stat(label,value){
 }
 function row(title,left,a,right,b){
  const r=el('div',undefined,'fb6-row');r.append(el('b',title),stat(left,a),stat(right,b));return r;
+}
+function lineMarket(title,values,defaultIndex){
+ const wrapper=el('div',undefined,'fb6-row fb6-total-line');
+ const left=el('label',undefined,'fb6-line-control');
+ const select=el('select');select.setAttribute('aria-label',title+': elegir línea de goles');
+ values.forEach((_,i)=>{const o=el('option',decimal(i+.5,1)+' goles');o.value=String(i);o.selected=i===defaultIndex;select.append(o);});
+ left.append(el('b',title),select);
+ const over=stat('',''),under=stat('','');
+ const update=()=>{
+  const i=Number(select.value),label=decimal(i+.5,1),value=Math.round(values[i]*100);
+  over.querySelector('small').textContent='Más de '+label;
+  under.querySelector('small').textContent='Menos de '+label;
+  over.querySelector('strong').textContent=value+' %';
+  under.querySelector('strong').textContent=(100-value)+' %';
+ };
+ select.addEventListener('change',update);
+ wrapper.append(left,over,under);update();return wrapper;
 }
 function information(r){
  const info=card('Qué usa el modelo',r.home_advantage?'Goles esperados (xG) a favor y en contra, más localía.':'Goles esperados (xG) a favor y en contra, sin ajuste de localía.');
@@ -70,9 +92,10 @@ export function renderForecasts(doc,code,game,{pending=false}={}){
  [r.expected[0],r.expected[1],r.expected[0]+r.expected[1]].forEach((n,i)=>nums.append(stat(['Local','Visitante','Total'][i],decimal(n))));
  goals.append(nums);summary.append(outcome,goals);root.append(summary);
  const market=card('Mercados de goles');
- market.append(row('Total 2,5 goles','Más de 2,5',pct(p.over_2_5),'Menos de 2,5',pct(1-p.over_2_5)),
+ market.append(lineMarket('Total del partido',p.totals.match,2),
+   lineMarket('Goles del local',p.totals.home,1),
+   lineMarket('Goles del visitante',p.totals.away,1),
    row('Ambos marcan','Sí',pct(p.btts),'No',pct(1-p.btts)),
-   row('Goles por equipo','Local · más de 1,5',pct(p.home_over_1_5),'Visitante · más de 1,5',pct(p.away_over_1_5)),
    row('Hándicap asiático','Local −1,5',pct(p.home_minus_1_5),'Visitante +1,5',pct(1-p.home_minus_1_5)));
  root.append(market);
  const future=card('Córners y tarjetas','Se probarán con cálculos separados. Aún sin pronóstico.');

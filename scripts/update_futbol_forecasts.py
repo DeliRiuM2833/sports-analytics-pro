@@ -53,15 +53,19 @@ def distribution(rate):
 
 def markets(x,y):
     p=[0.,0.,0.]; over=btts=team_h=team_a=handicap=0.
+    counts={"match":[0.]*53,"home":[0.]*27,"away":[0.]*27}
     for i,a in enumerate(distribution(x)):
         for j,b in enumerate(distribution(y)):
             m=a*b;p[outcome((i,j))]+=m
+            counts["match"][i+j]+=m;counts["home"][i]+=m;counts["away"][j]+=m
             if i+j>=3:over+=m
             if i>0 and j>0:btts+=m
             if i>=2:team_h+=m
             if j>=2:team_a+=m
             if i-j>=2:handicap+=m
-    return {"p_1x2":p,"over_2_5":over,"btts":btts,"home_over_1_5":team_h,"away_over_1_5":team_a,"home_minus_1_5":handicap}
+    totals={name:[min(1.0,sum(values[i+1:])) for i in range(6 if name=="match" else 4)] for name,values in counts.items()}
+    return {"p_1x2":p,"over_2_5":over,"btts":btts,"home_over_1_5":team_h,"away_over_1_5":team_a,
+            "home_minus_1_5":handicap,"totals":totals}
 
 def predict(g,group,cut):
     teams=[group.get("teams",{}).get(str(g[s]["id"])) for s in SIDES]
@@ -202,6 +206,11 @@ def validate(d,now):
             assert len(p)==3 and all(num(x,0,1) for x in p) and abs(sum(p)-1)<1e-9
         for name,value in markets(*r["expected"]).items():
             if name=="p_1x2":assert all(abs(x-y)<1e-9 for x,y in zip(r["markets"][name],value))
+            elif name=="totals":
+                saved=r["markets"][name]
+                assert set(saved)==set(value)
+                for side,expected in value.items():
+                    assert len(saved[side])==len(expected) and all(num(a,0,1) and abs(a-b)<1e-9 for a,b in zip(saved[side],expected))
             else:assert num(r["markets"][name],0,1) and abs(r["markets"][name]-value)<1e-9
         assert num(r["baseline"]["total"],0,60)
     for k,r in d["results"].items():
