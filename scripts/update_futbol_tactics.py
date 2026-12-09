@@ -1,4 +1,5 @@
 """Build a private tactical snapshot from verified 90-minute PitchAPI finals."""
+import argparse
 import collections
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -9,9 +10,11 @@ from pathlib import Path
 import re
 from threading import Lock
 import time
+from zoneinfo import ZoneInfo
 from probe_futbol_pitchapi import APIError, http_api, ident, norm
 
 SIDES = ("home", "away")
+CARACAS = ZoneInfo("America/Caracas")
 KEYS = {"expectedgoalsopenplay":"open_xg","xgopenplay":"open_xg",
         "expectedgoalssetplay":"set_xg","xgsetplay":"set_xg",
         "corners":"corners","yellowcards":"yellow_cards"}
@@ -119,7 +122,7 @@ def capture(get, task):
         for side in SIDES:
             if side in vals:
                 result[side].update({"ppda":vals[side]} if endpoint=="advanced" else vals[side])
-    return code,mid,{k:row[k] for k in ("start","home","away")}|{"regulation":True,"metrics":result},errors
+    return code,mid,{k:row[k] for k in ("start","home","away","signature")}|{"regulation":True,"metrics":result},errors
 
 def stamp(raw):
     try:
@@ -167,17 +170,80 @@ def select_jobs(history, context, now, *, days=7, cap=660):
     selected=sorted(ranked,key=lambda k:ranked[k][0])[:cap]
     return [(code,mid,ranked[(code,mid)][1]) for code,mid in selected],probes
 
+
+BOUNDS={"open_xg":30,"set_xg":30,"corners":90,"yellow_cards":50,
+        "ppda":300,"fast_break_xg":30,"wide_shots":100}
+COUNTS={"corners","yellow_cards","wide_shots"}
+
+def valid_row(row, ref, now):
+    if not isinstance(row,dict) or ref.get("status")!="verified" or row.get("regulation") is not True:
+        return False
+    signature=ref.get("signature")
+    if not isinstance(signature,list) or not signature or row.get("signature")!=signature:
+        return False
+    if any(row.get(k)!=ref.get(k) for k in ("start","home","away")):
+        return False
+    if not (t:=stamp(row.get("start"))) or t>=now or not all(ident(row.get(s),"t") for s in SIDES) or row["home"]==row["away"]:
+        return False
+    m=row.get("metrics")
+    if not isinstance(m,dict) or set(m)!=set(SIDES) or not all(isinstance(m[s],dict) for s in SIDES):
+        return False
+    return m["home"].keys()==m["away"].keys() and all(
+        key in BOUNDS and type(value) in ((int,) if key in COUNTS else (int,float))
+        and number(value,BOUNDS[key],key in COUNTS) is not None
+        for side in SIDES for key,value in m[side].items())
+
+def preserved(previous, history, now):
+    if not previous:return {}
+    if previous.get("schema_version")!=1 or previous.get("source")!="PitchAPI":
+        raise ValueError("La captura anterior no tiene el formato esperado.")
+    result={}
+    for code,l in history["competitions"].items():
+        old=previous.get("competitions",{}).get(code,{})
+        if any(old.get(k)!=l[k] for k in ("season","league_id")):continue
+        result[code]={mid:row for mid,row in old.get("events",{}).items()
+                      if ident(mid,"m") and mid in l["events"] and valid_row(row,l["events"][mid],now)}
+    return result
+
+def keep_complete(old, new):
+    if not old:return new
+    return {**new,"metrics":{s:{**new["metrics"][s],**old["metrics"][s]} for s in SIDES}}
+
+def fresh_inputs(history,context,now):
+    day=now.astimezone(CARACAS).date()
+    return (context.get("date")==day.isoformat() and
+            all((t:=stamp(d.get("updated_at"))) and t<=now and t.astimezone(CARACAS).date()==day
+                for d in (context,history)))
+
 def main():
-    k=os.environ.get("PITCHAPI_KEY")
-    if not k:raise SystemExit("Falta el secreto de PitchAPI.")
+    p=argparse.ArgumentParser()
+    p.add_argument("--daily",action="store_true")
+    p.add_argument("--previous",type=Path)
+    p.add_argument("--output",type=Path,default=Path("build/futbol/tactics.json"))
+    args=p.parse_args()
     history=json.loads(Path("data/futbol/history.json").read_text())
     assert history["source"]=="PitchAPI" and history["schema_version"]==1
     now=datetime.now(timezone.utc)
     context=json.loads(Path("data/futbol/context.json").read_text())
     groups={code:{"season":l["season"],"league_id":l["league_id"],"events":{}}
             for code,l in history["competitions"].items()}
+    if args.daily and not fresh_inputs(history,context,now):
+        print("Calendario o rendimiento todavía no se actualizó hoy; se conserva la última captura táctica.")
+        return
+    previous=json.loads(args.previous.read_text()) if args.previous and args.previous.is_file() else None
+    if args.daily and previous and (last:=stamp(previous.get("updated_at"))) and last<=now and last.astimezone(CARACAS).date()==now.astimezone(CARACAS).date():
+        print("Ya hay una captura táctica de hoy; no se repite la publicación.")
+        return
+    old=preserved(previous,history,now)
+    for code, rows in old.items():groups[code]["events"].update(rows)
     jobs,probes=select_jobs(history,context,now)
-    if not 0<len(jobs)<=660:raise SystemExit("Sin muestra histórica para próximos partidos.")
+    if not jobs:
+        print("No hay cruces próximos con muestra verificable; no se reemplaza la captura.")
+        return
+    jobs=[(code,mid,row) for code,mid,row in jobs
+          if set(old.get(code,{}).get(mid,{}).get("metrics",{}).get("home",{}))!=set(BOUNDS)]
+    k=os.environ.get("PITCHAPI_KEY")
+    if jobs and not k:raise SystemExit("Falta el secreto de PitchAPI.")
     request=http_api(k,max_calls=len(jobs)*3+96)
     lock=Lock()
     next_call=0.0
@@ -199,7 +265,8 @@ def main():
     errors=collections.Counter()
     with ThreadPoolExecutor(max_workers=6) as pool:
         for code,mid,row,issues in pool.map(lambda task:capture(get,task),jobs):
-            groups[code]["events"][mid]=row
+            prior=groups[code]["events"].get(mid)
+            groups[code]["events"][mid]=row=keep_complete(prior,row)
             errors.update(issues)
             count[code]["finales"]+=1
             for metric in row["metrics"]["home"].keys()&row["metrics"]["away"].keys():
@@ -226,10 +293,10 @@ def main():
     report="\n".join(lines)+"\n"
     print(report,end="")
     with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as h:h.write(report)
-    if not any(c["open_xg"] for c in count.values()):raise SystemExit("No se verificó el xG de juego abierto.")
-    dir=Path("build/futbol")
-    dir.mkdir(parents=True,exist_ok=True)
-    (dir/"tactics.json").write_text(json.dumps({"schema_version":1,"source":"PitchAPI",
-        "updated_at":datetime.now(timezone.utc).isoformat(),"competitions":groups,"coverage":dict(coverage),"fixture_coverage":fixtures},
-        ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    if not coverage["both_three"]:
+        raise SystemExit("No se verificó un cruce con tres partidos por equipo; no se publica.")
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps({"schema_version":1,"source":"PitchAPI",
+        "updated_at":datetime.now(timezone.utc).isoformat(),"selection_as_of":now.isoformat(),"competitions":groups,"coverage":dict(coverage),"fixture_coverage":fixtures},
+        ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8")
 if __name__=="__main__":main()
