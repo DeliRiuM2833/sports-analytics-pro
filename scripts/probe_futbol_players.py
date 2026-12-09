@@ -41,6 +41,7 @@ def entries(x):
             if isinstance(val,dict):val=val.get("value")
             yield key(entry),val
         for k,v in x.items():
+            if isinstance(v,dict) and "value" in v:yield key(k),v["value"]
             if isinstance(v,(list,dict)):yield from entries(v)
             elif numeric(v,-200,200):yield key(k),v
 
@@ -138,6 +139,7 @@ def probe(get,task):
         counts["assists_explicit"]+=int(find(measures,"assists",0,20) is not None)
         counts["photos"]+=int(isinstance(p.get("image_url"),str) and bool(PHOTO.fullmatch(p["image_url"])))
         if minute and not isinstance(a.get("goalkeeping"),dict):
+            counts["outfield_mins"]+=1
             if shots is not None:
                 counts["shot_metrics"]+=1
             create=a.get("creation",{})
@@ -185,7 +187,7 @@ def main():
             tally[code].update(counts)
             tally[code].update(shape)
             issues.update(error);basics.update(b);keepers.update(k)
-    fields=("matches","basic_match","shots_match","players","minutes","goals_explicit","assists_explicit","photos","shot_metrics","passes","xag","keepers","saves","faced","save_pct","prevented","advanced_joins")
+    fields=("matches","basic_match","shots_match","players","minutes","goals_explicit","assists_explicit","photos","outfield_mins","shot_metrics","passes","xag","keepers","saves","faced","save_pct","prevented","advanced_joins")
     lines=["| Liga | "+" | ".join(fields)+" |","| --- | "+" | ".join(["---:"]*len(fields))+" |"]
     for code,count in tally.items():lines+=["| "+code+" | "+" | ".join(str(count[f]) for f in fields)+" |"]
     total=sum(tally.values(),collections.Counter())
