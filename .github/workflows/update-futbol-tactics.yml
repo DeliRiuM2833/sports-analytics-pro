@@ -1,0 +1,64 @@
+name: Actualizar cruce táctico de fútbol
+on:
+  schedule:
+    - cron: '17 12,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: futbol-tactico-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      capture: ${{ steps.snapshot.outputs.capture }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar cálculos, caché y fecha diaria
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol_tactics*.py' -v
+          node --test tests/futbol_tactics.test.mjs
+          bash -n scripts/publish_futbol_tactics.sh
+      - name: Preparar y validar la captura del día
+        id: snapshot
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/tactica"
+          mkdir -p "$folder"
+          python scripts/update_futbol_tactics.py --daily --previous data/futbol/tactics.json --output "$folder/tactics.json"
+          if [ ! -f "$folder/tactics.json" ]; then
+            echo 'capture=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python scripts/verify_futbol_tactics_snapshot.py "$folder/tactics.json" --previous data/futbol/tactics.json --daily
+          (cd "$folder"; sha256sum tactics.json > tactics.sha256)
+          echo 'capture=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.snapshot.outputs.capture == 'true'
+        with:
+          name: futbol-tactica-diaria-validada
+          path: ${{ runner.temp }}/tactica/
+          retention-days: 7
+          if-no-files-found: error
+  publicar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.preparar.outputs.capture == 'true'
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: futbol-tactica-diaria-validada
+          path: ${{ runner.temp }}/tactica/
+      - name: Publicar solo la captura táctica
+        run: bash scripts/publish_futbol_tactics.sh "$RUNNER_TEMP/tactica/tactics.json"
