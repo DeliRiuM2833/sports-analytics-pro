@@ -1,0 +1,52 @@
+name: Registrar pronósticos de fútbol
+on:
+  schedule:
+    - cron: '27 12,17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-futbol-forecasts.yml']
+permissions:
+  contents: read
+concurrency:
+  group: conservar-pronosticos-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Activar Pronósticos de fútbol'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar registro y preparar pronósticos
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_futbol_forecasts.py'
+          folder="$RUNNER_TEMP/pronosticos"
+          mkdir -p "$folder"
+          python scripts/update_futbol_forecasts.py --previous data/futbol/forecasts.json --output "$folder/forecasts.json"
+          (cd "$folder"; sha256sum forecasts.json > forecasts.sha256)
+          bash scripts/publish_futbol_forecasts.sh "$folder/forecasts.json" --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-registro-validado
+          path: ${{ runner.temp }}/pronosticos/
+          if-no-files-found: error
+          retention-days: 7
+  publicar:
+    needs: preparar
+    if: github.ref == 'refs/heads/main' && needs.preparar.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: futbol-registro-validado
+          path: ${{ runner.temp }}/pronosticos/
+      - name: Guardar solamente el registro
+        run: bash scripts/publish_futbol_forecasts.sh "$RUNNER_TEMP/pronosticos/forecasts.json"
