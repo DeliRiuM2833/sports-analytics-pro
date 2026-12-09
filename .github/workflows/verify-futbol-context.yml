@@ -1,0 +1,47 @@
+name: Probar actualización de contexto fútbol
+
+on:
+  push:
+    branches: [futbol-bloque-1-prueba]
+    paths:
+      - '.github/workflows/verify-futbol-context.yml'
+      - 'assets/js/futbol/**'
+      - 'data/futbol/**'
+      - 'scripts/update_futbol_context.py'
+      - 'tests/*futbol*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: futbol-context-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pruebas del registro
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol_context.py'
+          node --test tests/futbol_context.test.mjs
+      - name: Descargar una captura nueva de las nueve competiciones
+        shell: bash
+        run: |
+          set -euo pipefail
+          day="$(TZ=America/Caracas date +%F)"
+          output=build/futbol/context.json
+          python scripts/update_futbol_context.py --date "$day" --output "$output"
+          python scripts/update_futbol_context.py --verify "$output" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar captura de prueba sin publicar
+        uses: actions/upload-artifact@v4
+        with:
+          name: captura-contexto-futbol
+          path: build/futbol/context.json
+          if-no-files-found: error
+          retention-days: 7

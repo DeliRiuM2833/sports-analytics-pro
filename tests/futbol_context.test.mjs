@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { localDay, teamForm } from '../assets/js/futbol/context.mjs';
 const data=JSON.parse(fs.readFileSync(new URL('../data/futbol/context.json',import.meta.url)));
-test('La captura contiene partidos y tablas de los tres pilotos',()=>{
- for(const code of ['eng.1','uefa.champions','usa.1']){
+test('La captura contiene partidos y tablas de las nueve competiciones',()=>{
+ for(const code of ['eng.1','esp.1','ita.1','ger.1','fra.1','uefa.champions','uefa.europa','uefa.europa.conf','usa.1']){
   const group=data.competitions[code];assert.ok(group?.games.length);assert.ok(group.standings.length);
   const ids=new Set();for(const g of group.games){assert.ok(!ids.has(g.id));ids.add(g.id);assert.notEqual(g.home.id,g.away.id);assert.ok(Number.isFinite(Date.parse(g.start)));}
  }

@@ -5,6 +5,7 @@ import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
 
 CODES = ('eng.1','esp.1','ita.1','ger.1','fra.1','uefa.champions',
@@ -63,12 +64,13 @@ def attempt(params):
         d=read(base+('?dates='+day.replace('-','') if day else ''))
         if 'events' not in d: raise ValueError('Missing events')
         games=[]
+        incomplete=False
         for event in d['events']:
             if not event.get('competitions'): continue
             try: games.append(normalize(event))
-            except (KeyError,IndexError,TypeError,ValueError): return code,day,'partial',games
+            except (KeyError,IndexError,TypeError,ValueError): incomplete=True
         cal=(d.get('leagues') or [{}])[0].get('calendar') or []
-        return code,day,'score', (games,[v[:10] for v in cal if isinstance(v,str)])
+        return code,day,('partial' if incomplete else 'score'), (games,[v[:10] for v in cal if isinstance(v,str)])
     except (OSError,ValueError,TypeError,KeyError,IndexError):
         return code,day,'error',None
 
@@ -80,13 +82,13 @@ def collect(as_of, codes):
     with ThreadPoolExecutor(max_workers=8) as pool:
         dates=[]
         for code,_,kind,payload in pool.map(attempt,[(c,None,False) for c in codes]):
-            if kind!='score': continue
+            if kind not in ('score','partial'): continue
             out[code]['source_ok']=True
             games,cal=payload; put(code,games)
-            if as_of.isoformat() in cal: dates.append((code,as_of.isoformat(),False))
+            edges={as_of.isoformat(),(as_of+dt.timedelta(days=1)).isoformat()}
             after=sorted(set(v for v in cal if as_of.isoformat()<v<=(as_of+dt.timedelta(days=21)).isoformat()))[:6]
             before=sorted(set(v for v in cal if (as_of-dt.timedelta(days=80)).isoformat()<=v<as_of.isoformat()))[-14:]
-            dates.extend((code,date,False) for date in before+after)
+            dates.extend((code,date,False) for date in sorted(set(before+after)|edges))
         for code,day,kind,payload in pool.map(attempt,[(c,None,True) for c in codes]+dates):
             if kind=='table':
                 out[code]['standings']=payload
@@ -94,21 +96,51 @@ def collect(as_of, codes):
             elif kind=='score':
                 put(code,payload[0]); out[code]['fetched_days'].append(day)
             elif day:
-                if kind=='partial': put(code,payload)
+                if kind=='partial': put(code,payload[0])
                 out[code]['failed_days'].append(day)
     for c in codes: out[c]['games']=sorted(seen[c].values(),key=lambda g:(g['start'],g['id']))
     return {'schema_version':1, 'source':'ESPN', 'date':as_of.isoformat(),
             'updated_at':dt.datetime.now(dt.timezone.utc).isoformat(), 'competitions':out}
 
+def verify(d, codes=CODES):
+    if d.get('schema_version')!=1 or set(d.get('competitions',{}))!=set(codes):
+        raise ValueError('La captura no contiene todas las competiciones solicitadas.')
+    if not isinstance(d.get('updated_at'),str): raise ValueError('Falta la fecha de actualización.')
+    report=[]
+    for code in codes:
+        c=d['competitions'][code]
+        games=c['games']
+        if not c['source_ok'] or not games or not c['standings']:
+            raise ValueError(f'{code}: faltan calendario o clasificación.')
+        if len({g['id'] for g in games}) != len(games): raise ValueError(f'{code}: partidos duplicados.')
+        for g in games:
+            if g['home']['id']==g['away']['id']: raise ValueError(f'{code}: equipos duplicados.')
+            kickoff=dt.datetime.fromisoformat(g['start'])
+            if kickoff.tzinfo is None: raise ValueError(f'{code}: falta zona horaria.')
+        crest_total=sum(bool(g[side]['crest']) for g in games for side in ('home','away'))
+        report.append((code,len(games),len(c['standings']),crest_total,len(c['failed_days'])))
+    return report
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--date',type=dt.date.fromisoformat,required=True)
+    p.add_argument('--date',type=dt.date.fromisoformat)
+    p.add_argument('--verify',type=Path,help='Validar una captura existente sin consultar la fuente')
     p.add_argument('--output',type=Path,default=Path('data/futbol/context.json'))
     p.add_argument('--pilot',action='store_true',help='Premier League, Champions League y MLS')
     args=p.parse_args()
-    result=collect(args.date, ('eng.1','uefa.champions','usa.1') if args.pilot else CODES)
-    if any(not v['source_ok'] or not v['games'] for v in result['competitions'].values()):
-        raise SystemExit('No se reemplaza la captura: hay una competición sin partidos recuperados.')
+    codes=('eng.1','uefa.champions','usa.1') if args.pilot else CODES
+    if args.verify:
+        report=verify(json.loads(args.verify.read_text(encoding='utf8')),codes)
+        print('| Competición | Partidos | Tablas | Referencias de escudo | Días con error |')
+        print('| --- | ---: | ---: | ---: | ---: |')
+        for row in report: print('| ' + ' | '.join(map(str,row)) + ' |')
+        return
+    date=args.date or dt.datetime.now(ZoneInfo('America/Caracas')).date()
+    result=collect(date,codes)
+    try:
+        verify(result,codes)
+    except ValueError as e:
+        raise SystemExit(f'No se reemplaza la captura: {e}') from e
     args.output.parent.mkdir(parents=True,exist_ok=True)
     tmp=args.output.with_suffix('.tmp')
     tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
