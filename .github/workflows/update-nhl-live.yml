@@ -30,6 +30,23 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-model.txt
 
+      - name: Asegurar calendario de hoy antes de actualizar titulares
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_ensure_nhl_schedule.py
+          python scripts/ensure_nhl_schedule.py
+          if ! git diff --quiet -- data/nhl/schedule.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualizar calendario NHL antes de titulares" -- data/nhl/schedule.json
+            bash scripts/publish_nhl_schedule.sh
+            # Publishing may keep a concurrent calendar; use main's snapshot.
+            git fetch --no-tags origin refs/heads/main
+            git merge --ff-only FETCH_HEAD
+            git diff --quiet HEAD FETCH_HEAD -- data/nhl/schedule.json
+          fi
+
       - name: Probar estados, identidades y corte prepartido
         run: |
           python -m unittest discover -s tests -p test_goalie_starters.py -v
