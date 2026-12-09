@@ -7,6 +7,8 @@ import math
 import os
 from pathlib import Path
 import re
+from threading import Lock
+import time
 from probe_futbol_pitchapi import APIError, http_api, ident, norm
 
 SIDES = ("home", "away")
@@ -103,16 +105,21 @@ def shots(d, mid, row):
 def capture(get, task):
     code,mid,row=task
     result={s:{} for s in SIDES}
+    errors=collections.Counter()
     for endpoint, parse in (("stats",stats),("advanced",advanced),("shots",shots)):
         try:
             d=get("/matches/"+mid+"/"+endpoint)
             vals=parse(d,mid,row)
-        except (APIError,TypeError,ValueError,KeyError,AttributeError):
+        except APIError as e:
+            errors[endpoint+" "+str(e)]+=1
+            continue
+        except (TypeError,ValueError,KeyError,AttributeError):
+            errors[endpoint+" formato no reconocido"]+=1
             continue
         for side in SIDES:
             if side in vals:
                 result[side].update({"ppda":vals[side]} if endpoint=="advanced" else vals[side])
-    return code,mid,{k:row[k] for k in ("start","home","away")}|{"regulation":True,"metrics":result}
+    return code,mid,{k:row[k] for k in ("start","home","away")}|{"regulation":True,"metrics":result},errors
 
 def main():
     k=os.environ.get("PITCHAPI_KEY")
@@ -127,17 +134,36 @@ def main():
                          key=lambda t:t[1]["start"],reverse=True)[:24]
         jobs.extend((code,mid,row) for mid,row in selection)
     assert 0<len(jobs)<=216
-    get=http_api(k,max_calls=648)
+    request=http_api(k,max_calls=720)
+    lock=Lock()
+    next_call=0.0
+    def get(path):
+        nonlocal next_call
+        # Smooth bursts and respect the free-key per-minute limit.
+        for attempt in range(2):
+            with lock:
+                delay=max(0,next_call-time.monotonic())
+                if delay:time.sleep(delay)
+                next_call=time.monotonic()+0.16
+            try:
+                return request(path)
+            except APIError as exc:
+                if str(exc)!="HTTP 429" or attempt:raise
+                with lock:
+                    next_call=max(next_call,time.monotonic()+12)
     count=collections.defaultdict(collections.Counter)
+    errors=collections.Counter()
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for code,mid,row in pool.map(lambda task:capture(get,task),jobs):
+        for code,mid,row,issues in pool.map(lambda task:capture(get,task),jobs):
             groups[code]["events"][mid]=row
+            errors.update(issues)
             count[code]["finales"]+=1
             for metric in row["metrics"]["home"].keys()&row["metrics"]["away"].keys():
                 count[code][metric]+=1
     fields=("finales","open_xg","set_xg","corners","yellow_cards","ppda","fast_break_xg","wide_shots")
     lines=["| Liga | "+" | ".join(fields)+" |","| --- | "+" | ".join(["---:"]*len(fields))+" |"]
     for code,c in count.items():lines.append("| "+code+" | "+" | ".join(str(c[k]) for k in fields)+" |")
+    lines += ["","Incidencias HTTP o de formato: "+(", ".join(f"{k}: {v}" for k,v in sorted(errors.items())) or "ninguna")]
     report="\n".join(lines)+"\n"
     print(report,end="")
     with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as h:h.write(report)

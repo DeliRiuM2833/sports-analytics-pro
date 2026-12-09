@@ -5,7 +5,7 @@ const specs=[
  ['open_xg','xG en juego abierto',2,true],['set_xg','xG a balón parado',2,true],
  ['corners','Córners',1,true],['yellow_cards','Amarillas',1,false],
  ['fast_break_xg','xG de contragolpe',2,true],['wide_shots','Tiros desde los carriles exteriores',1,true],
- ['ppda','Pases rivales por acción defensiva',1,false]
+ ['ppda','Presión · pases rivales por acción defensiva',1,false]
 ];
 const el=(tag,t,c)=>{const node=document.createElement(tag);if(t!==undefined)node.textContent=t;if(c)node.className=c;return node;};
 const fmt=(n,d)=>new Intl.NumberFormat('es-VE',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
@@ -101,6 +101,6 @@ export function renderTactics(history,tactical,code,game,{size,onPeriod,pending}
   }
   section.append(note);
  }
- section.append(el('p','Promedios por partido en tiempo reglamentario. Solo cuentan partidos anteriores al seleccionado.','muted'));
+ section.append(el('p','Promedios en tiempo reglamentario y anteriores al partido elegido. La vista previa no contiene la temporada completa. Menos pases por acción indica mayor presión.','muted'));
  return section;
 }
