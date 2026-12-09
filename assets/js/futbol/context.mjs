@@ -1,4 +1,5 @@
 import savedCrests from "./crests.mjs";
+import { renderPerformance } from "./performance.mjs";
 const competitions = [
   ['eng.1','Premier League'],['esp.1','LaLiga'],['ita.1','Serie A'],
   ['ger.1','Bundesliga'],['fra.1','Ligue 1'],['uefa.champions','Champions League'],
@@ -110,7 +111,15 @@ function card(data,game,side,code,n) {
  return a;
 }
 function init(data) {
- let code='eng.1', day='', picked='', tab=5;
+ let code='eng.1', day='', picked='', tab=5, showPerformance=false, period=5, split=false;
+ let performance=null, performancePending=false, performanceFailed=false;
+ function ensurePerformance(){
+   if(performance||performancePending||performanceFailed)return;
+   performancePending=true;
+   fetch('data/futbol/performance.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()})
+   .then(d=>{if(d.schema_version!==1||!d.competitions||!Number.isFinite(Date.parse(d.updated_at)))throw new Error();performance=d})
+   .catch(()=>{performanceFailed=true}).finally(()=>{performancePending=false;if(showPerformance)render()});
+ }
  const comp=byId('competitions'), state=byId('data-state'), match=byId('match');
  const prev=byId('prev'), next=byId('next');
  byId('updated').textContent='Fuente: ESPN · Captura '+dayLabel(localDay(data.updated_at))+' '+clock.format(new Date(data.updated_at));
@@ -155,6 +164,20 @@ function init(data) {
    hero.append(team('home'),middle,team('away'));
    match.append(el('p',phaseOf(g,code)+(g.venue?' · '+g.venue:''),'muted'),hero);
    if(g.home.aggregate!==null&&g.away.aggregate!==null)match.append(el('p','Global según la fuente: '+g.home.aggregate+'–'+g.away.aggregate));
+   const subnav=el('nav',undefined,'fp-nav');
+   subnav.setAttribute('aria-label','Secciones del partido');
+   for(const [on,label] of [[false,'Contexto y calendario'],[true,'Rendimiento de equipos']]){
+     subnav.append(button(label,()=>{showPerformance=on;if(on)ensurePerformance();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},showPerformance===on));
+   }
+   match.append(subnav);
+   if(showPerformance){
+     const set=(change,n)=>{change(n);render();match.querySelectorAll('.fp-controls [aria-pressed=true]')[n===true||n===false?1:0]?.focus()};
+     match.append(renderPerformance(data,performance,code,g,{
+       windowSize:period,split,onPeriod:n=>set(v=>{period=v},n),onSplit:n=>set(v=>{split=v},n),
+       pending:performancePending,failed:performanceFailed
+     }));
+     return;
+   }
    const head=el('div',undefined,'formhead'), tabs=el('div',undefined,'tabs');
    tabs.setAttribute('aria-label','Vistas del partido');
    for(const [id,label] of [[5,'Últimos 5'],[10,'Últimos 10'],['table','Tabla']])tabs.append(button(label,()=>{tab=id;render();match.querySelector('.tabs [aria-pressed=true]')?.focus()},id===tab));
