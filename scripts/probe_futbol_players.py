@@ -35,13 +35,16 @@ def entries(x):
     if isinstance(x,list):
         for a in x:yield from entries(a)
     elif isinstance(x,dict):
-        entry=x.get("key")
-        if isinstance(entry,str) and "value" in x:
-            val=x["value"]
+        entry=x.get("key",x.get("name"))
+        if isinstance(entry,str):
+            val=x.get("value",x.get("stat"))
             if isinstance(val,dict):val=val.get("value")
             yield key(entry),val
         for k,v in x.items():
-            if isinstance(v,dict) and "value" in v:yield key(k),v["value"]
+            if isinstance(v,dict):
+                raw=v.get("value",v.get("stat"))
+                if isinstance(raw,dict):raw=raw.get("value")
+                if raw is not None:yield key(k),raw
             if isinstance(v,(list,dict)):yield from entries(v)
             elif numeric(v,-200,200):yield key(k),v
 
@@ -98,7 +101,9 @@ def goalkeeper_evidence(shots, keepers, player_stats, row):
         if any((k:=s.get("keeper")) and k.get("id")!=pid for s in actual):continue
         goals=sum(key(s["event_type"])=="goal" for s in actual)
         saves=sum(key(s["event_type"])=="attemptsaved" for s in actual)
-        if goals!=ally or player_stats[pid]["saves"]!=saves:continue
+        direct=player_stats[pid]["saves"]
+        if goals!=ally or (direct is not None and direct!=saves):continue
+        if direct is None and len(actual)!=row["metrics"][opp]["sot"]:continue
         quality=[s.get("expected_goals_on_target") for s in actual]
         result[pid]=(len(actual),saves,bool(actual) and all(numeric(v,0,1) for v in quality))
     return result
@@ -151,7 +156,7 @@ def probe(get,task):
     for pid in goalkeeper_ids:
         s=stats[pid]; evidence=gks.get(pid)
         counts["keepers"]+=1
-        counts["saves"]+=int(s["saves"] is not None)
+        counts["saves"]+=int(s["saves"] is not None or evidence is not None)
         # Direct fields or complete event accounting, not the club's shots-on-target total alone.
         complete=s["faced"] is not None and s["saves"] is not None and s["conceded"] is not None and s["faced"]==s["saves"]+s["conceded"]
         counts["faced"]+=int(complete or evidence is not None)
