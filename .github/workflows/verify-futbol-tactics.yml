@@ -18,3 +18,17 @@ jobs:
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: python scripts/probe_futbol_tactics.py
+      - name: Verificar cálculo y ventanas prepartido
+        run: node --test tests/futbol_tactics.test.mjs tests/futbol_performance.test.mjs
+      - name: Preparar captura privada
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/update_futbol_tactics.py
+      - name: Probar ficha real con datos en dos tamaños
+        run: python scripts/check_futbol_tactics_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-cruce-tactico
+          path: build/futbol/
+          if-no-files-found: error
+          retention-days: 7
