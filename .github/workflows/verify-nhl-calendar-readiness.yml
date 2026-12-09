@@ -1,5 +1,7 @@
 name: Probar vigencia del calendario NHL
 on:
+  push:
+    branches: [fix-nhl-calendar-freshness]
   pull_request:
     paths:
       - scripts/ensure_nhl_schedule.py
