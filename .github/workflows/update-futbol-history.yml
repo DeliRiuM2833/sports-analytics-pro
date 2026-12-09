@@ -1,0 +1,79 @@
+name: Actualizar rendimiento de fútbol
+
+on:
+  schedule:
+    - cron: '7 11 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-futbol-history.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/update-futbol-history.yml'
+      - 'scripts/*futbol*'
+      - 'tests/*futbol*'
+      - 'assets/js/futbol/**'
+      - 'data/futbol/history.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: futbol-rendimiento-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar cruce y rendimiento
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol*.py'
+          node --test tests/futbol_performance.test.mjs
+          python scripts/verify_futbol_history_snapshot.py data/futbol/history.json
+          bash -n scripts/publish_futbol_history.sh
+
+  preparar:
+    needs: comprobar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Descargar sin reemplazar la última captura válida
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/futbol"
+          python scripts/update_futbol_history.py --previous data/futbol/history.json --limit 80 --output "$dir/history.json" --summary "$GITHUB_STEP_SUMMARY"
+          python scripts/verify_futbol_history_snapshot.py "$dir/history.json" --previous data/futbol/history.json >> "$GITHUB_STEP_SUMMARY"
+          ( cd "$dir"; sha256sum history.json > history.sha256 )
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-rendimiento-validado
+          path: ${{ runner.temp }}/futbol/
+          if-no-files-found: error
+          retention-days: 7
+
+  publicar:
+    needs: preparar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: futbol-rendimiento-validado
+          path: ${{ runner.temp }}/futbol
+      - name: Publicar únicamente histórico de fútbol
+        run: bash scripts/publish_futbol_history.sh "$RUNNER_TEMP/futbol/history.json"
