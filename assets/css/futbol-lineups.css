@@ -1,0 +1,26 @@
+.lu-block{margin-top:1rem}.lu-block .lu-heading{margin:.35rem 0 0;font-size:clamp(1.25rem,3vw,1.8rem)}
+.lu-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:.7rem}
+.lu-card{min-width:0;padding:.7rem;border:1px solid var(--edge);border-radius:12px;background:#101b25}
+.lu-card h4{margin:.15rem 0 .6rem;font-size:1.08rem}.lu-card h4:not(:first-child){margin-top:1rem}
+.lu-team{display:flex;align-items:center;justify-content:space-between;gap:.35rem;background:#192730;border:1px solid var(--edge);border-radius:9px;padding:.5rem}
+.lu-teamname{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem;min-width:0;overflow-wrap:anywhere}
+.lu-tag{border-radius:6px;padding:.25rem .43rem;font-weight:700;font-size:.75rem;white-space:nowrap}
+.lu-confirmed{background:#204037;color:#9ef1c7}.lu-projected{background:#443923;color:#f5d78d}.lu-missing{background:#273846;color:#d5e0e6}
+.lu-pitch{position:relative;min-width:0;margin:.45rem 0;display:grid;grid-template-rows:1fr 1fr;min-height:26rem;border:1px solid #527f69;border-radius:10px;background:repeating-linear-gradient(#143831 0 3rem,#183f37 3rem 6rem);overflow:hidden}
+.lu-pitch:before{content:'';position:absolute;inset:.42rem;border:1px solid #527f69;border-radius:4px;pointer-events:none}
+.lu-pitch:after{content:'';position:absolute;width:3.8rem;height:3.8rem;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #527f69;border-radius:50%;pointer-events:none}
+.lu-half,.lu-empty{position:relative;z-index:1;min-width:0;padding:.7rem .45rem .55rem}
+.lu-half:first-child,.lu-empty:first-child{border-bottom:1px solid #527f69}
+.lu-half{display:flex;flex-direction:column;justify-content:space-evenly;gap:.28rem}
+.lu-line{display:flex;justify-content:space-evenly;gap:.13rem;min-width:0}
+.lu-mark{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:.13rem;max-width:6.25rem}
+.lu-shirt{font-weight:800;font-size:.74rem;display:grid;place-items:center;width:1.52rem;height:1.52rem;border-radius:50%;color:#111726;background:#ec9eaa;border:1px solid #f5d5dc}
+.lu-away .lu-shirt{background:#9acbfc;border-color:#d8ecfc}
+.lu-name{color:#f6f9fa;background:#161d28;padding:.07rem .24rem;border-radius:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.6rem,1.35vw,.78rem)}
+.lu-empty{display:grid;place-items:center;text-align:center;color:#d4e7df;padding:1rem .75rem}
+.lu-list{margin-top:.55rem;border-top:1px solid var(--edge);padding-top:.55rem}.lu-list summary{cursor:pointer;color:#bbebd5;font-size:.9rem}
+.lu-list ul,.lu-bajas ul{list-style:none;padding-left:0;margin:.4rem 0}.lu-list ul{columns:2}.lu-list li,.lu-bajas li{font-size:.85rem;overflow-wrap:anywhere;padding:.13rem 0}
+.lu-bajas{border:1px solid var(--edge);border-radius:9px;margin-bottom:.45rem;padding:.52rem;background:#141f2b}.lu-bajas p{margin:.25rem 0 0}
+.lu-provider{color:var(--mint);font-weight:700}
+@media(max-width:1100px){.lu-grid{grid-template-columns:1fr}.lu-pitch{min-height:27rem}}
+@media(max-width:470px){.lu-list ul{columns:1}.lu-teamname{font-size:.88rem}.lu-pitch{min-height:25rem}}

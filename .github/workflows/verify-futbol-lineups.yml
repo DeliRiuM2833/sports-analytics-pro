@@ -3,22 +3,46 @@ on:
   push:
     branches: [futbol-bloque-3-prueba]
     paths:
-      - 'scripts/probe_futbol_lineups.py'
       - 'scripts/update_futbol_lineups.py'
-      - 'tests/*lineup*futbol*'
+      - 'assets/js/futbol/lineups.mjs'
       - 'tests/*futbol*lineup*'
       - '.github/workflows/verify-futbol-lineups.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   probar:
+    if: github.ref == 'refs/heads/futbol-bloque-3-prueba'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Comprobar formato real sin publicar
+      - name: Probar identidad, tres estados y datos faltantes
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol*.py'
+          node --test tests/futbol*.test.mjs
+      - name: Probar con datos reales de PitchAPI
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
-        run: python scripts/probe_futbol_lineups.py
+        run: |
+          set -euo pipefail
+          python scripts/update_futbol_lineups.py --output build/futbol/lineups.json | tee "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json
+          r=json.load(open('build/futbol/lineups.json'))
+          assert len(r['competitions'])==9
+          for league in r['competitions'].values():
+              for g in league['games'].values():
+                  for side in ('home','away'):
+                      s=g[side]
+                      assert s['absences'] is None
+                      assert s['status']=='missing' or len(s['starters'])==11
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-alineaciones-verificadas
+          path: build/futbol/lineups.json
+          if-no-files-found: error
+          retention-days: 7
