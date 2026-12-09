@@ -117,10 +117,11 @@ function init(data) {
    if(performance||performancePending||performanceFailed)return;
    performancePending=true;
    const read=path=>fetch(path,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()});
-   Promise.all([read('data/futbol/performance.json'),read('data/futbol/xg.json').catch(()=>null)])
-   .then(([d,xg])=>{
+   Promise.all([read('data/futbol/performance.json'),read('data/futbol/xg.json').catch(()=>null),read('data/futbol/history.json').catch(()=>null)])
+   .then(([d,xg,history])=>{
      if(d.schema_version!==1||!d.competitions||!Number.isFinite(Date.parse(d.updated_at)))throw new Error();
-     performance={...d,xg:xg?.schema_version===1&&xg.source==='PitchAPI'&&Number.isFinite(Date.parse(xg.updated_at))?xg:null};
+     const valid=data=>data?.schema_version===1&&data.source==='PitchAPI'&&Number.isFinite(Date.parse(data.updated_at));
+     performance={...d,xg:valid(xg)?xg:null,history:valid(history)?history:null};
    })
    .catch(()=>{performanceFailed=true}).finally(()=>{performancePending=false;if(showPerformance)render()});
  }

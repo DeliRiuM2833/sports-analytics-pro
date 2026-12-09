@@ -38,3 +38,14 @@ test('xG se oculta si cambió el marcador o el proveedor no es PitchAPI',()=>{
  c.xg=structuredClone(perf.xg);c.xg.source='Otro';
  assert.equal(compareForm(data,c,'eng.1',target,'home',5,true).metrics.xg.n,0);
 });
+
+test('histórico no usa partidos futuros y solo usa sedes verificadas para el filtro local',async()=>{
+ const {compareHistory}=await import('../assets/js/futbol/performance.mjs');
+ const home={goals:2,shots:11,sot:4,xg:1.5},away={goals:1,shots:9,sot:3,xg:0.9};
+ const row=(g,neutral)=>({start:g.start,home:'t_1',away:'t_2',neutral,status:'verified',metrics:{home,away}});
+ const season={source:'PitchAPI',competitions:{'eng.1':{season:'2026/2027',teams:{'1':'t_1','2':'t_2'},events:{
+   m1:row(pre,false),m2:row(previous,null),m3:row(later,false)}}}};
+ assert.equal(compareHistory({history:season},'eng.1',target,'home',0,false).verified,2);
+ assert.equal(compareHistory({history:season},'eng.1',target,'home',0,true).verified,1);
+ assert.equal(compareHistory({history:season},'eng.1',target,'home',0,true).metrics.xg.for,1.5);
+});

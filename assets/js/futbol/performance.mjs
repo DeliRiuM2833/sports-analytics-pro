@@ -32,7 +32,11 @@ export function compareForm(context,perf,code,game,side,windowSize,split){
  }
  const season=samples.find(x=>Number.isInteger(x[2]))?.[2];
  const verified=samples.filter(x=>season===undefined||x[2]===season);
- const result={listed:eligible.length,verified:verified.length,metrics:{}};
+ return summarize(verified,eligible.length,'Muestra ESPN + xG verificado');
+}
+
+function summarize(verified,listed,source){
+ const result={listed,verified:verified.length,source,metrics:{}};
  for(const [key] of rows){
   let n=0,a=0,b=0,sa=0,sb=0;
   for(const [us,them] of verified){
@@ -47,6 +51,24 @@ export function compareForm(context,perf,code,game,side,windowSize,split){
  }
  return result;
 }
+export function compareHistory(perf,code,game,side,n,split){
+ const l=perf?.history?.source==='PitchAPI'?perf.history.competitions?.[code]:null;
+ const id=l?.teams?.[game[side].id];
+ if(!id||!Number.isFinite(toDate(game.start)))return null;
+ const candidates=Object.values(l.events??{}).filter(r=>toDate(r.start)<toDate(game.start)&&
+   (split?r.neutral===false&&r[side]===id:r.home===id||r.away===id))
+   .sort((a,b)=>toDate(b.start)-toDate(a.start));
+ const batch=n?candidates.slice(0,n):candidates;
+ const rows=[];
+ for(const r of batch){
+  if(r.status!=='verified'||!r.metrics?.home||!r.metrics?.away||r.home===r.away)continue;
+  const home=r.home===id;
+  const us=r.metrics[home?'home':'away'],them=r.metrics[home?'away':'home'];
+  rows.push([{...us,xgShots:us.shots},{...them,xgShots:them.shots}]);
+ }
+ return rows.length?summarize(rows,batch.length,'PitchAPI '+l.season+(split?' · sede verificada':'')):null;
+}
+
 function field(data,key,digits,direction){
  const t=data.metrics[key];
  const cell=el('td',undefined,key==='xg'?'fp-xg':undefined);
@@ -71,10 +93,10 @@ export function renderPerformance(context,perf,code,game,options){
   controls('Condición',[[false,'Todos'],[true,'Local vs. visitante']],split,onSplit));
  wrap.append(filters);
  if(!perf){wrap.append(el('p',pending?'Cargando estadísticas guardadas…':failed?'No se pudo leer la captura de rendimiento. El calendario sigue disponible.':'Sin datos de rendimiento.','muted'));return wrap;}
- const a=compareForm(context,perf,code,game,'home',windowSize,split);
- const b=compareForm(context,perf,code,game,'away',windowSize,split);
+ const a=compareHistory(perf,code,game,'home',windowSize,split)??compareForm(context,perf,code,game,'home',windowSize,split);
+ const b=compareHistory(perf,code,game,'away',windowSize,split)??compareForm(context,perf,code,game,'away',windowSize,split);
  const note=el('p',game.home.name+': '+a.verified+' de '+a.listed+' PJ con ficha a 90 min · '+game.away.name+': '+b.verified+' de '+b.listed+' PJ.','muted');
- wrap.append(note);
+ wrap.append(note,el('p',game.home.name+': '+a.source+' · '+game.away.name+': '+b.source+'.','muted'));
  const scroll=el('div',undefined,'fp-scroll');
  const tbl=el('table'), thead=el('thead'), th1=el('tr'),th2=el('tr'),body=el('tbody');
  const c=el('th','Métrica');c.rowSpan=2;c.scope='col';
@@ -90,12 +112,12 @@ export function renderPerformance(context,perf,code,game,options){
   body.append(tr);
  }
  tbl.append(thead,body);scroll.append(tbl);wrap.append(scroll);
- wrap.append(el('p',(!windowSize?'Temporada: solo partidos de la muestra guardada, no un registro completo. ':'')+
+ wrap.append(el('p',(!windowSize?'Temporada: se muestran los partidos disponibles y su cobertura. ':'')+
    'Promedios por 90 minutos, excepto xG por tiro. PJ = partidos con dato para esa fila. «—» = sin dato.','muted'));
  const noXg=!a.metrics.xg.n||!b.metrics.xg.n;
  const call=el('aside',undefined,'fp-reading');
  call.append(el('strong',noXg?'Calidad de ocasiones':'Lectura de xG'),
   el('p',noXg?'Todavía no hay xG cruzado para los dos equipos en esta muestra. El volumen de tiros no sustituye la calidad de las ocasiones.':'Compara el xG con los goles reales y revisa el número de partidos antes de sacar conclusiones.'));
- wrap.append(call,el('p','Goles y tiros: ESPN · xG: PitchAPI cuando está verificado. Captura de rendimiento '+new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(perf.updated_at)),'muted'));
+ wrap.append(call,el('p','Captura de referencia ESPN: '+new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(perf.updated_at)),'muted'));
  return wrap;
 }

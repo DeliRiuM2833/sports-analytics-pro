@@ -1,0 +1,55 @@
+name: Probar histórico y actualización de fútbol
+on:
+  push:
+    branches: [futbol-bloque-2-prueba]
+    paths:
+      - 'scripts/update_futbol_history.py'
+      - 'tests/test_futbol_history.py'
+      - '.github/workflows/verify-futbol-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prueba-historico-futbol-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar altas, duplicados y fallos sin tocar la red
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol_history.py'
+          node --test tests/futbol_performance.test.mjs
+      - name: Descargar histórico permitido por el plan gratis
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/update_futbol_history.py --output build/futbol/primera.json --summary "$GITHUB_STEP_SUMMARY"
+      - name: Repetir la actualización con la captura anterior
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          python scripts/update_futbol_history.py --limit 30 --previous build/futbol/primera.json --output build/futbol/history.json --summary "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json
+          def load(n):
+              return json.load(open(f'build/futbol/{n}.json',encoding='utf-8'))['competitions']
+          before,after=load('primera'),load('history')
+          for code,g in before.items():
+              curr=after[code]['events']
+              for id_,v in g['events'].items():
+                  if v['status']!='verified': continue
+                  assert id_ in curr, f'{code}: se perdió una ficha'
+                  if curr[id_]['signature']==v['signature']:
+                      assert curr[id_]['metrics']==v['metrics'], f'{code}: se perdió un valor válido'
+          print('Prueba incremental: no desaparecieron fichas verificadas ni sus métricas.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-historico-validado
+          path: build/futbol/history.json
+          if-no-files-found: error
+          retention-days: 7

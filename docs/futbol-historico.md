@@ -1,0 +1,7 @@
+# Histórico y actualización incremental de fútbol
+
+La prueba consulta la temporada vigente de cada una de las nueve competiciones con PitchAPI, con un máximo de 2.400 fichas. No publica cambios ni añade una tarea programada. La segunda pasada reutiliza las parejas de equipos, horas y marcadores que ya verificó y prueba el resultado incremental. Si el catálogo falla, reutiliza la última captura válida; si un partido cambia de marcador u hora, no reutiliza sus estadísticas sin revalidarlas. Los IDs de partido son la clave única, no la fecha.
+
+Las identidades ESPN ↔ PitchAPI se vinculan con partidos de referencia que coinciden en equipos, condición, hora y marcador. No se aceptan mapeos contradictorios. El histórico de una competición usa goles, tiros y xG de PitchAPI como conjunto, no mezcla denominadores de otra fuente para xG por tiro. La vista filtra históricos estrictamente anteriores al partido seleccionado y muestra cuántos estaban disponibles. Local/visitante solo incorpora filas con sede no neutral verificada. Los partidos con prórroga, tanda de penales o ficha incompleta no se presentan como datos completos a 90 minutos.
+
+La revisión del conjunto anterior informa cuántos encuentros pudieron recuperarse por identidad ya validada. Las demás discrepancias se conservan sin forzar. La captura resultante es privada y no programa ni publica datos: una actualización diaria real requiere el visto bueno de publicación.
