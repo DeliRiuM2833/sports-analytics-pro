@@ -4,8 +4,8 @@ const metricBounds={open_xg:30,set_xg:30,corners:90,yellow_cards:50,fast_break_x
 const specs=[
  ['open_xg','xG en juego abierto',2,true],['set_xg','xG a balón parado',2,true],
  ['corners','Córners',1,true],['yellow_cards','Amarillas',1,false],
- ['fast_break_xg','xG de contragolpe',2,true],['wide_shots','Tiros desde los carriles exteriores',1,true],
- ['ppda','Presión · pases rivales por acción defensiva',1,false]
+ ['fast_break_xg','xG de contragolpe',2,true],['wide_shots','Tiros desde las bandas',1,true],
+ ['ppda','Presión (PPDA)',1,false]
 ];
 const el=(tag,t,c)=>{const node=document.createElement(tag);if(t!==undefined)node.textContent=t;if(c)node.className=c;return node;};
 const fmt=(n,d)=>new Intl.NumberFormat('es-VE',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
@@ -70,37 +70,63 @@ export function renderTactics(history,tactical,code,game,{size,onPeriod,pending}
  }
  grid.append(tile('home','away'),tile('away','home'));section.append(grid);
  const names=ther=>game[ther].shortName||game[ther].abbreviation||game[ther].name;
- for(const [title,ids] of [['Presión, bandas y contragolpe',['ppda','wide_shots','fast_break_xg']],['Balón parado y disciplina',['set_xg','corners','yellow_cards']]]){
-  const block=el('div',undefined,'ft-card');block.append(el('h4',title));
-  const list=el('dl',undefined,'ft-list');
-  for(const [key,label,d,against] of specs.filter(x=>ids.includes(x[0]))){
-   const line=el('div');line.append(el('dt',label));
+ const details=el('div',undefined,'ft-detail-grid');
+ function compare(title,ids){
+  const block=el('section',undefined,'ft-card ft-compare');
+  block.append(el('h4',title));
+  const table=el('table',undefined,'ft-table');table.setAttribute('aria-label',title);
+  const column=(tag,label,scope,cls)=>{const h=el(tag,label,cls);if(scope)h.scope=scope;return h;};
+  const header=el('tr');header.append(column('th','Métrica','col','ft-sr'));
+  for(const side of ['home','away'])header.append(column('th',names(side),'col','ft-team ft-'+side));
+  const thead=el('thead');thead.append(header);table.append(thead);
+  const tbody=el('tbody');
+  for(const id of ids){
+   const [key,label,d,against]=specs.find(x=>x[0]===id);
+   const row=el('tr');row.append(column('th',label,'row'));
    for(const side of ['home','away']){
-    const v=data?.[side].stats[key];const valid=finite(v?.for)&&v.n>0;
-    line.append(el('dd',names(side)+': '+(valid?fmt(v.for,d)+(against?' a favor · '+fmt(v.against,d)+' en contra':'')+' · '+v.n+' PJ':'Sin datos')));
+    const v=data?.[side].stats[key], td=el('td');
+    if(!finite(v?.for)||!v.n){td.append(el('small','Sin datos','ft-sample'));}
+    else{
+     const numbers=el('div',undefined,'ft-values');
+     for(const [n,tag] of against?[[v.for,'A favor'],[v.against,'En contra']]:[[v.for,key==='ppda'?'Pases por acción':'Por partido']]){
+      const pair=el('span');pair.append(el('strong',fmt(n,d)),el('small',tag));numbers.append(pair);
+     }
+     td.append(numbers,el('small',v.n+' PJ','ft-sample'));
+    }
+    row.append(td);
    }
-   list.append(line);
+   tbody.append(row);
   }
-  block.append(list);
-  if(title==='Balón parado y disciplina')block.append(el('p','Árbitro del partido: Sin datos verificados.','muted'));
-  section.append(block);
+  table.append(tbody);block.append(table);
+  if(ids.includes('yellow_cards'))block.append(el('p','Árbitro: sin datos verificados.','ft-foot'));
+  if(ids.includes('ppda'))block.append(el('p','Menos pases por acción defensiva indica más presión.','ft-foot'));
+  return block;
  }
+ details.append(compare('Presión, bandas y contragolpe',['fast_break_xg','wide_shots','ppda']),compare('Balón parado y disciplina',['set_xg','corners','yellow_cards']));
+ section.append(details);
  if(data?.meetings.length){
   const m=data.meetings[0];const date=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'2-digit',month:'short',year:'numeric'}).format(new Date(m.start));
   section.append(el('p','Cara a cara en esta competición: '+data.meetings.length+' PJ verificados esta temporada. Último: '+names('home')+' '+m.home+'–'+m.away+' '+names('away')+' ('+date+').','muted'));
  }
  if(data){
-  const note=el('div',undefined,'ft-card');
+  const note=el('section',undefined,'ft-card ft-read');
   note.append(el('h4','Lectura del cruce'));
+  const grid=el('div',undefined,'ft-read-grid');
   for(const [side,other] of [['home','away'],['away','home']]){
-   const f=data[side].stats.open_xg, a=data[other].stats.open_xg;
-   const text=f.n>=3&&a.n>=3
-     ? names(side)+' generó '+fmt(f.for,2)+' xG en juego abierto; '+names(other)+' concedió '+fmt(a.against,2)+'. Es un cruce de tendencias, no un pronóstico.'
-     : 'Para '+names(side)+' todavía no hay tres partidos con datos de cada lado.';
-   note.append(el('p',text));
+   const f=data[side].stats.open_xg,a=data[other].stats.open_xg;
+   const card=el('div',undefined,'ft-reading ft-'+side);
+   card.append(el('h5',names(side)+' ataca · '+names(other)+' defiende'));
+   if(f.n>=3&&a.n>=3){
+    const p=el('div',undefined,'ft-values');
+    for(const [label,val] of [['xG generado',f.for],['xG concedido por el rival',a.against]]){
+     const v=el('span');v.append(el('strong',fmt(val,2)),el('small',label));p.append(v);
+    }
+    card.append(p);
+   }else card.append(el('p','Aún no hay tres partidos con datos de cada lado.','ft-foot'));
+   grid.append(card);
   }
-  section.append(note);
+  note.append(grid,el('p','Tendencias en juego abierto, no un pronóstico.','ft-foot'));section.append(note);
  }
- section.append(el('p','Promedios en tiempo reglamentario y anteriores al partido elegido. La captura prioriza los próximos cruces; el historial de temporada puede estar incompleto. Menos pases por acción indica mayor presión.','muted'));
+ section.append(el('p','Promedios previos al partido en tiempo reglamentario. El historial de temporada puede estar incompleto.','ft-foot'));
  return section;
 }
