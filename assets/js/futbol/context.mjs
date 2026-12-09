@@ -100,13 +100,13 @@ function table(groups) {
 function card(data,game,side,code,n) {
  const team = game[side], f = teamForm(data,game,team.id,side,n,code);
  const a=el('article',undefined,'card');
- a.append(el('h3',team.name),el('p',f.rest===null?'Descanso no disponible':f.rest+' días libres según la muestra','muted'));
+ a.append(el('h3',team.name),el('p',f.rest===null?'Descanso no disponible':f.rest+(f.rest===1?' día':' días')+' sin jugar en los registros disponibles','muted'));
  const tokens=el('div',undefined,'tokens');tokens.setAttribute('aria-label','Resultados del más reciente al más antiguo');
  for(const v of f.last)tokens.append(el('b',v,v));
- a.append(tokens,el('p',f.last.length+' de '+n+' partidos en esta competición','muted'));
+ a.append(tokens,el('p',f.last.length?f.last.length+' de '+n+' partidos en esta competición':'No hay partidos previos en esta captura','muted'));
  const counts=['V','E','D'].map(x=>f.split.filter(y=>x===y).length+' '+x);
  a.append(el('p',(side==='home'?'Como local: ':'Como visitante: ')+(f.split.length?counts.join(' · ')+' ('+f.split.length+' PJ)':'—')),
-          el('p','Carga en 7 días: '+f.load+' partidos registrados, incluido este.','muted'));
+          el('p','Carga en 7 días: '+f.load+(f.load===1?' partido registrado, este encuentro.':' partidos registrados, incluido este.'),'muted'));
  return a;
 }
 function init(data) {

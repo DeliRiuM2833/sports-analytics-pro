@@ -10,6 +10,13 @@ from urllib.request import Request, urlopen
 
 CODES = ('eng.1','esp.1','ita.1','ger.1','fra.1','uefa.champions',
          'uefa.europa','uefa.europa.conf','usa.1')
+# Official UEFA 2026/27 league-stage dates. ESPN's date index may omit
+# historic cup matchdays; request these as candidates, never invent matches.
+UEFA_LEAGUE_DAYS = {
+    'uefa.champions': '2026-09-08 2026-09-09 2026-09-10 2026-10-13 2026-10-14 2026-10-20 2026-10-21 2026-11-03 2026-11-04 2026-11-24 2026-11-25 2026-12-08 2026-12-09 2027-01-19 2027-01-20 2027-01-27'.split(),
+    'uefa.europa': '2026-09-16 2026-09-17 2026-10-15 2026-10-22 2026-11-05 2026-11-26 2026-12-10 2027-01-21 2027-01-28'.split(),
+    'uefa.europa.conf': '2026-10-15 2026-10-22 2026-11-05 2026-11-26 2026-12-10 2026-12-17'.split(),
+}
 API = 'https://site.api.espn.com/apis'
 CREST = re.compile(r'https://a\.espncdn\.com/i/teamlogos/soccer/500/[0-9]+\.png')
 def read(path):
@@ -85,9 +92,10 @@ def collect(as_of, codes):
             if kind not in ('score','partial'): continue
             out[code]['source_ok']=True
             games,cal=payload; put(code,games)
+            cal=cal+UEFA_LEAGUE_DAYS.get(code,[])
             edges={as_of.isoformat(),(as_of+dt.timedelta(days=1)).isoformat()}
             after=sorted(set(v for v in cal if as_of.isoformat()<v<=(as_of+dt.timedelta(days=21)).isoformat()))[:6]
-            before=sorted(set(v for v in cal if (as_of-dt.timedelta(days=80)).isoformat()<=v<as_of.isoformat()))[-14:]
+            before=sorted(set(v for v in cal if (as_of-dt.timedelta(days=100)).isoformat()<=v<as_of.isoformat()))[-14:]
             dates.extend((code,date,False) for date in sorted(set(before+after)|edges))
         for code,day,kind,payload in pool.map(attempt,[(c,None,True) for c in codes]+dates):
             if kind=='table':
