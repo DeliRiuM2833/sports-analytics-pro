@@ -1,4 +1,5 @@
 """Render the real dashboard locally for a real PitchAPI fixture."""
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,7 @@ chosen=None
 options=[]
 for code in codes:
     for g in ctx["competitions"][code]["games"]:
-        matches=[r for r in snap["forecasts"].values() if r["competition"]==code and r["game_id"]==str(g["id"]) and r["start"].replace("+00:00","Z")==g["start"].replace("+00:00","Z")]
+        matches=[r for r in snap["forecasts"].values() if r["competition"]==code and r["game_id"]==str(g["id"]) and datetime.fromisoformat(r["start"])==datetime.fromisoformat(g["start"])]
         if matches:
             minimum=min(matches[0]["sample"][side] for side in ("home","away"))
             options.append((-minimum,g["start"],code,g))
