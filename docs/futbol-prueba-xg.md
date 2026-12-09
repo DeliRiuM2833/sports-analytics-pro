@@ -17,3 +17,7 @@ datos al Bloque 2. La prueba incompleta informa lo que falta por competición.
 - [Plan gratis](https://pitchapi.dev/free-football-api).
 - [Catálogo y partidos por competición](https://pitchapi.dev/docs/leagues).
 - [Esquema de API](https://pitchapi.dev/openapi.json).
+
+## Primera prueba con la clave
+
+José confirmó que guardó el secreto. La comprobación vuelve a ejecutar el workflow en esta rama y deja solo el resumen de cobertura en Actions; no instala cambios en su vista previa.
