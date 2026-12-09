@@ -16,6 +16,8 @@ def xi(confirmed=True):
 class Lineups(unittest.TestCase):
     def test_explicit_true_false_or_missing(self):
         self.assertEqual(side(xi())["status"],"confirmed")
+        v=xi();v["starters"][10]["position_id"]=105
+        self.assertEqual(side(v)["starters"][-1]["slot"],105)
         self.assertEqual(side(xi(False))["status"],"projected")
         self.assertEqual(side(xi("true"))["status"],"missing")
         v=xi();v["starters"][-1]=v["starters"][0]

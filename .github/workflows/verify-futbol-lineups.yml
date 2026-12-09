@@ -40,9 +40,11 @@ jobs:
                       assert s['absences'] is None
                       assert s['status']=='missing' or len(s['starters'])==11
           PY
+      - name: Comprobar el tablero real en vista de tablet
+        run: python scripts/check_futbol_lineups_browser.py
       - uses: actions/upload-artifact@v4
         with:
           name: futbol-alineaciones-verificadas
-          path: build/futbol/lineups.json
+          path: build/futbol/
           if-no-files-found: error
           retention-days: 7

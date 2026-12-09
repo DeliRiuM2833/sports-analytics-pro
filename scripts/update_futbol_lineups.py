@@ -26,7 +26,7 @@ def player(p):
     slot=p.get("position_id")
     return {"id":pid,"name":full,"short":full.split()[-1],
             "shirt":shirt if type(shirt) is int and 0<shirt<100 else None,
-            "slot":slot if type(slot) is int and 0<=slot<=99 else None}
+            "slot":slot if type(slot) is int and 0<=slot<=999 else None}
 
 
 def side(raw):
