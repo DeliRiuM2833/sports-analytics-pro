@@ -116,8 +116,12 @@ function init(data) {
  function ensurePerformance(){
    if(performance||performancePending||performanceFailed)return;
    performancePending=true;
-   fetch('data/futbol/performance.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()})
-   .then(d=>{if(d.schema_version!==1||!d.competitions||!Number.isFinite(Date.parse(d.updated_at)))throw new Error();performance=d})
+   const read=path=>fetch(path,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()});
+   Promise.all([read('data/futbol/performance.json'),read('data/futbol/xg.json').catch(()=>null)])
+   .then(([d,xg])=>{
+     if(d.schema_version!==1||!d.competitions||!Number.isFinite(Date.parse(d.updated_at)))throw new Error();
+     performance={...d,xg:xg?.schema_version===1&&xg.source==='PitchAPI'&&Number.isFinite(Date.parse(xg.updated_at))?xg:null};
+   })
    .catch(()=>{performanceFailed=true}).finally(()=>{performancePending=false;if(showPerformance)render()});
  }
  const comp=byId('competitions'), state=byId('data-state'), match=byId('match');

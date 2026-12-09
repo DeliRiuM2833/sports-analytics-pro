@@ -1,0 +1,39 @@
+name: Verificar cruce de xG con los partidos de fútbol
+on:
+  push:
+    branches: [futbol-bloque-2-prueba]
+    paths:
+      - '.github/workflows/verify-futbol-xg-join.yml'
+      - 'scripts/update_futbol_xg.py'
+      - 'scripts/probe_futbol_pitchapi.py'
+      - 'assets/js/futbol/**'
+      - 'tests/*futbol_xg_join*'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: futbol-xg-cruce-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar coincidencias y muestras sin red
+        run: |
+          python -m unittest discover -s tests -p test_futbol_xg_join.py
+          python -m unittest discover -s tests -p test_futbol_pitchapi.py
+          node --test tests/futbol_performance.test.mjs
+      - name: Cruzar los partidos reales sin publicar
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/update_futbol_xg.py --output build/futbol/xg.json --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-xg-verificado
+          path: build/futbol/xg.json
+          if-no-files-found: error
+          retention-days: 7

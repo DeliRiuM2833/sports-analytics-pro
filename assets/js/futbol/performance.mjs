@@ -19,8 +19,16 @@ export function compareForm(context,perf,code,game,side,windowSize,split){
   const r=Object.hasOwn(src,m.id)?src[m.id]:null;
   if(r?.status!=='ok'||toDate(r.start)!==toDate(m.start)||r.home!==m.home.id||r.away!==m.away.id)continue;
   const other=m.home.id===club?m.away.id:m.home.id;
-  const us=r.stats?.[club], them=r.stats?.[other];
-  if(us&&them)samples.push([us,them,r.season]);
+  const baseUs=r.stats?.[club], baseThem=r.stats?.[other];
+  if(!baseUs||!baseThem)continue;
+  const xgRow=perf?.xg?.source==='PitchAPI'?perf.xg.competitions?.[code]?.events?.[m.id]:null;
+  const xgSide = x=>x&&both(x.xg,x.shots)&&Number.isInteger(x.shots)&&x.shots>0&&x.xg>=0&&x.xg<=x.shots;
+  const good=xgRow&&toDate(xgRow.start)===toDate(m.start)&&xgRow.home_id===m.home.id&&xgRow.away_id===m.away.id&&
+    xgRow.home_score===m.home.score&&xgRow.away_score===m.away.score&&xgSide(xgRow.home)&&xgSide(xgRow.away);
+  const xUs=good?xgRow[m.home.id===club?'home':'away']:null, xThem=good?xgRow[m.home.id===club?'away':'home']:null;
+  const us={...baseUs,xg:xUs?.xg??null,xgShots:xUs?.shots??null};
+  const them={...baseThem,xg:xThem?.xg??null,xgShots:xThem?.shots??null};
+  samples.push([us,them,r.season]);
  }
  const season=samples.find(x=>Number.isInteger(x[2]))?.[2];
  const verified=samples.filter(x=>season===undefined||x[2]===season);
@@ -29,8 +37,8 @@ export function compareForm(context,perf,code,game,side,windowSize,split){
   let n=0,a=0,b=0,sa=0,sb=0;
   for(const [us,them] of verified){
    if(key==='quality'){
-    if(!both(us.xg,them.xg)||!both(us.shots,them.shots)||us.shots<=0||them.shots<=0)continue;
-    a+=us.xg;b+=them.xg;sa+=us.shots;sb+=them.shots;n++;continue;
+    if(!both(us.xg,them.xg)||!both(us.xgShots,them.xgShots)||us.xgShots<=0||them.xgShots<=0)continue;
+    a+=us.xg;b+=them.xg;sa+=us.xgShots;sb+=them.xgShots;n++;continue;
    }
    if(!both(us[key],them[key]))continue;
    a+=us[key];b+=them[key];n++;
@@ -87,7 +95,7 @@ export function renderPerformance(context,perf,code,game,options){
  const noXg=!a.metrics.xg.n||!b.metrics.xg.n;
  const call=el('aside',undefined,'fp-reading');
  call.append(el('strong',noXg?'Calidad de ocasiones':'Lectura de xG'),
-  el('p',noXg?'La fuente no aporta xG para los dos equipos en esta muestra. El volumen de tiros no sustituye la calidad de las ocasiones.':'Compara el xG con los goles reales y revisa el número de partidos antes de sacar conclusiones.'));
- wrap.append(call,el('p','Fuente: ESPN · Captura de rendimiento '+new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(perf.updated_at)),'muted'));
+  el('p',noXg?'Todavía no hay xG cruzado para los dos equipos en esta muestra. El volumen de tiros no sustituye la calidad de las ocasiones.':'Compara el xG con los goles reales y revisa el número de partidos antes de sacar conclusiones.'));
+ wrap.append(call,el('p','Goles y tiros: ESPN · xG: PitchAPI cuando está verificado. Captura de rendimiento '+new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(perf.updated_at)),'muted'));
  return wrap;
 }

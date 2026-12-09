@@ -7,6 +7,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+from threading import Lock
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -35,13 +36,15 @@ def norm(x):
     return " ".join(re.findall(r"[a-z0-9]+",ascii_))
 def ident(s,prefix):
     return isinstance(s,str) and bool(re.fullmatch(prefix+r"_[A-Za-z0-9]+",s))
-def http_api(key):
+def http_api(key, max_calls=42):
     opener=build_opener(NoRedirect())
     count=0
+    lock=Lock()
     def get(path, **query):
         nonlocal count
-        count+=1
-        if count>42: raise APIError("límite de prueba")
+        with lock:
+            count+=1
+            if count>max_calls: raise APIError("límite de prueba")
         suffix="?"+urlencode(query) if query else ""
         req=Request(BASE+path+suffix,headers={"X-API-KEY":key,"Accept":"application/json"})
         try:
@@ -77,10 +80,10 @@ def settled(g,now):
     h,a=(g.get(s+"_team",{}).get("id") for s in ("home","away"))
     return ident(h,"t") and ident(a,"t") and h!=a
 
-def regulation_xg(fixture,data):
+def regulation_totals(fixture,data):
     if data.get("match_id")!=fixture["id"]:return None
     teams={fixture["home_team"]["id"],fixture["away_team"]["id"]}
-    ids=set(); totals=defaultdict(float); phases=set()
+    ids=set(); totals=defaultdict(float); counts=defaultdict(int); phases=set()
     for part in data.get("periods",[]):
         p=norm(part.get("period")).replace(" ","")
         if p not in {"firsthalf","secondhalf","1sthalf","2ndhalf"}:continue
@@ -94,8 +97,14 @@ def regulation_xg(fixture,data):
             if s.get("is_own_goal") is True:continue
             if type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=1:return None
             totals[tid]+=x
+            counts[tid]+=1
     if phases!={1,2} or set(totals)!=teams:return None
-    return tuple(round(totals[fixture[side+"_team"]["id"]],3) for side in ("home","away"))
+    return tuple((round(totals[fixture[side+"_team"]["id"]],3),counts[fixture[side+"_team"]["id"]])
+                 for side in ("home","away"))
+
+def regulation_xg(fixture,data):
+    pairs=regulation_totals(fixture,data)
+    return tuple(p[0] for p in pairs) if pairs is not None else None
 
 def run(get,now=None,n=3):
     now=now or datetime.now(timezone.utc)
