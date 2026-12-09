@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fútbol | Sports Analytics Pro</title>
+<link rel="stylesheet" href="assets/css/futbol-context.css">
+<script type="module" src="assets/js/futbol/context.mjs"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Sports Analytics Pro</a>
+<nav aria-label="Deportes"><a href="index.html">NHL</a><a href="nba.html">NBA</a><a href="futbol.html" aria-current="page">Fútbol</a></nav></header>
+<main>
+<div class="intro"><div><h1>Fútbol</h1><p>Contexto y calendario</p></div><span class="zone">Caracas · UTC−04:00</span></div>
+<nav id="competitions" class="selects" aria-label="Competiciones"></nav>
+<p id="data-state" class="notice" role="status">Cargando los datos guardados…</p>
+<div class="dashboard">
+<section class="panel" aria-labelledby="schedule-title">
+<h2 id="schedule-title">Jornada</h2><div class="days"><button id="prev" type="button" aria-label="Fecha anterior">‹</button><span id="date"></span><button id="next" type="button" aria-label="Fecha siguiente">›</button></div>
+<div id="games" class="games" aria-label="Partidos disponibles"></div>
+</section>
+<section class="panel detail" aria-labelledby="detail-title">
+<h2 id="detail-title">Ficha del partido</h2>
+<div id="match" aria-live="polite"></div>
+</section>
+</div>
+<footer><span>Actualización diaria · No es un marcador en vivo</span><span id="updated"></span></footer>
+</main>
+</body>
+</html>

@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 SERVICE = "sap-auto-sync-v1"
 LINEUPS_PATH = "/data/nhl/lineups.json"
-SPORT_DATA_ROOTS = ("data/nhl", "data/nba")
+SPORT_DATA_ROOTS = ("data/nhl", "data/nba", "data/futbol")
 SPORT_DATA_PREFIXES = tuple("/" + path + "/" for path in SPORT_DATA_ROOTS)
 
 

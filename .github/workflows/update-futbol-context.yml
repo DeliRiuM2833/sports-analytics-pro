@@ -1,0 +1,64 @@
+name: Actualizar calendario y contexto de fútbol
+
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-futbol-context.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: futbol-contexto-publicacion
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Descargar y comprobar las nueve competiciones
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_futbol_context.py
+          output="$RUNNER_TEMP/futbol/context.json"
+          python scripts/update_futbol_context.py --output "$output"
+          python scripts/update_futbol_context.py --verify "$output" >> "$GITHUB_STEP_SUMMARY"
+          python - "$output" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              competitions = json.load(stream)["competitions"]
+          bad = [code for code, data in competitions.items() if data["failed_days"]]
+          if bad:
+              raise SystemExit("Captura parcial; se conserva la anterior: " + ", ".join(bad))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-contexto-validado
+          path: ${{ runner.temp }}/futbol/context.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publicar:
+    needs: preparar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: futbol-contexto-validado
+          path: ${{ runner.temp }}/futbol
+      - name: Publicar únicamente contexto de fútbol
+        run: bash scripts/publish_futbol_context.sh "$RUNNER_TEMP/futbol/context.json"
