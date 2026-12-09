@@ -40,6 +40,36 @@ jobs:
                       assert s['absences'] is None
                       assert s['status']=='missing' or len(s['starters'])==11
           PY
+      - name: Comprobar enlaces de foto del proveedor
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from collections import Counter
+          from urllib.parse import urlsplit
+          sys.path.insert(0,'scripts')
+          from probe_futbol_pitchapi import http_api, ident, APIError, norm
+          data=json.load(open('data/futbol/lineups.json'))
+          league=data['competitions']['uefa.champions']['games']
+          g=next((v for v in league.values() if v['phase']=='pre'),None)
+          get=http_api(os.environ['PITCHAPI_KEY'],max_calls=24)
+          counts=Counter()
+          for p in g['home']['starters']+g['away']['starters']:
+            pid=p['id']
+            assert ident(pid,'p')
+            try: q=get('/players/'+pid)
+            except APIError as e: counts[str(e)]+=1;continue
+            u=q.get('image_url')
+            if not u: counts['sin imagen']+=1;continue
+            if not isinstance(u,str): counts['formato no válido']+=1;continue
+            parsed=urlsplit(u)
+            safe=parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password
+            counts['con verificación de id y nombre' if q.get('id')==pid and norm(q.get('name'))==norm(p['name']) else 'id o nombre sin confirmar']+=1
+            if safe:
+              print(json.dumps({'host':parsed.hostname,'path':parsed.path,'query':bool(parsed.query),'keys':sorted(q)}))
+          print(json.dumps(counts,ensure_ascii=False))
+          PY
       - name: Comprobar el tablero real en vista de tablet
         run: python scripts/check_futbol_lineups_browser.py
       - uses: actions/upload-artifact@v4
