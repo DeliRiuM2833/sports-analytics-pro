@@ -1,38 +1,31 @@
-name: Diagnóstico de nombres de fútbol
+name: Verificar ampliación de cobertura de fútbol
 on:
   push:
     branches: [futbol-bloque-2-prueba]
-    paths: ['.github/workflows/verify-futbol-names.yml']
+    paths: ['.github/workflows/verify-futbol-names.yml', 'scripts/check_futbol_coverage.mjs']
 permissions:
   contents: read
 jobs:
   cotejar:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Cotejar solo nombres y calendario
+      - name: Probar identidad, conservación y cobertura
+        run: |
+          python -m unittest discover -s tests -p 'test_futbol_history.py'
+          node --test tests/futbol_performance.test.mjs
+      - name: Probar actualización con la fuente y el histórico existente
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: |
-          python - <<'PY'
-          import json, os, sys
-          from datetime import datetime, timezone
-          from collections import defaultdict
-          sys.path.insert(0,'scripts')
-          from probe_futbol_pitchapi import http_api,settled
-          targets=json.loads(r'''{"esp.1":{"87":["Racing","t_3kAVv6"],"90":["Deportivo","t_2xafLl"],"96":["Alavés","t_1cpTpB"]},"ger.1":{"133":["Schalke","t_2yQXrt"],"134":["Stuttgart","t_0iJNOA"],"2950":["Mainz","t_3pp390"]},"uefa.champions":{"134":["Stuttgart","t_0iJNOA"],"148":["PSV","t_1jOgDP"],"521":["S Bratislava","t_2yHOns"],"4411":["LASK Linz","t_1ta56l"]},"uefa.europa":{"617":["Omonia","t_0YNrpr"],"2790":["RB Salzburg","t_2Mf10x"],"5807":["Union SG","t_3pK6v1"],"11505":["Jagiellonia ","t_4E67Fm"],"13083":["Hapoel Be'er","t_3A3W9Z"]},"uefa.europa.conf":{"262":["Hearts","t_2UPrdj"],"572":["Midtjylland","t_0b9L5I"],"620":["SK Brann","t_1XFW8M"],"3024":["FC Thun","t_3yN3O4"],"3611":["KAA Gent","t_3CeUfH"],"7672":["FC Lugano","t_1akMDV"],"17856":["Red Imps","t_0xrE2R"],"20028":["Kauno Zalgiris","t_4Unxj2"],"20703":["Inter D'Escaldes","t_3ztlCJ"],"22281":["Pafos","t_3zsN4F"]},"usa.1":{"21812":["St. Louis","t_3B5RBi"]}}''')
-          history=json.load(open('data/futbol/history.json'))['competitions']
-          get=http_api(os.environ['PITCHAPI_KEY'],max_calls=16)
-          for code, items in targets.items():
-              batch=get('/leagues/'+history[code]['league_id']+'/matches', status='played')
-              names=defaultdict(set)
-              for g in batch['matches']:
-                  if not settled(g, datetime.now(timezone.utc)): continue
-                  for key in ('home_team','away_team'):
-                      n=g[key]
-                      names[n['id']].add(n['name'])
-              print(json.dumps([code,[[id_, display, sorted(names[provider])] for id_, (display,provider) in items.items()]], ensure_ascii=False, separators=(',',':')))
-          PY
+          python scripts/update_futbol_history.py --previous data/futbol/history.json --limit 35 --output build/futbol/history.json --summary "$GITHUB_STEP_SUMMARY"
+          node scripts/check_futbol_coverage.mjs build/futbol/history.json | tee build/futbol/coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-cobertura-verificada
+          path: build/futbol/
+          if-no-files-found: error
+          retention-days: 7

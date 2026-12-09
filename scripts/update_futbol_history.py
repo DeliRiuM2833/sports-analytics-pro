@@ -14,6 +14,135 @@ import time
 from probe_futbol_pitchapi import APIError, LEAGUES, http_api, ident, kickoff, league_for, norm, settled
 from update_futbol_xg import CODES, compatible, match, reverse_index
 
+
+# Competition-scoped aliases confirmed against provider names and settled fixtures.
+# A matching name alone never establishes identity: anchors still require fixture proof.
+COVERAGE_NAMES = {
+    "esp.1": [
+        [
+            "Racing",
+            "Racing Santander"
+        ],
+        [
+            "Deportivo",
+            "Deportivo A Coruña"
+        ],
+        [
+            "Alavés",
+            "Deportivo Alavés"
+        ]
+    ],
+    "ger.1": [
+        [
+            "Schalke",
+            "Schalke 04"
+        ],
+        [
+            "Stuttgart",
+            "VfB Stuttgart"
+        ],
+        [
+            "Mainz",
+            "Mainz 05"
+        ]
+    ],
+    "uefa.champions": [
+        [
+            "Stuttgart",
+            "VfB Stuttgart"
+        ],
+        [
+            "PSV",
+            "PSV Eindhoven"
+        ],
+        [
+            "S Bratislava",
+            "Slovan Bratislava"
+        ],
+        [
+            "LASK Linz",
+            "LASK"
+        ]
+    ],
+    "uefa.europa": [
+        [
+            "Omonia",
+            "Omonia Nicosia"
+        ],
+        [
+            "RB Salzburg",
+            "Salzburg"
+        ],
+        [
+            "Union SG",
+            "Union St.Gilloise"
+        ],
+        [
+            "Jagiellonia",
+            "Jagiellonia Białystok"
+        ],
+        [
+            "Hapoel Be'er",
+            "Hapoel Beer Sheva"
+        ]
+    ],
+    "uefa.europa.conf": [
+        [
+            "Hearts",
+            "Heart of Midlothian"
+        ],
+        [
+            "Midtjylland",
+            "FC Midtjylland"
+        ],
+        [
+            "SK Brann",
+            "Brann"
+        ],
+        [
+            "FC Thun",
+            "Thun"
+        ],
+        [
+            "KAA Gent",
+            "Gent"
+        ],
+        [
+            "FC Lugano",
+            "Lugano"
+        ],
+        [
+            "Red Imps",
+            "Lincoln Red Imps FC"
+        ],
+        [
+            "Kauno Zalgiris",
+            "FK Kauno Žalgiris"
+        ],
+        [
+            "Inter D'Escaldes",
+            "Inter Club d'Escaldes"
+        ],
+        [
+            "Pafos",
+            "Pafos FC"
+        ]
+    ],
+    "usa.1": [
+        [
+            "St. Louis",
+            "St. Louis City"
+        ]
+    ]
+}
+COVERAGE_KEYS = {
+    code: {norm(name): names[0] for names in groups for name in names}
+    for code, groups in COVERAGE_NAMES.items()
+}
+
+def coverage_name(code, name):
+    return COVERAGE_KEYS.get(code, {}).get(norm(name), name)
+
 REGULATION={"firsthalf":1,"1sthalf":1,"secondhalf":2,"2ndhalf":2}
 
 def signature(m):
@@ -49,12 +178,15 @@ def summary(m,raw):
     return "verified",totals
 
 def anchors(code,es,fixtures,now,old=None):
-    index=reverse_index(fixtures,code,now)
+    named = [{**ref, **{s+'_team': {**ref[s+'_team'], 'name': coverage_name(code, ref[s+'_team']['name'])}
+                          for s in ('home','away')}} for ref in fixtures]
+    index=reverse_index(named,code,now)
     proposals=defaultdict(set); inverse=defaultdict(set); venue={}
     for g in es:
         if not g.get("complete"):continue
         if not all(type(g.get(s,{}).get("score")) is int for s in ("home","away")):continue
-        ref,err=match(g,index,code)
+        checked={**g, **{s:{**g[s], 'name': coverage_name(code, g[s]['name'])} for s in ('home','away')}}
+        ref,err=match(checked,index,code)
         if err:continue
         venue[ref["id"]]=g["neutral"] if type(g.get("neutral")) is bool else None
         for side in ("home","away"):

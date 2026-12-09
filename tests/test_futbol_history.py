@@ -49,6 +49,18 @@ class TestHistory(unittest.TestCase):
         distinct=dict(ES,start="2026-12-08T22:00:00Z")
         links,_=anchors("eng.1",[ES,distinct],[m(),m("m_2","2026-12-08T22:00:00Z",a="t_3")],NOW,{"10":"t_1"})
         self.assertNotIn("10",links)
+    def test_coverage_aliases_still_require_same_result_and_kickoff(self):
+        es = {**ES, "home":{"id":"1","name":"Deportivo","score":2},
+              "away":{"id":"2","name":"Racing","score":1}}
+        p = m()
+        p["home_team"]["name"] = "Deportivo A Coruña"
+        p["away_team"]["name"] = "Racing Santander"
+        self.assertEqual(anchors("esp.1",[es],[p],NOW)[0], {"1":"t_1","2":"t_2"})
+        self.assertEqual(anchors("eng.1",[es],[p],NOW)[0], {})
+        self.assertEqual(anchors("esp.1",[es],[dict(p,score_home=1)],NOW)[0], {})
+        self.assertEqual(anchors("esp.1",[es],[dict(p,time_utc="2026-12-08T20:00:00Z")],NOW)[0], {})
+        duplicate = {**p,"id":"m_3","home_team":{"id":"t_3","name":"Deportivo A Coruña"}}
+        self.assertEqual(anchors("esp.1",[es],[p,duplicate],NOW)[0], {})
     def test_extra_time_not_counted_as_ninety(self):
         raw=fixture();raw["periods"].append({"period":"ExtraTimeFirstHalf","shots":[]})
         self.assertEqual(summary(m(),raw),("not90",None))
