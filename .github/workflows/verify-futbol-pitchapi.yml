@@ -1,0 +1,31 @@
+name: Probar xG gratuito de fútbol con PitchAPI
+on:
+  push:
+    branches: [futbol-bloque-2-prueba]
+    paths:
+      - '.github/workflows/verify-futbol-pitchapi.yml'
+      - 'scripts/probe_futbol_pitchapi.py'
+      - 'tests/test_futbol_pitchapi.py'
+      - 'docs/futbol-prueba-xg.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar validaciones locales
+        run: python -m unittest discover -s tests -p 'test_futbol_pitchapi.py'
+      - name: Consultar hasta tres partidos por competición
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          if [ -z "$PITCHAPI_KEY" ]; then
+            echo 'Falta configurar PITCHAPI_KEY; prueba de datos no ejecutada.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python scripts/probe_futbol_pitchapi.py --output "$GITHUB_STEP_SUMMARY"
