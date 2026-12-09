@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preparar:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/futbol-automatizar-jugadores'
+    if: github.ref == 'refs/heads/futbol-automatizar-jugadores' || (github.ref == 'refs/heads/main' && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Activar Jugadores y porteros de fútbol')))
     permissions:
       contents: read
       actions: read
