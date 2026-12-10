@@ -1,0 +1,28 @@
+name: Guardar pronósticos privados de córners y amarillas
+on:
+  push:
+    branches: [futbol-prueba-corners-amarillas]
+    paths:
+      - scripts/futbol_private_counts.py
+      - tests/test_futbol_private_counts.py
+      - .github/workflows/verify-futbol-count-capture.yml
+permissions:
+  contents: read
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar resguardo y verificación temporal
+        run: python -m unittest discover -s tests -p 'test_futbol_private_counts.py' -v
+      - name: Guardar el lote antes de los partidos
+        run: python scripts/futbol_private_counts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-corners-amarillas-prepartido
+          path: build/futbol/private-counts-pregame.json
+          retention-days: 30
+          if-no-files-found: error
