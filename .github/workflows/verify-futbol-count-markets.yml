@@ -1,0 +1,29 @@
+name: Probar córners y amarillas de fútbol en privado
+on:
+  push:
+    branches: [futbol-prueba-corners-amarillas]
+  pull_request:
+    paths:
+      - 'scripts/test_futbol_corners_cards.py'
+      - 'tests/test_futbol_count_markets.py'
+      - '.github/workflows/verify-futbol-count-markets.yml'
+permissions:
+  contents: read
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar corte temporal, identidad, muestra y líneas
+        run: python -m unittest discover -s tests -p 'test_futbol_count_markets.py' -v
+      - name: Evaluar con el historial privado, sin publicar datos
+        run: python scripts/test_futbol_corners_cards.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prueba-privada-corners-amarillas
+          path: build/futbol/corners-cards-review.json
+          if-no-files-found: error
+          retention-days: 7
