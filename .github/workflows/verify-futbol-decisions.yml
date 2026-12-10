@@ -1,0 +1,33 @@
+name: Probar Centro de decisiones de fútbol en privado
+on:
+  push:
+    branches: [futbol-bloque-7-centro]
+  pull_request:
+    paths:
+      - 'assets/js/futbol/decisions.mjs'
+      - 'assets/css/futbol-decisions.css'
+      - 'tests/futbol-decisions.test.mjs'
+      - '.github/workflows/verify-futbol-decisions.yml'
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar probabilidades, líneas y validación pendiente
+        run: |
+          node --check assets/js/futbol/context.mjs
+          node --check assets/js/futbol/decisions.mjs
+          node --test tests/futbol*.test.mjs
+      - name: Abrir la ficha real en tablet y pantalla estrecha
+        run: python scripts/check_futbol_decisions_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-centro-decisiones-vista-privada
+          path: build/futbol/centro-tablet.png
+          if-no-files-found: error
+          retention-days: 7

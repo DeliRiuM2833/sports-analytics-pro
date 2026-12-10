@@ -19,11 +19,11 @@ export function findForecast(doc,code,game){
   const v=tables?.[k];
   return Array.isArray(v)&&v.length===(k==='match'?6:4)&&v.every((x,i)=>finite(x,0,1)&&(i===0||x<=v[i-1]+1e-9));
  }))return null;
- if(p?.length!==3||!p.every(x=>finite(x,0,1))||Math.abs(p.reduce((a,b)=>a+b,0)-1)>1e-8||
-    r.expected?.length!==2||!r.expected.every(x=>finite(x,.2,4.5))||!probabilityKeys.every(k=>finite(r.markets[k],0,1)))return null;
+ if(!Array.isArray(p)||p.length!==3||!p.every(x=>finite(x,0,1))||Math.abs(p.reduce((a,b)=>a+b,0)-1)>1e-8||
+    (!Array.isArray(r.expected)||r.expected.length!==2)||!r.expected.every(x=>finite(x,.2,4.5))||!probabilityKeys.every(k=>finite(r.markets[k],0,1)))return null;
  return {r,k};
 }
-function rounded1x2(p){
+export function rounded1x2(p){
  const f=p.map(x=>Math.floor(100*x));
  const order=p.map((x,i)=>[100*x-f[i],i]).sort((a,b)=>b[0]-a[0]);
  for(let n=100-f.reduce((a,b)=>a+b,0),i=0;i<n;i++)f[order[i][1]]++;
