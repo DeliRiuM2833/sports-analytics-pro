@@ -3,8 +3,8 @@
   "model_version": "nhl-final-score-context-5v5-v0.1",
   "scope": "official_final_score_including_ot_so",
   "phase": "shadow_core_score",
-  "date": "2026-12-09",
-  "updated_at": "2026-12-09T23:15:47.911446+00:00",
+  "date": "2026-12-10",
+  "updated_at": "2026-12-10T07:54:54.548802+00:00",
   "validation_status": "Validación pendiente",
   "confidence": null,
   "public_predictions_enabled": false,
@@ -23,7 +23,7 @@
         "away_plus_1_5": 0.2014622866683555,
         "home_minus_1_5": 0.2014622866683555,
         "home_over_1_5": 0.15234709011120987,
-        "home_over_2_5": 0.2413267268688135,
+        "home_over_2_5": 0.24132672686881348,
         "home_over_3_5": 0.25034471540257136,
         "home_plus_1_5": 0.21251190055140004,
         "home_win": 0.24552591259154932,
@@ -55,7 +55,7 @@
         "away_plus_1_5": 0.2000234047192429,
         "home_minus_1_5": 0.2000234047192429,
         "home_over_1_5": 0.14968859846269322,
-        "home_over_2_5": 0.24302399678659817,
+        "home_over_2_5": 0.24302399678659814,
         "home_over_3_5": 0.2473508063488378,
         "home_plus_1_5": 0.20825705433861982,
         "home_win": 0.24384140230397686,
@@ -280,7 +280,7 @@
           "upper": 0.8,
           "n": 130,
           "n_games": 130,
-          "mean_predicted": 0.7188008152398166,
+          "mean_predicted": 0.7188008152398168,
           "observed": 0.7384615384615385
         },
         {
@@ -650,7 +650,7 @@
           "upper": 0.6,
           "n": 146,
           "n_games": 146,
-          "mean_predicted": 0.4678053603633075,
+          "mean_predicted": 0.46780536036330755,
           "observed": 0.4794520547945205
         },
         {
@@ -706,14 +706,12 @@
   "counts": {
     "captured": 186,
     "registered": 168,
-    "frozen": 165,
+    "frozen": 168,
     "evaluated": 165,
     "review_cases": 0,
     "publication_errors": 0
   },
-  "latest_training": {
-    "20262027": 208
-  },
+  "latest_training": {},
   "fit_issues": {},
   "minimum_training_games": 40,
   "usable_historical_results": 208,
@@ -723,142 +721,247 @@
   },
   "training_policy": "Solo contexto/5v5 archivados y resultados conocidos antes del corte; jornadas anteriores; no se cuentan como pronósticos históricos.",
   "games": {
-    "2026020496": {
+    "2026020499": {
       "identity": {
-        "game_id": "2026020496",
+        "game_id": "2026020499",
         "season": 20262027,
         "game_type": 2,
-        "start_time_utc": "2026-12-10T00:00:00Z",
-        "away_team_id": 17,
-        "home_team_id": 1
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 22,
+        "home_team_id": 7
       },
       "scope_eligible": true,
-      "captured": true,
-      "registered": true,
+      "captured": false,
+      "registered": false,
       "frozen": false,
       "review": null,
-      "capture_issue": null,
-      "published_forecast": null,
-      "experimental_market_probabilities": {
-        "home_win": 0.5621660203572633,
-        "home_minus_1_5": 0.37213716107464767,
-        "home_plus_1_5": 0.7326398719690035,
-        "away_minus_1_5": 0.2673601280309961,
-        "away_plus_1_5": 0.6278628389253519,
-        "total_over_4_5": 0.7531718470259984,
-        "total_over_5_5": 0.5622747875197244,
-        "total_over_6_5": 0.42956551734079607,
-        "home_over_1_5": 0.821464751145149,
-        "home_over_2_5": 0.6291269456795402,
-        "home_over_3_5": 0.4219371776411568,
-        "away_over_1_5": 0.7635993755299032,
-        "away_over_2_5": 0.541881094215646,
-        "away_over_3_5": 0.3341551156685647
-      },
-      "experimental_goal_means": {
-        "home": 3.2703640424662708,
-        "away": 2.8779460454246104,
-        "total": 6.148310087890881
-      },
-      "publication_verified": true,
-      "extrapolations": 0,
-      "samples": {
-        "home": {
-          "games": 31,
-          "minutes": 1559.616667,
-          "rest_days": 1
-        },
-        "away": {
-          "games": 29,
-          "minutes": 1452.883333,
-          "rest_days": 3
-        }
-      }
-    },
-    "2026020497": {
-      "identity": {
-        "game_id": "2026020497",
-        "season": 20262027,
-        "game_type": 2,
-        "start_time_utc": "2026-12-10T00:30:00Z",
-        "away_team_id": 10,
-        "home_team_id": 25
-      },
-      "scope_eligible": true,
-      "captured": true,
-      "registered": true,
-      "frozen": false,
-      "review": null,
-      "capture_issue": null,
-      "published_forecast": null,
-      "experimental_market_probabilities": {
-        "home_win": 0.5537151278542419,
-        "home_minus_1_5": 0.35499530240435134,
-        "home_plus_1_5": 0.7340090783868505,
-        "away_minus_1_5": 0.26599092161314913,
-        "away_plus_1_5": 0.6450046975956484,
-        "total_over_4_5": 0.6830217788397824,
-        "total_over_5_5": 0.4761223223640836,
-        "total_over_6_5": 0.3448334334308638,
-        "home_over_1_5": 0.781029803999288,
-        "home_over_2_5": 0.5706629091017186,
-        "home_over_3_5": 0.3592954287928327,
-        "away_over_1_5": 0.72429179003264,
-        "away_over_2_5": 0.4924703912852985,
-        "away_over_3_5": 0.28739899380147166
-      },
-      "experimental_goal_means": {
-        "home": 2.978415719897686,
-        "away": 2.653863813034766,
-        "total": 5.632279532932452
-      },
-      "publication_verified": true,
-      "extrapolations": 0,
-      "samples": {
-        "home": {
-          "games": 29,
-          "minutes": 1428.75,
-          "rest_days": 3
-        },
-        "away": {
-          "games": 31,
-          "minutes": 1542.983333,
-          "rest_days": 3
-        }
-      }
-    },
-    "2026020498": {
-      "identity": {
-        "game_id": "2026020498",
-        "season": 20262027,
-        "game_type": 2,
-        "start_time_utc": "2026-12-10T02:30:00Z",
-        "away_team_id": 28,
-        "home_team_id": 26
-      },
-      "scope_eligible": true,
-      "captured": true,
-      "registered": true,
-      "frozen": false,
-      "review": null,
-      "capture_issue": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
       "published_forecast": null,
       "experimental_market_probabilities": null,
       "experimental_goal_means": null,
       "publication_verified": false,
-      "extrapolations": 0,
-      "samples": {
-        "home": {
-          "games": 27,
-          "minutes": 1326.716667,
-          "rest_days": 3
-        },
-        "away": {
-          "games": 34,
-          "minutes": 1644.666667,
-          "rest_days": 0
-        }
-      }
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020500": {
+      "identity": {
+        "game_id": "2026020500",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 24,
+        "home_team_id": 8
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020501": {
+      "identity": {
+        "game_id": "2026020501",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 54,
+        "home_team_id": 9
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020502": {
+      "identity": {
+        "game_id": "2026020502",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 6,
+        "home_team_id": 14
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020503": {
+      "identity": {
+        "game_id": "2026020503",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 5,
+        "home_team_id": 13
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020504": {
+      "identity": {
+        "game_id": "2026020504",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 20,
+        "home_team_id": 2
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020505": {
+      "identity": {
+        "game_id": "2026020505",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 30,
+        "home_team_id": 29
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020506": {
+      "identity": {
+        "game_id": "2026020506",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T00:00:00Z",
+        "away_team_id": 16,
+        "home_team_id": 52
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020507": {
+      "identity": {
+        "game_id": "2026020507",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T02:00:00Z",
+        "away_team_id": 19,
+        "home_team_id": 68
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020508": {
+      "identity": {
+        "game_id": "2026020508",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T02:00:00Z",
+        "away_team_id": 18,
+        "home_team_id": 23
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
+    },
+    "2026020509": {
+      "identity": {
+        "game_id": "2026020509",
+        "season": 20262027,
+        "game_type": 2,
+        "start_time_utc": "2026-12-11T02:30:00Z",
+        "away_team_id": 15,
+        "home_team_id": 55
+      },
+      "scope_eligible": true,
+      "captured": false,
+      "registered": false,
+      "frozen": false,
+      "review": null,
+      "capture_issue": "Contexto y 5v5 con cobertura o publicación pendientes",
+      "published_forecast": null,
+      "experimental_market_probabilities": null,
+      "experimental_goal_means": null,
+      "publication_verified": false,
+      "extrapolations": null,
+      "samples": null
     }
   }
 }
