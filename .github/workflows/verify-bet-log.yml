@@ -1,0 +1,33 @@
+name: Probar registro privado de apuestas
+on:
+  push:
+    branches: [registro-apuestas-privado]
+  pull_request:
+    paths:
+      - 'registro-apuestas.html'
+      - 'assets/js/bet-log*.mjs'
+      - 'assets/css/bet-log.css'
+      - 'tests/bet-log.test.mjs'
+      - '.github/workflows/verify-bet-log.yml'
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar cálculos, separación y respaldo
+        run: |
+          node --check assets/js/bet-log.mjs
+          node --test tests/bet-log.test.mjs
+      - name: Probar registro real en tablet y móvil
+        run: python scripts/check_bet_log_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registro-apuestas-vista-tablet
+          path: build/bet-log/registro-tablet.png
+          if-no-files-found: error
+          retention-days: 7
