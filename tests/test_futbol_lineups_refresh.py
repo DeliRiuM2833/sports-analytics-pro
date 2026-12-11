@@ -14,11 +14,15 @@ class TestWindow(unittest.TestCase):
         self.h=json.loads(Path("data/futbol/history.json").read_text())
         self.old=json.loads(Path("data/futbol/lineups.json").read_text())
         code=self.code="uefa.champions";gid=self.gid="401915282"
-        self.g=next(g for g in self.c["competitions"][code]["games"] if g["id"]==gid)
+        # Replay the pre-kickoff snapshot, even after the live calendar moves on.
+        game=next(g for g in self.c["competitions"][code]["games"] if g["id"]==gid)
+        self.g={**deepcopy(game),"state":"pre","complete":False,"dateTBD":False}
         self.row=self.old["competitions"][code]["games"][gid]
         self.now=when(self.row["observed_at"])
     def test_confirmed_is_never_queried_again(self):
-        self.assertFalse(self.g in anchor_games(self.c,self.old,self.now).get(self.code,[]))
+        c=deepcopy(self.c)
+        c["competitions"][self.code]["games"]=[self.g]
+        self.assertFalse(anchor_games(c,self.old,self.now))
         self.assertFalse(anchor_games(self.c,self.old,when(self.row["kickoff"])+timedelta(days=30)))
     def test_one_outage_never_replaces_confirmed(self):
         x=deepcopy(self.row);x["home"]["status"]="projected"
@@ -55,6 +59,12 @@ class TestWindow(unittest.TestCase):
         self.assertEqual(len(called),2)
         later=when(self.row["kickoff"])
         self.assertEqual(refresh(source,c,self.h,previous,self.now,lambda:later),(None,1,0))
+    def test_live_and_final_games_are_not_polled(self):
+        c=deepcopy(self.c)
+        for state in ("in","post"):
+            with self.subTest(state=state):
+                c["competitions"][self.code]["games"]=[{**self.g,"state":state,"complete":state=="post"}]
+                self.assertFalse(anchor_games(c,{"competitions":{}},self.now))
     def test_seed_passes_validation(self):
         v=audit(self.old,self.c)
         self.assertGreaterEqual(v.get("pre_confirmed",0),4)
