@@ -13,6 +13,9 @@ FIELDS=["pts","reb","ast","tov","stl","blk","oreb","dreb","pf","fgm","fga","tpm"
 
 def run():
     context=json.loads((ROOT/"data/nba/context.json").read_text())
+    if not context["games"]:
+        print("No hay jornada NBA para comprobar la UI; no se simula un encuentro en producción.")
+        return
     game=context["games"][0]
     side_fixture=lambda side: {"team_id":game[side+"Team"]["id"],"expected":4,"verified":3,
           "games":[[str(i),f"2026-01-0{i}","DAL",False] for i in range(1,4)],

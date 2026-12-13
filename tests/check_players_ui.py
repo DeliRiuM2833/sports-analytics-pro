@@ -121,6 +121,7 @@ def main():
             # Estado/Vigencia pertenece al panel de Inicio, no al HTML de la ficha.
             page.goto(base+'/index.html')
             health=page.locator('aside .side .health-line',has_text='Rendimiento individual:')
+            health.evaluate("el=>{const d=el.closest('details');if(d)d.open=true;}")
             health.wait_for(state='visible',timeout=60000)
             assert health.count()==1,'Debe existir una única fila de rendimiento en Estado/Vigencia de Inicio'
             assert 'G/A/P' in health.inner_text(),'La fila debe identificar las métricas individuales supervisadas'
