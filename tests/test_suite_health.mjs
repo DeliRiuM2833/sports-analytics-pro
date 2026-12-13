@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../assets/js/suite-model-health.js',import.meta.url));
-const {inspectSuite,suitePending}=await import('data:text/javascript;base64,'+source.toString('base64'));
+const {inspectSuite,suitePending,suiteStatusDetail}=await import('data:text/javascript;base64,'+source.toString('base64'));
 const fixture=JSON.parse(readFileSync(new URL('fixtures/model-suite.json',import.meta.url)));
 const base=JSON.parse(readFileSync(new URL('fixtures/model-ui.json',import.meta.url)));
 const now=Date.parse(base.clock),schedule=base.schedule;
 assert.equal(inspectSuite(fixture,schedule,now),suitePending);
 assert.match(inspectSuite(null,schedule,now),/no disponible/);
 assert.match(inspectSuite(fixture,schedule,now+91*60000),/vigencia/);
+// Detalle determinista: fresco incluye confianza; vencido usa el respaldo exacto.
+assert.match(suiteStatusDetail(fixture,schedule,now),/Confianza: —/);
+assert.match(suiteStatusDetail(fixture,schedule,now,'shots'),/Confianza: —/);
+assert.equal(suiteStatusDetail(fixture,schedule,now+91*60000),'Capturas, resultados oficiales y validación pendientes de verificar.');
 const invented=structuredClone(fixture);invented.evaluation.score.brier={model:{home_win:.1}};
 assert.match(inspectSuite(invented,schedule,now),/muestra insuficiente/);
 const confidence=structuredClone(fixture);confidence.confidence=8;assert.match(inspectSuite(confidence,schedule,now),/Formato/);
