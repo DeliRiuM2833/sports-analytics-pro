@@ -163,7 +163,9 @@ def main():
             assert page.locator('#decision-panel').is_hidden()
             page.get_by_role('link',name='Ver seguimiento completo',exact=True).click()
             assert root.get_by_role('tab',name='Seguimiento',exact=True).get_attribute('aria-selected')=='true'
-            line=page.locator('.health-line').filter(has_text='Centro de decisiones');line.wait_for()
+            line=page.locator('.health-line').filter(has_text='Centro de decisiones')
+            line.evaluate("el=>{const d=el.closest('details');if(d)d.open=true;}")
+            line.wait_for()
             assert 'cuotas' in line.inner_text().lower()
             report['checks'].append('Ausencia de datos sin fuga; Jornada, Mi seguimiento y Estado/Vigencia integrados')
             late=datetime.fromisoformat(fixture['clock'])+timedelta(hours=3)
