@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "updated_at": "2026-12-13T22:14:25.554777+00:00",
+  "phase": "shadow_evaluation",
+  "target": "winner_including_ot_so",
+  "validation_status": "Validación pendiente",
+  "model_version": "nhl-winner-recalibrated-v0.2",
+  "base_version": "nhl-winner-context-5v5-v0.1",
+  "method": "penalized_intercept_only_recalibration_of_v01",
+  "tau": 0.35,
+  "max_abs_delta": 0.6,
+  "minimum_calibration_games": 50,
+  "minimum_calibration_dates": 10,
+  "latest_calibration": {
+    "n": 201,
+    "n_dates": 26,
+    "tau": 0.35,
+    "minimum_games": 50,
+    "minimum_dates": 10,
+    "max_abs_delta": 0.6,
+    "capped": false,
+    "mean_predicted_v01": 0.38745501839998214,
+    "observed_home_win_rate": 0.48258706467661694,
+    "first_start": "2026-11-14T20:30:00Z",
+    "last_start": "2026-12-12T03:00:00Z",
+    "calibration_sha256": "84be346a68093ebf28868d8060fc782af742c289216284d04fe6223a8797fe29",
+    "status": "penalized_intercept_only",
+    "delta_logit": 0.3441124503321701,
+    "cutoff": "2026-12-13T22:14:25.554777+00:00"
+  },
+  "evaluation": {
+    "status": "Validación pendiente",
+    "n_oos": 0,
+    "n_dates": 0,
+    "brier_recalibrated": null,
+    "brier_v01": null,
+    "brier_equal": null,
+    "brier_home_only": null,
+    "paired_brier_difference_recalibrated_minus_v01": null,
+    "calibration": null,
+    "mean_predicted_recalibrated": null,
+    "mean_predicted_v01": null,
+    "observed_home_win_rate": null,
+    "policy": {
+      "minimum_oos_games": 50,
+      "minimum_oos_dates": 10,
+      "note": "Umbrales operativos para mostrar un diagnóstico agregado; no certifican precisión ni calibración."
+    }
+  },
+  "counts": {
+    "predictions": 3,
+    "frozen": 0,
+    "scored": 0,
+    "publication_errors": 0,
+    "review_cases": 0
+  },
+  "note": "Seguimiento experimental recalibrado de victoria final con OT/SO; no se muestran porcentajes en la ficha, no se recomiendan apuestas y el centro de decisiones sigue vacío."
+}
