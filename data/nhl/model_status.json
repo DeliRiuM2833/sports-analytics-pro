@@ -2,59 +2,18 @@
   "schema_version": 1,
   "registry_version": 1,
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T18:27:50.847661+00:00",
-  "phase": "shadow_evaluation",
+  "updated_at": "2026-12-13T22:16:23.083095+00:00",
+  "phase": "history_accumulation",
   "target": "winner_including_ot_so",
   "validation_status": "Validación pendiente",
-  "model_version": "nhl-winner-context-5v5-v0.1",
-  "brier_score": 0.248707733316207,
+  "model_version": null,
+  "brier_score": null,
   "mae": null,
-  "calibration": [
-    {
-      "lower": 0,
-      "upper": 0.2,
-      "sample": 3,
-      "mean_predicted": null,
-      "observed_home_win_rate": null,
-      "status": "Muestra insuficiente"
-    },
-    {
-      "lower": 0.2,
-      "upper": 0.4,
-      "sample": 119,
-      "mean_predicted": 0.3376478613680287,
-      "observed_home_win_rate": 0.40336134453781514,
-      "status": "diagnostic_only"
-    },
-    {
-      "lower": 0.4,
-      "upper": 0.6,
-      "sample": 76,
-      "mean_predicted": 0.46489443280235676,
-      "observed_home_win_rate": 0.6052631578947368,
-      "status": "diagnostic_only"
-    },
-    {
-      "lower": 0.6,
-      "upper": 0.8,
-      "sample": 3,
-      "mean_predicted": null,
-      "observed_home_win_rate": null,
-      "status": "Muestra insuficiente"
-    },
-    {
-      "lower": 0.8,
-      "upper": 1.0,
-      "sample": 0,
-      "mean_predicted": null,
-      "observed_home_win_rate": null,
-      "status": "Muestra insuficiente"
-    }
-  ],
+  "calibration": null,
   "confidence": null,
   "counts": {
     "registered_games": 245,
-    "with_final_result": 241,
+    "with_final_result": 242,
     "recovered_games": 25,
     "prospective_frozen": 217,
     "all_input_refs_and_result": 196,
@@ -62,15 +21,10 @@
     "input_read_errors": 0,
     "fixture_changes": 0,
     "unverified_publications": 0,
-    "predictions_evaluated": 201,
-    "shadow_predictions": 205,
-    "shadow_frozen": 202,
-    "shadow_scored": 201,
-    "shadow_publication_errors": 0,
-    "shadow_review_cases": 0
+    "predictions_evaluated": null
   },
   "freshness_minutes": 90,
-  "registry_updated_at": "2026-12-13T18:27:32.402418+00:00",
+  "registry_updated_at": "2026-12-13T22:16:23.083088+00:00",
   "input_read_policy": {
     "default_max_bytes": 50000000,
     "source_max_bytes": {
@@ -78,64 +32,5 @@
     },
     "on_error": "retain_rejection_and_other_valid_sources"
   },
-  "note": "Seguimiento experimental de victoria final con OT/SO; no se han activado recomendaciones ni pronósticos en la ficha.",
-  "shadow_schema_version": 1,
-  "evaluation": {
-    "status": "Diagnóstico temporal disponible; requiere revisión",
-    "n_oos": 201,
-    "n_dates": 26,
-    "brier_model": 0.248707733316207,
-    "brier_equal": 0.25,
-    "brier_home_only": 0.2564980909736647,
-    "calibration": [
-      {
-        "lower": 0,
-        "upper": 0.2,
-        "sample": 3,
-        "mean_predicted": null,
-        "observed_home_win_rate": null,
-        "status": "Muestra insuficiente"
-      },
-      {
-        "lower": 0.2,
-        "upper": 0.4,
-        "sample": 119,
-        "mean_predicted": 0.3376478613680287,
-        "observed_home_win_rate": 0.40336134453781514,
-        "status": "diagnostic_only"
-      },
-      {
-        "lower": 0.4,
-        "upper": 0.6,
-        "sample": 76,
-        "mean_predicted": 0.46489443280235676,
-        "observed_home_win_rate": 0.6052631578947368,
-        "status": "diagnostic_only"
-      },
-      {
-        "lower": 0.6,
-        "upper": 0.8,
-        "sample": 3,
-        "mean_predicted": null,
-        "observed_home_win_rate": null,
-        "status": "Muestra insuficiente"
-      },
-      {
-        "lower": 0.8,
-        "upper": 1.0,
-        "sample": 0,
-        "mean_predicted": null,
-        "observed_home_win_rate": null,
-        "status": "Muestra insuficiente"
-      }
-    ],
-    "mae": null,
-    "mae_status": "No aplica: esta versión no proyecta goles ni otra magnitud.",
-    "confidence": null,
-    "policy": {
-      "minimum_oos_games": 50,
-      "minimum_oos_dates": 10,
-      "note": "Umbrales operativos para mostrar un diagnóstico agregado; no certifican precisión ni calibración."
-    }
-  }
+  "note": "Referencias exactas a datos en Git; calidad por variable pendiente. Capturas recuperadas y nuevas se distinguen. No existen probabilidades modeladas en esta fase."
 }
