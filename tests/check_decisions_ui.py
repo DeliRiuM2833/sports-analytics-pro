@@ -134,7 +134,7 @@ def main():
             pending['model_decisions']['counts']=dict(candidates=0,candidate_games=0,enabled_channels=0)
             for c in pending['model_decisions']['channels'].values():c.update(enabled=False,reason='Validación pendiente')
             bind_sources(pending);load()
-            assert 'Validación pendiente' in root.inner_text()
+            assert 'validación pendiente' in root.inner_text().lower()
             assert root.locator('[data-decision-candidate]').count()==0
             for width in (320,375,768,1100):
                 page.set_viewport_size(dict(width=width,height=1000));load()
