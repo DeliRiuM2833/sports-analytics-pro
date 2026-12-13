@@ -101,7 +101,7 @@ def main():
                 root.screenshot(path=str(OUT/f'alineaciones-{width}.png'))
             report['checks'].append('Sin desborde a 320, 375, 768 y 1100 px')
             Handler.missing=True;load()
-            assert 'todavía no disponibles' in root.inner_text()
+            assert 'Alineaciones y bajas no disponibles' in root.inner_text()
             Handler.missing=False
             Handler.current=copy.deepcopy(base)
             pair=next(iter(Handler.current['data']['games'].values()))

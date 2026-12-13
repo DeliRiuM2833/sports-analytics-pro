@@ -1,0 +1,121 @@
+# CI general del repo.
+#
+# Idea central: correr TODOS los tests unitarios (Python + Node) en cada
+# pull request y en cada push de código a main, sin dispararse con los
+# commits de datos que los bots publican cada pocos minutos.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/**'
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Tests Python (unittest)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-model.txt
+      - name: Instalar dependencias fijadas del modelo
+        run: python -m pip install -r requirements-model.txt
+      - name: Correr todos los tests unitarios Python
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Revisar sintaxis de scripts shell
+        run: |
+          set -euo pipefail
+          for f in tests/*.sh scripts/*.sh; do
+            [ -e "$f" ] && bash -n "$f"
+          done
+
+  node:
+    name: Tests Node (node:test + health)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Correr tests *.test.mjs
+        run: node --test tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-model.txt
+      - name: Generar fixture sintético del centro de decisiones
+        run: |
+          python -m pip install -r requirements-model.txt
+          PYTHONPATH=tests:scripts python tests/decision_test_fixture.py
+      - name: Correr checks health *.mjs
+        run: |
+          set -euo pipefail
+          for f in tests/test_*.mjs; do
+            echo "== $f"
+            node "$f"
+          done
+      - name: Revisar sintaxis del JS de assets
+        run: |
+          set -euo pipefail
+          find assets/js -type f \( -name '*.js' -o -name '*.mjs' \) -print0 |
+            while IFS= read -r -d '' f; do
+              node --input-type=module --check < "$f" || { echo "Sintaxis inválida: $f"; exit 1; }
+            done
+
+  ui:
+    name: Checks de UI (Playwright, informativo)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-model.txt
+      - name: Instalar dependencias y navegador
+        run: |
+          python -m pip install -r requirements-model.txt
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Correr checks de UI
+        run: |
+          set -euo pipefail
+          for f in tests/check_*.py; do
+            echo "== $f"
+            python "$f"
+          done
+      - name: Guardar diagnósticos si algo falla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-ui-diagnostics
+          path: diagnostics/
+          if-no-files-found: ignore
+          retention-days: 14
