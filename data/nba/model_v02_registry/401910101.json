@@ -1,0 +1,188 @@
+{
+  "game": {
+    "id": "401910101",
+    "date": "2026-12-13",
+    "start": "2026-12-13T23:00Z",
+    "teams": {
+      "away": "10",
+      "home": "4"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-13T22:12:48.294925+00:00",
+  "performance_at": "2026-12-13T22:02:42.882618+00:00",
+  "context_at": "2026-12-13T21:57:25.014532+00:00",
+  "onoff_at": "2026-12-13T22:06:26.118784+00:00",
+  "rotation_at": "2026-12-13T21:47:19.648254+00:00",
+  "features": {
+    "away": {
+      "ortg": 119.64429000000001,
+      "drtg": 110.56889000000001,
+      "pace": 99.45992500000001
+    },
+    "home": {
+      "ortg": 111.07019500000001,
+      "drtg": 113.82613,
+      "pace": 101.676445
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 24,
+      "recent": 10
+    },
+    "home": {
+      "season": 23,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 118.75,
+      "home": 114.2174
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.41383333333333333,
+    "points": {
+      "away": 116.5,
+      "home": 113.0
+    },
+    "total": 229.5,
+    "bins": [
+      844,
+      957,
+      1157,
+      1288,
+      931,
+      823
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 2.0,
+        "absorbed_by_rest": true
+      },
+      "margin": 0.0
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Awaka, Tobe",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Miller, Leonard",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.429,
+          "points_opponent": 0.126,
+          "minutes": 13.5,
+          "presence": 0.47,
+          "on_off_net": -9.1
+        },
+        {
+          "player": "Powell, Norman",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.615,
+          "points_opponent": -0.276,
+          "minutes": 29.3,
+          "presence": 0.47,
+          "on_off_net": 4.7
+        },
+        {
+          "player": "Sellers, Jaylin",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Wilson, Caleb",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.186,
+      "injury_points_opponent": -0.15,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": true
+      },
+      "margin": -0.036
+    },
+    "points": {
+      "away": -0.15,
+      "home": -0.186
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "unknown",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.4066666666666667,
+    "points": {
+      "away": 116.3,
+      "home": 112.6
+    },
+    "total": 228.9,
+    "bins": [
+      892,
+      980,
+      1183,
+      1217,
+      930,
+      798
+    ]
+  },
+  "input_sha256": "1e871d728ff2812aa5efb66aee109dc2849cb307cc8ea003d8598c338efb1044"
+}
