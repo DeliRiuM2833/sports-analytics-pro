@@ -101,10 +101,10 @@ def main():
                     assert root.locator('[role="tab"]').evaluate_all('(buttons)=>buttons.every(button=>button.getBoundingClientRect().height<=100)'),f'Pestañas ilegibles a {width}px'
                     root.screenshot(path=str(OUT/f'{tab}-{width}.png'))
             report['checks'].append('Cinco vistas sin desborde y con pestañas legibles a 320/375/768/1100 px')
-            Handler.missing=True;load();choose('stats');assert 'todavía no disponible' in root.inner_text()
+            Handler.missing=True;load();choose('stats');page.wait_for_function("document.querySelector('#sap-players').innerText.includes('todavía no disponible')",timeout=60000)
             Handler.missing=False
             Handler.fixture['data']['games']['2026020311']['status']='no_pregame_snapshot'
-            load();choose('stats');assert 'Sin captura prepartido' in root.inner_text()
+            load();choose('stats');page.wait_for_function("document.querySelector('#sap-players').innerText.includes('Sin captura prepartido')",timeout=60000)
             report['checks'].append('Sin archivo y sin captura: mensajes explícitos')
             # Página completa con datos de producción y los bloques ya existentes.
             Handler.fixture=None
