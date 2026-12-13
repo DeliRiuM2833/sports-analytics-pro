@@ -1,0 +1,55 @@
+name: Guardar y evaluar pronósticos NBA v0.2
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '18,48 * * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-model-v02.yml'
+      - 'scripts/*nba*model*'
+      - 'tests/*nba*model*'
+      - 'assets/js/nba/model.js'
+      - 'assets/css/nba-model.css'
+      - 'assets/js/nba/partido.js'
+      - 'nba-partido.html'
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m unittest discover -s tests -p test_nba_model_v02.py -v
+          python -m unittest discover -s tests -p test_nba_model.py -v
+          bash -n scripts/publish_nba_model_v02.sh
+          node --input-type=module --check < assets/js/nba/model.js
+  capture:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: nba-model-v02-registry
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tests -p test_nba_model_v02.py -v
+          python scripts/update_nba_model_v02.py
+          bash scripts/publish_nba_model_v02.sh

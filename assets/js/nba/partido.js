@@ -1,4 +1,4 @@
-import {loadModel} from "./model.js?v=nba-b6-v1";
+import {loadModel} from "./model.js?v=nba-b7-v1";
 import {loadPlayers} from "./players.js?v=nba-b5-seguimiento-v1";
 import {loadMatchup} from "./matchup.js?v=nba-b4-estilos-v1";
 import {loadOnOff} from "./onoff.js?v=nba-b3-onoff-v1";
