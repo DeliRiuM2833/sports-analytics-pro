@@ -176,18 +176,18 @@ async function loadMatch() {
     alerts.append(
       node("h2", "", "Alertas de contexto"),
       node("p", "muted",
-        "Pendientes de calcular con el calendario completo.")
+        "Calculando alertas de contexto…")
     );
     card.append(
       alerts,
       pendingSection("Clasificacion y situacion competitiva",
-        "Pendiente de conectar la clasificacion NHL."),
+        "Cargando clasificación NHL…"),
       pendingSection("Rendimiento local y visitante",
-        "Pendiente de calcular los registros por condicion."),
+        "Cargando registros por condición…"),
       pendingSection("Viajes y calendario proximo",
-        "Pendiente de conectar las sedes anteriores y los proximos encuentros."),
+        "Cargando sedes anteriores y próximos encuentros…"),
       pendingSection("Ultimos resultados y rivales",
-        "Pendiente de conectar los ultimos partidos de ambos equipos.")
+        "Cargando últimos partidos de ambos equipos…")
     );
 
     container.replaceChildren(card);

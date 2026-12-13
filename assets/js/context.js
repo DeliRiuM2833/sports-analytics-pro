@@ -118,9 +118,9 @@ function renderForm(card, game, teams) {
   }
 
   overall.push(
-    row("Posición y distancia a playoffs", "Pendiente", "Pendiente"),
+    row("Posición y distancia a playoffs", "Cargando…", "Cargando…"),
     node("p", "context",
-      "Balance calculado con partidos finalizados antes de este encuentro. La clasificación de la liga todavía no está conectada.")
+      "Balance calculado con partidos finalizados antes de este encuentro. La posición se completa con la clasificación oficial cuando está disponible.")
   );
 
   fill("Clasificacion y situacion competitiva", overall);
@@ -312,8 +312,8 @@ export async function enhanceContext(schedule, game, rest, alerts) {
     alerts.append(node("p", "small muted",
       "Estos factores están relacionados: no deben contarse como ventajas independientes. " +
       (teams.every(team => team.calendar)
-        ? "Clasificación pendiente de conectar."
-        : "Viajes y clasificación siguen pendientes.")));
+        ? "La clasificación se muestra con su propia fecha de corte."
+        : "Sin datos de viaje para este partido; la clasificación se muestra con su propia fecha de corte.")));
 
     rest.append(node("p", "small muted",
       "Contexto actualizado: " + new Intl.DateTimeFormat("es-VE", {
