@@ -1,0 +1,56 @@
+name: Guardar y evaluar ganador NHL v0.2 recalibrado
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Desfasado 5 minutos del flujo en vivo (7,22,37,52) que actualiza la
+    # base v0.1, para leer su registro ya publicado.
+    - cron: '12,27,42,57 * * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/update-nhl-winner-recalibrated.yml'
+      - 'scripts/nhl_winner_recalibrated.py'
+      - 'scripts/update_nhl_winner_recalibrated.py'
+      - 'scripts/publish_nhl_winner_recalibrated.sh'
+      - 'tests/test_nhl_winner_recalibrated.py'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tests -p test_nhl_winner_recalibrated.py -v
+          bash -n scripts/publish_nhl_winner_recalibrated.sh
+
+  capture:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Mismo grupo que los demás flujos NHL que publican en main: nunca dos
+    # pushes de datos a la vez.
+    concurrency:
+      group: nhl-data-update
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tests -p test_nhl_winner_recalibrated.py -v
+          python scripts/update_nhl_winner_recalibrated.py
+          bash scripts/publish_nhl_winner_recalibrated.sh
