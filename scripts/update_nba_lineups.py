@@ -1,11 +1,11 @@
 """Publish the NBA lineup view without changing the official injury bulletin."""
 from argparse import ArgumentParser
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 
 from nba_context import CARACAS, instant
-from nba_lineups import PROVIDERS, SIDES, build, resolve
+from nba_lineups import PROVIDERS, SIDES, build, resolve, stale_rows
 from update_nba_context import ROOT, atomic_json, validate
 
 def check(result, context):
@@ -35,5 +35,8 @@ def main():
     for gid,row in d["games"].items():
         print(gid, " | ".join(f"{s} {row[s]['state']} "+str({k:y["state"] for k,y in row[s]["sources"].items()}) for s in SIDES))
     print(f"{d['date']}: {len(d['games'])} partidos con lectura prepartido de {len(c['games'])} en el calendario")
+    stale=stale_rows(d,datetime.now(timezone.utc))
+    if stale:
+        print(f"::warning::Quintetos sin revalidar hace más de 45 minutos en {len(stale)} partido(s): {', '.join(stale)}. La página los oculta hasta la próxima consulta exitosa.")
     if not a.diagnostic and (d["date"]!=prev.get("date") or d["games"]!=prev.get("games")):atomic_json(a.output,d)
 if __name__=="__main__":main()

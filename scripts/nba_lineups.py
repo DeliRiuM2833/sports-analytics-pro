@@ -213,3 +213,18 @@ def build(context,previous,fetcher=fetch,clock=now_utc):
         if row:result["games"][gid]=row
     result["updated_at"]=clock().isoformat()
     return result
+
+def stale_rows(result,now,max_age=timedelta(minutes=45)):
+    """Games still pregame whose last successful check is too old to show.
+
+    Mirrors the 45-minute rule in assets/js/nba/lineups.js so a run that
+    could not revalidate a game says so instead of failing silently.
+    """
+    stale=[]
+    for gid,row in result.get("games",{}).items():
+        try:
+            checked=instant(row["checked_at"]);cutoff=instant(row["cutoff"])
+        except (KeyError,TypeError,ValueError):
+            continue
+        if now<cutoff and now-checked>max_age:stale.append(gid)
+    return stale

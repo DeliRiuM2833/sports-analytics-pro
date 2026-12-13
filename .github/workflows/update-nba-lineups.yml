@@ -8,7 +8,9 @@ on:
     paths:
       - '.github/workflows/update-nba-lineups.yml'
       - 'scripts/*nba*lineups.py'
+      - 'scripts/publish_nba_lineups.sh'
       - 'tests/*nba*lineups*.py'
+      - 'tests/test_publish_nba_lineups.sh'
       - 'assets/js/nba/lineups.js'
       - 'assets/js/nba/partido.js'
       - 'nba-partido.html'
@@ -27,6 +29,7 @@ jobs:
           python-version: '3.12'
       - run: |
           python -m unittest discover -s tests -p test_nba_lineups.py -v
+          bash tests/test_publish_nba_lineups.sh
           node --input-type=module --check < assets/js/nba/lineups.js
           node --input-type=module --check < assets/js/nba/partido.js
       - name: Comprobar las tres fuentes sin publicar
@@ -38,8 +41,11 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+    # Grupo propio: en el grupo compartido de los bots NHL/NBA solo cabe un
+    # trabajo corriendo y uno en espera, y el que espera se cancela cuando
+    # entra otro; así los quintetos podían quedarse sin publicar por horas.
     concurrency:
-      group: nhl-data-update
+      group: nba-lineups-${{ github.ref }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -61,4 +67,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Actualizar quintetos NBA" -- data/nba/lineups.json
-          git push origin HEAD:main
+          bash scripts/publish_nba_lineups.sh

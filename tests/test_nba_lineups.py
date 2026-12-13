@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 import unittest
@@ -57,6 +57,16 @@ class LineupTests(unittest.TestCase):
         cutoff=n.instant(G["startTimeUTC"])
         result=n.build({"date":"2026-12-05","games":[G],"contexts":{}},{},no_request,lambda:cutoff)
         self.assertEqual(result["games"],{})
+    def test_stale_rows_mirror_the_45_minute_display_rule(self):
+        cutoff=n.instant(G["startTimeUTC"])
+        def result(checked):
+            return {"games":{G["id"]:{"checked_at":checked.isoformat(),"cutoff":G["startTimeUTC"]}}}
+        # Checked 46 minutes ago, tipoff still ahead: the page hides it.
+        self.assertEqual(n.stale_rows(result(cutoff-timedelta(hours=2)),cutoff-timedelta(minutes=74)),[G["id"]])
+        # Fresh check, and a check that is old only after tipoff: not stale.
+        self.assertEqual(n.stale_rows(result(cutoff-timedelta(minutes=30)),cutoff-timedelta(minutes=10)),[])
+        self.assertEqual(n.stale_rows(result(cutoff-timedelta(hours=3)),cutoff+timedelta(minutes=5)),[])
+        self.assertEqual(n.stale_rows({"games":{"x":{"checked_at":"bad","cutoff":G["startTimeUTC"]}}},cutoff),[])
     def test_fetch_outage_is_not_a_confirmed_source(self):
         def failed(*_):raise OSError("offline")
         self.assertIsNone(n.collect(G,{},n.Roto(),[],failed,lambda:T))
