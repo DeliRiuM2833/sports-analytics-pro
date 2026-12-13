@@ -61,6 +61,15 @@ jobs:
           node-version: "22"
       - name: Correr tests *.test.mjs
         run: node --test tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-model.txt
+      - name: Generar fixture sintético del centro de decisiones
+        run: |
+          python -m pip install -r requirements-model.txt
+          PYTHONPATH=tests:scripts python tests/decision_test_fixture.py
       - name: Correr checks health *.mjs
         run: |
           set -euo pipefail
