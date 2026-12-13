@@ -9,6 +9,9 @@ assert.equal(totals.inspectTotalsStatus(s,schedule,now),totals.totalsPending);
 assert.equal(totals.inspectTotalsView(s,l,schedule,now).trusted,true);
 assert.equal(totals.inspectTotalsView(s,null,schedule,now).trusted,false);
 assert.match(totals.totalsStatusDetail(s,schedule,now),/evaluados: 0/);
+// Detalle determinista: fresco incluye Brier; vencido (>90 min) usa el respaldo sin Brier.
+assert.match(totals.totalsStatusDetail(s,schedule,now),/Brier por línea:/);
+assert.equal(totals.totalsStatusDetail(s,schedule,now+91*60000),'Totales 4.5/5.5/6.5 con OT/SO · registro y métricas pendientes de verificar.');
 assert.equal(totals.inspectTotalsView(s,{...l,games:{bad:null}},schedule,now).trusted,false);
 const invented=structuredClone(s);invented.evaluation.brier_model={'4.5':.1,'5.5':.1,'6.5':.1};
 assert.match(totals.inspectTotalsStatus(invented,schedule,now),/muestra insuficiente/);

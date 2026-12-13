@@ -284,10 +284,20 @@ def main():
             assert 'nhl-totals-final-context-5v5-v0.1' in totals_health.inner_text()
             totals_health.screenshot(path=str(OUT/'estado-totales-375.png'))
             report['checks'].append('Estado/Vigencia identifica el candidato de totales con Brier y calibración pendientes')
+            # Esta sección usa datos reales de producción a propósito (integración
+            # con index.html/partido.html), así que el detalle depende de la
+            # vigencia: con datos frescos (≤90 min) incluye «Brier por línea» y
+            # con datos vencidos la interfaz muestra el respaldo «pendientes de
+            # verificar». Ambos estados son válidos y no deben hacer fallar la CI
+            # según la hora; el texto exacto de cada estado se fija con datos
+            # sintéticos en tests/test_totals_risk_health.mjs,
+            # tests/test_suite_health.mjs y tests/test_core_score_health.mjs.
             auto_totals=page.locator('.health-line').filter(has_text='Totales de goles')
             auto_totals.evaluate("el=>{const d=el.closest('details');if(d)d.open=true;}")
             auto_totals.wait_for(timeout=60000)
-            assert 'Brier' in auto_totals.inner_text()
+            auto_totals_text=auto_totals.inner_text()
+            assert 'Totales 4.5/5.5/6.5' in auto_totals_text
+            assert 'Brier por línea:' in auto_totals_text or 'registro y métricas pendientes de verificar' in auto_totals_text,auto_totals_text
             auto_totals.screenshot(path=str(OUT/'estado-totales-auto-375.png'))
             risk_health=page.locator('.health-line').filter(has_text='Riesgo del modelo')
             risk_health.evaluate("el=>{const d=el.closest('details');if(d)d.open=true;}")
@@ -297,9 +307,16 @@ def main():
             report['checks'].append('Estado/Vigencia identifica totales automáticos y contexto de riesgo')
 
 
-            for title in ['Marcador ampliado','Props modeladas','Escenarios del modelo','Marcador base']:
+            # Mismo patrón que «Totales de goles»: frescos muestran «confianza»
+            # y vencidos muestran su texto de respaldo exacto.
+            fallbacks={'Marcador ampliado':'Capturas, resultados oficiales y validación pendientes de verificar.',
+                       'Props modeladas':'Capturas, resultados oficiales y validación pendientes de verificar.',
+                       'Escenarios del modelo':'Capturas, resultados oficiales y validación pendientes de verificar.',
+                       'Marcador base':'Contexto, 5v5, capturas y validación pendientes de verificar.'}
+            for title,fallback in fallbacks.items():
                 line=page.locator('.health-line').filter(has_text=title);line.evaluate("el=>{const d=el.closest('details');if(d)d.open=true;}");line.wait_for(timeout=60000)
-                assert 'confianza' in line.inner_text().lower()
+                line_text=line.inner_text()
+                assert 'confianza' in line_text.lower() or fallback in line_text,f'{title}: {line_text}'
                 line.screenshot(path=str(OUT/(title.lower().replace(' ','-')+'-375.png')))
             report['checks'].append('Estado/Vigencia supervisa todas las salidas ampliadas')
             assert not errors,errors
