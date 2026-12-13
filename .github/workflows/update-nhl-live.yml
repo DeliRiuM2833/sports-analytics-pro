@@ -101,6 +101,28 @@ jobs:
             git push
           fi
 
+      # El modelo descarta players.json si no es de hoy. Si el workflow
+      # diario o el de reintentos se atrasaron, actualizar jugadores aquí,
+      # antes de capturar entradas del modelo, y publicar la captura para
+      # que el registro la referencie desde un commit real de main.
+      - name: Asegurar rendimiento individual de hoy antes del modelo
+        if: hashFiles('data/nhl/players.json') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_ensure_nhl_players.py
+          python scripts/ensure_nhl_players.py
+          if ! git diff --quiet -- data/nhl/players.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualizar rendimiento individual NHL" -- data/nhl/players.json
+            bash scripts/publish_nhl_players.sh
+            # Usar el snapshot publicado en main (puede ser el nuestro o uno
+            # concurrente más nuevo) para que la captura del modelo lo vea.
+            git fetch --no-tags origin refs/heads/main
+            git reset --hard FETCH_HEAD
+          fi
+
       - name: Probar registro temporal del modelo y Estado
         run: |
           python -m unittest discover -s tests -p test_model_registry.py -v
@@ -192,4 +214,3 @@ jobs:
             git commit -m "Conservar capturas y seguimiento experimental NHL" -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_decisions.json data/nhl/model_winner_ablation.json
             git push origin HEAD:main
           fi
-
