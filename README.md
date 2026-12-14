@@ -1,6 +1,6 @@
 # Sports Analytics Pro
 
-Plataforma privada de análisis deportivo. Reúne en una sola página la
+Plataforma de análisis deportivo. Reúne en una sola página la
 jornada, el contexto y las estadísticas de cada partido para revisarlos con
 calma antes de que empiece, con la hora de Caracas como referencia.
 

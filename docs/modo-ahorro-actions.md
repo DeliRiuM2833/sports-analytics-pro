@@ -1,40 +1,49 @@
-# Modo ahorro de Actions hasta el 2027-01-01
+# Horarios de actualizadores: del modo ahorro a frecuencias moderadas
 
-El 2026-12-13 la cuenta llevaba 1.800 de 2.000 minutos mensuales de
-Actions usados (90 %). Quedan unos 200 minutos hasta que el cupo se
-renueva el 2027-01-01: unos 11 minutos al día. Al ritmo medio de
-diciembre (unos 138 minutos al día) se agotarían en 1 o 2 días.
+El 2026-12-13 la cuenta alcanzó el límite de gasto de Actions con el
+repo privado (1.800 de 2.000 minutos mensuales usados). El PR #42 puso
+los actualizadores en modo ahorro: 12 pausados y 8 reducidos a una vez
+al día o día por medio.
 
-## Qué se pausa hasta enero (sin horario; sigue manual)
+El 2026-12-14 el repo se hizo público, con lo que los minutos de
+Actions en runners estándar son ilimitados. Aun así no se vuelve a las
+frecuencias originales (583 corridas programadas al día), porque
+congestionaban la cola compartida de concurrencia y muchos horarios ni
+arrancaban. En su lugar se usan frecuencias moderadas, concentradas en
+las ventanas donde hay partidos.
 
-- Alineaciones prepartido de fútbol (corría cada 15 minutos)
-- Todo el resto de fútbol: contexto, rendimiento, cruce táctico,
-  jugadores/porteros y registro de pronósticos
-- NBA: matchup táctico, con-sin, jugadores y rotación
-- NHL: calendario suelto y reintento de cobertura
+Horas UTC; Caracas es UTC-4 y el Este de EE. UU. es UTC-5 en invierno.
+Los partidos NHL/NBA suelen empezar entre las 7:00 y las 10:30 p. m.
+del Este (8:00 p. m. a 11:30 p. m. Caracas, 00:00 a 03:30 UTC).
 
-## Qué se mantiene, reducido
+## Frecuencias moderadas
 
-Horas UTC; Caracas es UTC-4.
+- Titulares NHL y quintetos NBA: cada 15 minutos solo en ventana de
+  partidos, 21:00 a 03:59 UTC (5:00 p. m. a 11:59 p. m. Caracas).
+  Fuera de esa ventana no aportan frescura útil.
+- Capturas de modelos NBA v0.1 y v0.2: 4 veces al día (17:13, 20:13,
+  23:13 y 02:13 UTC; v0.2 cinco minutos después), para capturar antes
+  de los partidos tempranos y tardíos sin correr cada media hora.
+- Ganador NHL recalibrado: 4 veces en ventana de partidos (21:27,
+  23:27, 01:27 y 03:27 UTC), desfasado del flujo en vivo.
+- Contexto NBA: cada 4 horas (13:43, 17:43, 21:43 y 01:43 UTC).
+  Rendimiento NBA: cada 4 horas, media hora después del contexto.
+- NBA matchup, con-sin, jugadores y rotación: 3 veces al día
+  (12:xx, 18:xx y 00:xx UTC, minutos escalonados).
+- Estadísticas y contexto NHL: diario 10:00 UTC, tras la jornada.
+  Calendario NHL: 3 veces al día. Reintento de cobertura NHL: 3 veces
+  al día y solo descarga si la cobertura está incompleta.
+- Fútbol: contexto y rendimiento diarios por la mañana UTC;
+  alineaciones cada 30 minutos de 14:00 a 23:59 UTC (ventana de
+  partidos europeos y americanos); cruce táctico, jugadores/porteros y
+  pronósticos 3 veces al día.
 
-- Estadísticas y contexto NHL: día por medio, 10:00 UTC
-- Contexto NBA: día por medio, 20:43 UTC
-- Rendimiento NBA: diario, 20:15 UTC
-- Titulares NHL: diario, 22:07 UTC (antes cada 15 minutos)
-- Quintetos NBA: diario, 22:08 UTC (antes cada 15 minutos)
-- Captura modelo NBA v0.1: diario, 22:13 UTC
-- Captura modelo NBA v0.2: diario, 22:18 UTC
-- Captura ganador NHL recalibrado: diario, 22:27 UTC
+Cuenta estimada: unas 129 corridas programadas al día, frente a las
+583 originales. Si la frescura se queda corta en algún bloque, se sube
+solo ese bloque; no hace falta volver al esquema completo.
 
-Cuenta estimada: 7 trabajos al día de media. Si cada trabajo costara
-solo el minuto mínimo redondeado serían unos 7 minutos al día; con
-duraciones reales de los trabajos grandes (NHL diario, titulares,
-contexto NBA) lo probable es 9-12 minutos al día, justo en el borde
-de los 200 minutos para 18 días. No lanzar workflows manuales ni
-abrir PRs innecesarios en este periodo: cada CI también gasta.
+## Historial
 
-## Restaurar en enero
-
-Descomentar los bloques `schedule:` pausados (quedan comentados en
-cada archivo con su cron original) y devolver los cron reducidos a
-sus valores anteriores, que están en el historial de este PR.
+- PR #42 (2026-12-13): modo ahorro por límite de gasto en repo privado.
+- Repo público (2026-12-14): minutos ilimitados; este cambio restaura
+  los horarios a frecuencias moderadas y sostenibles.
