@@ -81,5 +81,5 @@ jobs:
           git add data/nba/performance.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar rendimiento NBA" -- data/nba/performance.json
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi
