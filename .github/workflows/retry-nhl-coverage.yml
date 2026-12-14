@@ -90,7 +90,7 @@ jobs:
           git add data/nhl/players.json
           if ! git diff --cached --quiet -- data/nhl/players.json; then
             git commit -m "Actualizar rendimiento individual NHL" -- data/nhl/players.json
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Guardar diagnóstico individual manual
