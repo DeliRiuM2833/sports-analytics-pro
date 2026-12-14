@@ -73,4 +73,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Actualizar rotación NBA" -- data/nba/rotation.json
-          git push origin HEAD:main
+          bash scripts/publish_with_retry.sh
