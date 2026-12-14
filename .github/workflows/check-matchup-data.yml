@@ -64,5 +64,5 @@ jobs:
           git add data/nhl/advanced.json data/nhl/special_teams.json
           if ! git diff --cached --quiet; then
             git commit -m "Ampliar datos para Matchup tactico"
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi
