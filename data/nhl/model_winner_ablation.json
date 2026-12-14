@@ -3,12 +3,12 @@
   "experimental": true,
   "coverage": {
     "tracked": 223,
-    "missing_verified_inputs": 190,
-    "input_captured": 33,
-    "forecast_registered": 33,
-    "published_before_start": 29,
-    "evaluated": 28,
-    "publication_pending": 4
+    "missing_verified_inputs": 189,
+    "input_captured": 34,
+    "forecast_registered": 34,
+    "published_before_start": 33,
+    "evaluated": 29,
+    "publication_pending": 1
   },
   "coverage_by_day": {
     "2026-11-14": {
@@ -151,26 +151,27 @@
       "missing_verified_inputs": 3,
       "input_captured": 1,
       "forecast_registered": 1,
-      "published_before_start": 1
+      "published_before_start": 1,
+      "evaluated": 1
     },
     "2026-12-14": {
       "tracked": 5,
-      "input_captured": 4,
-      "forecast_registered": 4,
-      "publication_pending": 4,
-      "missing_verified_inputs": 1
+      "input_captured": 5,
+      "forecast_registered": 5,
+      "published_before_start": 4,
+      "publication_pending": 1
     }
   },
   "fit_issues": {},
   "review_threshold_met": false,
   "training_minimum": 20,
-  "dates": 7,
+  "dates": 8,
   "overall": {
-    "games": 28,
+    "games": 29,
     "brier": {
-      "xg": 0.20572904429806443,
-      "xg_lineups": 0.2313542161532943,
-      "xg_lineups_goalies": 0.24242791077241446,
+      "xg": 0.21011553266298863,
+      "xg_lineups": 0.23591650208477966,
+      "xg_lineups_goalies": 0.2455893272023777,
       "coin_flip": 0.25
     },
     "calibration": {
@@ -186,9 +187,9 @@
           "observed": 0.6666666666666666
         },
         {
-          "n": 11,
-          "predicted": 0.48779933887691734,
-          "observed": 0.5454545454545454
+          "n": 12,
+          "predicted": 0.49523331994034364,
+          "observed": 0.5
         },
         {
           "n": 7,
@@ -218,9 +219,9 @@
           "observed": 0.5833333333333334
         },
         {
-          "n": 5,
-          "predicted": 0.6602389086985067,
-          "observed": 0.6
+          "n": 6,
+          "predicted": 0.6507062086504086,
+          "observed": 0.5
         },
         {
           "n": 4,
@@ -240,9 +241,9 @@
           "observed": 0.6
         },
         {
-          "n": 7,
-          "predicted": 0.5481886211412631,
-          "observed": 0.7142857142857143
+          "n": 8,
+          "predicted": 0.5519177453556712,
+          "observed": 0.625
         },
         {
           "n": 5,
@@ -257,9 +258,9 @@
       ],
       "coin_flip": [
         {
-          "n": 28,
+          "n": 29,
           "predicted": 0.5,
-          "observed": 0.6071428571428571
+          "observed": 0.5862068965517241
         }
       ]
     }
@@ -707,6 +708,45 @@
           }
         ]
       }
+    },
+    "2026-12-13": {
+      "games": 1,
+      "brier": {
+        "xg": 0.3329372068808656,
+        "xg_lineups": 0.3636605081663697,
+        "xg_lineups_goalies": 0.3341089872413475,
+        "coin_flip": 0.25
+      },
+      "calibration": {
+        "xg": [
+          {
+            "n": 1,
+            "predicted": 0.5770071116380331,
+            "observed": 0
+          }
+        ],
+        "xg_lineups": [
+          {
+            "n": 1,
+            "predicted": 0.6030427084099182,
+            "observed": 0
+          }
+        ],
+        "xg_lineups_goalies": [
+          {
+            "n": 1,
+            "predicted": 0.5780216148565273,
+            "observed": 0
+          }
+        ],
+        "coin_flip": [
+          {
+            "n": 1,
+            "predicted": 0.5,
+            "observed": 0
+          }
+        ]
+      }
     }
   },
   "observations": [
@@ -1017,6 +1057,17 @@
         "coin_flip": 0.5
       },
       "home_win": 1
+    },
+    {
+      "game_id": "2026020529",
+      "date": "2026-12-13",
+      "probabilities": {
+        "xg": 0.5770071116380331,
+        "xg_lineups": 0.6030427084099182,
+        "xg_lineups_goalies": 0.5780216148565273,
+        "coin_flip": 0.5
+      },
+      "home_win": 0
     }
   ],
   "coverage_note": "Cohorte común: requiere alineaciones y porteros verificables en ambos equipos."
