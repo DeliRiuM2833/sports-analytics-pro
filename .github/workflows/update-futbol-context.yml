@@ -1,8 +1,10 @@
 name: Actualizar calendario y contexto de fútbol
+# MODO AHORRO hasta 2027-01-01 (minutos de Actions): horario reducido/pausado.
+# Restaurar el cron original en enero; ver docs/modo-ahorro-actions.md
 
 on:
-  schedule:
-    - cron: '17 10 * * *'
+  # schedule: (pausado en modo ahorro hasta 2027-01-01)
+    # - cron: '17 10 * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/update-futbol-context.yml']
