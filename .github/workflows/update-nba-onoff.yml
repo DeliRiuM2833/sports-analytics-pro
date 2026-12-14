@@ -1,11 +1,10 @@
 name: Actualizar con-sin NBA
-# MODO AHORRO hasta 2027-01-01 (minutos de Actions): horario reducido/pausado.
-# Restaurar el cron original en enero; ver docs/modo-ahorro-actions.md
+# Horario moderado (repo público, minutos ilimitados). Ver docs/modo-ahorro-actions.md
 
 on:
   workflow_dispatch:
-  # schedule: (pausado en modo ahorro hasta 2027-01-01)
-    # - cron: '44 1-23/2 * * *'
+  schedule:
+    - cron: '44 12,18,0 * * *'
   pull_request:
     paths:
       - '.github/workflows/update-nba-onoff.yml'
