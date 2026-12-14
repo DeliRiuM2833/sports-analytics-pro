@@ -1,10 +1,12 @@
 name: Actualizar y probar NBA - Rendimiento
+# MODO AHORRO hasta 2027-01-01 (minutos de Actions): horario reducido/pausado.
+# Restaurar el cron original en enero; ver docs/modo-ahorro-actions.md
 
 on:
   workflow_dispatch:
   schedule:
     # After the context job normally publishes. Do not write NHL data.
-    - cron: '15 1-23/2 * * *'
+    - cron: '15 20 * * *'
   pull_request:
     paths:
       - '.github/workflows/update-nba-performance.yml'
