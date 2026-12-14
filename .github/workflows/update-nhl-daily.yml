@@ -48,7 +48,7 @@ jobs:
             echo "No hay cambios que guardar."
           else
             git commit -m "Actualizar estadisticas y contexto NHL"
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Probar calculos ampliados de matchup
@@ -69,7 +69,7 @@ jobs:
             echo "No hay cambios en las estadísticas avanzadas."
           else
             git commit -m "Actualizar estadísticas avanzadas NHL 5v5" -- data/nhl/advanced.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Actualizar equipos especiales PP PK y disciplina
@@ -84,7 +84,7 @@ jobs:
             echo "No hay cambios en equipos especiales."
           else
             git commit -m "Actualizar PP PK y disciplina NHL" -- data/nhl/special_teams.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Probar métricas y cobertura de porteros
@@ -107,7 +107,7 @@ jobs:
           git add data/nhl/goalies.json
           if ! git diff --cached --quiet -- data/nhl/goalies.json; then
             git commit -m "Actualizar estadísticas verificadas de porteros NHL" -- data/nhl/goalies.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Consultar titulares de porteros
@@ -120,7 +120,7 @@ jobs:
           git add data/nhl/goalie_starters.json
           if ! git diff --cached --quiet -- data/nhl/goalie_starters.json; then
             git commit -m "Actualizar titulares de porteros NHL" -- data/nhl/goalie_starters.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Probar controles de alineaciones y bajas
@@ -144,7 +144,7 @@ jobs:
           git add data/nhl/lineups.json
           if ! git diff --cached --quiet -- data/nhl/lineups.json; then
             git commit -m "Actualizar alineaciones y bajas NHL" -- data/nhl/lineups.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Validar y actualizar rendimiento individual NHL
