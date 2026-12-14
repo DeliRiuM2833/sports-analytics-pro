@@ -1,7 +1,9 @@
 name: Actualizar jugadores y porteros de fútbol
+# MODO AHORRO hasta 2027-01-01 (minutos de Actions): horario reducido/pausado.
+# Restaurar el cron original en enero; ver docs/modo-ahorro-actions.md
 on:
-  schedule:
-    - cron: '37 13,15 * * *'
+  # schedule: (pausado en modo ahorro hasta 2027-01-01)
+    # - cron: '37 13,15 * * *'
   workflow_dispatch:
   push:
     branches: [main, futbol-automatizar-jugadores]
