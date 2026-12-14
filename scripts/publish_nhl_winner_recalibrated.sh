@@ -18,4 +18,4 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -m 'Guardar registro prepartido y evaluación NHL ganador v0.2 recalibrado' -- "${paths[@]}"
-git push origin HEAD:main
+bash scripts/publish_with_retry.sh

@@ -75,7 +75,7 @@ jobs:
           git add data/nhl/goalie_starters.json
           if ! git diff --cached --quiet -- data/nhl/goalie_starters.json; then
             git commit -m "Actualizar titulares de porteros NHL" -- data/nhl/goalie_starters.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Probar controles de alineaciones y bajas
@@ -99,7 +99,7 @@ jobs:
           git add data/nhl/lineups.json
           if ! git diff --cached --quiet -- data/nhl/lineups.json; then
             git commit -m "Actualizar alineaciones y bajas NHL" -- data/nhl/lineups.json
-            git push
+            bash scripts/publish_with_retry.sh
           fi
 
       # El modelo descarta players.json si no es de hoy. Si el workflow
@@ -213,5 +213,5 @@ jobs:
           git add data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_decisions.json data/nhl/model_winner_ablation.json
           if ! git diff --cached --quiet -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_decisions.json data/nhl/model_winner_ablation.json; then
             git commit -m "Conservar capturas y seguimiento experimental NHL" -- data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_decisions.json data/nhl/model_winner_ablation.json
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi

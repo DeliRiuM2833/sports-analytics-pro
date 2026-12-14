@@ -134,7 +134,7 @@ jobs:
           git add data/nhl/model_decisions.json data/nhl/model_decisions_checks.json data/nhl/model_registry.json data/nhl/model_status.json data/nhl/model_shadow.json data/nhl/model_goals_shadow.json data/nhl/model_goals_status.json data/nhl/model_totals_shadow.json data/nhl/model_totals_status.json data/nhl/model_risk.json data/nhl/model_suite.json data/nhl/model_suite_status.json data/nhl/model_player_results.json data/nhl/model_suite_reviews.json data/nhl/model_label_proofs.json data/nhl/model_core_score.json data/nhl/model_core_score_status.json data/nhl/model_suite_checks.json
           if ! git diff --cached --quiet; then
             git commit -m "Conservar seguimiento prepartido de ganador y goles NHL"
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi
       - name: Guardar informe y capturas
         if: always()
