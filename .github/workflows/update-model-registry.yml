@@ -59,7 +59,7 @@ jobs:
           git add data/nhl/model_registry.json data/nhl/model_status.json
           if ! git diff --cached --quiet; then
             git commit -m "Conservar referencias prepartido y resultados NHL"
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Guardar diagnóstico y estado
