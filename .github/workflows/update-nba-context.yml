@@ -72,7 +72,7 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar contexto y estado NBA" -- data/nba
-            git push origin HEAD:main
+            bash scripts/publish_with_retry.sh
           fi
 
       - name: Guardar informe y capturas de la prueba
