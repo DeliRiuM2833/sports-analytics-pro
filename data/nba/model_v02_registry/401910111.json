@@ -1,0 +1,225 @@
+{
+  "game": {
+    "id": "401910111",
+    "date": "2026-12-14",
+    "start": "2026-12-15T01:30Z",
+    "teams": {
+      "away": "18",
+      "home": "10"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-14T23:17:14.685566+00:00",
+  "performance_at": "2026-12-14T22:52:39.740589+00:00",
+  "context_at": "2026-12-14T23:12:48.969241+00:00",
+  "onoff_at": "2026-12-14T23:06:46.980217+00:00",
+  "rotation_at": "2026-12-14T23:05:07.686071+00:00",
+  "features": {
+    "away": {
+      "ortg": 110.45281500000002,
+      "drtg": 109.48284000000001,
+      "pace": 98.47868
+    },
+    "home": {
+      "ortg": 119.086505,
+      "drtg": 109.956335,
+      "pace": 99.59497999999999
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 25,
+      "recent": 10
+    },
+    "home": {
+      "season": 25,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 109.2,
+      "home": 118.28
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.6561666666666667,
+    "points": {
+      "away": 108.2,
+      "home": 114.5
+    },
+    "total": 222.7,
+    "bins": [
+      1455,
+      1135,
+      1268,
+      1023,
+      657,
+      462
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Brunson, Jalen",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.854,
+          "points_opponent": -0.132,
+          "minutes": 34.9,
+          "presence": 1.0,
+          "on_off_net": -11.0
+        },
+        {
+          "player": "Clarkson, Jordan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Drummond, Andre",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.366,
+          "points_opponent": -0.041,
+          "minutes": 13.7,
+          "presence": 0.728,
+          "on_off_net": -15.8
+        },
+        {
+          "player": "McBride, Miles",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.204,
+          "points_opponent": -0.325,
+          "minutes": 17.4,
+          "presence": 0.728,
+          "on_off_net": -1.8
+        }
+      ],
+      "injury_points_own": 1.016,
+      "injury_points_opponent": -0.498,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 1.664
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Copeland, Quadir",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Phillips, Julian",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Sengun, Alperen",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.584,
+          "points_opponent": 0.43,
+          "minutes": 33.3,
+          "presence": 0.956,
+          "on_off_net": 12.4
+        },
+        {
+          "player": "VanVleet, Fred",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -2.006,
+          "points_opponent": -0.384,
+          "minutes": 29.9,
+          "presence": 0.867,
+          "on_off_net": 13.3
+        }
+      ],
+      "injury_points_own": -2.59,
+      "injury_points_opponent": 0.046,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -3.636
+    },
+    "points": {
+      "away": 1.637,
+      "home": -3.663
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.526,
+    "points": {
+      "away": 109.9,
+      "home": 110.9
+    },
+    "total": 220.8,
+    "bins": [
+      1649,
+      1187,
+      1238,
+      989,
+      553,
+      384
+    ]
+  },
+  "input_sha256": "e8f3f0dc1777222e1421051909f6ecae30847f033a43957ce4bb70df79412205"
+}
