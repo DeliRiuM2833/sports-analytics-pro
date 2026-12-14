@@ -1,8 +1,10 @@
 name: Guardar y evaluar pronósticos NBA
+# MODO AHORRO hasta 2027-01-01 (minutos de Actions): horario reducido/pausado.
+# Restaurar el cron original en enero; ver docs/modo-ahorro-actions.md
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '13 22 * * *'
   pull_request:
     paths:
       - '.github/workflows/update-nba-model.yml'
