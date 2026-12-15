@@ -101,6 +101,42 @@ function availability(){
   }
   root.append(cols,el("p","nba-note","Los quintetos, sustitutos y minutos previstos se mostrarán en Alineaciones, bajas y rotaciones."));
 }
+function headToHead(updatedAt){
+  const box=document.getElementById("nba-head-to-head");if(!box)return;
+  box.hidden=false;
+  const heading=el("h2","","Enfrentamiento directo de la temporada");
+  const meetings=context.head_to_head;
+  if(!Array.isArray(meetings)){
+    box.replaceChildren(heading,el("p","nba-warn","Sin datos guardados del enfrentamiento directo para esta jornada. No se afirma que no se hayan enfrentado: falta la próxima actualización del contexto NBA."));
+    return;
+  }
+  const ids=[game.awayTeam.id,game.homeTeam.id];
+  const valid=meetings.every(m=>m&&m.id!==game.id&&m.season_type===game.season_type&&
+    Number.isFinite(Date.parse(m.startTimeUTC))&&Date.parse(m.startTimeUTC)<Date.parse(game.startTimeUTC)&&
+    [m.away?.id,m.home?.id].sort().join()=== [...ids].sort().join()&&
+    Number.isInteger(m.away?.score)&&Number.isInteger(m.home?.score)&&m.away.score!==m.home.score&&
+    m.winner_id===(m.away.score>m.home.score?m.away.id:m.home.id));
+  if(!valid){
+    box.replaceChildren(heading,el("p","nba-warn","El historial directo guardado no se pudo verificar para este partido; no se muestran marcadores sin comprobar."));
+    return;
+  }
+  if(!meetings.length){
+    box.replaceChildren(heading,el("p","","Todavía no se han enfrentado esta temporada en esta competición, según el calendario guardado antes de este partido."));
+    return;
+  }
+  const wins=ids.map(id=>meetings.filter(m=>m.winner_id===id).length);
+  const rows=meetings.map(m=>{
+    const winner=m.winner_id===m.away.id?m.away.name:m.home.name;
+    const venue=[m.venue?.name,m.venue?.city].filter(Boolean).join(" · ")||"Sede por verificar";
+    return [when(m.startTimeUTC,{day:"2-digit",month:"short",year:"numeric"}),
+      venue+(m.neutral?" · Sede neutral":""),
+      `${m.away.name} ${m.away.score}–${m.home.score} ${m.home.name}`,winner];
+  });
+  box.replaceChildren(heading,
+    el("p","",`Serie de la temporada: ${game.awayTeam.name} ${wins[0]}–${wins[1]} ${game.homeTeam.name} · ${meetings.length} partido(s) previo(s)`),
+    table(["Fecha (Caracas)","Sede","Marcador","Ganador"],rows),
+    el("p","nba-note",`Solo partidos finalizados de la misma competición antes de este encuentro, según el calendario ESPN guardado en el contexto (actualizado: ${when(updatedAt)} · Caracas). Es historial, no una proyección.`));
+}
 function render(){
   tabs.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===active)));
   root.setAttribute("aria-labelledby","nba-tab-"+active);root.replaceChildren();
@@ -113,7 +149,7 @@ try {
   const header=gameHeader(game);header.append(saveButton(game));document.getElementById("nba-match").replaceChildren(header);tabs.hidden=false;
   document.title=`${game.awayTeam.name} vs ${game.homeTeam.name} | NBA`;
   const click=event=>{const b=event.target.closest("button");if(!b)return;if(b.dataset.tab)active=b.dataset.tab;if(b.dataset.team)selected=b.dataset.team;if(b.dataset.period)period=b.dataset.period;render();};
-  tabs.addEventListener("click",click);root.addEventListener("click",click);render();
+  tabs.addEventListener("click",click);root.addEventListener("click",click);render();headToHead(data.updated_at);
   void loadPerformance(document.getElementById("nba-performance"),game,data.date);
   void loadLineups(document.getElementById("nba-lineups"),game,data.date);
   void loadRotation(document.getElementById("nba-rotation"),game,data.date);

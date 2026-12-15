@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from nba_context import CARACAS, annotate_opponents, instant, normalize_event, pending_opponent, parse_injuries, parse_standings, team_context
+from nba_context import CARACAS, annotate_opponents, head_to_head, instant, normalize_event, pending_opponent, parse_injuries, parse_standings, team_context
 
 from nba_official_injuries import INDEX as OFFICIAL_INDEX, FILE as OFFICIAL_FILE, enrich
 
@@ -139,8 +139,9 @@ def build(today, fetcher=fetch):
     before = annotate_opponents(all_games)
     contexts = {}
     for game in games:
-        contexts[game["id"]] = {side: team_context(game, game[side + "Team"]["id"], all_games, before, standings, injuries)
-                                 for side in ("away", "home")}
+        contexts[game["id"]] = {**{side: team_context(game, game[side + "Team"]["id"], all_games, before, standings, injuries)
+                                    for side in ("away", "home")},
+                                 "head_to_head": head_to_head(game, all_games)}
     return {"schema_version": 1, "sport": "NBA", "date": today.isoformat(), "timezone": "America/Caracas",
             "updated_at": now, "season": {"year": season, "label": league["season"].get("displayName"), "type": phase},
             "sources": sources, "warnings": warnings, "games": games, "contexts": contexts}
@@ -160,6 +161,20 @@ def validate(document, today=None):
             raise ValueError("Partido repetido o de otra fecha")
         ids.add(game["id"])
         context = document["contexts"][game["id"]]
+        meetings = context.get("head_to_head")
+        if not isinstance(meetings, list):
+            raise ValueError("Falta el enfrentamiento directo de la temporada")
+        pair = {game["awayTeam"]["id"], game["homeTeam"]["id"]}
+        for meeting in meetings:
+            if (meeting.get("id") == game["id"] or meeting.get("season_type") != game["season_type"]
+                    or {meeting.get("away", {}).get("id"), meeting.get("home", {}).get("id")} != pair
+                    or instant(meeting["startTimeUTC"]) >= instant(game["startTimeUTC"])):
+                raise ValueError("Enfrentamiento directo ajeno o posterior al corte")
+            away_score, home_score = meeting["away"].get("score"), meeting["home"].get("score")
+            if (not isinstance(away_score, int) or not isinstance(home_score, int) or away_score == home_score
+                    or meeting.get("winner_id") != (meeting["away"]["id"] if away_score > home_score
+                                                     else meeting["home"]["id"])):
+                raise ValueError("Marcador o ganador del enfrentamiento directo inválido")
         for side in ("away", "home"):
             c = context[side]
             if c["team_id"] != game[side + "Team"]["id"] or c["cutoff"] != game["startTimeUTC"]:

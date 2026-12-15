@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from nba_context import annotate_opponents, team_context
+from nba_context import annotate_opponents, head_to_head, team_context
 from test_nba_context import event
 
 
@@ -22,6 +22,7 @@ def fixture():
     doc = {"schema_version":1,"sport":"NBA","date":"2026-11-15","updated_at":datetime.now(timezone.utc).isoformat(),
             "sources":{"calendar":{"status":"ok","source":"ESPN","teams":30,"season_games":82}},"games":[target],
             "contexts":{target["id"]:{side:team_context(target,target[side+"Team"]["id"],games,before,{}, {}) for side in ("away","home")}}}
+    doc["contexts"][target["id"]]["head_to_head"]=head_to_head(target,games)
     doc["contexts"][target["id"]]["away"]["official_availability"]={
         "state":"reported","published_at":"2026-11-15T18:00:00+00:00",
         "url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-15_01_00PM.pdf",
@@ -47,6 +48,7 @@ def main():
             if data["games"]:
                 page.get_by_role("link",name="Ver partido",exact=True).first.click()
                 page.get_by_role("heading",name="Cómo llegan hoy",exact=True).wait_for()
+                page.get_by_role("heading",name="Enfrentamiento directo de la temporada",exact=True).wait_for()
             page.screenshot(path=str(output/"datos-produccion.png"),full_page=True)
             live.close()
             for width in (390,768,1280):
@@ -57,6 +59,9 @@ def main():
                 page.goto(base+"/nba.html")
                 page.get_by_role("link",name="Ver partido",exact=True).click()
                 page.get_by_role("heading",name="Cómo llegan hoy",exact=True).wait_for()
+                page.get_by_role("heading",name="Enfrentamiento directo de la temporada",exact=True).wait_for()
+                page.get_by_text("Serie de la temporada: Lakers 5–0 Celtics · 5 partido(s) previo(s)",exact=True).wait_for()
+                page.get_by_role("cell",name="Lakers 110–100 Celtics",exact=True).first.wait_for()
                 page.get_by_role("rowheader",name="3 partidos en 4 días",exact=True).wait_for()
                 page.get_by_role("button",name="Guardar partido",exact=True).click()
                 page.reload();page.get_by_role("button",name="Quitar de seguimiento",exact=True).wait_for()
@@ -79,11 +84,30 @@ def main():
                     raise AssertionError(f"Desbordamiento horizontal a {width}px")
                 page.screenshot(path=str(output/f"contexto-{width}.png"),full_page=True)
                 context.close()
+            for meetings, text in (([], "Todavía no se han enfrentado esta temporada en esta competición, según el calendario guardado antes de este partido."),
+                                   (None, "Sin datos guardados del enfrentamiento directo para esta jornada. No se afirma que no se hayan enfrentado: falta la próxima actualización del contexto NBA.")):
+                context = browser.new_context(viewport={"width":390,"height":900})
+                def route_context(route, meetings=meetings):
+                    doc = fixture()
+                    entry = doc["contexts"][next(iter(doc["contexts"]))]
+                    if meetings is None:
+                        del entry["head_to_head"]
+                    else:
+                        entry["head_to_head"] = meetings
+                    route.fulfill(json=doc)
+                context.route("**/data/nba/context.json", route_context)
+                context.route("**/data/nba/status.json", lambda route: route.fulfill(json={"status":"ok"}))
+                page = context.new_page();page.on("pageerror",lambda error:errors.append(str(error)))
+                page.goto(base+"/nba.html")
+                page.get_by_role("link",name="Ver partido",exact=True).click()
+                page.get_by_role("heading",name="Enfrentamiento directo de la temporada",exact=True).wait_for()
+                page.get_by_text(text,exact=True).wait_for()
+                context.close()
             browser.close()
         if errors:
             raise AssertionError("Errores JS: " + "; ".join(errors))
         (output/"resultado.json").write_text(json.dumps({"status":"ok","widths":[390,768,1280],"production_games":len(data["games"])}))
-        print("NBA: jornada real, pestañas, seguimiento persistente, ventanas, ausencia de datos y móvil verificados")
+        print("NBA: jornada real, pestañas, seguimiento persistente, ventanas, enfrentamiento directo, ausencia de datos y móvil verificados")
     finally:
         server.shutdown();server.server_close()
 
