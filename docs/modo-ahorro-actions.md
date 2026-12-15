@@ -30,6 +30,10 @@ del Este (8:00 p. m. a 11:30 p. m. Caracas, 00:00 a 03:30 UTC).
   Rendimiento NBA: cada 4 horas, media hora después del contexto.
 - NBA matchup, con-sin, jugadores y rotación: 3 veces al día
   (12:xx, 18:xx y 00:xx UTC, minutos escalonados).
+- Tipos de jugada NBA (estilos): 3 veces al día (13:08, 19:08 y
+  01:08 UTC), después del contexto NBA, del que toma la jornada;
+  captura solo antes del salto de cada partido y publica
+  data/nba/styles.json con reintentos.
 - Estadísticas y contexto NHL: diario 10:00 UTC, tras la jornada.
   Calendario NHL: 3 veces al día. Reintento de cobertura NHL: 3 veces
   al día y solo descarga si la cobertura está incompleta.
@@ -38,7 +42,7 @@ del Este (8:00 p. m. a 11:30 p. m. Caracas, 00:00 a 03:30 UTC).
   partidos europeos y americanos); cruce táctico, jugadores/porteros y
   pronósticos 3 veces al día.
 
-Cuenta estimada: unas 129 corridas programadas al día, frente a las
+Cuenta estimada: unas 132 corridas programadas al día, frente a las
 583 originales. Si la frescura se queda corta en algún bloque, se sube
 solo ese bloque; no hace falta volver al esquema completo.
 
