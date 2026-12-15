@@ -1,4 +1,4 @@
-import {el, when} from "./shared.js?v=nba-b1-v1";
+import {el, when} from "./shared.js?v=1d81e1739bac";
 
 const states={
   confirmed:"Confirmado · 2 de 3 o más",one_source:"Una fuente · Sin confirmar",

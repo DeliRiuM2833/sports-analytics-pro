@@ -1,5 +1,5 @@
-import {readDecisionView,inspectDecisions,decisionsReady,decisionsPending,actionable,caracasDate,decisionsDetail} from './decisions-health.js?v=decisions-v1';
-import {JOURNAL_KEY,emptyJournal,validateJournal,addEntry,settleEntry,journalMetrics} from './decision-journal.js?v=decisions-v1';
+import {readDecisionView,inspectDecisions,decisionsReady,decisionsPending,actionable,caracasDate,decisionsDetail} from './decisions-health.js?v=1d81e1739bac';
+import {JOURNAL_KEY,emptyJournal,validateJournal,addEntry,settleEntry,journalMetrics} from './decision-journal.js?v=1d81e1739bac';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=v=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(2):'—';

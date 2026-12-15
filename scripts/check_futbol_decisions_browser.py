@@ -34,7 +34,7 @@ with TemporaryDirectory() as temp:
     shutil.copytree(root/"data"/"futbol",temp/"data"/"futbol")
     script="""
 <script type="module">
-import {localDay} from "./assets/js/futbol/context.mjs";
+import {localDay} from "./assets/js/futbol/context.mjs?v=1d81e1739bac";
 const [idx,target,game,days0,dateOf] = PAYLOAD;
 const days=[...new Set(days0.map(localDay))].sort();
 const desired=days.indexOf(localDay(dateOf));
@@ -78,7 +78,10 @@ const timer=setInterval(async()=>{
    market('btts');ok=ok&&sum(nums())===100;
    market('unavailable');ok=ok&&nums().length===0&&scope.textContent.includes("Sin pronóstico");
    market('winner');
-   document.body.dataset.test=ok&&document.documentElement.scrollWidth<=window.innerWidth?"ok":"controls-or-overflow";
+   const overflow=document.documentElement.scrollWidth>window.innerWidth;
+   const wide=[...document.querySelectorAll("body *")].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.right),e.tagName.toLowerCase()+(e.className&&typeof e.className==="string"?"."+e.className.trim().split(/\\s+/).join("."):""),Math.round(r.width)]}).filter(x=>x[0]>window.innerWidth).sort((a,b)=>b[0]-a[0]).slice(0,5);
+   document.body.dataset.diag="controls="+(ok?"ok":"fail")+" scrollWidth="+document.documentElement.scrollWidth+" innerWidth="+window.innerWidth+" wide="+wide.map(x=>x[1]+" right="+x[0]+" w="+x[2]).join(" | ");
+   document.body.dataset.test=ok&&!overflow?"ok":(!ok&&overflow?"controls+overflow":(!ok?"controls":"overflow"));
    scope.scrollIntoView({block:"start"});
  },50);
 },50);
@@ -98,6 +101,11 @@ const timer=setInterval(async()=>{
             return subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage","--virtual-time-budget=8500",f"--window-size={w},{h}",*flags,url],capture_output=True,text=True,check=True,timeout=30).stdout
         for w,h in [(1200,1480),(520,1680)]:
             dom=run(w,h,"--dump-dom")
+            if 'data-test="ok"' not in dom:
+                import re
+                state = re.search(r'data-test="([^"]*)"', dom)
+                diag = re.search(r'data-diag="([^"]*)"', dom)
+                print(f"::error title=check_futbol_decisions::{w}px data-test={state.group(1) if state else 'sin-marcar'} {diag.group(1) if diag else 'sin-diag'} partido={payload[2]}")
             assert 'data-test="ok"' in dom, f"La ficha no se verificó en {w}: "+str([x for x in ("missing-match","missing-tab","overflow") if x in dom])
             print(f'{w} px: pronóstico con datos reales.')
         run(1200,1480,f"--screenshot={out}/centro-tablet.png")

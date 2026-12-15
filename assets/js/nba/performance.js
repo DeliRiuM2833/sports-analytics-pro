@@ -1,4 +1,4 @@
-import {el, table, panel, when} from "./shared.js?v=nba-b1-v1";
+import {el, table, panel, when} from "./shared.js?v=1d81e1739bac";
 
 const periods = [["season","Temporada"],["ten","Últimos 10"],["five","Últimos 5"]];
 const tabs = [["summary","Resumen"],["shooting","Tiro"],["poss","Posesiones"],["form","Forma"],["data","Datos"]];

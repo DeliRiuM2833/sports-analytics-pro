@@ -100,6 +100,27 @@ Cada pull request hacia `main` corre la CI general
 Además, muchos flujos de datos corren sus propias pruebas antes de
 publicar. Ningún cambio se fusiona a `main` sin revisar estos resultados.
 
+## Versión de estilos y scripts (anti-caché)
+
+Para que el teléfono no se quede con una copia vieja de un CSS o un JS
+ya arreglado, cada referencia a `assets/` lleva la misma versión:
+`?v=<hash>`, calculada del contenido de todos los estilos y scripts.
+Si cambia cualquier asset, cambia la versión y el navegador descarga
+todo de nuevo.
+
+Al tocar algo de `assets/css/` o `assets/js/`, antes de subir el cambio
+corre:
+
+```bash
+python3 scripts/stamp_asset_versions.py
+```
+
+y suma los archivos que actualice (las páginas y los imports entre
+módulos) al mismo cambio. No edites ningún `?v=` a mano: si se olvida
+sellar, el test `tests/test_asset_versions.py` hace fallar la CI y dice
+qué correr. Los datos JSON no usan este mecanismo; la página ya los
+pide sin caché.
+
 ## Cómo ver la página
 
 Es una página estática: HTML, CSS y JavaScript sin paso de compilación,
