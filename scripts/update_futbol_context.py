@@ -57,8 +57,16 @@ def groups(node):
         rows=[]
         for e in entries:
             stats={s['name']:s.get('value') for s in e.get('stats',[])}
+            # ESPN nombra los empates «ties» y los goles pointsFor/Against.
+            # Si una competición no trae algún campo queda None y la página
+            # lo muestra como no disponible, sin inventarlo.
             rows.append(dict(team(e['team']), rank=stats.get('rank') or len(rows)+1,
                              points=stats.get('points'), played=stats.get('gamesPlayed'),
+                             won=stats.get('wins'),
+                             drawn=stats.get('ties', stats.get('draws')),
+                             lost=stats.get('losses'),
+                             gf=stats.get('pointsFor', stats.get('goalsFor')),
+                             ga=stats.get('pointsAgainst', stats.get('goalsAgainst')),
                              gd=stats.get('pointDifferential')))
         yield {'name':node.get('name','') or 'Clasificación','rows':rows}
     for child in node.get('children',[]): yield from groups(child)

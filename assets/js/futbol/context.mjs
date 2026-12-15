@@ -36,7 +36,16 @@ export function teamForm(data, game, id, side, n, code) {
  }
  const split=inLeague.filter(x=>!x.prev.neutral&&x.prev[side].id===id).map(x=>outcome(x.prev));
  const date=localDay(game.start);
- return {last:inLeague.slice(0,n).map(x=>outcome(x.prev)),split,
+ // Detalle de la forma con marcador y rival, del más reciente al más
+ // antiguo. El marcador va con los goles del equipo primero.
+ const recentDetail=inLeague.slice(0,n).map(({prev})=>{
+   const own=prev.home.id===id?'home':'away', other=own==='home'?'away':'home';
+   return {result:outcome(prev),opponent:prev[other].name||'Rival no disponible',
+     scoreFor:prev[own].score,scoreAgainst:prev[other].score,
+     venue:prev.neutral?'sede neutral':own==='home'?'local':'visitante',
+     start:prev.start};
+ });
+ return {last:recentDetail.map(x=>x.result),recent:recentDetail,split,
    rest:recent.length?Math.max(0,dayDiff(localDay(recent[0].prev.start),date)-1):null,
    load:recent.filter(x=>dayDiff(localDay(x.prev.start),date)<7).length+1};
 }
@@ -88,29 +97,55 @@ function tagFor(team,standings) {
  const row=group?.rows.find(r=>r.id===team.id);
  return row&&Number.isFinite(row.points)?row.rank+'.º · '+row.points+' pts':'';
 }
-function table(groups) {
+const standingsColumns=[
+ ['Equipo','Equipo'],['PJ','Partidos jugados'],['G','Ganados'],['E','Empatados'],
+ ['P','Perdidos'],['GF','Goles a favor'],['GC','Goles en contra'],
+ ['DG','Diferencia de goles'],['Pts','Puntos'],
+];
+export function table(groups) {
  const div=el('div',undefined,'table-scroll');
  if(!groups.length)div.append(el('p','Clasificación no disponible para esta captura.','muted'));
  for(const g of groups) {
    const tbl=el('table'); const caption=el('caption',g.name);
    const head=el('thead'), hr=el('tr'), body=el('tbody');
-   for(const s of ['Equipo','PJ','DG','Pts']){const th=el('th',s);th.scope='col';hr.append(th);}
+   for(const [short,full] of standingsColumns){
+     const th=el('th');th.scope='col';
+     if(short===full)th.textContent=short;
+     else{const abbr=el('abbr',short);abbr.title=full;th.append(abbr);}
+     hr.append(th);
+   }
    head.append(hr);tbl.append(caption,head,body);
    for(const r of g.rows) {
      const tr=el('tr'),name=el('td');
      name.append(crest(r,true),document.createTextNode(r.rank+'. '+r.name));
-     tr.append(name,...[r.played,r.gd,r.points].map(v=>el('td',String(v??'—'))));body.append(tr);
+     const gd=Number.isFinite(r.gd)&&r.gd>0?'+'+r.gd:r.gd;
+     // Capturas anteriores a este cambio no traen G/E/P ni GF/GC: se
+     // muestran como «—» hasta la próxima actualización, sin inventarlos.
+     tr.append(name,...[r.played,r.won,r.drawn,r.lost,r.gf,r.ga,gd,r.points]
+       .map(v=>el('td',String(v??'—'))));body.append(tr);
    }
    div.append(tbl);
  } return div;
 }
-function card(data,game,side,code,n) {
+export function card(data,game,side,code,n) {
  const team = game[side], f = teamForm(data,game,team.id,side,n,code);
  const a=el('article',undefined,'card');
  a.append(el('h3',team.name),el('p',f.rest===null?'Descanso no disponible':f.rest+(f.rest===1?' día':' días')+' sin jugar en los registros disponibles','muted'));
  const tokens=el('div',undefined,'tokens');tokens.setAttribute('aria-label','Resultados del más reciente al más antiguo');
  for(const v of f.last)tokens.append(el('b',v,v));
- a.append(tokens,el('p',f.last.length?f.last.length+' de '+n+' partidos en esta competición':'No hay partidos previos en esta captura','muted'));
+ a.append(tokens);
+ if(f.recent.length){
+   const list=el('ul',undefined,'form-list');
+   list.setAttribute('aria-label','Últimos resultados con marcador y rival, del más reciente al más antiguo');
+   for(const r of f.recent){
+     const item=el('li');
+     item.append(el('b',r.result,r.result),
+       el('span',r.scoreFor+'–'+r.scoreAgainst+' vs. '+r.opponent+' · '+r.venue+' · '+dayLabel(localDay(r.start))));
+     list.append(item);
+   }
+   a.append(list);
+ }
+ a.append(el('p',f.last.length?f.last.length+' de '+n+' partidos en esta competición':'No hay partidos previos en esta captura','muted'));
  const counts=['V','E','D'].map(x=>f.split.filter(y=>x===y).length+' '+x);
  a.append(el('p',(side==='home'?'Como local: ':'Como visitante: ')+(f.split.length?counts.join(' · ')+' ('+f.split.length+' PJ)':'—')),
           el('p','Carga en 7 días: '+f.load+(f.load===1?' partido registrado, este encuentro.':' partidos registrados, incluido este.'),'muted'));
@@ -262,7 +297,7 @@ function init(data) {
    if(tab==='table'){match.append(table(group.standings));return;}
    const forms=el('div',undefined,'forms');
    forms.append(card(data,g,'home',code,tab),card(data,g,'away',code,tab));
-   match.append(forms,el('p','V: victoria · E: empate · D: derrota. Viajes: todavía no disponibles.','muted'));
+   match.append(forms,el('p','V: victoria · E: empate · D: derrota. El marcador lleva los goles del equipo primero. Viajes: todavía no disponibles.','muted'));
  }
  render();
 }

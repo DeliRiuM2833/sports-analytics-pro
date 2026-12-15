@@ -10,7 +10,7 @@ La entrada es `futbol.html`. La captura guardada usa ESPN para nueve competicion
 
 ## Interpretación
 
-Los últimos 5/10 y la forma de local o visitante solo usan finales previos de esa competición y muestran cuántos partidos hay. Descanso y carga usan los finales disponibles de las nueve competiciones, no un historial exhaustivo. Viajes siguen pendientes. La tabla muestra el estado al descargar, no una tabla histórica a la fecha de un partido pasado. Fase, sede, hora, global y escudos no se inventan cuando no están en la fuente.
+Los últimos 5/10 y la forma de local o visitante solo usan finales previos de esa competición y muestran cuántos partidos hay; cada resultado de la forma lleva su marcador (goles del equipo primero), el rival, si fue de local, visitante o en sede neutral y la fecha. Descanso y carga usan los finales disponibles de las nueve competiciones, no un historial exhaustivo. Viajes siguen pendientes. La tabla muestra el estado al descargar, no una tabla histórica a la fecha de un partido pasado, con partidos jugados, ganados, empatados, perdidos, goles a favor, goles en contra, diferencia de goles y puntos tomados de la clasificación de ESPN (que nombra los empates `ties` y los goles `pointsFor`/`pointsAgainst`); si una captura anterior o una competición no trae algún campo, se muestra «—» hasta la próxima actualización. Fase, sede, hora, global y escudos no se inventan cuando no están en la fuente.
 
 ## Pruebas locales
 
