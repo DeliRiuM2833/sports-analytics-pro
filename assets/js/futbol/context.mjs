@@ -166,7 +166,7 @@ function init(data) {
      .then(r=>{if(!r.ok)throw new Error();return r.json()})
      .then(d=>{if(d.schema_version!==1||d.source!=='PitchAPI'||!d.competitions)throw new Error();lineupData=d})
      .catch(()=>{lineupFailed=true})
-     .finally(()=>{lineupPending=false;if(activeSection==='lineups')render()});
+     .finally(()=>{lineupPending=false;if(activeSection==='lineups'||activeSection==='players')render()});
  }
  const comp=byId('competitions'), state=byId('data-state'), match=byId('match');
  const prev=byId('prev'), next=byId('next');
@@ -215,7 +215,7 @@ function init(data) {
    const subnav=el('nav',undefined,'fp-nav');
    subnav.setAttribute('aria-label','Secciones del partido');
    for(const [on,label] of [['context','Contexto y calendario'],['performance','Rendimiento de equipos'],['lineups','Alineaciones y bajas'],['tactics','Cruce táctico'],['players','Jugadores y porteros'],['forecasts','Pronósticos'],['decisions','Centro de decisiones']]){
-     subnav.append(button(label,()=>{activeSection=on;if(on==='performance')ensurePerformance();if(on==='lineups')ensureLineups();if(on==='tactics')ensureTactics();if(on==='players')ensurePlayers();if(on==='forecasts'||on==='decisions')ensureForecasts();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},activeSection===on));
+     subnav.append(button(label,()=>{activeSection=on;if(on==='performance')ensurePerformance();if(on==='lineups')ensureLineups();if(on==='tactics')ensureTactics();if(on==='players'){ensurePlayers();ensureLineups();}if(on==='forecasts'||on==='decisions')ensureForecasts();render();match.querySelector('.fp-nav [aria-pressed=true]')?.focus()},activeSection===on));
    }
    match.append(subnav);
    if(activeSection==='lineups'){
@@ -225,6 +225,7 @@ function init(data) {
    if(activeSection==='players'){
      match.append(renderPlayerForm(players?.history,players?.snapshot,code,g,{
        size:playerWindow,side:playerSide,selected:playerPicked,pending:loadingPlayers,
+       lineups:lineupData,lineupsPending:lineupPending,lineupsFailed:lineupFailed,
        setSize:n=>{playerWindow=n;render();match.querySelector('.fpl-range [aria-pressed=true]')?.focus()},
        setSide:s=>{playerSide=s;playerPicked='';render();match.querySelector('.fpl-teams [aria-pressed=true]')?.focus()},
        setSelected:p=>{playerPicked=p;render();match.querySelector('.fpl-select select')?.focus()}
