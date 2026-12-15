@@ -5,6 +5,7 @@ import { renderDecisions } from "./decisions.mjs";
 import { renderPlayerForm } from "./player-form.mjs";
 import savedCrests from "./crests.mjs";
 import { renderPerformance } from "./performance.mjs";
+import { initDataHealth } from "./data-health.mjs";
 const competitions = [
   ['eng.1','Premier League'],['esp.1','LaLiga'],['ita.1','Serie A'],
   ['ger.1','Bundesliga'],['fra.1','Ligue 1'],['uefa.champions','Champions League'],
@@ -266,6 +267,7 @@ function init(data) {
  render();
 }
 if(typeof document!=='undefined'){
+ initDataHealth(byId('futbol-health'));
  fetch('data/futbol/context.json',{cache:'no-store'})
  .then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()})
  .then(d=>{if(d.schema_version!==1||!d.competitions)throw new Error('schema');init(d)})
