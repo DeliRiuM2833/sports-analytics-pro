@@ -133,13 +133,23 @@ def collect(get,context,history,now=None,per_kind=4):
         code,kind,(g,pid,ids)=task
         try: by=normalize(get("/matches/"+pid+"/lineups"),pid,ids)
         except (APIError,KeyError,TypeError,ValueError): by=None
+        # Referee field confirmed by the bounded PitchAPI probe (PR #49):
+        # the match summary carries "referee". It may be absent before
+        # kickoff; store null then instead of inventing an assignment.
+        referee=None
+        try:
+            summary=get("/matches/"+pid)
+            name=summary.get("referee") if isinstance(summary,dict) else None
+            if isinstance(name,str) and name.strip() and len(name)<=125:
+                referee=name.strip()
+        except (APIError,KeyError,TypeError,ValueError): referee=None
         # Request ends before kickoff to label a snapshot pre-match.
         end=datetime.now(timezone.utc)
         if kind=="pre" and end>=when(g["start"]):return code,kind,g,None
         if by is None:return code,kind,g,None
         if kind=="post":
             by={s:(p if p["status"]=="confirmed" else side(None)) for s,p in by.items()}
-        return code,kind,g,{"pitch_id":pid,"kickoff":g["start"],"home_id":g["home"]["id"],
+        return code,kind,g,{"pitch_id":pid,"referee":referee,"kickoff":g["start"],"home_id":g["home"]["id"],
                             "away_id":g["away"]["id"],"phase":kind,"observed_at":end.isoformat(),**by}
     with ThreadPoolExecutor(max_workers=3) as pool:
         for c,kind,g,row in pool.map(details,jobs):

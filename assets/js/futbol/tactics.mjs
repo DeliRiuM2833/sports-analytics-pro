@@ -1,11 +1,14 @@
 const finite=(x,min=0,max=Infinity)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
 const days=x=>Date.parse(x);
-const metricBounds={open_xg:30,set_xg:30,corners:90,yellow_cards:50,fast_break_xg:30,wide_shots:100,ppda:300};
+const metricBounds={open_xg:30,set_xg:30,corners:90,yellow_cards:50,fast_break_xg:30,wide_shots:100,ppda:300,possession:100,passes:2000,accurate_passes:2000,fouls:60,red_cards:10};
 const specs=[
  ['open_xg','xG en juego abierto',2,true],['set_xg','xG a balón parado',2,true],
  ['corners','Córners',1,true],['yellow_cards','Amarillas',1,false],
  ['fast_break_xg','xG de contragolpe',2,true],['wide_shots','Tiros desde las bandas',1,true],
- ['ppda','Presión (PPDA)',1,false]
+ ['ppda','Presión (PPDA)',1,false],
+ ['possession','Posesión %',1,false],['passes','Pases',0,true],
+ ['accurate_passes','Pases precisos',0,true],['fouls','Faltas',1,false],
+ ['red_cards','Rojas',2,false]
 ];
 const el=(tag,t,c)=>{const node=document.createElement(tag);if(t!==undefined)node.textContent=t;if(c)node.className=c;return node;};
 const fmt=(n,d)=>new Intl.NumberFormat('es-VE',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
@@ -88,7 +91,7 @@ export function renderTactics(history,tactical,code,game,{size,onPeriod,pending}
     if(!finite(v?.for)||!v.n){td.append(el('small','Sin datos','ft-sample'));}
     else{
      const numbers=el('div',undefined,'ft-values');
-     for(const [n,tag] of against?[[v.for,'A favor'],[v.against,'En contra']]:[[v.for,key==='ppda'?'Pases por acción':'Por partido']]){
+     for(const [n,tag] of against?[[v.for,'A favor'],[v.against,'En contra']]:[[v.for,key==='ppda'?'Pases por acción':key==='possession'?'% del balón':'Por partido']]){
       const pair=el('span');pair.append(el('strong',fmt(n,d)),el('small',tag));numbers.append(pair);
      }
      td.append(numbers,el('small',v.n+' PJ','ft-sample'));
@@ -98,11 +101,10 @@ export function renderTactics(history,tactical,code,game,{size,onPeriod,pending}
    tbody.append(row);
   }
   table.append(tbody);block.append(table);
-  if(ids.includes('yellow_cards'))block.append(el('p','Árbitro: sin datos verificados.','ft-foot'));
   if(ids.includes('ppda'))block.append(el('p','Menos pases por acción defensiva indica más presión.','ft-foot'));
   return block;
  }
- details.append(compare('Presión, bandas y contragolpe',['fast_break_xg','wide_shots','ppda']),compare('Balón parado y disciplina',['set_xg','corners','yellow_cards']));
+ details.append(compare('Presión, bandas y contragolpe',['fast_break_xg','wide_shots','ppda']),compare('Posesión y pases',['possession','passes','accurate_passes']),compare('Balón parado y disciplina',['set_xg','corners','yellow_cards','red_cards','fouls']));
  section.append(details);
  if(data?.meetings.length){
   const m=data.meetings[0];const date=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'2-digit',month:'short',year:'numeric'}).format(new Date(m.start));

@@ -111,6 +111,7 @@ export function renderLineups(snap,code,game,{pending=false,failed=false}={}){
   }else a.append(dom('p','Sin datos de bajas.', 'muted'));
   info.append(a);
  }
+ info.append(dom('h4','Árbitro'),dom('p',typeof row?.referee==='string'&&row.referee.trim()?row.referee:'Sin árbitro asignado en la captura.','muted'));
  info.append(dom('h4','Fuente'),dom('p','PitchAPI · única fuente','lu-provider'));
  if(Number.isFinite(Date.parse(row?.observed_at)))info.append(dom('p','Captura: '+dateFormat.format(new Date(row.observed_at))+' (Caracas)','muted'));
  if(row?.phase==='post')info.append(dom('p','Once del partido jugado. No es una captura previa al inicio.','muted'));
