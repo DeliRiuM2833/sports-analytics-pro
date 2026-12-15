@@ -87,15 +87,19 @@ def main():
             for meetings, text in (([], "Todavía no se han enfrentado esta temporada en esta competición, según el calendario guardado antes de este partido."),
                                    (None, "Sin datos guardados del enfrentamiento directo para esta jornada. No se afirma que no se hayan enfrentado: falta la próxima actualización del contexto NBA.")):
                 context = browser.new_context(viewport={"width":390,"height":900})
-                def route_context(route, meetings=meetings):
-                    doc = fixture()
-                    entry = doc["contexts"][next(iter(doc["contexts"]))]
-                    if meetings is None:
-                        del entry["head_to_head"]
-                    else:
-                        entry["head_to_head"] = meetings
-                    route.fulfill(json=doc)
-                context.route("**/data/nba/context.json", route_context)
+                # Playwright pasa (route, request): el valor del fixture
+                # va en el cierre, no como segundo argumento.
+                def make_route(meetings):
+                    def route_context(route):
+                        doc = fixture()
+                        entry = doc["contexts"][next(iter(doc["contexts"]))]
+                        if meetings is None:
+                            del entry["head_to_head"]
+                        else:
+                            entry["head_to_head"] = meetings
+                        route.fulfill(json=doc)
+                    return route_context
+                context.route("**/data/nba/context.json", make_route(meetings))
                 context.route("**/data/nba/status.json", lambda route: route.fulfill(json={"status":"ok"}))
                 page = context.new_page();page.on("pageerror",lambda error:errors.append(str(error)))
                 page.goto(base+"/nba.html")
