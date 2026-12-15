@@ -98,6 +98,10 @@ const timer=setInterval(async()=>{
             return subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage","--virtual-time-budget=8500",f"--window-size={w},{h}",*flags,url],capture_output=True,text=True,check=True,timeout=30).stdout
         for w,h in [(1200,1480),(520,1680)]:
             dom=run(w,h,"--dump-dom")
+            if 'data-test="ok"' not in dom:
+                import re
+                state = re.search(r'data-test="([^"]*)"', dom)
+                print(f"::error title=check_futbol_decisions::{w}px data-test={state.group(1) if state else 'sin-marcar'} partido={payload[2]}")
             assert 'data-test="ok"' in dom, f"La ficha no se verificó en {w}: "+str([x for x in ("missing-match","missing-tab","overflow") if x in dom])
             print(f'{w} px: pronóstico con datos reales.')
         run(1200,1480,f"--screenshot={out}/centro-tablet.png")
