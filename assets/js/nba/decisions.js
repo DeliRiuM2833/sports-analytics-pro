@@ -1,4 +1,4 @@
-import {el, today, when} from "./shared.js?v=nba-b1-v1";
+import {el, today, when} from "./shared.js?v=36b99051013f";
 
 const VERSION = "nba-team-pace-efficiency-v0.1";
 const fmt = new Intl.NumberFormat("es-VE", {maximumFractionDigits:1});

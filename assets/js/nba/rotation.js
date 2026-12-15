@@ -1,4 +1,4 @@
-import {el, panel, table, when} from "./shared.js?v=nba-b1-v1";
+import {el, panel, table, when} from "./shared.js?v=36b99051013f";
 
 const sides = ["away", "home"];
 const ranges = [["five", "Últimos 5"], ["ten", "Últimos 10"], ["season", "Temporada"]];

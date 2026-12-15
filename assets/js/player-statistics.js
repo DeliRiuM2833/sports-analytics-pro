@@ -1,4 +1,4 @@
-import { inspectPlayerPair } from './players-health.js?v=players-v1';
+import { inspectPlayerPair } from './players-health.js?v=36b99051013f';
 
 const windows={season:'Temporada',last10:'Últimas 10 apariciones',last5:'Últimas 5 apariciones'};
 const situations={general:'General', '5v5':'5v5','5v4':'5v4','4v5':'4v5'};

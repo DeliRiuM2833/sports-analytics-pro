@@ -1,9 +1,9 @@
-import { initializeDecisionCenter } from "./decisions.js?v=nhl-centro-v3";
+import { initializeDecisionCenter } from "./decisions.js?v=36b99051013f";
 "use strict";
-import { initializeFollowing } from "./following.js";
-import { updateContextStatus } from "./context.js";
-import { updateStandingsStatus } from "./standings.js";
-import { initializeDataHealth } from "./health.js?v=nhl-vigencia-v1";
+import { initializeFollowing } from "./following.js?v=36b99051013f";
+import { updateContextStatus } from "./context.js?v=36b99051013f";
+import { updateStandingsStatus } from "./standings.js?v=36b99051013f";
+import { initializeDataHealth } from "./health.js?v=36b99051013f";
 
 const zone = "America/Caracas";
 const gamesList = document.getElementById("games-list");

@@ -1,5 +1,5 @@
-import { inspectGoalies, inspectDanger } from "./goalie-health.js?v=goalies-danger-v1";
-import { inspectGoalieStarters } from "./goalie-starters-health.js?v=goalie-consensus-v2";
+import { inspectGoalies, inspectDanger } from "./goalie-health.js?v=36b99051013f";
+import { inspectGoalieStarters } from "./goalie-starters-health.js?v=36b99051013f";
 
 const PERIODS = { season: "Temporada", last10: "Últimos 10", last5: "Últimos 5" };
 const SITUATIONS = { all: "General", "5on5": "5v5", "4on5": "4v5" };
