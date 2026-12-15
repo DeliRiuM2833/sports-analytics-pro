@@ -1,10 +1,22 @@
-name: Probar tipos de jugada NBA
+name: Actualizar tipos de jugada NBA
+# Horario moderado (repo público, minutos ilimitados). Ver docs/modo-ahorro-actions.md
+# Depende de data/nba/context.json: debe correr después del actualizador de
+# contexto NBA, porque toma de ahí la jornada y captura solo antes del salto.
 
 on:
+  workflow_dispatch:
+  schedule:
+    # 9:08 a. m., 3:08 p. m. y 9:08 p. m. de Caracas (UTC-4), desfasado del
+    # resto de actualizadores NBA para no publicar todos a la vez.
+    - cron: '8 13,19,1 * * *'
   pull_request:
     paths:
       - '.github/workflows/update-nba-styles.yml'
       - 'scripts/update_nba_styles.py'
+      - 'scripts/nba_context.py'
+      - 'scripts/nba_lineups.py'
+      - 'scripts/update_nba_context.py'
+      - 'scripts/publish_with_retry.sh'
       - 'tests/test_nba_styles.py'
       - 'assets/js/nba/matchup.js'
       - 'data/nba/styles.json'
@@ -13,7 +25,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -22,3 +35,33 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_nba_styles.py -v
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: nba-styles-data-update
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar y generar los tipos de jugada
+        run: |
+          python -m unittest discover -s tests -p test_nba_styles.py -v
+          python scripts/update_nba_styles.py
+      - name: Publicar únicamente los tipos de jugada NBA
+        run: |
+          set -euo pipefail
+          git add data/nba/styles.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar tipos de jugada NBA" -- data/nba/styles.json
+          bash scripts/publish_with_retry.sh
