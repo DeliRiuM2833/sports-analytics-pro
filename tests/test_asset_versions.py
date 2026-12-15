@@ -33,6 +33,8 @@ def sample_site(root: Path) -> None:
           "const lazy = () => import(\"./lazy.mjs\");\n")
     write(root, "assets/js/util.js", "export const x = 1;\n")
     write(root, "assets/js/lazy.mjs", "export const y = 2;\n")
+    write(root, "scripts/check_demo_browser.py",
+          'script = \'import { x } from "./assets/js/util.js";\'\n')
 
 
 class StampAssetVersions(unittest.TestCase):
@@ -46,7 +48,8 @@ class StampAssetVersions(unittest.TestCase):
             changed = stamp.stamp(root)
             self.assertEqual(
                 sorted(changed),
-                ["assets/css/main.css", "assets/js/main.js", "index.html"],
+                ["assets/css/main.css", "assets/js/main.js", "index.html",
+                 "scripts/check_demo_browser.py"],
             )
             self.assertEqual(stamp.check(root), [])
             versions = {v for _, _, v in stamp.references(root)}

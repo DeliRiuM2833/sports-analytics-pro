@@ -14,6 +14,9 @@ en cada referencia:
 - imports relativos (``./``/``../``) entre módulos JS, incluidos los
   dinámicos ``import(...)``.
 - ``@import`` entre archivos CSS, si aparece alguno.
+- imports que los checks de navegador (``scripts/check_*_browser.py``)
+  inyectan en la página real: si llevaran otra versión, el navegador
+  cargaría el mismo módulo dos veces como si fueran dos distintos.
 
 Al cambiar cualquier asset cambia la versión y el navegador descarga
 todo de nuevo (son ~0,8 MB en total); a cambio, ningún módulo puede
@@ -60,7 +63,11 @@ CSS_REF = re.compile(
     r"(?:\?v=(?P<v>[^\"'\s)]*))?(?P=q)(?P<post>\s*\))?"
 )
 
-PATTERNS = {".html": HTML_REF, ".js": JS_REF, ".mjs": JS_REF, ".css": CSS_REF}
+PATTERNS = {
+    ".html": HTML_REF, ".js": JS_REF, ".mjs": JS_REF, ".css": CSS_REF,
+    # Solo para scripts/check_*_browser.py (ver reference_files).
+    ".py": JS_REF,
+}
 
 
 def asset_files(root: Path) -> list[Path]:
@@ -76,9 +83,14 @@ def asset_files(root: Path) -> list[Path]:
 
 
 def reference_files(root: Path) -> list[Path]:
-    """Archivos cuyas referencias se sellan: HTML raíz + assets."""
+    """Archivos cuyas referencias se sellan.
+
+    HTML de la raíz, los propios assets (imports entre módulos) y los
+    checks de navegador que inyectan un import en la página real.
+    """
     pages = sorted(root.glob("*.html"))
-    return pages + asset_files(root)
+    browser_checks = sorted((root / "scripts").glob("check_*_browser.py"))
+    return pages + asset_files(root) + browser_checks
 
 
 def _strip_versions(text: str, suffix: str) -> str:
@@ -123,7 +135,10 @@ def check(root: Path = ROOT) -> list[str]:
     problems = []
     for path, target, current in references(root):
         where = path.relative_to(root).as_posix()
-        resolved = (path.parent / target).resolve()
+        # Los checks de navegador inyectan el import en la página de la
+        # raíz, así que su ruta se resuelve desde la raíz, no desde scripts/.
+        base = root if path.suffix == ".py" else path.parent
+        resolved = (base / target).resolve()
         if not resolved.is_file():
             problems.append(f"{where}: referencia a un archivo que no existe: {target}")
         elif current != version:
