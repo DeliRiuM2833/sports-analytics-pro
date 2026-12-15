@@ -4,7 +4,11 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from update_nba_styles import build, params_for, parse
+from update_nba_styles import build as _build, params_for, parse
+
+def build(*args,**kwargs):
+    kwargs.setdefault("pause",lambda _:None)
+    return _build(*args,**kwargs)
 
 KEYS=["SEASON_ID","TEAM_ID","TEAM_ABBREVIATION","PLAY_TYPE","TYPE_GROUPING","GP","POSS","PTS","POSS_PCT","PPP"]
 
@@ -61,6 +65,24 @@ class Styles(unittest.TestCase):
         c["contexts"]["1"]["home"]["windows"]["season"]["n"]=20
         r=build(c,request=payload,clock=lambda:at(14))["games"]["1"]
         self.assertEqual(r["teams"]["home"]["defensive"],{})
+
+
+    def test_retry_once_and_network_failure_coverage(self):
+        calls=[]
+        def flaky(p):
+            calls.append(p["PlayType"])
+            if len(calls)%2:
+                raise TimeoutError("read timed out")
+            return payload(p)
+        d=build(context(),request=flaky,clock=lambda:at(14))
+        self.assertEqual(d["coverage"]["tables_ok"],10)
+        self.assertEqual(d["coverage"]["tables_failed"],0)
+        def down(p):
+            raise TimeoutError("read timed out")
+        d=build(context(),request=down,clock=lambda:at(14))
+        self.assertEqual(d["coverage"]["tables_ok"],0)
+        self.assertEqual(d["coverage"]["network_failed"],10)
+        self.assertEqual(d["games"],{})
 
 
 if __name__=="__main__":
