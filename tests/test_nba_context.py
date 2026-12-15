@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from nba_context import annotate_opponents, normalize_event, parse_standings, team_context
+from nba_context import annotate_opponents, head_to_head, normalize_event, parse_standings, team_context
 
 
 def event(game_id, day, away="13", home="2", state="final", city="Boston", scores=(110, 100), phase=2):
@@ -45,6 +45,25 @@ class NBAContextTests(unittest.TestCase):
                  event(5, 15, state="scheduled")]
         c = self.context(games[-1], games)
         self.assertEqual(c["windows"]["season"]["opponents_positive"], 1)
+
+    def test_head_to_head_only_previous_final_meetings_same_phase(self):
+        target = event(9, 15, state="scheduled")
+        games = [event(1, 2, scores=(100, 110)),
+                 event(2, 5, away="2", home="13", city="Los Angeles", scores=(90, 95)),
+                 event(3, 7, away="3", home="2"),
+                 event(4, 9, phase=1),
+                 event(5, 11, state="scheduled"),
+                 target,
+                 event(6, 17)]
+        meetings = head_to_head(target, games)
+        self.assertEqual([m["id"] for m in meetings], ["1", "2"])
+        self.assertEqual([m["winner_id"] for m in meetings], ["2", "13"])
+        self.assertEqual(meetings[0]["away"], {"id": "13", "name": "Lakers", "score": 100})
+        self.assertEqual(meetings[1]["venue"]["city"], "Los Angeles")
+
+    def test_head_to_head_empty_when_not_met_yet(self):
+        target = event(2, 15, state="scheduled")
+        self.assertEqual(head_to_head(target, [event(1, 10, away="3", home="2"), target]), [])
 
     def test_postponed_and_cancelled_do_not_count_as_played(self):
         target = event(4, 15, state="scheduled")

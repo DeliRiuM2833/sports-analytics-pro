@@ -1,9 +1,9 @@
-import { initializeDecisionCenter } from "./decisions.js?v=36b99051013f";
+import { initializeDecisionCenter } from "./decisions.js?v=1d81e1739bac";
 "use strict";
-import { initializeFollowing } from "./following.js?v=36b99051013f";
-import { updateContextStatus } from "./context.js?v=36b99051013f";
-import { updateStandingsStatus } from "./standings.js?v=36b99051013f";
-import { initializeDataHealth } from "./health.js?v=36b99051013f";
+import { initializeFollowing } from "./following.js?v=1d81e1739bac";
+import { updateContextStatus } from "./context.js?v=1d81e1739bac";
+import { updateStandingsStatus } from "./standings.js?v=1d81e1739bac";
+import { initializeDataHealth } from "./health.js?v=1d81e1739bac";
 
 const zone = "America/Caracas";
 const gamesList = document.getElementById("games-list");

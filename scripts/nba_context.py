@@ -166,6 +166,31 @@ def compact_game(game, team_id):
             "score_for": game[side]["score"], "score_against": game[other]["score"]}
 
 
+def head_to_head(game, games):
+    """Previous final meetings this season, from the downloaded calendars.
+
+    Only the same competition phase as the analysed game counts, and only
+    games finished before its tipoff: the target, future fixtures and
+    unresolved games never enter the season series.
+    """
+    pair = {game["awayTeam"]["id"], game["homeTeam"]["id"]}
+    cutoff = instant(game["startTimeUTC"])
+    meetings = [g for g in games if g["id"] != game["id"]
+                and g["season_type"] == game["season_type"]
+                and {g["awayTeam"]["id"], g["homeTeam"]["id"]} == pair
+                and g["status"] == "final" and instant(g["startTimeUTC"]) < cutoff]
+    meetings.sort(key=lambda g: (instant(g["startTimeUTC"]), g["id"]))
+    return [{"id": g["id"], "date": g["date"], "startTimeUTC": g["startTimeUTC"],
+             "season_type": g["season_type"], "neutral": g["neutral"], "venue": g["venue"],
+             "away": {"id": g["awayTeam"]["id"], "name": g["awayTeam"]["name"],
+                      "score": g["awayTeam"]["score"]},
+             "home": {"id": g["homeTeam"]["id"], "name": g["homeTeam"]["name"],
+                      "score": g["homeTeam"]["score"]},
+             "winner_id": g["awayTeam"]["id"] if g["awayTeam"]["score"] > g["homeTeam"]["score"]
+                          else g["homeTeam"]["id"]}
+            for g in meetings]
+
+
 def team_context(game, team_id, games, opponent_before, standings, injuries):
     cutoff = instant(game["startTimeUTC"])
     # Use the current venue's civil day for all workload dates in this comparison.

@@ -1,4 +1,4 @@
-import {KEY,SPORTS,MARKETS,STATES,empty,validate,metrics,net,decimalUnits,mergeBackup} from './bet-log-model.mjs?v=36b99051013f';
+import {KEY,SPORTS,MARKETS,STATES,empty,validate,metrics,net,decimalUnits,mergeBackup} from './bet-log-model.mjs?v=1d81e1739bac';
 const $=id=>document.getElementById(id);
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
 const usd=v=>v===null?'—':new Intl.NumberFormat('es-VE',{style:'currency',currency:'USD'}).format(v/100);

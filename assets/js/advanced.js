@@ -1,4 +1,4 @@
-import { createSpecialTeams } from "./special-teams.js?v=36b99051013f";
+import { createSpecialTeams } from "./special-teams.js?v=1d81e1739bac";
 // special-teams-ui-v1
 const PERIODS = {
   season: "Temporada",
