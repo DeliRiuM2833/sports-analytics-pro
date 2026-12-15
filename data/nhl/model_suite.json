@@ -1744725,9 +1744725,8 @@
       },
       "frozen": false,
       "issues": {
-        "players_features": "Alineación sin estado verificable",
         "winner_features": "home: Titular y resumen de portero sin cobertura verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
       },
       "player_issues": [
         {
@@ -1744738,6 +1744737,11 @@
         {
           "side": "home",
           "player_id": "8480887",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8479981",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
       ]
@@ -1746645,7 +1746649,11 @@
             }
           },
           "sha256": "67c8a8e90ba9a36f4b97a25043b967fe88e7a30a4dfee0ce125c1c254fbde373",
-          "publication": null
+          "publication": {
+            "commit": "982d36938234fb9b480a06b3e8879cb374e8db93",
+            "committed_at": "2026-12-15T18:31:59Z",
+            "sha256": "67c8a8e90ba9a36f4b97a25043b967fe88e7a30a4dfee0ce125c1c254fbde373"
+          }
         }
       },
       "forecasts": {
@@ -1751764,11 +1751772,6 @@
           "side": "away",
           "player_id": "8481167",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8476456",
-          "reason": "Figura con ausencia o disponibilidad incierta: disputed"
         }
       ],
       "experiments": {
@@ -1751801,7 +1751804,11 @@
             }
           },
           "sha256": "18cbf1ed93fc020d9f49ee262d53b9201ee356969bd87d3fd6262568c6ca0348",
-          "publication": null
+          "publication": {
+            "commit": "982d36938234fb9b480a06b3e8879cb374e8db93",
+            "committed_at": "2026-12-15T18:31:59Z",
+            "sha256": "18cbf1ed93fc020d9f49ee262d53b9201ee356969bd87d3fd6262568c6ca0348"
+          }
         }
       }
     },
@@ -1771138,7 +1771145,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
-        "winner_features": "away: Cobertura insuficiente de alineación: 14/18 (8 F, 6 D)",
+        "winner_features": "away: Cobertura insuficiente de alineación: 11/18 (5 F, 6 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": []
@@ -1784674,9 +1784681,7 @@
       },
       "frozen": false,
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "winner_features": "home: Cobertura insuficiente de alineación: 14/18 (12 F, 2 D)",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
       },
       "player_issues": [],
       "experiments": {
@@ -1797564,7 +1797569,7 @@
       "frozen": false,
       "issues": {
         "players_features": "Alineación sin estado verificable",
-        "winner_features": "home: Cobertura insuficiente de alineación: 5/18 (3 F, 2 D)",
+        "winner_features": "home: Cobertura insuficiente de alineación: 12/18 (9 F, 3 D)",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_issues": [],
@@ -1801116,6 +1801121,230 @@
             "committed_at": "2026-12-15T15:25:47Z",
             "sha256": "ea617f21ceee7f5456ff925ef0e8f7be065c0302221619b29d0f5b31c050e141"
           }
+        },
+        "score": {
+          "body": {
+            "generated_at": "2026-12-15T19:00:20.465985+00:00",
+            "suite_version": "nhl-model-suite-v1",
+            "identity": {
+              "game_id": "2026020542",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-16T01:00:00Z",
+              "away_team_id": 52,
+              "home_team_id": 19
+            },
+            "kind": "score",
+            "rows": {
+              "game_id": "2026020542",
+              "season": 20262027,
+              "game_type": 2,
+              "start_time_utc": "2026-12-16T01:00:00Z",
+              "home_team_id": 19,
+              "away_team_id": 52,
+              "score_x": {
+                "home": [
+                  2.655251,
+                  -1,
+                  -0.06034041173609979,
+                  0.5743816287976227,
+                  -0.8889855356079703
+                ],
+                "away": [
+                  2.550975,
+                  1,
+                  0.3971442885771543,
+                  0.5722626757324015,
+                  0.03158196401332525
+                ]
+              },
+              "samples": {
+                "home": {
+                  "games": 34,
+                  "minutes": 1691.716667,
+                  "rest_days": 1
+                },
+                "away": {
+                  "games": 35,
+                  "minutes": 1766.116667,
+                  "rest_days": 2
+                }
+              },
+              "context": {
+                "home": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": -0.8889855356079703,
+                  "selected_player_ids": [
+                    "8482089",
+                    "8477402",
+                    "8483516",
+                    "8481580",
+                    "8482745",
+                    "8481013",
+                    "8483463",
+                    "8482077",
+                    "8484230",
+                    "8480281",
+                    "8480459",
+                    "8477527",
+                    "8481598",
+                    "8482733",
+                    "8482111",
+                    "8476892",
+                    "8475764",
+                    "8478443"
+                  ],
+                  "listed_availability": {
+                    "8479346": "unavailable",
+                    "8480023": "unavailable",
+                    "8480157": "scratched",
+                    "8481006": "unavailable"
+                  },
+                  "baseline_player_ids": [
+                    "8481598",
+                    "8476892",
+                    "8475764",
+                    "8482111",
+                    "8478443",
+                    "8483516",
+                    "8480023",
+                    "8477402",
+                    "8482089",
+                    "8482077",
+                    "8482745",
+                    "8482733",
+                    "8480459",
+                    "8483463",
+                    "8480281",
+                    "8481580",
+                    "8481013",
+                    "8484230"
+                  ],
+                  "goalie_status": "projected",
+                  "goalie": {
+                    "player_id": "8480981",
+                    "name": "Joel Hofer",
+                    "gsax60": 0.3971442885771543,
+                    "games": 24,
+                    "minutes": 1197.6,
+                    "danger_coverage_verified": false
+                  }
+                },
+                "away": {
+                  "lineup_status": "projected",
+                  "lineup_points_change": 0.03158196401332525,
+                  "selected_player_ids": [
+                    "8478398",
+                    "8476460",
+                    "8486025",
+                    "8482149",
+                    "8480289",
+                    "8480014",
+                    "8480113",
+                    "8476392",
+                    "8482110",
+                    "8481043",
+                    "8476480",
+                    "8484242",
+                    "8477504",
+                    "8483510",
+                    "8480049",
+                    "8480145",
+                    "8477938",
+                    "8479983"
+                  ],
+                  "listed_availability": {
+                    "8476331": "unavailable",
+                    "8481567": "scratched",
+                    "8482459": "scratched",
+                    "8482765": "scratched"
+                  },
+                  "baseline_player_ids": [
+                    "8480145",
+                    "8478398",
+                    "8477504",
+                    "8480049",
+                    "8476460",
+                    "8483510",
+                    "8482110",
+                    "8480289",
+                    "8480014",
+                    "8482149",
+                    "8479983",
+                    "8486025",
+                    "8476331",
+                    "8476392",
+                    "8480113",
+                    "8481567",
+                    "8476480",
+                    "8477938"
+                  ],
+                  "goalie_status": "confirmed",
+                  "goalie": {
+                    "player_id": "8479973",
+                    "name": "Stuart Skinner",
+                    "gsax60": -0.06034041173609979,
+                    "games": 22,
+                    "minutes": 1028.1666666666667,
+                    "danger_coverage_verified": false
+                  }
+                }
+              },
+              "scenarios": {
+                "home": {
+                  "goalies": [],
+                  "replacements": []
+                },
+                "away": {
+                  "goalies": [
+                    {
+                      "player_id": "8482076",
+                      "name": "Nico Daws",
+                      "gsax60": 0.4177173680583608,
+                      "games": 15,
+                      "minutes": 701.3833333333333,
+                      "danger_coverage_verified": false
+                    }
+                  ],
+                  "replacements": []
+                }
+              },
+              "sources": {
+                "context": {
+                  "commit": "6e7a350fc9570d5fdf694c3e929f64ed4ca59d8a",
+                  "file_sha256": "6a62fead8e58f3ed50218fbaaba5a0b5e180b0834ad6f0cba6a7711a1aa5bc18"
+                },
+                "advanced": {
+                  "commit": "beac35dffa618f76d07a4777e3e84b8b0a7380a6",
+                  "file_sha256": "fc078f58024637755257e7ceb71e052615e33989e0b1286cc8b56035e4162528"
+                },
+                "special_teams": {
+                  "commit": "14382fe671e34354eb44000821f64c106e7f1579",
+                  "file_sha256": "b7afc383fd89152efccb629459b5ace1736d490b9c32203e1606f77d8833abaf"
+                },
+                "goalies": {
+                  "commit": "628b064486663cec6dd7e0d924d000fa1f86824e",
+                  "file_sha256": "be923e3c51751cb56341e7a480f382095d27707b94d56d454e6d4465e8414955"
+                },
+                "goalie_starters": {
+                  "commit": "914a09fbef09791868abf798fb85a31f99fb591b",
+                  "file_sha256": "0144e8612dbadf0c36fc87ed79cab16e1a84b13def06aa24d06786d768236ce3"
+                },
+                "lineups": {
+                  "commit": "69138b7867965aeefcf03a75953fb4210abaa161",
+                  "file_sha256": "4768698356577195d4a13d61935aace29b68adf6644e8e2b8e00cd579356fe40"
+                },
+                "players": {
+                  "commit": "761b00cbbf401caec05a280d76f2d5a8fac04496",
+                  "file_sha256": "f51193170e85e293cf05e50c491cc81428c0e9af2e8ee47b8b23625b4485a47c"
+                }
+              },
+              "input_available_at": "2026-12-15T18:59:48+00:00",
+              "definition": "official_final_score_including_ot_so"
+            }
+          },
+          "sha256": "520185e3d3a5f2ddcff18bcf91002d11b269e6bf334f3cfaa45f109ef19e887f",
+          "publication": null
         }
       },
       "forecasts": {
@@ -1810886,12 +1811115,24 @@
         }
       },
       "frozen": false,
-      "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "winner_features": "home: Cobertura insuficiente de alineación: 12/18 (12 F, 0 D)",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
-      },
-      "player_issues": [],
+      "issues": {},
+      "player_issues": [
+        {
+          "side": "home",
+          "player_id": "8477573",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8480157",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "home",
+          "player_id": "8481006",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ],
       "experiments": {
         "nhl-winner-xg-lineups-goalies-v1": {
           "body": {
@@ -1817761,11 +1818002,16 @@
       },
       "frozen": false,
       "issues": {
-        "players_features": "Alineación sin estado verificable",
         "winner_features": "home: Titular y resumen de portero sin cobertura verificable",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
       },
-      "player_issues": []
+      "player_issues": [
+        {
+          "side": "away",
+          "player_id": "8484168",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        }
+      ]
     },
     "2026020544": {
       "identity": {
@@ -1830754,11 +1831000,6 @@
           "side": "away",
           "player_id": "8483546",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8475171",
-          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
       ],
       "experiments": {
@@ -1896065,7 +1896306,7 @@
       "role": "points"
     }
   },
-  "updated_at": "2026-12-15T18:30:30.600809+00:00",
+  "updated_at": "2026-12-15T19:00:29.098757+00:00",
   "schedule_current": true,
   "latest_training": {
     "20262027": {
