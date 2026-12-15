@@ -132,9 +132,11 @@ function headToHead(updatedAt){
       venue+(m.neutral?" · Sede neutral":""),
       `${m.away.name} ${m.away.score}–${m.home.score} ${m.home.name}`,winner];
   });
+  const scroll=el("div","nba-h2h-scroll");
+  scroll.append(table(["Fecha (Caracas)","Sede","Marcador","Ganador"],rows));
   box.replaceChildren(heading,
     el("p","",`Serie de la temporada: ${game.awayTeam.name} ${wins[0]}–${wins[1]} ${game.homeTeam.name} · ${meetings.length} partido(s) previo(s)`),
-    table(["Fecha (Caracas)","Sede","Marcador","Ganador"],rows),
+    scroll,
     el("p","nba-note",`Solo partidos finalizados de la misma competición antes de este encuentro, según el calendario ESPN guardado en el contexto (actualizado: ${when(updatedAt)} · Caracas). Es historial, no una proyección.`));
 }
 function render(){
@@ -149,7 +151,7 @@ try {
   const header=gameHeader(game);header.append(saveButton(game));document.getElementById("nba-match").replaceChildren(header);tabs.hidden=false;
   document.title=`${game.awayTeam.name} vs ${game.homeTeam.name} | NBA`;
   const click=event=>{const b=event.target.closest("button");if(!b)return;if(b.dataset.tab)active=b.dataset.tab;if(b.dataset.team)selected=b.dataset.team;if(b.dataset.period)period=b.dataset.period;render();};
-  tabs.addEventListener("click",click);root.addEventListener("click",click);render();headToHead(data.updated_at);
+  tabs.addEventListener("click",click);root.addEventListener("click",click);render();
   void loadPerformance(document.getElementById("nba-performance"),game,data.date);
   void loadLineups(document.getElementById("nba-lineups"),game,data.date);
   void loadRotation(document.getElementById("nba-rotation"),game,data.date);
@@ -157,4 +159,9 @@ try {
   void loadMatchup(document.getElementById("nba-matchup"),game,data.date);
   void loadPlayers(document.getElementById("nba-players"),game,data.date);
   void loadModel(document.getElementById("nba-model"),game,data.date);
+  try{headToHead(data.updated_at);}catch{
+    const box=document.getElementById("nba-head-to-head");
+    if(box){box.hidden=false;box.replaceChildren(el("h2","","Enfrentamiento directo de la temporada"),
+      el("p","nba-warn","El historial directo no se pudo mostrar para este partido; el resto de la ficha sigue disponible."));}
+  }
 }catch(error){document.getElementById("nba-match").replaceChildren(panel("Encuentro no disponible",el("p","",error.message)));}
