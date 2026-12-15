@@ -113,4 +113,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:  # visible en anotaciones de Actions
+        print(f"::error title=check_nba_context_ui::{type(error).__name__}: {error}")
+        raise

@@ -161,9 +161,12 @@ def validate(document, today=None):
             raise ValueError("Partido repetido o de otra fecha")
         ids.add(game["id"])
         context = document["contexts"][game["id"]]
-        meetings = context.get("head_to_head")
+        # Contextos guardados antes de este campo no lo traen: la UI lo
+        # muestra como «sin datos guardados» y la próxima captura lo llena.
+        # Solo se valida cuando viene presente.
+        meetings = context.get("head_to_head") or []
         if not isinstance(meetings, list):
-            raise ValueError("Falta el enfrentamiento directo de la temporada")
+            raise ValueError("Enfrentamiento directo de la temporada inválido")
         pair = {game["awayTeam"]["id"], game["homeTeam"]["id"]}
         for meeting in meetings:
             if (meeting.get("id") == game["id"] or meeting.get("season_type") != game["season_type"]
