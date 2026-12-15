@@ -1,10 +1,10 @@
 """Publish verified NBA/Synergy totals, captured strictly before each tip."""
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from math import isfinite
 from pathlib import Path
 import re
+import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import argparse
@@ -27,11 +27,23 @@ def now():
     return datetime.now(timezone.utc)
 
 
+# stats.nba.com hangs instead of answering many cloud-hosting IP ranges
+# (GitHub runners included) and throttles rapid requests, so ask like the
+# browser does, pace the tables and retry a transient failure once.
+HEADERS={
+    "Accept":"application/json, text/plain, */*",
+    "Accept-Language":"en-US,en;q=0.9",
+    "Origin":"https://www.nba.com",
+    "Referer":"https://www.nba.com/",
+    "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                 "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "x-nba-stats-origin":"stats",
+    "x-nba-stats-token":"true",
+}
+
 def fetch(params):
-    r=Request(BASE+"?"+urlencode(params),headers={
-        "Accept":"application/json, text/plain, */*", "Origin":"https://www.nba.com",
-        "Referer":"https://www.nba.com/", "User-Agent":"SportsAnalyticsPro/1.0"})
-    with urlopen(r,timeout=24) as response:
+    r=Request(BASE+"?"+urlencode(params),headers=HEADERS)
+    with urlopen(r,timeout=30) as response:
         return json.loads(response.read(512_000))
 
 
@@ -89,7 +101,7 @@ def score(row):
     return sum(len(team[d]) for team in row["teams"].values() for d in DIRECTIONS)
 
 
-def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:None):
+def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:None, pause=time.sleep):
     started=clock()
     season=context["season"]["label"]
     year=context["season"]["year"]
@@ -101,16 +113,24 @@ def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:
                and started<instant(g["startTimeUTC"])]
     tasks=[(phase,k,d) for phase in sorted({g["season_type"] for g in requested})
            for k in TYPES for d in DIRECTIONS]
+    failures=[]
     def pull(key):
         phase,k,d=key
-        try:
-            p=params_for(season,phase,k,d)
-            return key,parse(request(p),p,year,phase)
-        except ERRORS as e:
-            warn(key,e)
-            return key,{}
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        rows=dict(pool.map(pull,tasks))
+        p=params_for(season,phase,k,d)
+        for attempt in (1,2):
+            try:
+                return parse(request(p),p,year,phase)
+            except ERRORS as e:
+                if attempt==2:
+                    warn(key,e)
+                    failures.append(e)
+                    return {}
+                pause(2)
+    rows={}
+    for index,key in enumerate(tasks):
+        if index:
+            pause(1)
+        rows[key]=pull(key)
     finished=clock()
     captured=finished.isoformat()
     pending={}
@@ -145,7 +165,9 @@ def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:
             "updated_at":captured,"games":games,
             "coverage":{"eligible":len(requested),"published":len(games),
                         "full":sum(score(g)==2*len(TYPES)*len(DIRECTIONS) for g in games.values()),
-                        "tables_ok":sum(bool(v) for v in rows.values()),"tables_expected":len(tasks)}}
+                        "tables_ok":sum(bool(v) for v in rows.values()),"tables_expected":len(tasks),
+                        "tables_failed":len(failures),
+                        "network_failed":sum(isinstance(e,OSError) for e in failures)}}
 
 
 def main():
@@ -162,6 +184,15 @@ def main():
     count=report["coverage"]
     print(report["date"],count,flush=True)
     if count["eligible"] and not count["tables_ok"]:
+        if count["network_failed"]==count["tables_expected"]:
+            # The source never answered (stats.nba.com does not respond to
+            # many cloud IP ranges). Keep the published file, say so loudly
+            # in the run annotations and retry next cycle instead of
+            # failing every scheduled run for an external block.
+            print("::warning::stats.nba.com no respondió ninguna tabla de tipos "
+                  "de jugada; se conserva styles.json publicado y se reintenta "
+                  "en el próximo ciclo.",flush=True)
+            return
         raise ValueError("Sin tablas NBA verificadas; se conserva el archivo publicado")
     if not count["published"]:
         return
