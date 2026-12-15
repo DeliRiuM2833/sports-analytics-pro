@@ -167,11 +167,53 @@ def hydrate(previous,history,wanted,now):
 def richness(row):
     return sum(1+len(p["metrics"]) for p in row["players"].values())
 
+# Freshness is an age, not a calendar day: inputs refreshed minutes before
+# Caracas midnight are still usable after it, and same-day inputs can be too
+# old. 36 hours covers one missed daily producer cycle (context/history run
+# once a day) for every scheduled capture slot, without presenting older
+# inputs as current.
+MAX_INPUT_AGE=timedelta(hours=36)
+
+def input_stamps(history,context):
+    return stamp(context.get("updated_at")),stamp(history.get("updated_at"))
+
 def sources_fresh(history,context,now):
-    day=now.astimezone(CARACAS).date()
-    return context.get("date")==day.isoformat() and all(
-        (t:=stamp(doc.get("updated_at"))) and t<=now and t.astimezone(CARACAS).date()==day
-        for doc in (history,context))
+    context_at,history_at=input_stamps(history,context)
+    if not context_at or not history_at:
+        return False
+    try:
+        context_day=datetime.strptime(context.get("date"),"%Y-%m-%d").date()
+    except (TypeError,ValueError):
+        return False
+    # context.date is the Caracas day its collection started; it may lag
+    # updated_at by one day if collection crossed midnight, never more.
+    collected=context_at.astimezone(CARACAS).date()
+    if not collected-timedelta(days=1)<=context_day<=collected:
+        return False
+    return all(t<=now and now-t<=MAX_INPUT_AGE for t in (context_at,history_at))
+
+def require_fresh_sources(history,context,now):
+    """Fail visibly instead of ending green without a capture."""
+    if sources_fresh(history,context,now):
+        return
+    raise SystemExit(
+        "No se captura la forma de jugadores: calendario o historial demasiado "
+        f"viejos o sin fecha válida (contexto: {context.get('updated_at')!r}, "
+        f"historial: {history.get('updated_at')!r}; máximo "
+        f"{MAX_INPUT_AGE.total_seconds()/3600:.0f} h). Se conserva la última "
+        "captura; actualiza primero el contexto y el historial de fútbol.")
+
+def capture_is_current(previous,history,context,now):
+    """True when the previous capture already used the newest inputs.
+
+    The date does not matter: if either input was refreshed after the
+    previous capture, a new capture is due even on the same Caracas day.
+    """
+    if not previous:
+        return False
+    last=stamp(previous.get("updated_at"))
+    stamps=input_stamps(history,context)
+    return bool(last and all(stamps) and last<=now and last>=max(stamps))
 
 def fixture_counts(fixtures,groups):
     return {c:{gid:{side:sum(mid in groups[c]["events"] for mid in parts["5"]) for side,parts in window.items()}
@@ -213,10 +255,13 @@ def main():
         check_snapshot(json.loads(opts.verify.read_text()),history,context,now)
         summarize("Captura de jugadores verificada.");return
     previous=json.loads(opts.previous.read_text()) if opts.previous and opts.previous.is_file() else None
-    if opts.daily and previous and (last:=stamp(previous.get("updated_at"))) and last<=now and last.astimezone(CARACAS).date()==now.astimezone(CARACAS).date():
-        summarize("La captura del día ya está verificada; no se consulta PitchAPI otra vez.");return
-    if opts.daily and not sources_fresh(history,context,now):
-        summarize("Calendario o historial aún sin actualizar hoy. Se conserva la última captura.");return
+    if opts.daily:
+        try:
+            require_fresh_sources(history,context,now)
+        except SystemExit as exc:
+            summarize(str(exc));raise
+        if capture_is_current(previous,history,context,now):
+            summarize("La captura de jugadores ya usa el calendario e historial más recientes; no se consulta PitchAPI otra vez.");return
     tasks,fixtures,eligible,missing=select(history,context,now)
     if not tasks:
         summarize("Sin cruces próximos con historial verificable; no se reemplaza la captura.");return

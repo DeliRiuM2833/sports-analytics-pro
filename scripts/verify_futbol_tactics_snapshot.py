@@ -14,7 +14,7 @@ def verify(data,history,context,previous=None,daily=False):
     captured=stamp(data.get("selection_as_of"))
     updated=stamp(data.get("updated_at"))
     require(captured and updated and captured<=updated,"Fecha de captura inválida")
-    if daily:require(fresh_inputs(history,context,captured),"Archivos de origen no son de hoy")
+    if daily:require(fresh_inputs(history,context,captured),"Archivos de origen demasiado viejos para esta captura")
     if previous:
         require(updated>stamp(previous.get("updated_at")),"Captura sin avance temporal")
     leagues=data.get("competitions",{})

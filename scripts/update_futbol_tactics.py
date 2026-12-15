@@ -209,11 +209,53 @@ def keep_complete(old, new):
     if not old:return new
     return {**new,"metrics":{s:{**new["metrics"][s],**old["metrics"][s]} for s in SIDES}}
 
+# Freshness is an age, not a calendar day: inputs refreshed minutes before
+# Caracas midnight are still usable after it, and same-day inputs can be too
+# old. 36 hours covers one missed daily producer cycle (context/history run
+# once a day) for every scheduled capture slot, without presenting older
+# inputs as current.
+MAX_INPUT_AGE=timedelta(hours=36)
+
+def input_stamps(history,context):
+    return stamp(context.get("updated_at")),stamp(history.get("updated_at"))
+
 def fresh_inputs(history,context,now):
-    day=now.astimezone(CARACAS).date()
-    return (context.get("date")==day.isoformat() and
-            all((t:=stamp(d.get("updated_at"))) and t<=now and t.astimezone(CARACAS).date()==day
-                for d in (context,history)))
+    context_at,history_at=input_stamps(history,context)
+    if not context_at or not history_at:
+        return False
+    try:
+        context_day=datetime.strptime(context.get("date"),"%Y-%m-%d").date()
+    except (TypeError,ValueError):
+        return False
+    # context.date is the Caracas day its collection started; it may lag
+    # updated_at by one day if collection crossed midnight, never more.
+    collected=context_at.astimezone(CARACAS).date()
+    if not collected-timedelta(days=1)<=context_day<=collected:
+        return False
+    return all(t<=now and now-t<=MAX_INPUT_AGE for t in (context_at,history_at))
+
+def require_fresh_inputs(history,context,now):
+    """Fail visibly instead of ending green without a capture."""
+    if fresh_inputs(history,context,now):
+        return
+    raise SystemExit(
+        "No se captura el cruce táctico: calendario o historial demasiado viejos "
+        f"o sin fecha válida (contexto: {context.get('updated_at')!r}, "
+        f"historial: {history.get('updated_at')!r}; máximo "
+        f"{MAX_INPUT_AGE.total_seconds()/3600:.0f} h). Se conserva la última "
+        "captura; actualiza primero el contexto y el historial de fútbol.")
+
+def capture_is_current(previous,history,context,now):
+    """True when the previous capture already used the newest inputs.
+
+    The date does not matter: if either input was refreshed after the
+    previous capture, a new capture is due even on the same Caracas day.
+    """
+    if not previous:
+        return False
+    last=stamp(previous.get("updated_at"))
+    stamps=input_stamps(history,context)
+    return bool(last and all(stamps) and last<=now and last>=max(stamps))
 
 def main():
     p=argparse.ArgumentParser()
@@ -227,12 +269,11 @@ def main():
     context=json.loads(Path("data/futbol/context.json").read_text())
     groups={code:{"season":l["season"],"league_id":l["league_id"],"events":{}}
             for code,l in history["competitions"].items()}
-    if args.daily and not fresh_inputs(history,context,now):
-        print("Calendario o rendimiento todavía no se actualizó hoy; se conserva la última captura táctica.")
-        return
+    if args.daily:
+        require_fresh_inputs(history,context,now)
     previous=json.loads(args.previous.read_text()) if args.previous and args.previous.is_file() else None
-    if args.daily and previous and (last:=stamp(previous.get("updated_at"))) and last<=now and last.astimezone(CARACAS).date()==now.astimezone(CARACAS).date():
-        print("Ya hay una captura táctica de hoy; no se repite la publicación.")
+    if args.daily and capture_is_current(previous,history,context,now):
+        print("La captura táctica ya usa el calendario e historial más recientes; no se repite la publicación.")
         return
     old=preserved(previous,history,now)
     for code, rows in old.items():groups[code]["events"].update(rows)

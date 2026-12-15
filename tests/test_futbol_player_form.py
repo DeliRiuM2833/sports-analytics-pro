@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import sys
 import unittest
 sys.path.insert(0,"scripts")
-from update_futbol_player_form import hydrate, select, valid_row, fixture_counts, sources_fresh
+from update_futbol_player_form import capture_is_current, hydrate, require_fresh_sources, select, valid_row, fixture_counts, sources_fresh
 
 NOW=datetime(2026,12,9,16,tzinfo=timezone.utc)
 
@@ -51,4 +51,21 @@ class PlayerCache(unittest.TestCase):
         self.assertFalse(valid_row("m_0",row,source,NOW))
         self.assertTrue(sources_fresh(h,c,NOW))
         h["updated_at"]=(NOW-timedelta(days=1)).isoformat()
+        self.assertTrue(sources_fresh(h,c,NOW)) # Freshness is age, not the date.
+        h["updated_at"]=(NOW-timedelta(hours=36,seconds=1)).isoformat()
         self.assertFalse(sources_fresh(h,c,NOW))
+    def test_freshness_by_age_and_recapture_after_input_refresh(self):
+        h,c=example()
+        # Refreshed Dec 8 late in Caracas, used Dec 9: only ~12.5 h old.
+        c["date"]="2026-12-08"
+        c["updated_at"]="2026-12-09T03:30:00+00:00"
+        h["updated_at"]="2026-12-09T03:45:00+00:00"
+        self.assertTrue(sources_fresh(h,c,NOW))
+        h["updated_at"]=(NOW-timedelta(hours=36,seconds=1)).isoformat()
+        with self.assertRaisesRegex(SystemExit,"demasiado viejos"):
+            require_fresh_sources(h,c,NOW)
+        h,c=example()
+        previous={"updated_at":NOW.isoformat()}
+        self.assertTrue(capture_is_current(previous,h,c,NOW))
+        h["updated_at"]=(NOW+timedelta(minutes=30)).isoformat()
+        self.assertFalse(capture_is_current(previous,h,c,NOW+timedelta(hours=1)))

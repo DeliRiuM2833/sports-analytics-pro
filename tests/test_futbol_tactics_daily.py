@@ -1,11 +1,11 @@
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from update_futbol_tactics import fresh_inputs, keep_complete, preserved, valid_row
+from update_futbol_tactics import capture_is_current, fresh_inputs, keep_complete, preserved, require_fresh_inputs, valid_row
 from verify_futbol_tactics_snapshot import verify
 
 NOW=datetime(2026,12,9,13,tzinfo=timezone.utc)
@@ -34,12 +34,33 @@ class TestTacticalDaily(unittest.TestCase):
     def test_valid_capture_accepts_explicit_zero(self):
         c,h,d=fixture()
         self.assertEqual(verify(d,h,c,daily=True)["both_five"],1)
-    def test_previous_date_is_never_used_as_todays_input(self):
+    def test_inputs_from_before_caracas_midnight_are_fresh_by_age(self):
         c,h,d=fixture()
-        h["updated_at"]="2026-12-09T03:30:00Z" # Still Dec 8 in Caracas.
+        # Refreshed Dec 8 late in Caracas, used Dec 9 morning: only ~9.5 h old.
+        c["date"]="2026-12-08"
+        c["updated_at"]="2026-12-09T03:30:00Z"
+        h["updated_at"]="2026-12-09T03:45:00Z"
+        self.assertTrue(fresh_inputs(h,c,NOW))
+    def test_stale_inputs_fail_visibly_instead_of_silent_skip(self):
+        c,h,d=fixture()
+        h["updated_at"]=(NOW-timedelta(hours=36,seconds=1)).isoformat()
         self.assertFalse(fresh_inputs(h,c,NOW))
-        with self.assertRaisesRegex(ValueError,"no son de hoy"):
+        with self.assertRaisesRegex(SystemExit,"demasiado viejos"):
+            require_fresh_inputs(h,c,NOW)
+        with self.assertRaisesRegex(ValueError,"demasiado viejos"):
             verify(d,h,c,daily=True)
+        h["updated_at"]=(NOW-timedelta(hours=36)).isoformat()
+        self.assertTrue(fresh_inputs(h,c,NOW))
+        h["updated_at"]=(NOW+timedelta(hours=1)).isoformat()
+        self.assertFalse(fresh_inputs(h,c,NOW))
+    def test_recapture_when_inputs_refresh_after_todays_capture(self):
+        c,h,d=fixture() # Inputs 10:00/11:00Z, capture 13:00Z Caracas morning.
+        self.assertTrue(capture_is_current(d,h,c,NOW))
+        h["updated_at"]="2026-12-09T12:30:00Z" # Still before the capture.
+        self.assertTrue(capture_is_current(d,h,c,NOW+timedelta(hours=1)))
+        h["updated_at"]="2026-12-09T13:30:00Z" # Refreshed after it, same day.
+        self.assertFalse(capture_is_current(d,h,c,NOW+timedelta(hours=1)))
+        self.assertFalse(capture_is_current(None,h,c,NOW))
     def test_mislabeled_sample_and_mismatched_signature_are_rejected(self):
         c,h,d=fixture()
         d["coverage"]["both_five"]=0
