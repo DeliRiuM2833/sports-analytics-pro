@@ -1,0 +1,28 @@
+name: Sonda campos fútbol PitchAPI
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_futbol_campos.py'
+      - '.github/workflows/probe-futbol-campos.yml'
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Sonda acotada (solo nombres de campos)
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python scripts/probe_futbol_campos.py | tee /tmp/sonda.txt
+      - name: Publicar resultado en el PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo '### Sonda PitchAPI (campos)'; echo '```'; head -c 12000 /tmp/sonda.txt; echo '```'; } > /tmp/comentario.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/comentario.md
