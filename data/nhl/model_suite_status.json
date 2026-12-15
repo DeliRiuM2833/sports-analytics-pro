@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T18:00:38.984106+00:00",
+  "updated_at": "2026-12-15T18:31:42.057112+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -3295,7 +3295,8 @@
       },
       "scope_eligible": true,
       "captured_components": [
-        "players"
+        "players",
+        "winner_inputs"
       ],
       "registered_channels": [
         "assists",
@@ -3304,15 +3305,33 @@
         "shots"
       ],
       "issues": {
-        "players_features": "Alineación sin estado verificable",
-        "winner_features": "away: Cobertura insuficiente de alineación: 14/18 (8 F, 6 D)",
-        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
+        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
       },
       "player_rejections": [
         {
           "side": "home",
           "player_id": "8476891",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8476456",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8479423",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8481167",
+          "reason": "Apariciones oficiales insuficientes o incoherentes"
+        },
+        {
+          "side": "away",
+          "player_id": "8476456",
+          "reason": "Figura con ausencia o disponibilidad incierta: disputed"
         }
       ],
       "review": null,
@@ -4989,11 +5008,6 @@
           "side": "home",
           "player_id": "8482194",
           "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8478542",
-          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         },
         {
           "side": "away",
@@ -15829,30 +15843,11 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: away"
+        "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 12/18 (12 F, 0 D)",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_rejections": [
-        {
-          "side": "home",
-          "player_id": "8477573",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8480157",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "home",
-          "player_id": "8481006",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8480113",
-          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
-        }
-      ],
+      "player_rejections": [],
       "review": null,
       "frozen": false,
       "forecasts": {
@@ -20797,7 +20792,7 @@
         {
           "side": "away",
           "player_id": "8475171",
-          "reason": "Figura con ausencia o disponibilidad incierta: disputed"
+          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
         }
       ],
       "review": null,
