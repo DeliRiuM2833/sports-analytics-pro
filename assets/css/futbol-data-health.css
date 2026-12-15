@@ -1,0 +1,17 @@
+/* Panel «Estado de los datos · Fútbol»: mismas tarjetas y colores que el
+   resto de la página (variables de futbol-context.css). El estado se lee
+   por texto en la insignia, no solo por color. */
+.fdh{margin-top:1rem}
+.fdh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.65rem}
+.fdh-entry{background:#101a24;border:1px solid var(--edge);border-radius:12px;padding:.7rem;min-width:0;overflow-wrap:anywhere}
+.fdh-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.fdh-entry h3{margin:0;font-size:1rem}
+.fdh-entry p{margin:.35rem 0 0}
+.fdh-badge{flex:none;font-size:.8rem;font-weight:700;padding:.23rem .55rem;border-radius:999px;border:1px solid var(--edge)}
+.fdh-fresh{background:#204037;color:#9ef1c7}
+.fdh-stale{background:#443923;color:#f5d78d}
+.fdh-unknown,.fdh-error{background:#462d37;color:#ffb8c6}
+.fdh-sources{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.3rem;color:var(--muted);font-size:.9rem}
+.fdh-sources strong{color:var(--ink);font-weight:600}
+.fdh-note{margin:.7rem 0 0}
+@media(max-width:470px){.fdh-grid{grid-template-columns:1fr}}
