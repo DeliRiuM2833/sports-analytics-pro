@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T17:31:12.759570+00:00",
+  "updated_at": "2026-12-15T18:00:38.984106+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -9611,7 +9611,9 @@
         "shots"
       ],
       "issues": {
-        "score_features": "Titular y resumen de portero sin cobertura verificable: home"
+        "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 14/18 (12 F, 2 D)",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
       "player_rejections": [],
       "review": null,
@@ -12778,21 +12780,11 @@
         "shots"
       ],
       "issues": {
-        "winner_features": "home: Titular y resumen de portero sin cobertura verificable",
-        "score_features": "Se necesitan 18 jugadores identificados, sin ausencia contradictoria y con puntos/TOI verificados: home"
+        "players_features": "Alineación sin estado verificable",
+        "winner_features": "home: Cobertura insuficiente de alineación: 5/18 (3 F, 2 D)",
+        "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
-      "player_rejections": [
-        {
-          "side": "home",
-          "player_id": "8482762",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
-        },
-        {
-          "side": "away",
-          "player_id": "8482124",
-          "reason": "Figura con ausencia o disponibilidad incierta: doubtful"
-        }
-      ],
+      "player_rejections": [],
       "review": null,
       "frozen": false,
       "forecasts": {
