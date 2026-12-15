@@ -15,9 +15,17 @@ from probe_futbol_pitchapi import APIError, http_api, ident, norm
 
 SIDES = ("home", "away")
 CARACAS = ZoneInfo("America/Caracas")
+# Field names confirmed by the bounded PitchAPI probe (PR #49 comment):
+# stats "All" period carries BallPossesion, passes, accurate_passes, fouls,
+# yellow_cards and red_cards; no ESPN fallback is needed for possession.
 KEYS = {"expectedgoalsopenplay":"open_xg","xgopenplay":"open_xg",
         "expectedgoalssetplay":"set_xg","xgsetplay":"set_xg",
-        "corners":"corners","yellowcards":"yellow_cards"}
+        "corners":"corners","yellowcards":"yellow_cards",
+        "ballpossesion":"possession","ballpossession":"possession",
+        "passes":"passes","accuratepasses":"accurate_passes",
+        "fouls":"fouls","redcards":"red_cards"}
+STAT_BOUNDS={"corners":90,"yellow_cards":50,"possession":100,"passes":2000,
+             "accurate_passes":2000,"fouls":60,"red_cards":10}
 def simple(s):
     return norm(s).replace(" ", "")
 
@@ -48,8 +56,8 @@ def stats(d, mid, row):
         for item in group.get("items",[]):
             key=KEYS.get(simple(item.get("key"))) or KEYS.get(simple(item.get("title")))
             if not key:continue
-            is_count=key in {"corners","yellow_cards"}
-            a,b=(number(item.get(s),90 if is_count else 30,is_count) for s in SIDES)
+            is_count=key in STAT_BOUNDS
+            a,b=(number(item.get(s),STAT_BOUNDS.get(key,30),is_count) for s in SIDES)
             if a is not None and b is not None:
                 found[key].append((a,b))
     for key, vals in found.items():
@@ -172,8 +180,11 @@ def select_jobs(history, context, now, *, days=7, cap=660):
 
 
 BOUNDS={"open_xg":30,"set_xg":30,"corners":90,"yellow_cards":50,
-        "ppda":300,"fast_break_xg":30,"wide_shots":100}
-COUNTS={"corners","yellow_cards","wide_shots"}
+        "ppda":300,"fast_break_xg":30,"wide_shots":100,
+        "possession":100,"passes":2000,"accurate_passes":2000,
+        "fouls":60,"red_cards":10}
+COUNTS={"corners","yellow_cards","wide_shots","possession","passes",
+        "accurate_passes","fouls","red_cards"}
 
 def valid_row(row, ref, now):
     if not isinstance(row,dict) or ref.get("status")!="verified" or row.get("regulation") is not True:
@@ -312,7 +323,7 @@ def main():
             count[code]["finales"]+=1
             for metric in row["metrics"]["home"].keys()&row["metrics"]["away"].keys():
                 count[code][metric]+=1
-    fields=("finales","open_xg","set_xg","corners","yellow_cards","ppda","fast_break_xg","wide_shots")
+    fields=("finales","open_xg","set_xg","corners","yellow_cards","ppda","fast_break_xg","wide_shots","possession","passes","accurate_passes","fouls","red_cards")
     lines=["| Liga | "+" | ".join(fields)+" |","| --- | "+" | ".join(["---:"]*len(fields))+" |"]
     for code,c in count.items():lines.append("| "+code+" | "+" | ".join(str(c[k]) for k in fields)+" |")
     fixtures={}
