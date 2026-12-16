@@ -1,4 +1,4 @@
-import {findForecast,rounded1x2} from './forecasts.mjs?v=4a364ea5c2f9';
+import {findForecast,rounded1x2} from './forecasts.mjs?v=b54354cc6a72';
 
 const markets=[
  ['winner','Ganador 1X2'],['match','Total de goles'],['teams','Goles por equipo'],

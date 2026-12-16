@@ -1,17 +1,17 @@
-import {healthKind,healthLabels,healthGroupNotes} from "./health-display.js?v=4a364ea5c2f9";
-import {readDecisionView,inspectDecisions,decisionsDetail} from "./decisions-health.js?v=4a364ea5c2f9";
-import {inspectCoreScore,coreScoreDetail} from './core-score-health.js?v=4a364ea5c2f9';
-import {inspectSuite,suiteStatusDetail} from './suite-model-health.js?v=4a364ea5c2f9';
-import {inspectTotalsStatus,totalsStatusDetail} from './totals-model-health.js?v=4a364ea5c2f9';
-import {inspectModelRisk,riskStatusDetail} from './risk-model-health.js?v=4a364ea5c2f9';
-import {inspectGoalsStatus,goalsStatusDetail} from './goals-model-health.js?v=4a364ea5c2f9';
-import { inspectModelStatus, modelStatusDetail } from './model-health.js?v=4a364ea5c2f9';
-import { inspectPlayers } from './players-health.js?v=4a364ea5c2f9';
-import { inspectLineups } from "./lineups-health.js?v=4a364ea5c2f9";
-import { inspectMatchupData } from "./matchup-health.js?v=4a364ea5c2f9";
-import { inspectGoalieStarters } from "./goalie-starters-health.js?v=4a364ea5c2f9";
-import { inspectGoalies } from "./goalie-health.js?v=4a364ea5c2f9";
-import { inspectSpecialTeams } from "./special-teams.js?v=4a364ea5c2f9";
+import {healthKind,healthLabels,healthGroupNotes} from "./health-display.js?v=b54354cc6a72";
+import {readDecisionView,inspectDecisions,decisionsDetail} from "./decisions-health.js?v=b54354cc6a72";
+import {inspectCoreScore,coreScoreDetail} from './core-score-health.js?v=b54354cc6a72';
+import {inspectSuite,suiteStatusDetail} from './suite-model-health.js?v=b54354cc6a72';
+import {inspectTotalsStatus,totalsStatusDetail} from './totals-model-health.js?v=b54354cc6a72';
+import {inspectModelRisk,riskStatusDetail} from './risk-model-health.js?v=b54354cc6a72';
+import {inspectGoalsStatus,goalsStatusDetail} from './goals-model-health.js?v=b54354cc6a72';
+import { inspectModelStatus, modelStatusDetail } from './model-health.js?v=b54354cc6a72';
+import { inspectPlayers } from './players-health.js?v=b54354cc6a72';
+import { inspectLineups } from "./lineups-health.js?v=b54354cc6a72";
+import { inspectMatchupData } from "./matchup-health.js?v=b54354cc6a72";
+import { inspectGoalieStarters } from "./goalie-starters-health.js?v=b54354cc6a72";
+import { inspectGoalies } from "./goalie-health.js?v=b54354cc6a72";
+import { inspectSpecialTeams } from "./special-teams.js?v=b54354cc6a72";
 // special-teams-health-v1
 // advanced-data-health-v1
 const zone = "America/Caracas";

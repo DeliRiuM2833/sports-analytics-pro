@@ -4,7 +4,7 @@
 // Sackmann (CC BY-NC-SA 4.0) + TennisMyLife reciente, y el registro
 // prospectivo de pronósticos capturados antes del partido. Sin
 // recomendaciones hasta que le gane consistentemente a la referencia.
-import { findPlayer } from './performance.mjs?v=4a364ea5c2f9';
+import { findPlayer } from './performance.mjs?v=b54354cc6a72';
 
 export const MIN_MATCHES = 20;
 

@@ -9,7 +9,7 @@
 // declara «sin datos guardados», nunca se inventa un historial.
 import {
   decimal1, normalizeName, pct, recordLabel, surfaceName, winShare,
-} from './performance.mjs?v=4a364ea5c2f9';
+} from './performance.mjs?v=b54354cc6a72';
 
 export function pairKey(keyA, keyB) {
   return [keyA, keyB].sort().join('|');
