@@ -50,9 +50,12 @@ recomienda apostar.
   récord por superficie, rendimiento contra tipos de rival y
   carga/descanso aproximado, desde agregados derivados de
   TennisMyLife (atribución visible; WTA con rezago declarado y fecha
-  real). Cruce de estilos, enfrentamiento directo y modelo Elo en
-  evaluación llegan en bloques siguientes. Ver
-  `docs/tenis-contexto.md` y `docs/tenis-rendimiento.md`.
+  real), más cruce de estilos «dónde puede hacer daño cada jugador»
+  y enfrentamiento directo histórico (archivo de Jeff Sackmann,
+  CC BY-NC-SA 4.0, más lo reciente de TennisMyLife; solo agregados
+  derivados). El modelo Elo en evaluación llega en el bloque
+  siguiente. Ver `docs/tenis-contexto.md`,
+  `docs/tenis-rendimiento.md` y `docs/tenis-cruce-cara-a-cara.md`.
 
 ### Registro de apuestas (`registro-apuestas.html`)
 

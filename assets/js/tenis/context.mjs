@@ -9,11 +9,16 @@
 // «sin datos guardados». La fecha de cada partido guardado es la de
 // INICIO de su torneo: forma, carga y descanso son aproximados y WTA
 // puede venir con rezago, siempre con su fecha real visible.
-// Cruce de estilos, enfrentamiento directo y Elo: próximos bloques.
+// Cruce de estilos (desde los agregados de temporada) y cara a cara
+// histórico (data/tenis/matchup-{atp,wta}.json: archivo Sackmann CC BY-NC-SA
+// 4.0 + TennisMyLife reciente): fase 3. Elo: próximo bloque.
 import {
   comparisonRows, findPlayer, formRecord, handLabel, howToRead, pct,
   periodLabel, recordLabel, returnRows, serveRows, surfaceName, winShare,
-} from './performance.mjs?v=7a61f4b20a98';
+} from './performance.mjs?v=ef68837897c5';
+import {
+  findHeadToHead, styleCross, styleReading,
+} from './matchup.mjs?v=ef68837897c5';
 
 const zone = 'America/Caracas';
 const iso = new Intl.DateTimeFormat('en-CA', {
@@ -106,6 +111,7 @@ function init() {
   const state = {
     tour: 'atp', day: null, matchId: null, tab: 'resumen',
     period: 'season', data: null, perf: null, perfError: false,
+    h2h: null, h2hError: false,
   };
   const gamesBox = document.getElementById('games');
   const matchBox = document.getElementById('match');
@@ -152,9 +158,26 @@ function init() {
           'cargando los agregados guardados…']);
       }
     }
+    for (const tour of ['atp', 'wta']) {
+      const name = `Cara a cara ${tour.toUpperCase()} (Sackmann + TennisMyLife)`;
+      const block = state.h2h?.tours?.[tour];
+      if (block) {
+        rows.push([name, performanceFreshness(block.source_through),
+          `archivo Sackmann hasta el ${dayLabel(block.archive_through)}, `
+          + `con lo reciente hasta el ${dayLabel(block.source_through)} `
+          + '(inicio del último torneo con cruces)'
+          + (tour === 'wta' ? '; rezago WTA declarado' : '')]);
+      } else if (state.h2hError) {
+        rows.push([name, { label: 'Sin datos guardados', tone: 'old' },
+          'no se pudo cargar matchup-atp/wta.json']);
+      } else {
+        rows.push([name, { label: 'Cargando', tone: 'warn' },
+          'cargando el cara a cara guardado…']);
+      }
+    }
     rows.push(
-      ['Cruce de estilos y enfrentamiento directo',
-        { label: 'Próximo bloque', tone: 'warn' }, 'fase 3, todavía sin datos'],
+      ['Cruce de estilos', { label: 'Calculado', tone: '' },
+        'desde los agregados de temporada de forma y saque/resto'],
       ['Pronóstico Elo', { label: 'En evaluación', tone: 'warn' },
         'fase 4, sin recomendaciones'],
     );
@@ -346,6 +369,138 @@ function init() {
     return [pa, pb];
   }
 
+
+  // Cruce de estilos + cara a cara (fase 3), tras el «Cómo leerlo»
+  // general y antes de carga/descanso, como en la maqueta aprobada.
+  function renderMatchup(match, tournament, pa, pb) {
+    const [a, b] = match.players;
+    const surface = tournament?.surface?.type || null;
+    matchBox.append(el('h3', '',
+      'Cruce de estilos: dónde puede hacer daño cada jugador'));
+    matchBox.append(el('p', 'muted',
+      'Como el matchup táctico de NBA/NHL: no quién es mejor en '
+      + 'general, sino qué arma de cada uno choca contra qué debilidad '
+      + 'del otro. El cara a cara de abajo suma contexto a este cruce. '
+      + `Números de la temporada ${state.perf?.season || ''}.`));
+    const cross = styleCross(pa, pb, a.name, b.name);
+    if (!cross) {
+      matchBox.append(el('p', 'muted',
+        'Sin datos guardados para el cruce de estilos: faltan los '
+        + 'agregados de temporada de uno de los dos y no se inventa '
+        + 'una lectura.'));
+    } else {
+      const grid = el('div', 'grid2');
+      for (const [name, bullets] of [[a.name, cross.damageA],
+        [b.name, cross.damageB]]) {
+        const card = el('div', 'card');
+        card.append(el('h4', '', `Dónde puede dañar ${name}`));
+        const list = el('ul');
+        for (const bullet of bullets) {
+          const item = el('li');
+          item.append(el('strong', '', `${bullet.title}: `),
+            document.createTextNode(`${bullet.text}.`));
+          list.append(item);
+        }
+        card.append(list);
+        grid.append(card);
+      }
+      matchBox.append(grid);
+      const wrap = el('div', 'scroll');
+      const table = el('table');
+      const head = el('tr');
+      for (const text of ['Cruce', 'Arma', 'Debilidad que ataca', 'Lectura']) {
+        head.append(el('th', '', text));
+      }
+      table.append(head);
+      for (const row of cross.rows) {
+        const tr = el('tr');
+        tr.append(el('td', '', row.label), el('td', '', row.weapon),
+          el('td', '', row.weakness), el('td', 'read', row.reading));
+        table.append(tr);
+      }
+      wrap.append(table);
+      matchBox.append(wrap);
+    }
+
+    matchBox.append(el('h3', '', 'Enfrentamiento directo'));
+    let h2h = null;
+    if (!state.h2h?.tours?.[state.tour] && state.h2hError) {
+      matchBox.append(el('p', 'muted',
+        'Sin datos guardados de cara a cara: no se pudo cargar '
+        + `matchup-${state.tour}.json.`));
+    } else if (!state.h2h?.tours?.[state.tour]) {
+      matchBox.append(el('p', 'muted', 'Cargando el cara a cara guardado…'));
+    } else {
+      h2h = findHeadToHead(state.h2h.tours[state.tour], a.name, b.name);
+      if (h2h.status === 'unknown') {
+        matchBox.append(el('p', 'muted',
+          `Sin datos guardados para ${h2h.missing.join(' ni ')}: el `
+          + 'cruce con el historial es por nombre y solo se guardan '
+          + 'jugadores de la temporada en curso o la anterior. No se '
+          + 'inventa un historial.'));
+      } else if (h2h.status === 'never') {
+        matchBox.append(el('p', 'muted',
+          'Sin cruces guardados entre ambos desde '
+          + `${state.h2h.tours[state.tour].archive_from}: sería su `
+          + 'primer enfrentamiento en el historial guardado.'));
+      } else {
+        const [wa, wb] = h2h.wins;
+        const bySurface = ['dura', 'arcilla', 'grama']
+          .map((key) => {
+            const rec = h2h.surfaces[key] || [0, 0];
+            return `En ${surfaceName(key).toLowerCase()}: ${rec[0]}-${rec[1]}`;
+          }).join(' · ');
+        const summary = el('p');
+        summary.append(document.createTextNode('Serie total: '),
+          el('strong', '', `${a.name} ${wa} – ${wb} ${b.name}`),
+          document.createTextNode(` · ${bySurface}`
+            + (h2h.last.length
+              ? ` · Último cruce: ${h2h.last[0].t}, ganó `
+                + `${h2h.last[0].winner} ${h2h.last[0].sc}`
+              : '')));
+        matchBox.append(summary);
+        const wrap = el('div', 'scroll');
+        const table = el('table');
+        const head = el('tr');
+        for (const text of ['Fecha*', 'Torneo', 'Superficie', 'Ronda',
+          'Marcador', 'Ganador']) {
+          head.append(el('th', '', text));
+        }
+        table.append(head);
+        for (const meeting of h2h.last) {
+          const tr = el('tr');
+          tr.append(el('td', '', dayLabel(meeting.d)),
+            el('td', '', meeting.t),
+            el('td', '', meeting.s ? surfaceName(meeting.s) : 'Sin confirmar'),
+            el('td', '', meeting.r || '—'),
+            el('td', '', meeting.sc || '—'),
+            el('td', 'best', meeting.winner));
+          table.append(tr);
+        }
+        wrap.append(table);
+        matchBox.append(wrap, el('p', 'muted',
+          '* Fecha de inicio del torneo, no del partido. Marcador desde '
+          + 'la perspectiva del ganador. Serie desde '
+          + `${state.h2h.tours[state.tour].archive_from}; un cruce `
+          + 'anterior no aparece.'));
+      }
+    }
+    const reading = styleReading(pa, pb, a.name, b.name, h2h, surface);
+    if (reading) {
+      const box = el('div', 'reading');
+      box.append(el('h3', '', 'Cómo leerlo · cruce de estilos'),
+        el('p', '', reading));
+      matchBox.append(box);
+    }
+    if (state.h2h) {
+      matchBox.append(el('p', 'muted',
+        'Cara a cara derivado del archivo de Jeff Sackmann (espejo '
+        + 'Aneeshers/tennis-sackmann-archive), licencia CC BY-NC-SA 4.0, '
+        + 'más lo reciente de TennisMyLife (uso personal no comercial); '
+        + 'solo agregados derivados, no se publica la base cruda.'));
+    }
+  }
+
   function renderResumen(match, tournament) {
     const [a, b] = match.players;
     const found = perfOrNote(match, matchBox);
@@ -365,14 +520,15 @@ function init() {
     const rows = comparisonRows(pa, pb, a.name, b.name, surface);
     matchBox.append(comparisonTable(rows, a.name, b.name));
     if (pa && pb) matchBox.append(readingBox('Cómo leerlo', rows, a.name, b.name));
+    renderMatchup(match, tournament, pa, pb);
     matchBox.append(el('h3', '', 'Carga y descanso (aproximado)'));
     matchBox.append(comparisonTable(
       loadRows(pa, pb, a.name, b.name), a.name, b.name, 'Contexto'));
     const note = perfNote();
     if (note) matchBox.append(note);
     matchBox.append(el('p', 'muted',
-      'Cruce de estilos, enfrentamiento directo y pronóstico Elo en '
-      + 'evaluación: próximos bloques (fases 3 y 4), todavía sin datos.'));
+      'Pronóstico Elo en evaluación: próximo bloque (fase 4), '
+      + 'todavía sin datos ni recomendaciones.'));
   }
 
   function renderServeReturn(match, tournament, kind) {
@@ -575,12 +731,37 @@ function init() {
         'Sin datos guardados de forma y saque/resto: no se pudo cargar '
         + 'performance.json.'));
     }
+    if (state.h2h) {
+      for (const tour of ['atp', 'wta']) {
+        const block = state.h2h.tours[tour];
+        if (!block) continue;
+        const cov = block.coverage;
+        matchBox.append(el('p', 'muted',
+          `Cara a cara ${tour.toUpperCase()}: ${cov.pairs} parejas y `
+          + `${cov.meetings} cruces entre ${cov.players} jugadores `
+          + `actuales, desde ${block.archive_from}; archivo Sackmann `
+          + `hasta el ${dayLabel(block.archive_through)} y lo reciente `
+          + `de TennisMyLife hasta el ${dayLabel(block.source_through)} `
+          + '(inicio del último torneo con cruces)'
+          + (tour === 'wta' ? '. Rezago WTA declarado' : '') + '.'));
+      }
+      matchBox.append(el('p', 'muted',
+        'Fuente del cara a cara: archivo de Jeff Sackmann (espejo '
+        + 'Aneeshers/tennis-sackmann-archive), licencia CC BY-NC-SA 4.0 '
+        + '(atribución, no comercial, derivados con la misma licencia), '
+        + 'más lo reciente de TennisMyLife. Solo agregados derivados; '
+        + 'no se publica la base cruda. El cruce de estilos se calcula '
+        + 'desde los agregados de temporada de forma y saque/resto.'));
+    } else if (state.h2hError) {
+      matchBox.append(el('p', 'muted',
+        'Sin datos guardados de cara a cara: no se pudo cargar '
+        + 'matchup-atp/wta.json.'));
+    }
     matchBox.append(el('p', 'muted',
       'Jornada, ranking y foto: ESPN (ranking top 150 sin fecha en la '
       + 'fuente, foto parcial con iniciales de respaldo). Superficie '
-      + 'por tabla propia; desconocida = sin confirmar. Cruce de '
-      + 'estilos y enfrentamiento directo (fase 3) y pronóstico Elo en '
-      + 'evaluación (fase 4): próximos bloques, sin recomendaciones.'));
+      + 'por tabla propia; desconocida = sin confirmar. Pronóstico Elo '
+      + 'en evaluación (fase 4): próximo bloque, sin recomendaciones.'));
   }
 
   function renderMatch() {
@@ -690,6 +871,24 @@ function init() {
 
   // Forma/saque/resto degrada honesto: si no carga, la jornada sigue y
   // los bloques declaran «sin datos guardados».
+  Promise.allSettled(['atp', 'wta'].map((tour) =>
+    load(`data/tenis/matchup-${tour}.json`)))
+    .then((results) => {
+      const tours = {};
+      results.forEach((result, i) => {
+        if (result.status === 'fulfilled') {
+          tours[['atp', 'wta'][i]] = result.value;
+        }
+      });
+      if (Object.keys(tours).length) state.h2h = { tours };
+      if (Object.keys(tours).length < 2) state.h2hError = true;
+    })
+    .finally(() => {
+      if (!state.data) return;
+      renderHealth();
+      renderMatch();
+    });
+
   load('data/tenis/performance.json')
     .then((data) => { state.perf = data; })
     .catch(() => { state.perfError = true; })
