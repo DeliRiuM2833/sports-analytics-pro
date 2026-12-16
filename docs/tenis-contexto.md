@@ -24,9 +24,11 @@ ESPN sin clave (la misma vía no oficial que ya usa el repo):
 ## Superficie
 
 ESPN no la trae. Sale de una tabla propia torneo → superficie en
-`scripts/update_tenis_context.py` (grandes, Masters/WTA 1000 y
-finales). Torneo desconocido = «superficie sin confirmar», nunca
-adivinada.
+`scripts/update_tenis_context.py` (grandes, Masters/WTA 1000,
+finales y torneos menores verificados uno a uno, como el Open BLS
+de Limoges WTA 125: dura bajo techo según la ficha oficial WTA,
+verificado el 2026-12-16). Torneo desconocido = «superficie sin
+confirmar», nunca adivinada.
 
 ## Foto del jugador
 

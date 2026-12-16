@@ -49,6 +49,9 @@ SURFACES = {
     'asb classic': ('dura', False),
     'hong kong tennis open': ('dura', False),
     'canberra international': ('dura', False),
+    # WTA 125; dura bajo techo según la ficha oficial WTA del torneo
+    # (verificado el 2026-12-16).
+    'open bls de limoges': ('dura', True),
 }
 
 ROUNDS = {
