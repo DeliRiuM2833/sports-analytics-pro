@@ -4,8 +4,8 @@ Primera fase de la sección de tenis, según la maqueta aprobada por
 Jesus el 2026-12-15. Este bloque trae la jornada de singles ATP/WTA.
 La forma, la superficie y el saque/resto llegaron en la fase 2 (ver
 `docs/tenis-rendimiento.md`); cruce de estilos, enfrentamiento
-directo y modelo Elo llegan en PR siguientes, cada uno con su OK
-antes de fusionar.
+directo en la fase 3 y el modelo Elo en evaluación en la fase 4,
+cada uno con su OK antes de fusionar.
 
 ## Fuente
 

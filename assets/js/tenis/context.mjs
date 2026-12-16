@@ -11,14 +11,22 @@
 // puede venir con rezago, siempre con su fecha real visible.
 // Cruce de estilos (desde los agregados de temporada) y cara a cara
 // histórico (data/tenis/matchup-{atp,wta}.json: archivo Sackmann CC BY-NC-SA
-// 4.0 + TennisMyLife reciente): fase 3. Elo: próximo bloque.
+// 4.0 + TennisMyLife reciente): fase 3.
+// Elo general y por superficie en evaluación (data/tenis/elo.json:
+// semilla Sackmann + TennisMyLife, pronóstico capturado antes del
+// partido y evaluado contra moneda y favorito por ranking): fase 4,
+// sin recomendaciones hasta ganarle consistentemente a la referencia.
 import {
   comparisonRows, findPlayer, formRecord, handLabel, howToRead, pct,
   periodLabel, recordLabel, returnRows, serveRows, surfaceName, winShare,
-} from './performance.mjs?v=ef68837897c5';
+} from './performance.mjs?v=4a364ea5c2f9';
 import {
   findHeadToHead, styleCross, styleReading,
-} from './matchup.mjs?v=ef68837897c5';
+} from './matchup.mjs?v=4a364ea5c2f9';
+import {
+  eloLabel, evaluationLabel, findForecast, findRating,
+  forecastReading,
+} from './elo.mjs?v=4a364ea5c2f9';
 
 const zone = 'America/Caracas';
 const iso = new Intl.DateTimeFormat('en-CA', {
@@ -111,7 +119,7 @@ function init() {
   const state = {
     tour: 'atp', day: null, matchId: null, tab: 'resumen',
     period: 'season', data: null, perf: null, perfError: false,
-    h2h: null, h2hError: false,
+    h2h: null, h2hError: false, elo: null, eloError: false,
   };
   const gamesBox = document.getElementById('games');
   const matchBox = document.getElementById('match');
@@ -178,8 +186,30 @@ function init() {
     rows.push(
       ['Cruce de estilos', { label: 'Calculado', tone: '' },
         'desde los agregados de temporada de forma y saque/resto'],
+    );
+    for (const tour of ['atp', 'wta']) {
+      const name = `Elo ${tour.toUpperCase()} (Sackmann + TennisMyLife)`;
+      const block = state.elo?.tours?.[tour];
+      if (block) {
+        rows.push([name, performanceFreshness(block.source_through),
+          `datos hasta el ${dayLabel(block.source_through)} `
+          + '(inicio del último torneo con partidos)'
+          + (tour === 'wta' ? '; rezago WTA declarado' : '')]);
+      } else if (state.eloError) {
+        rows.push([name, { label: 'Sin datos guardados', tone: 'old' },
+          'no se pudo cargar elo.json']);
+      } else {
+        rows.push([name, { label: 'Cargando', tone: 'warn' },
+          'cargando los ratings guardados…']);
+      }
+    }
+    rows.push(
       ['Pronóstico Elo', { label: 'En evaluación', tone: 'warn' },
-        'fase 4, sin recomendaciones'],
+        state.elo
+          ? evaluationLabel(state.elo.evaluation)
+            + ' Sin recomendaciones.'
+          : 'captura prepartido contra moneda y ranking, '
+            + 'sin recomendaciones'],
     );
     return rows;
   }
@@ -501,6 +531,84 @@ function init() {
     }
   }
 
+  // Pronóstico Elo en evaluación (fase 4): probabilidad solo desde la
+  // captura prepartido guardada; sin captura se muestran los ratings
+  // y se declara, nunca se calcula una probabilidad al vuelo.
+  function renderElo(match, tournament) {
+    const [a, b] = match.players;
+    const surface = tournament?.surface?.type || null;
+    matchBox.append(el('h3', '', 'Pronóstico Elo · en evaluación'));
+    matchBox.append(el('p', 'muted',
+      'Modelo en evaluación, sin recomendaciones: probabilidad '
+      + 'capturada antes del partido y comparada contra la moneda y '
+      + 'el favorito por ranking. No se activa ninguna decisión '
+      + 'hasta que le gane consistentemente a la referencia.'));
+    if (state.eloError) {
+      matchBox.append(el('p', 'muted',
+        'Sin datos guardados de Elo: no se pudo cargar elo.json.'));
+      return;
+    }
+    if (!state.elo) {
+      matchBox.append(el('p', 'muted', 'Cargando el Elo guardado…'));
+      return;
+    }
+    const block = state.elo.tours[state.tour];
+    const ratings = match.players.map(
+      (p) => findRating(block?.players, p.name));
+    const forecast = findForecast(state.elo, state.tour, match);
+    if (forecast) {
+      const summary = el('p');
+      summary.append(
+        el('strong', '',
+          `${a.name} ${pct(forecast.p[0])} – ${pct(forecast.p[1])} `
+          + `${b.name}`),
+        document.createTextNode(
+          ` · capturado el ${dayLabel(localDay(forecast.captured_at))} `
+          + `a las ${timeLabel(forecast.captured_at)} Caracas, antes `
+          + 'del partido'
+          + (forecast.surface
+            ? `, con Elo de ${surfaceName(forecast.surface).toLowerCase()}`
+            : ', solo con Elo general porque la superficie está sin '
+              + 'confirmar')
+          + '.'));
+      matchBox.append(summary);
+      const box = el('div', 'reading');
+      box.append(el('h3', '', 'Cómo leerlo · Elo'),
+        el('p', '', forecastReading(forecast, a.name, b.name)));
+      matchBox.append(box);
+    } else if (match.state === 'pre') {
+      matchBox.append(el('p', 'muted',
+        'Este partido todavía no tiene captura prepartido del modelo '
+        + '(se captura con al menos 15 minutos de margen y hasta 3 '
+        + 'días antes, solo si ambos tienen Elo suficiente). No se '
+        + 'muestra una probabilidad calculada al vuelo.'));
+    } else {
+      matchBox.append(el('p', 'muted',
+        'Este partido no quedó capturado antes de jugarse, así que '
+        + 'no tiene pronóstico del modelo ni entra en la evaluación.'));
+    }
+    const rows = match.players.map((player, i) => manualRow(
+      player.name,
+      eloLabel(ratings[i], surface),
+      forecast
+        ? `captura: Elo efectivo `
+          + `${Math.round(forecast.players[i].elo_effective)}`
+        : 'sin captura',
+      ratings[i] ? 'historial desde 2015' : 'sin cruce por nombre',
+    ));
+    matchBox.append(comparisonTable(rows, 'Elo guardado',
+      'En la captura', 'Jugador'));
+    matchBox.append(el('p', 'muted',
+      `${evaluationLabel(state.elo.evaluation)} Elo derivado del `
+      + 'archivo de Jeff Sackmann (licencia CC BY-NC-SA 4.0) más lo '
+      + 'reciente de TennisMyLife; solo agregados derivados, no se '
+      + 'publica la base cruda. Datos '
+      + `${state.tour.toUpperCase()} hasta el `
+      + `${dayLabel(block.source_through)} (inicio del último torneo `
+      + 'con partidos)'
+      + (state.tour === 'wta' ? '; rezago WTA declarado' : '') + '.'));
+  }
+
   function renderResumen(match, tournament) {
     const [a, b] = match.players;
     const found = perfOrNote(match, matchBox);
@@ -510,6 +618,7 @@ function init() {
           `${a.name} (${rankingLabel(a).toLowerCase()}) contra ${b.name} `
           + `(${rankingLabel(b).toLowerCase()}) en ${tournament?.name || 'el torneo'}, `
           + `${surfaceLabel(tournament).toLowerCase()}, ${match.round.toLowerCase()}.`));
+      renderElo(match, tournament);
       return;
     }
     const [pa, pb] = found;
@@ -526,9 +635,7 @@ function init() {
       loadRows(pa, pb, a.name, b.name), a.name, b.name, 'Contexto'));
     const note = perfNote();
     if (note) matchBox.append(note);
-    matchBox.append(el('p', 'muted',
-      'Pronóstico Elo en evaluación: próximo bloque (fase 4), '
-      + 'todavía sin datos ni recomendaciones.'));
+    renderElo(match, tournament);
   }
 
   function renderServeReturn(match, tournament, kind) {
@@ -757,11 +864,43 @@ function init() {
         'Sin datos guardados de cara a cara: no se pudo cargar '
         + 'matchup-atp/wta.json.'));
     }
+    if (state.elo) {
+      for (const tour of ['atp', 'wta']) {
+        const block = state.elo.tours[tour];
+        const cov = block.coverage;
+        matchBox.append(el('p', 'muted',
+          `Elo ${tour.toUpperCase()}: ${cov.players} jugadores `
+          + `actuales con rating (${cov.with_min_matches} con muestra `
+          + `suficiente), calculado sobre ${cov.meetings} partidos `
+          + `desde ${block.archive_from}; archivo Sackmann hasta el `
+          + `${dayLabel(block.archive_through)} y lo reciente de `
+          + `TennisMyLife hasta el ${dayLabel(block.source_through)} `
+          + '(inicio del último torneo con partidos)'
+          + (tour === 'wta' ? '. Rezago WTA declarado' : '') + '.'));
+      }
+      matchBox.append(el('p', 'muted',
+        'Modelo Elo en evaluación: cada pronóstico se captura antes '
+        + 'del partido (margen de 15 minutos, hasta 3 días antes) y '
+        + 'queda inmutable en el registro publicado en Git, que es '
+        + 'su prueba de fecha. Se evalúa con Brier contra la moneda '
+        + 'y el favorito por ranking. '
+        + `${evaluationLabel(state.elo.evaluation)} Sin `
+        + 'recomendaciones ni centro de decisiones activo hasta que '
+        + 'le gane consistentemente a la referencia. Fuente del '
+        + 'Elo: archivo de Jeff Sackmann (espejo '
+        + 'Aneeshers/tennis-sackmann-archive), licencia CC BY-NC-SA '
+        + '4.0, más lo reciente de TennisMyLife; solo agregados '
+        + 'derivados, no se publica la base cruda. Sin cruce por '
+        + 'nombre o con menos de 20 partidos en el historial, no se '
+        + 'captura pronóstico y se declara sin Elo suficiente.'));
+    } else if (state.eloError) {
+      matchBox.append(el('p', 'muted',
+        'Sin datos guardados de Elo: no se pudo cargar elo.json.'));
+    }
     matchBox.append(el('p', 'muted',
       'Jornada, ranking y foto: ESPN (ranking top 150 sin fecha en la '
       + 'fuente, foto parcial con iniciales de respaldo). Superficie '
-      + 'por tabla propia; desconocida = sin confirmar. Pronóstico Elo '
-      + 'en evaluación (fase 4): próximo bloque, sin recomendaciones.'));
+      + 'por tabla propia; desconocida = sin confirmar.'));
   }
 
   function renderMatch() {
@@ -892,6 +1031,16 @@ function init() {
   load('data/tenis/performance.json')
     .then((data) => { state.perf = data; })
     .catch(() => { state.perfError = true; })
+    .finally(() => {
+      if (!state.data) return;
+      renderHealth();
+      renderMatch();
+    });
+
+  // Elo en evaluación degrada honesto igual que los demás bloques.
+  load('data/tenis/elo.json')
+    .then((data) => { state.elo = data; })
+    .catch(() => { state.eloError = true; })
     .finally(() => {
       if (!state.data) return;
       renderHealth();
