@@ -1,5 +1,5 @@
-import { loadPlayerStatistics, renderPlayerStatistics, injuryImpact } from './player-statistics.js?v=1d81e1739bac';
-import { inspectLineups } from './lineups-health.js?v=1d81e1739bac';
+import { loadPlayerStatistics, renderPlayerStatistics, injuryImpact } from './player-statistics.js?v=e4de616cfbc5';
+import { inspectLineups } from './lineups-health.js?v=e4de616cfbc5';
 
 const zone = 'America/Caracas';
 const status = {projected:'Proyectada',confirmed:'Confirmada',disputed:'Por verificar',pending:'Pendiente',partial:'Parcial'};

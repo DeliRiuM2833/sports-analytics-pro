@@ -1,4 +1,4 @@
-import {el, when} from "./shared.js?v=1d81e1739bac";
+import {el, when} from "./shared.js?v=e4de616cfbc5";
 
 const sides = ["away","home"];
 const ranges = [["five","Últimos 5"],["ten","Últimos 10"],["season","Temporada"]];
