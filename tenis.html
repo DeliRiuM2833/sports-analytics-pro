@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tenis | Sports Analytics Pro</title>
+<link rel="stylesheet" href="assets/css/tenis-context.css?v=e4de616cfbc5">
+<script type="module" src="assets/js/tenis/context.mjs?v=e4de616cfbc5"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Sports Analytics Pro</a>
+<nav aria-label="Deportes"><a href="index.html">NHL</a><a href="nba.html">NBA</a><a href="futbol.html">Fútbol</a><a href="tenis.html" aria-current="page">Tenis</a><a href="registro-apuestas.html">Registro de apuestas</a></nav></header>
+<main>
+<div class="intro"><div><h1>Tenis</h1><p>Contexto, forma, superficie, saque y resto</p></div><span class="zone">Caracas · UTC−04:00</span></div>
+<nav class="selects" aria-label="Rama">
+  <button id="btn-atp" type="button" aria-pressed="true">ATP</button>
+  <button id="btn-wta" type="button" aria-pressed="false">WTA</button>
+</nav>
+<p id="data-state" class="notice" role="status">Cargando los datos guardados…</p>
+<div class="dashboard">
+<section class="panel" aria-labelledby="schedule-title">
+<h2 id="schedule-title">Jornada</h2>
+<div class="days"><button id="prev" type="button" aria-label="Fecha anterior">‹</button><span id="date"></span><button id="next" type="button" aria-label="Fecha siguiente">›</button></div>
+<div id="games" class="games" aria-label="Partidos disponibles"></div>
+<h3>Estado de los datos · Tenis</h3>
+<div id="tenis-health" class="health" aria-live="polite"><p class="muted">Cargando el estado de los datos…</p></div>
+</section>
+<section class="panel" aria-labelledby="detail-title">
+<h2 id="detail-title">Ficha del partido</h2>
+<div id="match" aria-live="polite"></div>
+</section>
+</div>
+<footer><span>Actualización diaria · No es un marcador en vivo</span><span id="updated"></span></footer>
+</main>
+</body>
+</html>

@@ -39,12 +39,22 @@ recomienda apostar.
 - Contexto, alineaciones, forma de jugadores y porteros, cruce táctico y
   pronósticos experimentales.
 
+### Tenis (`tenis.html`)
+
+- Jornada de singles ATP y WTA con selector de rama, torneo,
+  superficie (tabla propia; sin confirmar cuando el torneo no está en
+  la tabla), ronda, hora Caracas, ranking top 150 y foto parcial con
+  iniciales de respaldo.
+- Fase 1 de la sección: forma, saque/resto, cruce de estilos,
+  enfrentamiento directo y modelo Elo en evaluación llegan en bloques
+  siguientes. Ver `docs/tenis-contexto.md`.
+
 ### Registro de apuestas (`registro-apuestas.html`)
 
 - Registro manual de apuestas con su resultado y el cálculo de ganancia
   neta y ROI. Es solo un cuaderno de seguimiento: no coloca apuestas.
 
-Tenis, MLB y NFL aparecen en el menú como «Próximamente»: todavía no
+MLB y NFL aparecen en el menú como «Próximamente»: todavía no
 existen en la página.
 
 ## Proyecciones
@@ -138,6 +148,7 @@ y abrir `http://localhost:8000/` en el navegador.
 - `index.html`, `partido.html`: NHL.
 - `nba.html`, `nba-partido.html`: NBA.
 - `futbol.html`: fútbol.
+- `tenis.html`: tenis.
 - `registro-apuestas.html`: registro manual de apuestas.
 - `assets/`: estilos y JavaScript de la interfaz.
 - `data/`: datos publicados por los bots, por deporte.

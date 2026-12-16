@@ -1,0 +1,54 @@
+name: Actualizar jornada y contexto de tenis
+# Horario moderado (repo público, minutos ilimitados). Ver docs/modo-ahorro-actions.md
+
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tenis-contexto-publicacion
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Descargar y comprobar la jornada ATP y WTA
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_tenis_context.py
+          output="$RUNNER_TEMP/tenis/context.json"
+          python scripts/update_tenis_context.py --output "$output"
+          python scripts/update_tenis_context.py --verify "$output" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tenis-contexto-validado
+          path: ${{ runner.temp }}/tenis/context.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publicar:
+    needs: preparar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tenis-contexto-validado
+          path: ${{ runner.temp }}/tenis
+      - name: Publicar únicamente contexto de tenis
+        run: bash scripts/publish_tenis_context.sh "$RUNNER_TEMP/tenis/context.json"

@@ -14,7 +14,7 @@ for name in ("index.html","nba.html","futbol.html"):
     assert "registro-apuestas.html" in (root/name).read_text(), name
 script="""
 <script type="module">
-import {KEY} from "./assets/js/bet-log-model.mjs?v=1d81e1739bac";
+import {KEY} from "./assets/js/bet-log-model.mjs?v=e4de616cfbc5";
 const get=id=>document.getElementById(id);
 const set=(id,v)=>{get(id).value=v;get(id).dispatchEvent(new Event('change'));};
 const submit=id=>get(id).requestSubmit();
