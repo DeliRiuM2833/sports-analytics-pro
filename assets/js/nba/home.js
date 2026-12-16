@@ -1,4 +1,4 @@
-import {el,loadData,gameHeader,when,saveButton,following} from "./shared.js?v=8cd0bdfadb40";
+import {el,loadData,gameHeader,when,saveButton,following} from "./shared.js?v=ef68837897c5";
 const root=document.getElementById("nba-games");
 try {
   const data=await loadData();root.replaceChildren();

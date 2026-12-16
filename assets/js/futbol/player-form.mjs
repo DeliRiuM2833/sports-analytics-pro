@@ -1,4 +1,4 @@
-import {gameLineup,sideStatus,formationRows,portraitUrl} from './lineups.mjs?v=8cd0bdfadb40';
+import {gameLineup,sideStatus,formationRows,portraitUrl} from './lineups.mjs?v=ef68837897c5';
 const pics=/^https:\/\/cdn\.pitchapi\.dev\/images\/players\/[0-9a-f]{64}\.webp$/;
 const fmt=(n,d=1)=>new Intl.NumberFormat('es-VE',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
 const ok=(x,a=0,b=Infinity)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;

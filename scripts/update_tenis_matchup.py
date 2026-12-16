@@ -6,7 +6,7 @@ CC BY-NC-SA 4.0: atribución visible, uso no comercial y derivados con
 la misma licencia) más lo reciente de TennisMyLife (año en curso y
 anterior + torneos en curso, como en la fase 2). En el repo público se
 guardan SOLO agregados derivados por pareja en
-``data/tenis/matchup.json`` —serie total y por superficie y últimos 3
+``data/tenis/matchup-{atp,wta}.json`` —serie total y por superficie y últimos 3
 cruces con fecha, torneo, ronda y marcador—, nunca la base cruda.
 
 Solo se guardan parejas donde ambos jugadores aparecen en TennisMyLife
@@ -287,15 +287,55 @@ def verify(data):
     return report
 
 
+def split_tours(data):
+    """Captura completa -> {rama: documento publicable por rama}."""
+    return {tour: {
+        'schema_version': data['schema_version'],
+        'source': data['source'],
+        'attribution': data['attribution'],
+        'season': data['season'],
+        'updated_at': data['updated_at'],
+        'tour': tour,
+        **data['tours'][tour],
+    } for tour in TOURS}
+
+
+def verify_path(path):
+    """Verifica un directorio con matchup-{atp,wta}.json o un archivo."""
+    path = Path(path)
+    if path.is_dir():
+        docs = {}
+        for tour in TOURS:
+            file = path / f'matchup-{tour}.json'
+            if not file.exists():
+                raise ValueError(f'Falta {file.name}.')
+            docs[tour] = json.loads(file.read_text(encoding='utf8'))
+        combined = {
+            'schema_version': docs['atp'].get('schema_version'),
+            'attribution': docs['atp'].get('attribution'),
+            'tours': {tour: {k: v for k, v in docs[tour].items()
+                             if k not in ('schema_version', 'source',
+                                          'attribution', 'season',
+                                          'updated_at', 'tour')}
+                      for tour in TOURS},
+        }
+        for tour in TOURS:
+            if docs[tour].get('tour') != tour:
+                raise ValueError(f'{tour}: documento de otra rama.')
+        return verify(combined)
+    return verify(json.loads(path.read_text(encoding='utf8')))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--verify', type=Path,
-                        help='Validar una captura existente sin red')
-    parser.add_argument('--output', type=Path,
-                        default=Path('data/tenis/matchup.json'))
+                        help='Validar una captura existente sin red '
+                             '(directorio con matchup-{atp,wta}.json)')
+    parser.add_argument('--output-dir', type=Path,
+                        default=Path('data/tenis'))
     args = parser.parse_args()
     if args.verify:
-        report = verify(json.loads(args.verify.read_text(encoding='utf8')))
+        report = verify_path(args.verify)
         print('| Rama | Jugadores | Parejas | Cruces | Archivo hasta* '
               '| Datos hasta* |')
         print('| --- | ---: | ---: | ---: | --- | --- |')
@@ -310,12 +350,14 @@ def main():
         verify(result)
     except ValueError as error:
         raise SystemExit(f'No se reemplaza la captura: {error}') from error
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    tmp = args.output.with_suffix('.tmp')
-    tmp.write_text(json.dumps(result, ensure_ascii=False,
-                              separators=(',', ':')) + '\n', encoding='utf8')
-    tmp.replace(args.output)
-    for tour in TOURS:
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    for tour, doc in split_tours(result).items():
+        target = args.output_dir / f'matchup-{tour}.json'
+        tmp = target.with_suffix('.tmp')
+        tmp.write_text(json.dumps(doc, ensure_ascii=False,
+                                  separators=(',', ':')) + '\n',
+                       encoding='utf8')
+        tmp.replace(target)
         block = result['tours'][tour]
         print(tour, block['coverage'], 'archivo hasta',
               block['archive_through'], 'datos hasta',

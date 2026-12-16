@@ -35,7 +35,7 @@ with TemporaryDirectory() as temp:
     shutil.copy(out/"player-form.json",temp/"data"/"futbol"/"player-form.json")
     script="""
 <script type="module">
-import {localDay} from "./assets/js/futbol/context.mjs?v=8cd0bdfadb40";
+import {localDay} from "./assets/js/futbol/context.mjs?v=ef68837897c5";
 const [idx,target,game,days0,dateOf] = PAYLOAD;
 const days=[...new Set(days0.map(localDay))].sort();
 const desired=days.indexOf(localDay(dateOf));

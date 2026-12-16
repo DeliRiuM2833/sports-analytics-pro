@@ -27,7 +27,7 @@ bloque declarado.
   **CC BY-NC-SA 4.0** (atribución visible en la ficha y en Datos, uso
   no comercial, derivados con la misma licencia). En el repo público
   se guardan **solo agregados derivados por pareja** en
-  `data/tenis/matchup.json` (~3,5 MB), nunca la base cruda.
+  `data/tenis/matchup-{atp,wta}.json` (~2 MB por rama), nunca la base cruda.
 
 ## Qué se guarda
 
@@ -75,6 +75,6 @@ se crea por la web de GitHub porque el conector no puede escribir
 `.github/workflows/*`; entra al disparo externo solo tras el OK de
 fusión de Jesus.
 
-La página carga `matchup.json` con `no-store` y degrada honesto si
+La página carga `matchup-{atp,wta}.json` con `no-store` y degrada honesto si
 falla: la jornada y el resto de bloques siguen y el cara a cara
 declara «sin datos guardados».

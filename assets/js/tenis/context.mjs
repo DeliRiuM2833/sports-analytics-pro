@@ -10,15 +10,15 @@
 // INICIO de su torneo: forma, carga y descanso son aproximados y WTA
 // puede venir con rezago, siempre con su fecha real visible.
 // Cruce de estilos (desde los agregados de temporada) y cara a cara
-// histórico (data/tenis/matchup.json: archivo Sackmann CC BY-NC-SA
+// histórico (data/tenis/matchup-{atp,wta}.json: archivo Sackmann CC BY-NC-SA
 // 4.0 + TennisMyLife reciente): fase 3. Elo: próximo bloque.
 import {
   comparisonRows, findPlayer, formRecord, handLabel, howToRead, pct,
   periodLabel, recordLabel, returnRows, serveRows, surfaceName, winShare,
-} from './performance.mjs?v=8cd0bdfadb40';
+} from './performance.mjs?v=ef68837897c5';
 import {
   findHeadToHead, styleCross, styleReading,
-} from './matchup.mjs?v=8cd0bdfadb40';
+} from './matchup.mjs?v=ef68837897c5';
 
 const zone = 'America/Caracas';
 const iso = new Intl.DateTimeFormat('en-CA', {
@@ -169,7 +169,7 @@ function init() {
           + (tour === 'wta' ? '; rezago WTA declarado' : '')]);
       } else if (state.h2hError) {
         rows.push([name, { label: 'Sin datos guardados', tone: 'old' },
-          'no se pudo cargar matchup.json']);
+          'no se pudo cargar matchup-atp/wta.json']);
       } else {
         rows.push([name, { label: 'Cargando', tone: 'warn' },
           'cargando el cara a cara guardado…']);
@@ -424,11 +424,11 @@ function init() {
 
     matchBox.append(el('h3', '', 'Enfrentamiento directo'));
     let h2h = null;
-    if (state.h2hError) {
+    if (!state.h2h?.tours?.[state.tour] && state.h2hError) {
       matchBox.append(el('p', 'muted',
         'Sin datos guardados de cara a cara: no se pudo cargar '
-        + 'matchup.json.'));
-    } else if (!state.h2h) {
+        + `matchup-${state.tour}.json.`));
+    } else if (!state.h2h?.tours?.[state.tour]) {
       matchBox.append(el('p', 'muted', 'Cargando el cara a cara guardado…'));
     } else {
       h2h = findHeadToHead(state.h2h.tours[state.tour], a.name, b.name);
@@ -734,6 +734,7 @@ function init() {
     if (state.h2h) {
       for (const tour of ['atp', 'wta']) {
         const block = state.h2h.tours[tour];
+        if (!block) continue;
         const cov = block.coverage;
         matchBox.append(el('p', 'muted',
           `Cara a cara ${tour.toUpperCase()}: ${cov.pairs} parejas y `
@@ -754,7 +755,7 @@ function init() {
     } else if (state.h2hError) {
       matchBox.append(el('p', 'muted',
         'Sin datos guardados de cara a cara: no se pudo cargar '
-        + 'matchup.json.'));
+        + 'matchup-atp/wta.json.'));
     }
     matchBox.append(el('p', 'muted',
       'Jornada, ranking y foto: ESPN (ranking top 150 sin fecha en la '
@@ -870,9 +871,18 @@ function init() {
 
   // Forma/saque/resto degrada honesto: si no carga, la jornada sigue y
   // los bloques declaran «sin datos guardados».
-  load('data/tenis/matchup.json')
-    .then((data) => { state.h2h = data; })
-    .catch(() => { state.h2hError = true; })
+  Promise.allSettled(['atp', 'wta'].map((tour) =>
+    load(`data/tenis/matchup-${tour}.json`)))
+    .then((results) => {
+      const tours = {};
+      results.forEach((result, i) => {
+        if (result.status === 'fulfilled') {
+          tours[['atp', 'wta'][i]] = result.value;
+        }
+      });
+      if (Object.keys(tours).length) state.h2h = { tours };
+      if (Object.keys(tours).length < 2) state.h2hError = true;
+    })
     .finally(() => {
       if (!state.data) return;
       renderHealth();
