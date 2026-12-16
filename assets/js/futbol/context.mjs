@@ -1,11 +1,11 @@
-import { renderLineups } from "./lineups.mjs?v=7a61f4b20a98";
-import { renderTactics } from "./tactics.mjs?v=7a61f4b20a98";
-import { renderForecasts } from "./forecasts.mjs?v=7a61f4b20a98";
-import { renderDecisions } from "./decisions.mjs?v=7a61f4b20a98";
-import { renderPlayerForm } from "./player-form.mjs?v=7a61f4b20a98";
-import savedCrests from "./crests.mjs?v=7a61f4b20a98";
-import { renderPerformance } from "./performance.mjs?v=7a61f4b20a98";
-import { initDataHealth } from "./data-health.mjs?v=7a61f4b20a98";
+import { renderLineups } from "./lineups.mjs?v=8cd0bdfadb40";
+import { renderTactics } from "./tactics.mjs?v=8cd0bdfadb40";
+import { renderForecasts } from "./forecasts.mjs?v=8cd0bdfadb40";
+import { renderDecisions } from "./decisions.mjs?v=8cd0bdfadb40";
+import { renderPlayerForm } from "./player-form.mjs?v=8cd0bdfadb40";
+import savedCrests from "./crests.mjs?v=8cd0bdfadb40";
+import { renderPerformance } from "./performance.mjs?v=8cd0bdfadb40";
+import { initDataHealth } from "./data-health.mjs?v=8cd0bdfadb40";
 const competitions = [
   ['eng.1','Premier League'],['esp.1','LaLiga'],['ita.1','Serie A'],
   ['ger.1','Bundesliga'],['fra.1','Ligue 1'],['uefa.champions','Champions League'],
