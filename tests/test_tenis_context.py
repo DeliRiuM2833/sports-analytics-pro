@@ -83,7 +83,10 @@ class TenisContextTest(unittest.TestCase):
         self.assertEqual(tenis.surface_for('Australian Open')['type'], 'dura')
         self.assertEqual(tenis.surface_for('Roland Garros')['type'], 'arcilla')
         self.assertTrue(tenis.surface_for('Rolex Paris Masters')['indoor'])
-        self.assertIsNone(tenis.surface_for('Open BLS de Limoges'))
+        limoges = tenis.surface_for('Open BLS de Limoges')
+        self.assertEqual(limoges['type'], 'dura')
+        self.assertTrue(limoges['indoor'])
+        self.assertIsNone(tenis.surface_for('Torneo Inventado de Prueba'))
 
     def test_collect_crosses_ranking_photo_and_seed(self):
         data = tenis.collect(dt.date(2027, 1, 28), fetch=self.fake_fetch())
@@ -104,8 +107,15 @@ class TenisContextTest(unittest.TestCase):
 
     def test_unknown_tournament_surface_is_none_not_guessed(self):
         data = tenis.collect(dt.date(2026, 12, 15),
-                             fetch=self.fake_fetch('Open BLS de Limoges'))
+                             fetch=self.fake_fetch('Torneo Inventado'))
         self.assertIsNone(data['tours']['wta']['tournaments'][0]['surface'])
+
+    def test_limoges_surface_is_hard_indoor(self):
+        data = tenis.collect(dt.date(2026, 12, 16),
+                             fetch=self.fake_fetch('Open BLS de Limoges'))
+        surface = data['tours']['wta']['tournaments'][0]['surface']
+        self.assertEqual(surface['type'], 'dura')
+        self.assertTrue(surface['indoor'])
 
     def test_player_outside_top150_has_no_ranking_or_photo(self):
         ranks = tenis.rankings(rankings_payload())
