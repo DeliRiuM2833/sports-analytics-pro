@@ -1,9 +1,11 @@
 # Tenis · jornada y contexto (fase 1)
 
 Primera fase de la sección de tenis, según la maqueta aprobada por
-Jesus el 2026-12-15. Este bloque trae la jornada de singles ATP/WTA;
-forma, saque/resto, cruce de estilos, enfrentamiento directo y modelo
-Elo llegan en PR siguientes, cada uno con su OK antes de fusionar.
+Jesus el 2026-12-15. Este bloque trae la jornada de singles ATP/WTA.
+La forma, la superficie y el saque/resto llegaron en la fase 2 (ver
+`docs/tenis-rendimiento.md`); cruce de estilos, enfrentamiento
+directo y modelo Elo llegan en PR siguientes, cada uno con su OK
+antes de fusionar.
 
 ## Fuente
 

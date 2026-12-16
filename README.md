@@ -45,9 +45,14 @@ recomienda apostar.
   superficie (tabla propia; sin confirmar cuando el torneo no está en
   la tabla), ronda, hora Caracas, ranking top 150 y foto parcial con
   iniciales de respaldo.
-- Fase 1 de la sección: forma, saque/resto, cruce de estilos,
-  enfrentamiento directo y modelo Elo en evaluación llegan en bloques
-  siguientes. Ver `docs/tenis-contexto.md`.
+- Ficha con comparativa de temporada (columna de lectura y «Cómo
+  leerlo»), saque y resto por periodo y superficie, forma últimos 10,
+  récord por superficie, rendimiento contra tipos de rival y
+  carga/descanso aproximado, desde agregados derivados de
+  TennisMyLife (atribución visible; WTA con rezago declarado y fecha
+  real). Cruce de estilos, enfrentamiento directo y modelo Elo en
+  evaluación llegan en bloques siguientes. Ver
+  `docs/tenis-contexto.md` y `docs/tenis-rendimiento.md`.
 
 ### Registro de apuestas (`registro-apuestas.html`)
 
