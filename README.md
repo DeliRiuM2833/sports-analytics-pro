@@ -53,9 +53,11 @@ recomienda apostar.
   real), más cruce de estilos «dónde puede hacer daño cada jugador»
   y enfrentamiento directo histórico (archivo de Jeff Sackmann,
   CC BY-NC-SA 4.0, más lo reciente de TennisMyLife; solo agregados
-  derivados). El modelo Elo en evaluación llega en el bloque
-  siguiente. Ver `docs/tenis-contexto.md`,
-  `docs/tenis-rendimiento.md` y `docs/tenis-cruce-cara-a-cara.md`.
+  derivados), más el modelo Elo general y por superficie en
+  evaluación, con pronóstico capturado antes del partido y Brier
+  contra la moneda y el favorito por ranking, sin recomendaciones.
+  Ver `docs/tenis-contexto.md`, `docs/tenis-rendimiento.md`,
+  `docs/tenis-cruce-cara-a-cara.md` y `docs/tenis-elo.md`.
 
 ### Registro de apuestas (`registro-apuestas.html`)
 
@@ -77,6 +79,9 @@ Cada deporte tiene un bloque de proyecciones con modelos propios:
   bajas, descanso y viaje.
 - **Fútbol:** distribución de marcadores (1X2, totales, ambos marcan),
   todavía experimental.
+- **Tenis:** probabilidad de victoria por Elo general y por
+  superficie, en evaluación contra la moneda y el favorito por
+  ranking.
 
 Reglas de la casa para todos los modelos:
 

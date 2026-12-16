@@ -5,8 +5,8 @@ Jesus el 2026-12-15. La ficha suma la comparativa de temporada con
 columna de lectura y «Cómo leerlo», saque y resto por periodo, forma
 últimos 10, récord por superficie, rendimiento contra tipos de rival
 y carga/descanso aproximado. Cruce de estilos y enfrentamiento
-directo (fase 3) y modelo Elo en evaluación (fase 4) siguen como
-próximos bloques declarados.
+directo (fase 3) y el modelo Elo en evaluación (fase 4) llegaron
+en los bloques siguientes.
 
 ## Fuente y licencia
 

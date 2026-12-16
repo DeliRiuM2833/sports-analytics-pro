@@ -1,9 +1,9 @@
-import {inspectCoreScore,corePending,coreReviewed,experimentalMarketProbabilities,experimentalGoalMeans} from './core-score-health.js?v=ef68837897c5';
-import {inspectSuite,suitePending,suiteChannels,experimentalPlayerPrediction} from './suite-model-health.js?v=ef68837897c5';
-import {inspectTotalsView} from './totals-model-health.js?v=ef68837897c5';
-import {inspectModelRisk,riskPending} from './risk-model-health.js?v=ef68837897c5';
-import {inspectGoalsView} from './goals-model-health.js?v=ef68837897c5';
-import {inspectModelStatus} from './model-health.js?v=ef68837897c5';
+import {inspectCoreScore,corePending,coreReviewed,experimentalMarketProbabilities,experimentalGoalMeans} from './core-score-health.js?v=4a364ea5c2f9';
+import {inspectSuite,suitePending,suiteChannels,experimentalPlayerPrediction} from './suite-model-health.js?v=4a364ea5c2f9';
+import {inspectTotalsView} from './totals-model-health.js?v=4a364ea5c2f9';
+import {inspectModelRisk,riskPending} from './risk-model-health.js?v=4a364ea5c2f9';
+import {inspectGoalsView} from './goals-model-health.js?v=4a364ea5c2f9';
+import {inspectModelStatus} from './model-health.js?v=4a364ea5c2f9';
 
 const tabs=[['summary','Resumen'],['goals','Goles'],['markets','Mercados'],['players','Jugadores'],['scenarios','Escenarios'],['quality','Fiabilidad']];
 const expected=new Set(['Validación pendiente · seguimiento experimental','Validación pendiente · acumulando historial']);

@@ -8,8 +8,8 @@ tarjetas «Dónde puede dañar cada uno», tabla arma vs debilidad con
 columna de lectura, enfrentamiento directo (serie total y por
 superficie, últimos 3 cruces con fecha, torneo, ronda y marcador) y
 «Cómo leerlo · cruce de estilos» incorporando el cara a cara como
-contexto. El modelo Elo en evaluación (fase 4) sigue como próximo
-bloque declarado.
+contexto. El modelo Elo en evaluación llegó en la fase 4 (ver
+`docs/tenis-elo.md`).
 
 ## Fuentes y licencias
 

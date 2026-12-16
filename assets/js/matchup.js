@@ -1,4 +1,4 @@
-import { inspectMatchupData } from './matchup-health.js?v=ef68837897c5';
+import { inspectMatchupData } from './matchup-health.js?v=4a364ea5c2f9';
 
 const WINDOWS={season:'Temporada',last10:'Últimos 10',last5:'Últimos 5'};
 const name=t=>typeof t?.commonName==='string'?t.commonName:t?.commonName?.default||t?.abbrev||'Equipo';
