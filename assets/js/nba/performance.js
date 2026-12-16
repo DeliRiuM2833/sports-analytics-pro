@@ -1,4 +1,4 @@
-import {el, table, panel, when} from "./shared.js?v=4a364ea5c2f9";
+import {el, table, panel, when} from "./shared.js?v=b54354cc6a72";
 
 const periods = [["season","Temporada"],["ten","Últimos 10"],["five","Últimos 5"]];
 const tabs = [["summary","Resumen"],["shooting","Tiro"],["poss","Posesiones"],["form","Forma"],["data","Datos"]];

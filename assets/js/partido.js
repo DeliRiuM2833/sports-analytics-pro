@@ -1,11 +1,11 @@
-import { enhanceLineups } from "./lineups.js?v=4a364ea5c2f9";
-import { enhanceMatchup } from "./matchup.js?v=4a364ea5c2f9";
+import { enhanceLineups } from "./lineups.js?v=b54354cc6a72";
+import { enhanceMatchup } from "./matchup.js?v=b54354cc6a72";
 "use strict";
-import { enhanceGoalies } from "./goalies.js?v=4a364ea5c2f9";
-import { enhanceContext } from "./context.js?v=4a364ea5c2f9";
-import { enhanceStandings } from "./standings.js?v=4a364ea5c2f9";
-import { enhanceAdvanced } from "./advanced.js?v=4a364ea5c2f9";
-import { initializeDataHealth } from "./health.js?v=4a364ea5c2f9";
+import { enhanceGoalies } from "./goalies.js?v=b54354cc6a72";
+import { enhanceContext } from "./context.js?v=b54354cc6a72";
+import { enhanceStandings } from "./standings.js?v=b54354cc6a72";
+import { enhanceAdvanced } from "./advanced.js?v=b54354cc6a72";
+import { initializeDataHealth } from "./health.js?v=b54354cc6a72";
 
 const container = document.getElementById("match-content");
 const footer = document.getElementById("match-updated");
@@ -202,7 +202,7 @@ async function loadMatch() {
       startMatchBlock(container, "Matchup táctico", target => enhanceMatchup(data, game, target)),
       startMatchBlock(container, "Alineaciones y bajas", target => enhanceLineups(data, game, target)),
       startMatchBlock(container, "Modelo predictivo", async target => {
-        const { enhanceModel } = await import("./projections.js?v=4a364ea5c2f9");
+        const { enhanceModel } = await import("./projections.js?v=b54354cc6a72");
         await enhanceModel(data, game, target);
       })
     ];

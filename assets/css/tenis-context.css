@@ -55,3 +55,29 @@ td.read{color:var(--mint);font-size:.88rem;text-align:left;white-space:normal;mi
 .tokens .V{background:#204037;color:#9ef1c7}.tokens .D{background:#462d37;color:#ffb8c6}
 button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}table{font-size:.85rem}}
+/* Arreglo responsive móvil (captura Alexandrova–Falkowska): la columna
+   central de la cabecera se dimensionaba por su línea más larga
+   («Superficie sin confirmar · Primera ronda») y empujaba a la segunda
+   jugadora fuera de pantalla, solapando el ranking. En móvil las dos
+   jugadoras van arriba, lado a lado, y los datos del torneo bajan a
+   todo el ancho; la tabla comparativa cabe sin scroll horizontal. */
+.hero>*{min-width:0}
+.hero .player{min-width:0}
+.hero .name,.hero .rank,.hero-meta{max-width:100%;overflow-wrap:break-word}
+.scroll{max-width:100%}
+.game .row{min-width:0}
+.game strong{min-width:0;overflow-wrap:break-word}
+.health div>span{min-width:0;overflow-wrap:break-word}
+@media(max-width:760px){
+  .panel{padding:.8rem}
+  .hero{display:flex;flex-wrap:wrap;gap:.6rem;padding:.8rem}
+  .hero .player{flex:1 1 0;min-width:0}
+  .hero-meta{order:3;flex:1 1 100%;min-width:0;text-align:center}
+  .hero .avatar{flex-basis:56px;width:56px;height:58px}
+  .hero .name{font-size:1rem}
+  .hero .rank{font-size:.82rem}
+  table.compare{min-width:0;width:100%;table-layout:fixed;font-size:.82rem}
+  table.compare th,table.compare td{padding:.4rem .25rem;white-space:normal;overflow-wrap:break-word}
+  table.compare th:first-child,table.compare td:first-child{min-width:0;width:28%}
+  table.compare td.read{min-width:0;width:32%}
+}

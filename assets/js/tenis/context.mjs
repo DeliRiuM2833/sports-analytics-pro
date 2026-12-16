@@ -19,14 +19,14 @@
 import {
   comparisonRows, findPlayer, formRecord, handLabel, howToRead, pct,
   periodLabel, recordLabel, returnRows, serveRows, surfaceName, winShare,
-} from './performance.mjs?v=4a364ea5c2f9';
+} from './performance.mjs?v=b54354cc6a72';
 import {
   findHeadToHead, styleCross, styleReading,
-} from './matchup.mjs?v=4a364ea5c2f9';
+} from './matchup.mjs?v=b54354cc6a72';
 import {
   eloLabel, evaluationLabel, findForecast, findRating,
   forecastReading,
-} from './elo.mjs?v=4a364ea5c2f9';
+} from './elo.mjs?v=b54354cc6a72';
 
 const zone = 'America/Caracas';
 const iso = new Intl.DateTimeFormat('en-CA', {
@@ -302,7 +302,7 @@ function init() {
   // ficha NBA/NHL: ningún número se quita por la etiqueta.
   function comparisonTable(rows, aName, bName, firstHeader = 'Estadística') {
     const wrap = el('div', 'scroll');
-    const table = el('table');
+    const table = el('table', 'compare');
     const head = el('tr');
     for (const text of [firstHeader, aName, bName, 'Lectura']) {
       head.append(el('th', '', text));
@@ -910,7 +910,7 @@ function init() {
     const tournament = tournamentOf(match);
     const [pa, pb] = state.perf ? perfPlayers(match) : [null, null];
     const hero = el('div', 'hero');
-    const middle = el('div');
+    const middle = el('div', 'hero-meta');
     middle.append(el('div', 'vs', 'VS'),
       el('div', 'rank',
         `${tournament?.name || ''}\n${surfaceLabel(tournament)} · ${match.round}`

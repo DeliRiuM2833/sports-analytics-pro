@@ -1,4 +1,4 @@
-import {el,table,when} from "./shared.js?v=4a364ea5c2f9";
+import {el,table,when} from "./shared.js?v=b54354cc6a72";
 
 const fields=["pts","reb","ast","tov","stl","blk","oreb","dreb","pf","fgm","fga","tpm","tpa","ftm","fta","usage_num","usage_den"];
 const periods=[["season","Temporada",Infinity],["ten","Últimos 10",10],["five","Últimos 5",5]];
