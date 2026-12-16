@@ -1,0 +1,60 @@
+name: Actualizar cara a cara de tenis
+# Horario moderado (repo público, minutos ilimitados). Ver docs/modo-ahorro-actions.md
+# TennisMyLife se actualiza por torneos y WTA puede rezagarse: diario basta.
+# Este archivo va en .github/workflows/ (se crea por la web de GitHub,
+# el conector no puede escribir ahí).
+
+on:
+  schedule:
+    - cron: '47 10 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-tenis-matchup.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tenis-cara-a-cara-publicacion
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Descargar archivo Sackmann y TennisMyLife y calcular el cara a cara
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_tenis_matchup.py
+          output="$RUNNER_TEMP/tenis"
+          python scripts/update_tenis_matchup.py --output-dir "$output"
+          python scripts/update_tenis_matchup.py --verify "$output" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tenis-cara-a-cara-validado
+          path: ${{ runner.temp }}/tenis/matchup-*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publicar:
+    needs: preparar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tenis-cara-a-cara-validado
+          path: ${{ runner.temp }}/tenis
+      - name: Publicar únicamente cara a cara de tenis
+        run: bash scripts/publish_tenis_matchup.sh "$RUNNER_TEMP/tenis"
