@@ -1,4 +1,4 @@
-import {el, panel, table, when} from "./shared.js?v=e4de616cfbc5";
+import {el, panel, table, when} from "./shared.js?v=7a61f4b20a98";
 
 const periods=[["season","Temporada"],["ten","Últimos 10"],["five","Últimos 5"]];
 const views=[["summary","Resumen"],["zones","Zonas"],["styles","Estilos"],["control","Rebote y balón"],["pace","Ritmo"]];

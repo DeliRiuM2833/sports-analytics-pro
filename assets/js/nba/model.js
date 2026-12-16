@@ -1,4 +1,4 @@
-import {el,table,when} from "./shared.js?v=e4de616cfbc5";
+import {el,table,when} from "./shared.js?v=7a61f4b20a98";
 const VERSION="nba-team-pace-efficiency-v0.1";
 const VERSION02="nba-team-context-v0.2";
 const views=[["summary","Resumen"],["points","Puntos"],["quality","Fiabilidad"],["props","Props de jugadores"]];

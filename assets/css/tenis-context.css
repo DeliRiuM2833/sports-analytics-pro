@@ -37,3 +37,21 @@ main{max-width:1280px;padding:1.4rem 1.25rem;margin:auto}
 footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--edge);margin-top:1.2rem;padding:.8rem 0;color:var(--muted);font-size:.9rem}
 @media(max-width:900px){.dashboard{grid-template-columns:1fr}}
 @media(max-width:760px){main{padding:1rem .65rem}.hero .name{font-size:1.05rem}.top{padding:.65rem}}
+/* Fase 2: tablas comparativas con lectura, forma y carga (maqueta). */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:560px}
+th,td{padding:.45rem .4rem;border-bottom:1px solid var(--edge);text-align:center;vertical-align:top;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:11rem}
+td.read{color:var(--mint);font-size:.88rem;text-align:left;white-space:normal;min-width:10rem}
+.best{color:var(--mint);font-weight:700}
+.reading{margin-top:1rem;padding:1rem;border:1px solid #2f5c48;border-radius:12px;background:#152a22}
+.reading h3{margin-top:0;color:var(--mint)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.card{background:#101a24;border:1px solid var(--edge);border-radius:12px;padding:.8rem;min-width:0}
+.card h4{margin:0 0 .4rem;font-size:1rem}.card p{margin:.35rem 0}
+.card table{min-width:480px;font-size:.88rem}
+.tokens{display:flex;flex-wrap:wrap;gap:.27rem;margin:.35rem 0}
+.tokens b{font-size:.8rem;padding:.23rem .45rem;border-radius:5px;background:#243343}
+.tokens .V{background:#204037;color:#9ef1c7}.tokens .D{background:#462d37;color:#ffb8c6}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}table{font-size:.85rem}}
