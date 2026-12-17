@@ -4,7 +4,7 @@
   "score_version": "nhl-final-score-enriched-v0.2",
   "player_version": "nhl-player-counts-usage-v0.1",
   "date": "2026-12-17",
-  "updated_at": "2026-12-17T17:01:54.172040+00:00",
+  "updated_at": "2026-12-17T17:31:49.189402+00:00",
   "validation_status": "Validación pendiente",
   "phase": "experimental_shadow",
   "confidence": null,
@@ -22,32 +22,32 @@
       "captured": 196,
       "registered": 168,
       "frozen": 161,
-      "evaluated": 4495,
-      "evaluated_games": 154,
+      "evaluated": 4629,
+      "evaluated_games": 158,
       "publication_errors": 0
     },
     "goals": {
       "captured": 196,
       "registered": 168,
       "frozen": 161,
-      "evaluated": 4495,
-      "evaluated_games": 154,
+      "evaluated": 4629,
+      "evaluated_games": 158,
       "publication_errors": 0
     },
     "assists": {
       "captured": 196,
       "registered": 168,
       "frozen": 161,
-      "evaluated": 4495,
-      "evaluated_games": 154,
+      "evaluated": 4629,
+      "evaluated_games": 158,
       "publication_errors": 0
     },
     "points": {
       "captured": 196,
       "registered": 168,
       "frozen": 161,
-      "evaluated": 4495,
-      "evaluated_games": 154,
+      "evaluated": 4629,
+      "evaluated_games": 158,
       "publication_errors": 0
     }
   },
@@ -74,6 +74,7 @@
       "issues": {
         "special_teams": "'special_teams'",
         "goalies": "'goalies'",
+        "players_features": "Alineación sin estado verificable",
         "winner_features": "Referencias necesarias ausentes: goalies",
         "score_features": "Faltan fuentes o plantillas verificadas para el modelo ampliado"
       },
@@ -92,11 +93,6 @@
           "side": "home",
           "player_id": "8477956",
           "reason": "Figura con ausencia o disponibilidad incierta: disputed"
-        },
-        {
-          "side": "away",
-          "player_id": "8481006",
-          "reason": "Apariciones oficiales insuficientes o incoherentes"
         }
       ],
       "review": null,
@@ -21072,14 +21068,14 @@
   "evaluation_kind": "prospective_published_frozen_predictions_only",
   "usable_training": {
     "score_games": 31,
-    "player_games": 181,
-    "player_appearances": 5317
+    "player_games": 185,
+    "player_appearances": 5451
   },
   "latest_training": {
     "20262027": {
       "score_games": 31,
-      "player_games": 181,
-      "player_appearances": 5317
+      "player_games": 185,
+      "player_appearances": 5451
     }
   },
   "latest_fit_issues": {
@@ -21087,8 +21083,8 @@
       "score": "Se requieren 60 partidos distintos"
     }
   },
-  "dataset_rejections": 183,
-  "excluded_appearances": 183,
+  "dataset_rejections": 190,
+  "excluded_appearances": 190,
   "evaluation": {
     "score": {
       "status": "Validación pendiente",
@@ -21110,35 +21106,35 @@
     },
     "shots": {
       "status": "Diagnóstico fuera de muestra disponible; requiere revisión",
-      "n_observations": 4495,
-      "n_games": 154,
-      "n_dates": 25,
+      "n_observations": 4629,
+      "n_games": 158,
+      "n_dates": 26,
       "brier": {
         "model": {
-          "1.5": 0.2199233619730001,
-          "2.5": 0.15363570913449714,
-          "3.5": 0.08249235275877609
+          "1.5": 0.22007106175150415,
+          "2.5": 0.15358149029641033,
+          "3.5": 0.08223473489569352
         },
         "constant": {
-          "1.5": 0.23689633014936126,
-          "2.5": 0.16498901259034676,
-          "3.5": 0.08687423595524918
+          "1.5": 0.2370164880593419,
+          "2.5": 0.16514749921200328,
+          "3.5": 0.08675614168636478
         },
         "prior_rate": {
-          "1.5": 0.22028907190870106,
-          "2.5": 0.1542344756498412,
-          "3.5": 0.08308465554235496
+          "1.5": 0.22045429473464093,
+          "2.5": 0.1540563075890475,
+          "3.5": 0.08276867579638407
         }
       },
       "mae": {
         "model": {
-          "shots": 1.0273025798678916
+          "shots": 1.028591011239823
         },
         "constant": {
-          "shots": 1.0886895030232473
+          "shots": 1.0905308967357892
         },
         "prior_rate": {
-          "shots": 1.0285739761408976
+          "shots": 1.0296329487790048
         }
       },
       "calibration": {
@@ -21146,76 +21142,76 @@
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 237,
-            "n_games": 110,
-            "mean_predicted": 0.1554450470975737,
-            "observed": 0.1729957805907173
+            "n": 244,
+            "n_games": 114,
+            "mean_predicted": 0.15577541850678578,
+            "observed": 0.1721311475409836
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 1708,
-            "n_games": 154,
-            "mean_predicted": 0.31460441977241654,
-            "observed": 0.2980093676814988
+            "n": 1751,
+            "n_games": 158,
+            "mean_predicted": 0.31483533622732435,
+            "observed": 0.30154197601370647
           },
           {
             "lower": 0.4,
             "upper": 0.6,
-            "n": 1839,
-            "n_games": 154,
-            "mean_predicted": 0.49185662443871647,
-            "observed": 0.48069603045133225
+            "n": 1906,
+            "n_games": 158,
+            "mean_predicted": 0.4915876632532954,
+            "observed": 0.47796432318992654
           },
           {
             "lower": 0.6,
             "upper": 0.8,
-            "n": 641,
-            "n_games": 142,
-            "mean_predicted": 0.6656960128473342,
-            "observed": 0.6879875195007801
+            "n": 655,
+            "n_games": 146,
+            "mean_predicted": 0.6653343726266812,
+            "observed": 0.6931297709923664
           },
           {
             "lower": 0.8,
             "upper": 1.0,
-            "n": 70,
-            "n_games": 56,
-            "mean_predicted": 0.8448292155395184,
-            "observed": 0.7428571428571429
+            "n": 73,
+            "n_games": 58,
+            "mean_predicted": 0.8442631407555293,
+            "observed": 0.7534246575342466
           }
         ],
         "2.5": [
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 2550,
-            "n_games": 154,
-            "mean_predicted": 0.11928562263417415,
-            "observed": 0.11803921568627451
+            "n": 2624,
+            "n_games": 158,
+            "mean_predicted": 0.11955844374295223,
+            "observed": 0.11814024390243902
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 1604,
-            "n_games": 154,
-            "mean_predicted": 0.28208711457265095,
-            "observed": 0.31733167082294267
+            "n": 1658,
+            "n_games": 158,
+            "mean_predicted": 0.28180502814165864,
+            "observed": 0.3178528347406514
           },
           {
             "lower": 0.4,
             "upper": 0.6,
-            "n": 287,
-            "n_games": 120,
-            "mean_predicted": 0.4682079748426489,
-            "observed": 0.43902439024390244
+            "n": 291,
+            "n_games": 122,
+            "mean_predicted": 0.46873446513496275,
+            "observed": 0.44329896907216493
           },
           {
             "lower": 0.6,
             "upper": 0.8,
-            "n": 53,
-            "n_games": 44,
-            "mean_predicted": 0.6636524289579815,
-            "observed": 0.5471698113207547
+            "n": 55,
+            "n_games": 46,
+            "mean_predicted": 0.6629445743902331,
+            "observed": 0.5636363636363636
           },
           {
             "lower": 0.8,
@@ -21230,26 +21226,26 @@
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 4163,
-            "n_games": 154,
-            "mean_predicted": 0.06751691590853794,
-            "observed": 0.08311313956281528
+            "n": 4291,
+            "n_games": 158,
+            "mean_predicted": 0.06759845680571487,
+            "observed": 0.08296434397576323
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 292,
-            "n_games": 119,
-            "mean_predicted": 0.2627385245721814,
-            "observed": 0.2568493150684932
+            "n": 297,
+            "n_games": 121,
+            "mean_predicted": 0.2634863937581786,
+            "observed": 0.25925925925925924
           },
           {
             "lower": 0.4,
             "upper": 0.6,
-            "n": 38,
-            "n_games": 32,
-            "mean_predicted": 0.4656185269609006,
-            "observed": 0.39473684210526316
+            "n": 39,
+            "n_games": 33,
+            "mean_predicted": 0.465598446655684,
+            "observed": 0.41025641025641024
           },
           {
             "lower": 0.6,
@@ -21271,10 +21267,10 @@
       },
       "interval_coverage": {
         "shots": {
-          "n": 4495,
+          "n": 4629,
           "nominal_mass": 0.9,
-          "observed": 0.9639599555061179,
-          "mean_width": 3.7308120133481646,
+          "observed": 0.9639230935407216,
+          "mean_width": 3.7314754806653703,
           "note": "Cobertura marginal; conteos discretos pueden superar la masa nominal. No es confianza en el pick."
         }
       },
@@ -21289,29 +21285,29 @@
     },
     "goals": {
       "status": "Diagnóstico fuera de muestra disponible; requiere revisión",
-      "n_observations": 4495,
-      "n_games": 154,
-      "n_dates": 25,
+      "n_observations": 4629,
+      "n_games": 158,
+      "n_dates": 26,
       "brier": {
         "model": {
-          "0.5": 0.13084552539618885
+          "0.5": 0.1308734874159534
         },
         "constant": {
-          "0.5": 0.134067070235255
+          "0.5": 0.13412138939354104
         },
         "prior_rate": {
-          "0.5": 0.12981234445263012
+          "0.5": 0.129852425717096
         }
       },
       "mae": {
         "model": {
-          "goals": 0.2913575422085975
+          "goals": 0.2916120906264718
         },
         "constant": {
-          "goals": 0.2965793075506663
+          "goals": 0.2968542305785683
         },
         "prior_rate": {
-          "goals": 0.2752004422539702
+          "goals": 0.27534170624913823
         }
       },
       "calibration": {
@@ -21319,18 +21315,18 @@
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 3750,
-            "n_games": 154,
-            "mean_predicted": 0.14579873916766561,
-            "observed": 0.136
+            "n": 3858,
+            "n_games": 158,
+            "mean_predicted": 0.14588280604400186,
+            "observed": 0.1363400725764645
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 745,
-            "n_games": 153,
-            "mean_predicted": 0.22834186689400932,
-            "observed": 0.2859060402684564
+            "n": 771,
+            "n_games": 157,
+            "mean_predicted": 0.2283506880245326,
+            "observed": 0.2827496757457847
           },
           {
             "lower": 0.4,
@@ -21360,10 +21356,10 @@
       },
       "interval_coverage": {
         "goals": {
-          "n": 4495,
+          "n": 4629,
           "nominal_mass": 0.9,
-          "observed": 0.9828698553948833,
-          "mean_width": 1.0040044493882092,
+          "observed": 0.9829336789803413,
+          "mean_width": 1.004104558219918,
           "note": "Cobertura marginal; conteos discretos pueden superar la masa nominal. No es confianza en el pick."
         }
       },
@@ -21378,29 +21374,29 @@
     },
     "assists": {
       "status": "Diagnóstico fuera de muestra disponible; requiere revisión",
-      "n_observations": 4495,
-      "n_games": 154,
-      "n_dates": 25,
+      "n_observations": 4629,
+      "n_games": 158,
+      "n_dates": 26,
       "brier": {
         "model": {
-          "0.5": 0.1790753185382603
+          "0.5": 0.1792725866938266
         },
         "constant": {
-          "0.5": 0.18371044042142867
+          "0.5": 0.1839624159229434
         },
         "prior_rate": {
-          "0.5": 0.18102418552514998
+          "0.5": 0.18118397163337127
         }
       },
       "mae": {
         "model": {
-          "assists": 0.4225343563650655
+          "assists": 0.42301915305410626
         },
         "constant": {
-          "assists": 0.4336857293023328
+          "assists": 0.4342101319547719
         },
         "prior_rate": {
-          "assists": 0.4062065847260443
+          "assists": 0.4064041821727774
         }
       },
       "calibration": {
@@ -21408,26 +21404,26 @@
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 1187,
-            "n_games": 154,
-            "mean_predicted": 0.1636706031349934,
-            "observed": 0.14658803706823925
+            "n": 1217,
+            "n_games": 158,
+            "mean_predicted": 0.16373549269938223,
+            "observed": 0.1495480690221857
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 3134,
-            "n_games": 154,
-            "mean_predicted": 0.27119797424051667,
-            "observed": 0.2772814294830887
+            "n": 3231,
+            "n_games": 158,
+            "mean_predicted": 0.2712905689555573,
+            "observed": 0.2757660167130919
           },
           {
             "lower": 0.4,
             "upper": 0.6,
-            "n": 169,
-            "n_games": 105,
-            "mean_predicted": 0.43630094539879655,
-            "observed": 0.4970414201183432
+            "n": 176,
+            "n_games": 109,
+            "mean_predicted": 0.43650029027822485,
+            "observed": 0.5056818181818182
           },
           {
             "lower": 0.6,
@@ -21449,10 +21445,10 @@
       },
       "interval_coverage": {
         "assists": {
-          "n": 4495,
+          "n": 4629,
           "nominal_mass": 0.9,
-          "observed": 0.9777530589543938,
-          "mean_width": 1.2226918798665183,
+          "observed": 0.9775329444804494,
+          "mean_width": 1.2235904082955282,
           "note": "Cobertura marginal; conteos discretos pueden superar la masa nominal. No es confianza en el pick."
         }
       },
@@ -21467,32 +21463,32 @@
     },
     "points": {
       "status": "Diagnóstico fuera de muestra disponible; requiere revisión",
-      "n_observations": 4495,
-      "n_games": 154,
-      "n_dates": 25,
+      "n_observations": 4629,
+      "n_games": 158,
+      "n_dates": 26,
       "brier": {
         "model": {
-          "0.5": 0.216462326229026,
-          "1.5": 0.07960431424653508
+          "0.5": 0.21707666961195593,
+          "1.5": 0.0792179315414259
         },
         "constant": {
-          "0.5": 0.22443993231242595,
-          "1.5": 0.08212532471555896
+          "0.5": 0.22508638782775642,
+          "1.5": 0.08174412515770899
         },
         "prior_rate": {
-          "0.5": 0.2136177908675153,
-          "1.5": 0.07877469498147738
+          "0.5": 0.21421931342586756,
+          "1.5": 0.07837433029070158
         }
       },
       "mae": {
         "model": {
-          "points": 0.5714261529959365
+          "points": 0.5712414158154056
         },
         "constant": {
-          "points": 0.5906859141144438
+          "points": 0.5905774580808592
         },
         "prior_rate": {
-          "points": 0.5369469653852978
+          "points": 0.5364991416413122
         }
       },
       "calibration": {
@@ -21500,34 +21496,34 @@
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 110,
-            "n_games": 74,
-            "mean_predicted": 0.17125160636362258,
-            "observed": 0.09090909090909091
+            "n": 112,
+            "n_games": 76,
+            "mean_predicted": 0.17150324709863898,
+            "observed": 0.09821428571428571
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 2796,
-            "n_games": 154,
-            "mean_predicted": 0.31946641932587755,
-            "observed": 0.296137339055794
+            "n": 2878,
+            "n_games": 158,
+            "mean_predicted": 0.31964640397286265,
+            "observed": 0.29881862404447534
           },
           {
             "lower": 0.4,
             "upper": 0.6,
-            "n": 1557,
-            "n_games": 154,
-            "mean_predicted": 0.4586076672060351,
-            "observed": 0.4842646114322415
+            "n": 1606,
+            "n_games": 158,
+            "mean_predicted": 0.4589023296477064,
+            "observed": 0.48194271481942713
           },
           {
             "lower": 0.6,
             "upper": 0.8,
-            "n": 32,
-            "n_games": 17,
-            "mean_predicted": 0.6570942623319378,
-            "observed": 0.90625
+            "n": 33,
+            "n_games": 18,
+            "mean_predicted": 0.6557944851168315,
+            "observed": 0.9090909090909091
           },
           {
             "lower": 0.8,
@@ -21542,18 +21538,18 @@
           {
             "lower": 0,
             "upper": 0.2,
-            "n": 4412,
-            "n_games": 154,
-            "mean_predicted": 0.0809754889753548,
-            "observed": 0.08794197642792384
+            "n": 4543,
+            "n_games": 158,
+            "mean_predicted": 0.081129133379988,
+            "observed": 0.08738718908210434
           },
           {
             "lower": 0.2,
             "upper": 0.4,
-            "n": 82,
-            "n_games": 48,
-            "mean_predicted": 0.2414408200217365,
-            "observed": 0.32926829268292684
+            "n": 85,
+            "n_games": 50,
+            "mean_predicted": 0.24084582579853367,
+            "observed": 0.32941176470588235
           },
           {
             "lower": 0.4,
@@ -21583,10 +21579,10 @@
       },
       "interval_coverage": {
         "points": {
-          "n": 4495,
+          "n": 4629,
           "nominal_mass": 0.9,
-          "observed": 0.9739710789766407,
-          "mean_width": 1.778197997775306,
+          "observed": 0.9740764744005185,
+          "mean_width": 1.7792179736444156,
           "note": "Cobertura marginal; conteos discretos pueden superar la masa nominal. No es confianza en el pick."
         }
       },
