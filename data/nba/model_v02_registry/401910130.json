@@ -1,0 +1,185 @@
+{
+  "game": {
+    "id": "401910130",
+    "date": "2026-12-17",
+    "start": "2026-12-18T00:00Z",
+    "teams": {
+      "away": "22",
+      "home": "11"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-17T17:00:13.184033+00:00",
+  "performance_at": "2026-12-17T13:02:14.390794+00:00",
+  "context_at": "2026-12-17T13:01:07.098702+00:00",
+  "onoff_at": "2026-12-17T13:05:12.937130+00:00",
+  "rotation_at": "2026-12-17T13:04:08.640551+00:00",
+  "features": {
+    "away": {
+      "ortg": 109.612995,
+      "drtg": 108.78872000000001,
+      "pace": 102.365825
+    },
+    "home": {
+      "ortg": 113.18606,
+      "drtg": 110.35055500000001,
+      "pace": 101.88313500000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 26,
+      "recent": 10
+    },
+    "home": {
+      "season": 26,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 113.8462,
+      "home": 113.9231
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5855,
+    "points": {
+      "away": 111.5,
+      "home": 114.8
+    },
+    "total": 226.3,
+    "bins": [
+      1098,
+      1085,
+      1226,
+      1173,
+      759,
+      659
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Holiday, Jrue",
+          "status": "Doubtful",
+          "probability": 0.75,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.723,
+          "points_opponent": -0.447,
+          "minutes": 27.8,
+          "presence": 0.712,
+          "on_off_net": 3.5
+        },
+        {
+          "player": "Krejci, Vit",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Lillard, Damian",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Sharpe, Shaedon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Yang, Hansen",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.723,
+      "injury_points_opponent": -0.447,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.45,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 3.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.726
+    },
+    "home": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.0
+    },
+    "points": {
+      "away": -0.448,
+      "home": -0.722
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "not_submitted"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5765,
+    "points": {
+      "away": 110.9,
+      "home": 114.1
+    },
+    "total": 225.0,
+    "bins": [
+      1223,
+      1084,
+      1240,
+      1179,
+      708,
+      566
+    ]
+  },
+  "input_sha256": "eb4148098d5433e08b36ae5412079036b74d55c6a6370c2309962676d54fd8df"
+}
