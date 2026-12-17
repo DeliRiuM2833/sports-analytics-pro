@@ -9,6 +9,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from moneypuck_download import open_moneypuck
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -47,6 +48,14 @@ METRICS = (
 METRICS = METRICS + SPECIAL_METRICS
 
 
+class NhlSourceUnavailable(Exception):
+    """La API de la NHL no respondió o rechazó la consulta.
+
+    Solo cubre fallos de transporte/HTTP de la fuente. Los errores de
+    datos o de validación siguen propagándose y fallando en rojo.
+    """
+
+
 def number(value):
     result = float(value)
     if not math.isfinite(result) or result < 0:
@@ -61,7 +70,7 @@ def instant(value):
     return result
 
 
-def official(team_id, prefix):
+def official(team_id, prefix, opener=urlopen):
     season = f"{prefix[:4]}{int(prefix[:4]) + 1}"
     expression = (
         f"seasonId={season} and gameTypeId={int(prefix[4:6])}"
@@ -77,8 +86,13 @@ def official(team_id, prefix):
             "User-Agent": "SportsAnalyticsPro/1.0",
             "Accept": "application/json",
         })
-        with urlopen(request, timeout=45) as response:
-            payload = json.load(response)
+        try:
+            with opener(request, timeout=45) as response:
+                payload = json.load(response)
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
+            raise NhlSourceUnavailable(
+                f"NHL no respondió o rechazó la consulta ({report}): {error}"
+            ) from error
 
         rows = payload.get("data")
         if not isinstance(rows, list) or payload.get("total") != len(rows):
@@ -306,8 +320,8 @@ def references(schedule, context):
     return jobs
 
 
-def main():
-    directory = ROOT / "data/nhl"
+def main(directory=None, official_fn=official, situational_fn=situational):
+    directory = Path(directory) if directory is not None else ROOT / "data/nhl"
     schedule = json.loads((directory / "schedule.json").read_text())
     context = json.loads((directory / "context.json").read_text())
     jobs = references(schedule, context)
@@ -316,7 +330,7 @@ def main():
         (team["abbrev"], gid)
         for _, _, team, ids in jobs for gid in ids
     }
-    money, modified = situational(wanted)
+    money, modified = situational_fn(wanted)
     cache = {}
     result = {
         "schema_version": 1,
@@ -359,7 +373,20 @@ def main():
         target = str(game["id"])
         key = (team["id"], target[:6])
         if key not in cache:
-            cache[key] = official(*key)
+            try:
+                cache[key] = official_fn(*key)
+            except NhlSourceUnavailable as error:
+                target = directory / "special_teams.json"
+                if not target.exists():
+                    raise
+                print(
+                    "::warning::Equipos especiales NHL sin actualizar: "
+                    f"{error}. Se conserva special_teams.json anterior "
+                    "con su fecha de captura; se reintenta en el próximo "
+                    "ciclo y no se bloquean los pasos siguientes.",
+                    flush=True,
+                )
+                return
             print(f"Informes NHL comprobados: {team['abbrev']}", flush=True)
 
         pair = result["games"].setdefault(target, {
