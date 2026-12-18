@@ -5,6 +5,7 @@ import json
 import zipfile
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -12,6 +13,14 @@ from moneypuck_download import open_moneypuck
 from player_metrics import MP_FIELDS, day, identifier, money_row, official_row
 
 UA = "SportsAnalyticsPro/1.0"
+
+
+class NhlSourceUnavailable(Exception):
+    """La API de estadísticas de la NHL no respondió o rechazó la consulta.
+
+    Solo cubre fallos de transporte/HTTP de la fuente. Los errores de
+    datos o de validación siguen propagándose y fallando en rojo.
+    """
 
 
 class OfficialSourceError(ValueError):
@@ -51,7 +60,12 @@ def fetch_nhl_report(report, season, game_type, wanted, fetch=request_json, play
         query = urlencode({"isAggregate": "false", "isGame": "true", "start": start, "limit": 100,
                            "sort": json.dumps([{"property": "gameId", "direction": "ASC"}, {"property": "playerId", "direction": "ASC"}]),
                            "cayenneExp": expression})
-        data, meta = fetch("https://api.nhle.com/stats/rest/en/skater/" + report + "?" + query)
+        try:
+            data, meta = fetch("https://api.nhle.com/stats/rest/en/skater/" + report + "?" + query)
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
+            raise NhlSourceUnavailable(
+                f"NHL no respondió o rechazó la consulta (skater/{report}): {error}"
+            ) from error
         rows, total = data.get("data"), data.get("total")
         if not isinstance(rows, list) or type(total) is not int or total < 0:
             raise ValueError("Paginación NHL inválida")
