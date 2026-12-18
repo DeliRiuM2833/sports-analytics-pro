@@ -1,3 +1,4 @@
+import { showBasicBackup } from "./nhl-basic-backup.mjs?v=1";
 import { enhanceLineups } from "./lineups.js?v=b54354cc6a72";
 import { enhanceMatchup } from "./matchup.js?v=b54354cc6a72";
 "use strict";
@@ -199,6 +200,7 @@ async function loadMatch() {
     const blocks = [
       startMatchBlock(container, "Estadísticas avanzadas", target => enhanceAdvanced(data, game, target)),
       startMatchBlock(container, "Porteros", target => enhanceGoalies(data, game, target)),
+      startMatchBlock(container, "Respaldo NHL", target => showBasicBackup(data, game, target)),
       startMatchBlock(container, "Matchup táctico", target => enhanceMatchup(data, game, target)),
       startMatchBlock(container, "Alineaciones y bajas", target => enhanceLineups(data, game, target)),
       startMatchBlock(container, "Modelo predictivo", async target => {

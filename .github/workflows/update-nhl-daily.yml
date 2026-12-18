@@ -212,3 +212,19 @@ jobs:
           path: diagnostics/players-b5/
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Preparar respaldo básico NHL de la jornada
+        if: "!cancelled()"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_nhl_basic_backup.py
+          if python scripts/update_nhl_basic_backup.py; then
+            git add -- data/nhl/basic_backup.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Actualizar respaldo básico NHL" -- data/nhl/basic_backup.json
+              bash scripts/publish_with_retry.sh
+            fi
+          else
+            echo "::warning::Respaldo básico no actualizado; se conserva la última captura válida."
+          fi
