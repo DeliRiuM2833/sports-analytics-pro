@@ -1,0 +1,231 @@
+{
+  "game": {
+    "id": "401910142",
+    "date": "2026-12-18",
+    "start": "2026-12-19T01:00Z",
+    "teams": {
+      "away": "13",
+      "home": "16"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-18T17:02:00.777738+00:00",
+  "performance_at": "2026-12-18T12:59:53.095519+00:00",
+  "context_at": "2026-12-18T12:59:05.350113+00:00",
+  "onoff_at": "2026-12-18T13:01:56.154088+00:00",
+  "rotation_at": "2026-12-18T13:00:44.129266+00:00",
+  "features": {
+    "away": {
+      "ortg": 113.408375,
+      "drtg": 108.842325,
+      "pace": 100.93489500000001
+    },
+    "home": {
+      "ortg": 113.31477000000001,
+      "drtg": 106.99645000000001,
+      "pace": 101.94160500000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 26,
+      "recent": 10
+    },
+    "home": {
+      "season": 28,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 117.3077,
+      "home": 116.0357
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5728333333333333,
+    "points": {
+      "away": 110.9,
+      "home": 113.8
+    },
+    "total": 224.7,
+    "bins": [
+      1222,
+      1131,
+      1302,
+      1093,
+      693,
+      559
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Doncic, Luka",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "James, Bronny",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.0
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Beringer, Joan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.391,
+          "points_opponent": -0.186,
+          "minutes": 17.6,
+          "presence": 0.806,
+          "on_off_net": 2.7
+        },
+        {
+          "player": "DiVincenzo, Donte",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Edwards, Anthony",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Evans, Isaiah",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Hyland, Bones",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.043,
+          "points_opponent": -0.352,
+          "minutes": 17.9,
+          "presence": 0.935,
+          "on_off_net": -8.9
+        },
+        {
+          "player": "Kuminga, Jonathan",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.069,
+          "points_opponent": 0.056,
+          "minutes": 31.9,
+          "presence": 0.98,
+          "on_off_net": 1.5
+        },
+        {
+          "player": "Shannon Jr, Terrence",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.092,
+          "points_opponent": -0.497,
+          "minutes": 24.7,
+          "presence": 0.747,
+          "on_off_net": -12.1
+        }
+      ],
+      "injury_points_own": -0.325,
+      "injury_points_opponent": -0.979,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.654
+    },
+    "points": {
+      "away": -0.979,
+      "home": -0.325
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5975,
+    "points": {
+      "away": 110.1,
+      "home": 113.9
+    },
+    "total": 224.0,
+    "bins": [
+      1354,
+      1082,
+      1274,
+      1046,
+      692,
+      552
+    ]
+  },
+  "input_sha256": "802724bbb03cfdb73aa8c0f4ff1edd7187573726686253a32b4e9b0ba7320bba"
+}

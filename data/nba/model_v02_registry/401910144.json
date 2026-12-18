@@ -1,0 +1,237 @@
+{
+  "game": {
+    "id": "401910144",
+    "date": "2026-12-18",
+    "start": "2026-12-19T01:00Z",
+    "teams": {
+      "away": "4",
+      "home": "24"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-18T17:02:00.830253+00:00",
+  "performance_at": "2026-12-18T12:59:53.095519+00:00",
+  "context_at": "2026-12-18T12:59:05.350113+00:00",
+  "onoff_at": "2026-12-18T13:01:56.154088+00:00",
+  "rotation_at": "2026-12-18T13:00:44.129266+00:00",
+  "features": {
+    "away": {
+      "ortg": 111.595855,
+      "drtg": 112.405415,
+      "pace": 101.75133000000001
+    },
+    "home": {
+      "ortg": 113.19594500000001,
+      "drtg": 105.05981,
+      "pace": 100.09196
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 26,
+      "recent": 10
+    },
+    "home": {
+      "season": 29,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 115.1154,
+      "home": 115.6552
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.678,
+    "points": {
+      "away": 108.4,
+      "home": 115.4
+    },
+    "total": 223.8,
+    "bins": [
+      1310,
+      1163,
+      1307,
+      1016,
+      666,
+      538
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Awaka, Tobe",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Essengue, Noa",
+          "status": "Probable",
+          "probability": 0.15,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.102,
+          "points_opponent": 0.024,
+          "minutes": 13.5,
+          "presence": 0.979,
+          "on_off_net": 12.1
+        },
+        {
+          "player": "Peterson, Drew",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Sellers, Jaylin",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Swain, Dailyn",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Wilson, Caleb",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.102,
+      "injury_points_opponent": 0.024,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.126
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Brown, Maliq",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Fox, De'Aaron",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -1.031,
+          "points_opponent": 0.954,
+          "minutes": 29.3,
+          "presence": 0.751,
+          "on_off_net": 17.2
+        },
+        {
+          "player": "Johnson, Keldon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.488,
+          "points_opponent": 0.317,
+          "minutes": 23.3,
+          "presence": 0.744,
+          "on_off_net": -1.9
+        },
+        {
+          "player": "Quaintance, Jayden",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.543,
+      "injury_points_opponent": 1.271,
+      "rest_margin": -0.4,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": true
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -2.064
+    },
+    "points": {
+      "away": 1.294,
+      "home": -0.644
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.6318333333333334,
+    "points": {
+      "away": 109.5,
+      "home": 114.7
+    },
+    "total": 224.2,
+    "bins": [
+      1289,
+      1075,
+      1325,
+      1099,
+      684,
+      528
+    ]
+  },
+  "input_sha256": "7eca50d8c9c39ef8211eea003ff906c94a5c3ebe6c6e9d85673ffd8527ac1816"
+}
