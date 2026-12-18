@@ -4,6 +4,7 @@ import io
 import json
 import zipfile
 from datetime import datetime, timezone
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -11,6 +12,14 @@ from goalie_metrics import FIELDS, SITUATIONS, game_date, number
 from moneypuck_download import open_moneypuck
 
 UA = "SportsAnalyticsPro/1.0"
+
+
+class NhlSourceUnavailable(Exception):
+    """La API de estadísticas de la NHL no respondió o rechazó la consulta.
+
+    Solo cubre fallos de transporte/HTTP de la fuente. Los errores de
+    datos o de validación siguen propagándose y fallando en rojo.
+    """
 
 
 def stamp():
@@ -55,9 +64,14 @@ def official_appearances(season, game_type=2, fetch=request_json):
             ]),
             "cayenneExp": f"seasonId={season} and gameTypeId={game_type}",
         })
-        payload, metadata = fetch(
-            "https://api.nhle.com/stats/rest/en/goalie/summary?" + query
-        )
+        try:
+            payload, metadata = fetch(
+                "https://api.nhle.com/stats/rest/en/goalie/summary?" + query
+            )
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
+            raise NhlSourceUnavailable(
+                f"NHL no respondió o rechazó la consulta (goalie/summary): {error}"
+            ) from error
         total = payload.get("total")
         batch = payload.get("data")
         if type(total) is not int or total < 0 or not isinstance(batch, list):

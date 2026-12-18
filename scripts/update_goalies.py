@@ -11,7 +11,8 @@ from zipfile import BadZipFile
 from goalie_danger import VERSION as DANGER_VERSION, download_shots, summarize_danger
 from goalie_metrics import FIELDS, PERIODS, SITUATIONS, aggregate, number
 from goalie_sources import (
-    index_moneypuck, instant, moneypuck_games, official_appearances, roster, stamp,
+    NhlSourceUnavailable, index_moneypuck, instant, moneypuck_games,
+    official_appearances, roster, stamp,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -262,30 +263,45 @@ def write_atomic(path, value):
             temporary.unlink(missing_ok=True)
 
 
-def main():
-    schedule = json.loads((ROOT / "data/nhl/schedule.json").read_text())
+def main(directory=None, official_fn=official_appearances,
+         moneypuck_fn=moneypuck_games, roster_fn=roster):
+    directory = Path(directory) if directory is not None else ROOT / "data/nhl"
+    destination = directory / "goalies.json"
+    schedule = json.loads((directory / "schedule.json").read_text())
     today = datetime.now(ZoneInfo("America/Caracas")).date().isoformat()
     if schedule["date"] != today:
         raise ValueError("Actualizar primero el calendario de hoy")
     games = schedule["games"]
     if any(game["gameType"] != 2 for game in games):
         raise ValueError("Esta versión valida temporada regular; falta verificar la fuente de otras fases")
-    previous = json.loads(DESTINATION.read_text()) if DESTINATION.exists() else None
+    previous = json.loads(destination.read_text()) if destination.exists() else None
     official, mp_rows, sources, rosters = [], [], {"nhl": [], "moneypuck": []}, {}
     now = datetime.now(timezone.utc)
     upcoming = [game for game in games if instant(game["startTimeUTC"]) > now]
-    for season in sorted({game["season"] for game in upcoming}):
-        rows, meta = official_appearances(season)
-        official.extend(rows)
-        sources["nhl"].append(meta)
-        rows, meta = moneypuck_games(str(season)[:4])
-        mp_rows.extend(rows)
-        sources["moneypuck"].append(meta)
-    for game in upcoming:
-        for side in ("away", "home"):
-            key = (game[f"{side}Team"]["abbrev"], game["season"])
-            if key not in rosters:
-                rosters[key] = roster(*key)
+    try:
+        for season in sorted({game["season"] for game in upcoming}):
+            rows, meta = official_fn(season)
+            official.extend(rows)
+            sources["nhl"].append(meta)
+            rows, meta = moneypuck_fn(str(season)[:4])
+            mp_rows.extend(rows)
+            sources["moneypuck"].append(meta)
+        for game in upcoming:
+            for side in ("away", "home"):
+                key = (game[f"{side}Team"]["abbrev"], game["season"])
+                if key not in rosters:
+                    rosters[key] = roster_fn(*key)
+    except NhlSourceUnavailable as error:
+        if not destination.exists():
+            raise
+        print(
+            "::warning::Porteros NHL sin actualizar: "
+            f"{error}. Se conserva goalies.json anterior "
+            "con su fecha de captura; se reintenta en el próximo "
+            "ciclo y no se bloquean los pasos siguientes.",
+            flush=True,
+        )
+        return
     needed = set()
     for game in upcoming:
         cutoff = instant(game["startTimeUTC"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
@@ -307,7 +323,7 @@ def main():
             print(f"::warning::SV% por peligro: archivo de disparos no disponible: {error}", flush=True)
             break
     result = build(schedule, official, index_moneypuck(mp_rows), rosters, sources, previous, shot_index=shot_index)
-    write_atomic(DESTINATION, result)
+    write_atomic(destination, result)
     available = sum(pair["status"] == "ok" for pair in result["games"].values())
     print(f"goalies.json: {len(games)} encuentros; {available} con plantilla prepartido; "
           f"cobertura completa: {result['coverage_verified']}", flush=True)
