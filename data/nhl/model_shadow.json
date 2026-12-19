@@ -19903,8 +19903,591 @@
       },
       "publication_status": "published_before_start",
       "frozen": true,
-      "result": null,
+      "result": {
+        "game_id": "2026020566",
+        "start_time_utc": "2026-12-19T03:00:00Z",
+        "away_team_id": 2,
+        "home_team_id": 54,
+        "season": 20262027,
+        "game_type": 2,
+        "away_final_score": 3,
+        "home_final_score": 2,
+        "home_win_including_ot_so": 0,
+        "finish": "OT",
+        "document_updated_at": "2026-12-19T16:00:19.253680+00:00",
+        "committed_at": "2026-12-19T16:00:19.253680+00:00",
+        "goals_definition": "Marcador final tal como se recibió de NHL; este diagnóstico no deduce goles reglamentarios ni reglas de liquidación.",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020566/boxscore",
+        "observed_at": "2026-12-19T16:00:19.253680+00:00"
+      },
       "frozen_at": "2026-12-19T03:00:13.647694+00:00"
+    },
+    "2026020567": {
+      "prediction": {
+        "game_id": "2026020567",
+        "start_time_utc": "2026-12-19T17:00:00Z",
+        "p_home": 0.535637159786499,
+        "p_away": 0.46436284021350105,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 35,
+            "minutes": 1753.633333,
+            "rest_days": 1
+          },
+          "away": {
+            "games": 34,
+            "minutes": 1653.133333,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 6,
+        "home_team_id": 1,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          0.1958374999999999,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "9a55608b0524ac0022083c6a060692944498e1be0644ddca103d3c818cfc33c3",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020568": {
+      "prediction": {
+        "game_id": "2026020568",
+        "start_time_utc": "2026-12-19T18:00:00Z",
+        "p_home": 0.5851885206575673,
+        "p_away": 0.4148114793424327,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 35,
+            "minutes": 1643.166667,
+            "rest_days": 3
+          },
+          "away": {
+            "games": 36,
+            "minutes": 1776.216667,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 20,
+        "home_team_id": 13,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          0.19826900000000003,
+          2
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "ebd1b3fa92de1afc769c3da931ba8d2ec6df7f356f36886320732249b58a3a1e",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020569": {
+      "prediction": {
+        "game_id": "2026020569",
+        "start_time_utc": "2026-12-19T20:30:00Z",
+        "p_home": 0.3422612508716152,
+        "p_away": 0.6577387491283848,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 37,
+            "minutes": 1805.866667,
+            "rest_days": 1
+          },
+          "away": {
+            "games": 37,
+            "minutes": 1830.366667,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 68,
+        "home_team_id": 22,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          -0.3379599999999998,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "ce408930ad2fd9b14c5d7d54b9da7d5326d6e27a28a797293580269d1879c16e",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020570": {
+      "prediction": {
+        "game_id": "2026020570",
+        "start_time_utc": "2026-12-20T00:00:00Z",
+        "p_home": 0.3272873371270321,
+        "p_away": 0.6727126628729678,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 36,
+            "minutes": 1793.566667,
+            "rest_days": 1
+          },
+          "away": {
+            "games": 34,
+            "minutes": 1668.8,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 14,
+        "home_team_id": 10,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          -0.3830539999999998,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "054c8f4b43b94086b02870007de8ec086343caafdc591991cb31cc4fee501196",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020571": {
+      "prediction": {
+        "game_id": "2026020571",
+        "start_time_utc": "2026-12-20T00:00:00Z",
+        "p_home": 0.5903305156120124,
+        "p_away": 0.40966948438798756,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 32,
+            "minutes": 1543.816667,
+            "rest_days": 1
+          },
+          "away": {
+            "games": 36,
+            "minutes": 1801.266667,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 19,
+        "home_team_id": 15,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          0.34506899999999985,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "241f6605e1faffccbb5ee13ffb996b3ecb34dd260cb259241a7504e81607f62e",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020572": {
+      "prediction": {
+        "game_id": "2026020572",
+        "start_time_utc": "2026-12-20T00:00:00Z",
+        "p_home": 0.40797935592876927,
+        "p_away": 0.5920206440712308,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 33,
+            "minutes": 1671.2,
+            "rest_days": 1
+          },
+          "away": {
+            "games": 32,
+            "minutes": 1575.733333,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 26,
+        "home_team_id": 29,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          -0.1495884999999999,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "655050431cab79668a36fb18d3d225d07979c6e5e250d4cb8772194719388fb9",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020573": {
+      "prediction": {
+        "game_id": "2026020573",
+        "start_time_utc": "2026-12-20T00:00:00Z",
+        "p_home": 0.4932186135392468,
+        "p_away": 0.5067813864607532,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 37,
+            "minutes": 1829.4,
+            "rest_days": 0
+          },
+          "away": {
+            "games": 36,
+            "minutes": 1721.866667,
+            "rest_days": 0
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 8,
+        "home_team_id": 30,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          0.08189400000000036,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "48c4946e4007e1bcd7fb4064082788442f6783307c16e4571b44866ef5625906",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020574": {
+      "prediction": {
+        "game_id": "2026020574",
+        "start_time_utc": "2026-12-20T00:00:00Z",
+        "p_home": 0.443908216806978,
+        "p_away": 0.556091783193022,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 36,
+            "minutes": 1826.833333,
+            "rest_days": 3
+          },
+          "away": {
+            "games": 33,
+            "minutes": 1629.3,
+            "rest_days": 1
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 25,
+        "home_team_id": 52,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          -0.1835760000000004,
+          2
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "ce04d109b0a6229587f70331b4b673589c177f794fe5d8f95a24bfb95d73c17c",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
+    },
+    "2026020575": {
+      "prediction": {
+        "game_id": "2026020575",
+        "start_time_utc": "2026-12-20T03:00:00Z",
+        "p_home": 0.35874668124656545,
+        "p_away": 0.6412533187534346,
+        "version": "nhl-winner-context-5v5-v0.1",
+        "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+        "samples": {
+          "home": {
+            "games": 37,
+            "minutes": 1821.833333,
+            "rest_days": 2
+          },
+          "away": {
+            "games": 38,
+            "minutes": 1848.75,
+            "rest_days": 2
+          }
+        },
+        "baseline_equal": 0.5,
+        "baseline_home_only": 0.4795540729985199,
+        "generated_at": "2026-12-19T16:00:32.900085+00:00",
+        "scope": "final_including_ot_so",
+        "status": "experimental_shadow_prediction",
+        "confidence": null,
+        "caveats": [
+          "No incluye todavía porteros, PP/PK, bajas ni alineaciones.",
+          "No se han estimado intervalos de incertidumbre ni sensibilidad a titulares."
+        ],
+        "season": 20262027,
+        "game_type": 2,
+        "away_team_id": 28,
+        "home_team_id": 23,
+        "model_id": "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a",
+        "training_cutoff": "2026-12-19T16:00:32.900085+00:00",
+        "input_available_at": "2026-12-19T15:15:58+00:00",
+        "features": [
+          -0.28939300000000023,
+          0
+        ],
+        "feature_names": [
+          "net_xg_matchup_5v5",
+          "rest_days_difference"
+        ],
+        "sources": {
+          "context": {
+            "commit": "e83e700fa97871ff71db6b2e3375cf4fb73cc39c",
+            "file_sha256": "9c6e803c6f25749b7223e486e2ef5b69223a6f1d0c2a9019ab9f183f8dfb0165"
+          },
+          "advanced": {
+            "commit": "a1a14d5248824f16138e7b1a4434272a6e354022",
+            "file_sha256": "f324911070b6d92be3964634a1893169057788a7dd77a4c24e74b1f4d203c7f0"
+          }
+        },
+        "source_head": "2ce9ccf83a6df46ad57236b4dece5deb1bcd20bf"
+      },
+      "prediction_sha256": "8fd999f02e5b04f30d203e4665752bc715ccfe2aa9c5994b46e5e74d5b5afc62",
+      "publication": null,
+      "publication_status": "awaiting_commit_verification",
+      "frozen": false,
+      "result": null
     }
   },
   "models": {
@@ -31905,10 +32488,317 @@
       "baseline_home_only": 0.47709948146107123,
       "season": 20262027,
       "game_type": 2
+    },
+    "c775311e09a5a0177a55ef55d160e9a9759954da9bb01f89b6b3bc35dcc0047a": {
+      "version": "nhl-winner-context-5v5-v0.1",
+      "library": "scikit-learn",
+      "library_version": "1.6.1",
+      "numerical_dependencies": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "features": [
+        "net_xg_matchup_5v5",
+        "rest_days_difference"
+      ],
+      "means": [
+        0.022962381132075473,
+        0.29056603773584905
+      ],
+      "scales": [
+        0.297104232351007,
+        1.086150229531217
+      ],
+      "constant_features": [],
+      "coefficients": [
+        0.44305597251509393,
+        0.10736224242756179
+      ],
+      "intercept": -0.08628738334791117,
+      "training_games": 265,
+      "training_game_ids": [
+        "2026020286",
+        "2026020287",
+        "2026020288",
+        "2026020289",
+        "2026020290",
+        "2026020291",
+        "2026020292",
+        "2026020293",
+        "2026020294",
+        "2026020295",
+        "2026020296",
+        "2026020297",
+        "2026020298",
+        "2026020299",
+        "2026020300",
+        "2026020301",
+        "2026020302",
+        "2026020303",
+        "2026020304",
+        "2026020305",
+        "2026020306",
+        "2026020307",
+        "2026020308",
+        "2026020310",
+        "2026020311",
+        "2026020312",
+        "2026020313",
+        "2026020314",
+        "2026020315",
+        "2026020316",
+        "2026020317",
+        "2026020318",
+        "2026020319",
+        "2026020320",
+        "2026020322",
+        "2026020323",
+        "2026020324",
+        "2026020325",
+        "2026020326",
+        "2026020327",
+        "2026020328",
+        "2026020329",
+        "2026020330",
+        "2026020331",
+        "2026020332",
+        "2026020333",
+        "2026020334",
+        "2026020335",
+        "2026020336",
+        "2026020337",
+        "2026020338",
+        "2026020339",
+        "2026020340",
+        "2026020341",
+        "2026020342",
+        "2026020343",
+        "2026020344",
+        "2026020345",
+        "2026020346",
+        "2026020347",
+        "2026020348",
+        "2026020349",
+        "2026020350",
+        "2026020351",
+        "2026020352",
+        "2026020353",
+        "2026020354",
+        "2026020355",
+        "2026020356",
+        "2026020357",
+        "2026020358",
+        "2026020359",
+        "2026020360",
+        "2026020361",
+        "2026020362",
+        "2026020363",
+        "2026020364",
+        "2026020365",
+        "2026020366",
+        "2026020367",
+        "2026020368",
+        "2026020369",
+        "2026020370",
+        "2026020371",
+        "2026020372",
+        "2026020373",
+        "2026020374",
+        "2026020375",
+        "2026020376",
+        "2026020377",
+        "2026020378",
+        "2026020379",
+        "2026020380",
+        "2026020381",
+        "2026020382",
+        "2026020383",
+        "2026020384",
+        "2026020385",
+        "2026020386",
+        "2026020387",
+        "2026020388",
+        "2026020389",
+        "2026020390",
+        "2026020391",
+        "2026020392",
+        "2026020393",
+        "2026020394",
+        "2026020395",
+        "2026020396",
+        "2026020397",
+        "2026020398",
+        "2026020399",
+        "2026020400",
+        "2026020401",
+        "2026020402",
+        "2026020403",
+        "2026020404",
+        "2026020405",
+        "2026020406",
+        "2026020407",
+        "2026020408",
+        "2026020409",
+        "2026020410",
+        "2026020411",
+        "2026020412",
+        "2026020413",
+        "2026020414",
+        "2026020415",
+        "2026020416",
+        "2026020417",
+        "2026020418",
+        "2026020419",
+        "2026020420",
+        "2026020421",
+        "2026020422",
+        "2026020423",
+        "2026020424",
+        "2026020425",
+        "2026020426",
+        "2026020427",
+        "2026020428",
+        "2026020429",
+        "2026020430",
+        "2026020431",
+        "2026020432",
+        "2026020433",
+        "2026020434",
+        "2026020435",
+        "2026020436",
+        "2026020437",
+        "2026020438",
+        "2026020439",
+        "2026020440",
+        "2026020441",
+        "2026020442",
+        "2026020443",
+        "2026020444",
+        "2026020445",
+        "2026020446",
+        "2026020447",
+        "2026020448",
+        "2026020449",
+        "2026020450",
+        "2026020451",
+        "2026020452",
+        "2026020453",
+        "2026020454",
+        "2026020455",
+        "2026020456",
+        "2026020457",
+        "2026020458",
+        "2026020459",
+        "2026020460",
+        "2026020461",
+        "2026020462",
+        "2026020463",
+        "2026020464",
+        "2026020465",
+        "2026020466",
+        "2026020467",
+        "2026020468",
+        "2026020469",
+        "2026020470",
+        "2026020471",
+        "2026020472",
+        "2026020473",
+        "2026020474",
+        "2026020475",
+        "2026020476",
+        "2026020477",
+        "2026020478",
+        "2026020479",
+        "2026020480",
+        "2026020481",
+        "2026020482",
+        "2026020483",
+        "2026020484",
+        "2026020485",
+        "2026020486",
+        "2026020487",
+        "2026020488",
+        "2026020489",
+        "2026020490",
+        "2026020491",
+        "2026020492",
+        "2026020493",
+        "2026020494",
+        "2026020495",
+        "2026020496",
+        "2026020497",
+        "2026020498",
+        "2026020499",
+        "2026020500",
+        "2026020501",
+        "2026020502",
+        "2026020503",
+        "2026020504",
+        "2026020505",
+        "2026020506",
+        "2026020507",
+        "2026020508",
+        "2026020509",
+        "2026020510",
+        "2026020511",
+        "2026020512",
+        "2026020513",
+        "2026020527",
+        "2026020528",
+        "2026020529",
+        "2026020530",
+        "2026020531",
+        "2026020532",
+        "2026020533",
+        "2026020534",
+        "2026020535",
+        "2026020536",
+        "2026020537",
+        "2026020538",
+        "2026020539",
+        "2026020540",
+        "2026020541",
+        "2026020542",
+        "2026020543",
+        "2026020544",
+        "2026020545",
+        "2026020546",
+        "2026020547",
+        "2026020548",
+        "2026020549",
+        "2026020550",
+        "2026020551",
+        "2026020552",
+        "2026020553",
+        "2026020554",
+        "2026020555",
+        "2026020556",
+        "2026020557",
+        "2026020558",
+        "2026020559",
+        "2026020561",
+        "2026020562",
+        "2026020563",
+        "2026020564",
+        "2026020565",
+        "2026020566"
+      ],
+      "training_sha256": "6a2476fef08165f8c8e5e7e194f17ca916128f8be3326e491790bbfd0a36cf19",
+      "configuration": {
+        "C": 1.0,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "tol": 1e-08
+      },
+      "note": "Coeficientes ajustados en entrenamiento; no se calcula rendimiento de entrenamiento como validación.",
+      "baseline_home_only": 0.4795540729985199,
+      "season": 20262027,
+      "game_type": 2
     }
   },
-  "updated_at": "2026-12-19T05:42:54.203793+00:00",
+  "updated_at": "2026-12-19T16:00:32.909795+00:00",
   "latest_candidate_issues": [],
-  "latest_candidate_generated_at": "2026-12-19T05:42:54.192909+00:00",
-  "latest_training_games": 264
+  "latest_candidate_generated_at": "2026-12-19T16:00:32.900085+00:00",
+  "latest_training_games": 265
 }
