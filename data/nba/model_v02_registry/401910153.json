@@ -1,0 +1,228 @@
+{
+  "game": {
+    "id": "401910153",
+    "date": "2026-12-20",
+    "start": "2026-12-20T23:00Z",
+    "teams": {
+      "away": "23",
+      "home": "14"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-20T17:02:11.481828+00:00",
+  "performance_at": "2026-12-20T13:01:16.355307+00:00",
+  "context_at": "2026-12-20T13:00:18.972290+00:00",
+  "onoff_at": "2026-12-20T13:04:51.933499+00:00",
+  "rotation_at": "2026-12-20T13:03:19.336667+00:00",
+  "features": {
+    "away": {
+      "ortg": 105.06714000000002,
+      "drtg": 115.54872500000002,
+      "pace": 101.59099
+    },
+    "home": {
+      "ortg": 113.208685,
+      "drtg": 109.54710500000002,
+      "pace": 103.550475
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 26,
+      "recent": 10
+    },
+    "home": {
+      "season": 27,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 106.7692,
+      "home": 118.4444
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.7423333333333333,
+    "points": {
+      "away": 109.0,
+      "home": 118.9
+    },
+    "total": 227.8,
+    "bins": [
+      995,
+      958,
+      1278,
+      1175,
+      860,
+      734
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Karaban, Alex",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Mogbo, Jonathan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Murray, Keegan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.576,
+          "points_opponent": -0.959,
+          "minutes": 29.7,
+          "presence": 0.681,
+          "on_off_net": -3.5
+        },
+        {
+          "player": "Pedulla, Sean",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Simmons, Ben",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.576,
+      "injury_points_opponent": -0.959,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.233
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Goldin, Vladislav",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Johnson, Keshad",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Mitchell, Davion",
+          "status": "Probable",
+          "probability": 0.15,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.25,
+          "points_opponent": 0.02,
+          "minutes": 35.5,
+          "presence": 0.935,
+          "on_off_net": 10.2
+        },
+        {
+          "player": "Wiggins, Andrew",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.041,
+          "points_opponent": -0.864,
+          "minutes": 24.1,
+          "presence": 0.935,
+          "on_off_net": -13.7
+        }
+      ],
+      "injury_points_own": -0.291,
+      "injury_points_opponent": -0.844,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.553
+    },
+    "points": {
+      "away": -1.495,
+      "home": -1.175
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.7408333333333333,
+    "points": {
+      "away": 107.6,
+      "home": 117.7
+    },
+    "total": 225.3,
+    "bins": [
+      1203,
+      1057,
+      1282,
+      1151,
+      718,
+      589
+    ]
+  },
+  "input_sha256": "3dd9840a6c1c368e55f5e26312156f7f726525f85bb709768c4709693fdca6a2"
+}

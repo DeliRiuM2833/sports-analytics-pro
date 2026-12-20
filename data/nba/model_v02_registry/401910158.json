@@ -1,0 +1,249 @@
+{
+  "game": {
+    "id": "401910158",
+    "date": "2026-12-20",
+    "start": "2026-12-21T03:00Z",
+    "teams": {
+      "away": "11",
+      "home": "12"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-20T17:02:11.646072+00:00",
+  "performance_at": "2026-12-20T13:01:16.355307+00:00",
+  "context_at": "2026-12-20T13:00:18.972290+00:00",
+  "onoff_at": "2026-12-20T13:04:51.933499+00:00",
+  "rotation_at": "2026-12-20T13:03:19.336667+00:00",
+  "features": {
+    "away": {
+      "ortg": 113.180085,
+      "drtg": 110.529155,
+      "pace": 101.40744500000001
+    },
+    "home": {
+      "ortg": 105.25481500000001,
+      "drtg": 111.90856500000001,
+      "pace": 100.35517000000002
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 27,
+      "recent": 10
+    },
+    "home": {
+      "season": 26,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 113.4074,
+      "home": 108.3077
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.446,
+    "points": {
+      "away": 112.7,
+      "home": 110.4
+    },
+    "total": 223.0,
+    "bins": [
+      1417,
+      1159,
+      1274,
+      1017,
+      634,
+      499
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Furphy, Johnny",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Haliburton, Tyrese",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.074,
+          "points_opponent": -0.215,
+          "minutes": 26.8,
+          "presence": 0.343,
+          "on_off_net": -2.9
+        },
+        {
+          "player": "Jackson, Quenton",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.099,
+          "points_opponent": 0.467,
+          "minutes": 21.0,
+          "presence": 0.608,
+          "on_off_net": 5.5
+        },
+        {
+          "player": "Sheppard, Ben",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Smith, Braden",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.224,
+          "points_opponent": 0.181,
+          "minutes": 14.3,
+          "presence": 0.616,
+          "on_off_net": -1.9
+        }
+      ],
+      "injury_points_own": 0.249,
+      "injury_points_opponent": 0.433,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -3.0,
+        "absorbed_by_rest": true
+      },
+      "margin": -0.184
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Beal, Bradley",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Gordon, Aaron",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Ingram, Brandon",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Jackson, Isaiah",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.239,
+          "points_opponent": -0.511,
+          "minutes": 16.4,
+          "presence": 0.979,
+          "on_off_net": -6.5
+        },
+        {
+          "player": "Miller, Jordan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Niederhauser, Yanic Konan",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.239,
+      "injury_points_opponent": -0.511,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.45,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -3.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.722
+    },
+    "points": {
+      "away": -0.487,
+      "home": 0.419
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.47,
+    "points": {
+      "away": 112.0,
+      "home": 110.7
+    },
+    "total": 222.6,
+    "bins": [
+      1448,
+      1151,
+      1309,
+      1002,
+      642,
+      448
+    ]
+  },
+  "input_sha256": "26f018b6aba206fd7b7cab284bba5268d97f9977f6b55be9d5ed76614a1bf744"
+}
