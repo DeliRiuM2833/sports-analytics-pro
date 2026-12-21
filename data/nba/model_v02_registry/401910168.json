@@ -1,0 +1,176 @@
+{
+  "game": {
+    "id": "401910168",
+    "date": "2026-12-21",
+    "start": "2026-12-22T03:30Z",
+    "teams": {
+      "away": "7",
+      "home": "12"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-21T17:02:00.437817+00:00",
+  "performance_at": "2026-12-21T13:00:43.232767+00:00",
+  "context_at": "2026-12-21T12:59:41.377527+00:00",
+  "onoff_at": "2026-12-21T13:04:22.481548+00:00",
+  "rotation_at": "2026-12-21T13:02:52.946656+00:00",
+  "features": {
+    "away": {
+      "ortg": 112.18202500000001,
+      "drtg": 114.15272000000002,
+      "pace": 101.603915
+    },
+    "home": {
+      "ortg": 106.71957,
+      "drtg": 112.94923,
+      "pace": 100.42283
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 26,
+      "recent": 10
+    },
+    "home": {
+      "season": 27,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 115.1154,
+      "home": 108.8889
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.49983333333333335,
+    "points": {
+      "away": 112.9,
+      "home": 113.2
+    },
+    "total": 226.1,
+    "bins": [
+      1177,
+      1063,
+      1189,
+      1136,
+      787,
+      648
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Brazile, Trevon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.17,
+          "points_opponent": 0.266,
+          "minutes": 18.0,
+          "presence": 0.934,
+          "on_off_net": 1.1
+        },
+        {
+          "player": "Holmes II, DaRon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Hopkins, Bryce",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Whitmore, Cam",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": 0.17,
+      "injury_points_opponent": 0.266,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.054
+    },
+    "home": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.4,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": true
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.4
+    },
+    "points": {
+      "away": 0.945,
+      "home": -0.509
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "not_submitted"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.4615,
+    "points": {
+      "away": 113.9,
+      "home": 112.5
+    },
+    "total": 226.4,
+    "bins": [
+      1110,
+      1097,
+      1224,
+      1101,
+      789,
+      679
+    ]
+  },
+  "input_sha256": "d29c5d13af1d44fe88c15eeb59308259f434ed7cc4c5a5416337ca81784ebec6"
+}

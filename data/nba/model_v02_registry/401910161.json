@@ -1,0 +1,197 @@
+{
+  "game": {
+    "id": "401910161",
+    "date": "2026-12-21",
+    "start": "2026-12-22T00:00Z",
+    "teams": {
+      "away": "23",
+      "home": "19"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-21T17:02:00.269008+00:00",
+  "performance_at": "2026-12-21T13:00:43.232767+00:00",
+  "context_at": "2026-12-21T12:59:41.377527+00:00",
+  "onoff_at": "2026-12-21T13:04:22.481548+00:00",
+  "rotation_at": "2026-12-21T13:02:52.946656+00:00",
+  "features": {
+    "away": {
+      "ortg": 104.72985500000001,
+      "drtg": 115.01623500000001,
+      "pace": 101.92202
+    },
+    "home": {
+      "ortg": 111.87663,
+      "drtg": 108.49416500000001,
+      "pace": 97.45208
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 27,
+      "recent": 10
+    },
+    "home": {
+      "season": 27,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 106.7778,
+      "home": 108.4444
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.719,
+    "points": {
+      "away": 105.4,
+      "home": 114.5
+    },
+    "total": 219.9,
+    "bins": [
+      1735,
+      1234,
+      1260,
+      890,
+      558,
+      323
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.4,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": true
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.4
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Banchero, Paolo",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Bitadze, Goga",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.297,
+          "points_opponent": 0.661,
+          "minutes": 18.9,
+          "presence": 0.959,
+          "on_off_net": 10.2
+        },
+        {
+          "player": "Isaac, Jonathan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Nelson, Izaiyah",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Penda, Noah",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Wagner, Franz",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -1.363,
+          "points_opponent": 0.951,
+          "minutes": 35.6,
+          "presence": 0.739,
+          "on_off_net": 17.0
+        }
+      ],
+      "injury_points_own": -1.66,
+      "injury_points_opponent": 1.612,
+      "rest_margin": -0.4,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": true
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -3.672
+    },
+    "points": {
+      "away": 1.112,
+      "home": -1.16
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.6733333333333333,
+    "points": {
+      "away": 106.7,
+      "home": 113.5
+    },
+    "total": 220.2,
+    "bins": [
+      1695,
+      1248,
+      1242,
+      933,
+      541,
+      341
+    ]
+  },
+  "input_sha256": "143ce2ff75fa4df18fc8267f0e492d8bf195d6088f390048d018fdb272db4bdd"
+}

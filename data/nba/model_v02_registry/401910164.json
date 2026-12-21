@@ -1,0 +1,200 @@
+{
+  "game": {
+    "id": "401910164",
+    "date": "2026-12-21",
+    "start": "2026-12-22T01:00Z",
+    "teams": {
+      "away": "21",
+      "home": "16"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-21T17:02:00.343844+00:00",
+  "performance_at": "2026-12-21T13:00:43.232767+00:00",
+  "context_at": "2026-12-21T12:59:41.377527+00:00",
+  "onoff_at": "2026-12-21T13:04:22.481548+00:00",
+  "rotation_at": "2026-12-21T13:02:52.946656+00:00",
+  "features": {
+    "away": {
+      "ortg": 112.74352999999999,
+      "drtg": 113.16706,
+      "pace": 99.398145
+    },
+    "home": {
+      "ortg": 113.624655,
+      "drtg": 108.70585500000001,
+      "pace": 101.78983000000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 28,
+      "recent": 10
+    },
+    "home": {
+      "season": 29,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 112.8571,
+      "home": 116.0345
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.6171666666666666,
+    "points": {
+      "away": 110.5,
+      "home": 115.3
+    },
+    "total": 225.8,
+    "bins": [
+      1141,
+      1111,
+      1244,
+      1138,
+      758,
+      608
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.4,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": true
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.4
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Beringer, Joan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.358,
+          "points_opponent": -0.17,
+          "minutes": 17.6,
+          "presence": 0.744,
+          "on_off_net": 2.7
+        },
+        {
+          "player": "DiVincenzo, Donte",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Edwards, Anthony",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Evans, Isaiah",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Hyland, Bones",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.039,
+          "points_opponent": -0.42,
+          "minutes": 18.0,
+          "presence": 0.936,
+          "on_off_net": -10.4
+        },
+        {
+          "player": "Shannon Jr, Terrence",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.084,
+          "points_opponent": -0.453,
+          "minutes": 24.7,
+          "presence": 0.687,
+          "on_off_net": -12.1
+        }
+      ],
+      "injury_points_own": -0.235,
+      "injury_points_opponent": -1.043,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": true
+      },
+      "margin": 0.808
+    },
+    "points": {
+      "away": -1.743,
+      "home": 0.465
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.6896666666666667,
+    "points": {
+      "away": 108.4,
+      "home": 116.0
+    },
+    "total": 224.4,
+    "bins": [
+      1269,
+      1089,
+      1262,
+      1133,
+      694,
+      553
+    ]
+  },
+  "input_sha256": "634222d85e24d8a9f303aca56d6b0732fea3998a028767587d77cd885d25d79e"
+}
