@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 import build_players_candidate as builder
 from lineup_data import instant
+from player_sources import NhlSourceUnavailable
 from update_lineups import atomic_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,26 +124,41 @@ def promote(schedule, candidate, previous, now):
     return result
 
 
-def main():
-    if os.environ.get('GITHUB_ACTIONS') != 'true':
+def main(directory=None, builder_main=None):
+    if directory is None and os.environ.get('GITHUB_ACTIONS') != 'true':
         raise SystemExit('Ejecutar la actualización de rendimiento desde GitHub Actions.')
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--only-incomplete', action='store_true')
-    args = parser.parse_args()
-    schedule = json.loads((ROOT / 'data/nhl/schedule.json').read_text())
+    only_incomplete = False
+    if directory is None:
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--only-incomplete', action='store_true')
+        only_incomplete = parser.parse_args().only_incomplete
+    directory = Path(directory) if directory is not None else ROOT / 'data/nhl'
+    destination = directory / 'players.json'
+    schedule = json.loads((directory / 'schedule.json').read_text())
     if schedule['date'] != datetime.now(ZoneInfo('America/Caracas')).date().isoformat():
         raise ValueError('Actualizar primero el calendario de Caracas')
-    previous = json.loads(DESTINATION.read_text()) if DESTINATION.exists() else None
+    previous = json.loads(destination.read_text()) if destination.exists() else None
     attempted = datetime.now(timezone.utc)
-    if args.only_incomplete and not needs_retry(schedule, previous, attempted):
+    if only_incomplete and not needs_retry(schedule, previous, attempted):
         print('Sin huecos recuperables antes del inicio. Se conservan las diferencias entre fuentes y las capturas congeladas.')
         return
-    builder.main()
+    try:
+        (builder_main or builder.main)()
+    except NhlSourceUnavailable as error:
+        if not destination.exists():
+            raise
+        print(
+            '::warning::Rendimiento individual NHL sin actualizar: '
+            f'{error}. Se conserva players.json anterior '
+            'con su fecha de captura; se reintenta en el próximo ciclo.',
+            flush=True,
+        )
+        return
     candidate = json.loads((ROOT / 'diagnostics/players-b5/players-candidate.json').read_text())
     if instant(candidate['updated_at']) < attempted:
         raise ValueError('Candidato anterior al intento actual; se conserva producción')
     result = promote(schedule, candidate, previous, datetime.now(timezone.utc))
-    atomic_json(DESTINATION, result)
+    atomic_json(destination, result)
     print('Rendimiento publicado. Cobertura estructural:', result['structural_coverage_complete'])
     for pair in result['games'].values():
         print(pair['game_id'], pair['status'], 'congelada=', pair['frozen'])
