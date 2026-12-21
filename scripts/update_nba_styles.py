@@ -21,6 +21,13 @@ TYPES = {"transition":"Transition", "handler":"PRBallHandler", "roll":"PRRollman
 PHASES = {2:"Regular Season",3:"Playoffs"}
 ERRORS=(OSError,ValueError,KeyError,TypeError,IndexError,AttributeError)
 MIN_POSS=10
+# The publish job allows 10 minutes. Ten tables with two 30-second attempts
+# each can hang for over 10 minutes when stats.nba.com never answers, so the
+# job was cancelled before the keep-the-old-file warning could run. Cap each
+# request and stop starting new tables after this budget; skipped tables
+# count as network failures so main() still warns and keeps styles.json.
+REQUEST_TIMEOUT=20
+TIME_BUDGET_SECONDS=480
 
 
 def now():
@@ -43,7 +50,7 @@ HEADERS={
 
 def fetch(params):
     r=Request(BASE+"?"+urlencode(params),headers=HEADERS)
-    with urlopen(r,timeout=30) as response:
+    with urlopen(r,timeout=REQUEST_TIMEOUT) as response:
         return json.loads(response.read(512_000))
 
 
@@ -101,8 +108,9 @@ def score(row):
     return sum(len(team[d]) for team in row["teams"].values() for d in DIRECTIONS)
 
 
-def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:None, pause=time.sleep):
+def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:None, pause=time.sleep, timer=time.monotonic):
     started=clock()
+    budget_started=timer()
     season=context["season"]["label"]
     year=context["season"]["year"]
     day=context["date"]
@@ -128,6 +136,11 @@ def build(context, previous=None, request=fetch, clock=now, warn=lambda label,e:
                 pause(2)
     rows={}
     for index,key in enumerate(tasks):
+        if index and timer()-budget_started>TIME_BUDGET_SECONDS:
+            warn(key,TimeoutError("presupuesto de tiempo agotado"))
+            failures.append(TimeoutError("presupuesto de tiempo agotado"))
+            rows[key]={}
+            continue
         if index:
             pause(1)
         rows[key]=pull(key)

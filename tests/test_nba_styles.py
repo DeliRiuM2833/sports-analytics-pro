@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from update_nba_styles import build as _build, params_for, parse
+from update_nba_styles import REQUEST_TIMEOUT, TIME_BUDGET_SECONDS, build as _build, params_for, parse
 
 def build(*args,**kwargs):
     kwargs.setdefault("pause",lambda _:None)
@@ -83,6 +83,19 @@ class Styles(unittest.TestCase):
         self.assertEqual(d["coverage"]["tables_ok"],0)
         self.assertEqual(d["coverage"]["network_failed"],10)
         self.assertEqual(d["games"],{})
+
+    def test_time_budget_stops_new_tables_and_counts_network_failures(self):
+        # Worst case must end inside the 10-minute publish job even when the
+        # source hangs on every request.
+        self.assertLess(TIME_BUDGET_SECONDS + 2 * (REQUEST_TIMEOUT + 2), 600)
+        ticks=[0]
+        def advancing():
+            ticks[0]+=200
+            return ticks[0]
+        d=build(context(),request=payload,clock=lambda:at(14),timer=advancing)
+        self.assertEqual(d["coverage"]["tables_expected"],10)
+        self.assertLess(d["coverage"]["tables_ok"],10)
+        self.assertEqual(d["coverage"]["tables_ok"]+d["coverage"]["network_failed"],10)
 
 
 if __name__=="__main__":
