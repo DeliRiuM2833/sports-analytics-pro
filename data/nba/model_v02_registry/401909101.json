@@ -1,0 +1,237 @@
+{
+  "game": {
+    "id": "401909101",
+    "date": "2026-12-25",
+    "start": "2026-12-26T03:30Z",
+    "teams": {
+      "away": "7",
+      "home": "9"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-25T17:01:02.450090+00:00",
+  "performance_at": "2026-12-25T13:00:37.466296+00:00",
+  "context_at": "2026-12-25T12:59:36.365425+00:00",
+  "onoff_at": "2026-12-25T13:03:53.995922+00:00",
+  "rotation_at": "2026-12-25T13:02:40.958855+00:00",
+  "features": {
+    "away": {
+      "ortg": 113.53278,
+      "drtg": 111.683155,
+      "pace": 102.20830000000001
+    },
+    "home": {
+      "ortg": 113.46591000000001,
+      "drtg": 113.73755500000001,
+      "pace": 101.40712
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 28,
+      "recent": 10
+    },
+    "home": {
+      "season": 30,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 116.1071,
+      "home": 113.2333
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5318333333333334,
+    "points": {
+      "away": 114.9,
+      "home": 116.1
+    },
+    "total": 231.1,
+    "bins": [
+      785,
+      824,
+      1199,
+      1219,
+      983,
+      990
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Brazile, Trevon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.148,
+          "points_opponent": 0.232,
+          "minutes": 18.0,
+          "presence": 0.806,
+          "on_off_net": 1.1
+        },
+        {
+          "player": "DeRozan, DeMar",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.798,
+          "points_opponent": -0.167,
+          "minutes": 20.7,
+          "presence": 0.916,
+          "on_off_net": -9.6
+        },
+        {
+          "player": "Jones, Spencer",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.414,
+          "points_opponent": -0.082,
+          "minutes": 16.6,
+          "presence": 0.345,
+          "on_off_net": -16.3
+        }
+      ],
+      "injury_points_own": 1.36,
+      "injury_points_opponent": -0.017,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 1.377
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Butler III, Jimmy",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Curry, Stephen",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.494,
+          "points_opponent": 0.234,
+          "minutes": 28.4,
+          "presence": 0.637,
+          "on_off_net": 15.2
+        },
+        {
+          "player": "Green, Draymond",
+          "status": "Probable",
+          "probability": 0.15,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.004,
+          "points_opponent": -0.071,
+          "minutes": 26.2,
+          "presence": 0.623,
+          "on_off_net": -5.2
+        },
+        {
+          "player": "Melton, De'Anthony",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.665,
+          "points_opponent": 0.288,
+          "minutes": 23.1,
+          "presence": 0.616,
+          "on_off_net": -5.0
+        },
+        {
+          "player": "Moody, Moses",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Porzingis, Kristaps",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": 0.167,
+      "injury_points_opponent": 0.451,
+      "rest_margin": -0.4,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": true
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.684
+    },
+    "points": {
+      "away": 2.011,
+      "home": -0.05
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.4741666666666667,
+    "points": {
+      "away": 116.7,
+      "home": 115.7
+    },
+    "total": 232.5,
+    "bins": [
+      664,
+      820,
+      1157,
+      1261,
+      989,
+      1109
+    ]
+  },
+  "input_sha256": "43e66d5aa470b005c6b535c666144517c8b414622911f763e0a51356be2b5cd7"
+}

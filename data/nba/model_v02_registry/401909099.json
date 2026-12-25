@@ -1,0 +1,195 @@
+{
+  "game": {
+    "id": "401909099",
+    "date": "2026-12-25",
+    "start": "2026-12-25T22:00Z",
+    "teams": {
+      "away": "20",
+      "home": "13"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-25T17:01:02.364266+00:00",
+  "performance_at": "2026-12-25T13:00:37.466296+00:00",
+  "context_at": "2026-12-25T12:59:36.365425+00:00",
+  "onoff_at": "2026-12-25T13:03:53.995922+00:00",
+  "rotation_at": "2026-12-25T13:02:40.958855+00:00",
+  "features": {
+    "away": {
+      "ortg": 107.69743,
+      "drtg": 114.749705,
+      "pace": 98.514785
+    },
+    "home": {
+      "ortg": 114.97849000000001,
+      "drtg": 111.66731,
+      "pace": 101.47150500000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 30,
+      "recent": 10
+    },
+    "home": {
+      "season": 30,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 110.2667,
+      "home": 117.1333
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.6728333333333333,
+    "points": {
+      "away": 109.2,
+      "home": 116.2
+    },
+    "total": 225.4,
+    "bins": [
+      1212,
+      1042,
+      1279,
+      1102,
+      759,
+      606
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Bona, Adem",
+          "status": "Probable",
+          "probability": 0.15,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.054,
+          "points_opponent": -0.088,
+          "minutes": 14.5,
+          "presence": 0.853,
+          "on_off_net": -3.5
+        },
+        {
+          "player": "Embiid, Joel",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.22,
+          "points_opponent": 0.26,
+          "minutes": 31.8,
+          "presence": 0.655,
+          "on_off_net": 4.4
+        },
+        {
+          "player": "Hukporti, Ariel",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "James, LeBron",
+          "status": "Probable",
+          "probability": 0.15,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.209,
+          "points_opponent": -0.022,
+          "minutes": 32.9,
+          "presence": 0.737,
+          "on_off_net": 9.9
+        }
+      ],
+      "injury_points_own": -0.483,
+      "injury_points_opponent": 0.15,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.45,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -3.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.183
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Doncic, Luka",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -1.976,
+          "points_opponent": 0.834,
+          "minutes": 35.9,
+          "presence": 0.773,
+          "on_off_net": 19.4
+        }
+      ],
+      "injury_points_own": -1.976,
+      "injury_points_opponent": 0.834,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -2.81
+    },
+    "points": {
+      "away": 0.576,
+      "home": -2.051
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.6225,
+    "points": {
+      "away": 109.3,
+      "home": 114.4
+    },
+    "total": 223.7,
+    "bins": [
+      1368,
+      1132,
+      1268,
+      1033,
+      672,
+      527
+    ]
+  },
+  "input_sha256": "780283af491a930c2a30b95b803288afdddd8507f9a363673b7b62e1792ddd4c"
+}
