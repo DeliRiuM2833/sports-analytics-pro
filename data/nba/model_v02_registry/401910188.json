@@ -1,0 +1,255 @@
+{
+  "game": {
+    "id": "401910188",
+    "date": "2026-12-26",
+    "start": "2026-12-26T20:30Z",
+    "teams": {
+      "away": "30",
+      "home": "1"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-26T17:01:47.709737+00:00",
+  "performance_at": "2026-12-26T12:59:33.578461+00:00",
+  "context_at": "2026-12-26T12:58:51.787196+00:00",
+  "onoff_at": "2026-12-26T13:02:26.291714+00:00",
+  "rotation_at": "2026-12-26T13:00:51.671294+00:00",
+  "features": {
+    "away": {
+      "ortg": 111.034325,
+      "drtg": 111.14603,
+      "pace": 95.40863
+    },
+    "home": {
+      "ortg": 110.58937,
+      "drtg": 108.967555,
+      "pace": 101.77983
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 29,
+      "recent": 10
+    },
+    "home": {
+      "season": 29,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 104.7931,
+      "home": 114.2414
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5758333333333333,
+    "points": {
+      "away": 107.7,
+      "home": 110.6
+    },
+    "total": 218.4,
+    "bins": [
+      1938,
+      1245,
+      1214,
+      846,
+      452,
+      305
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Allen, Grayson",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.205,
+          "points_opponent": -0.147,
+          "minutes": 28.2,
+          "presence": 0.924,
+          "on_off_net": 0.9
+        },
+        {
+          "player": "Diabate, Moussa",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 1.33,
+          "points_opponent": -0.94,
+          "minutes": 29.6,
+          "presence": 0.879,
+          "on_off_net": -17.0
+        },
+        {
+          "player": "Knueppel, Kon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "White, Coby",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.397,
+          "points_opponent": -1.177,
+          "minutes": 25.5,
+          "presence": 0.803,
+          "on_off_net": -7.4
+        }
+      ],
+      "injury_points_own": 0.728,
+      "injury_points_opponent": -2.264,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": true
+      },
+      "margin": 2.992
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Castro, Rafael",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Gueye, Mouhamed",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Johnson, Jalen",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.542,
+          "points_opponent": -0.502,
+          "minutes": 33.0,
+          "presence": 0.623,
+          "on_off_net": -9.9
+        },
+        {
+          "player": "McCollum, CJ",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.117,
+          "points_opponent": -0.262,
+          "minutes": 26.4,
+          "presence": 0.483,
+          "on_off_net": -2.2
+        },
+        {
+          "player": "Newell, Asa",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Veesaar, Henri",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Wiggins, Aaron",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.235,
+          "points_opponent": 0.157,
+          "minutes": 25.8,
+          "presence": 0.808,
+          "on_off_net": -0.7
+        }
+      ],
+      "injury_points_own": 0.66,
+      "injury_points_opponent": -0.607,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": true
+      },
+      "margin": 1.267
+    },
+    "points": {
+      "away": 0.121,
+      "home": -1.604
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5495,
+    "points": {
+      "away": 107.7,
+      "home": 109.3
+    },
+    "total": 217.0,
+    "bins": [
+      2096,
+      1208,
+      1179,
+      823,
+      436,
+      258
+    ]
+  },
+  "input_sha256": "8267b8fe63d5654e43d11cf4048007005d09787af07de7b0a1643570f01f439c"
+}
