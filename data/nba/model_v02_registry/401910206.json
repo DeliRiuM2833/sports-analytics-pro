@@ -1,0 +1,158 @@
+{
+  "game": {
+    "id": "401910206",
+    "date": "2026-12-27",
+    "start": "2026-12-28T02:00Z",
+    "teams": {
+      "away": "29",
+      "home": "13"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-27T17:00:36.235730+00:00",
+  "performance_at": "2026-12-27T13:00:50.245051+00:00",
+  "context_at": "2026-12-27T12:59:32.373310+00:00",
+  "onoff_at": "2026-12-27T13:04:11.897021+00:00",
+  "rotation_at": "2026-12-27T13:02:38.391649+00:00",
+  "features": {
+    "away": {
+      "ortg": 114.43286499999999,
+      "drtg": 107.03879500000001,
+      "pace": 100.340845
+    },
+    "home": {
+      "ortg": 114.47255000000001,
+      "drtg": 112.37958,
+      "pace": 101.68491499999999
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 33,
+      "recent": 10
+    },
+    "home": {
+      "season": 31,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 115.697,
+      "home": 116.7097
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.4895,
+    "points": {
+      "away": 113.8,
+      "home": 113.3
+    },
+    "total": 227.1,
+    "bins": [
+      1034,
+      1033,
+      1257,
+      1167,
+      804,
+      705
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.0
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Carr, Cameron",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Doncic, Luka",
+          "status": "Doubtful",
+          "probability": 0.75,
+          "applied": true,
+          "reason": null,
+          "points_own": -1.381,
+          "points_opponent": 0.583,
+          "minutes": 35.9,
+          "presence": 0.714,
+          "on_off_net": 19.4
+        }
+      ],
+      "injury_points_own": -1.381,
+      "injury_points_opponent": 0.583,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.964
+    },
+    "points": {
+      "away": 0.083,
+      "home": -0.881
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.4655,
+    "points": {
+      "away": 113.7,
+      "home": 112.4
+    },
+    "total": 226.1,
+    "bins": [
+      1127,
+      1079,
+      1235,
+      1139,
+      795,
+      625
+    ]
+  },
+  "input_sha256": "86a8cc3b80bca2591e72dfc7c759cd6454950fc5716d587ac2d1a403f51c4b5d"
+}

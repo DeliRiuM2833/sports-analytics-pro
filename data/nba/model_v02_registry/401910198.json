@@ -1,0 +1,170 @@
+{
+  "game": {
+    "id": "401910198",
+    "date": "2026-12-27",
+    "start": "2026-12-27T23:00Z",
+    "teams": {
+      "away": "17",
+      "home": "18"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-27T17:00:36.033491+00:00",
+  "performance_at": "2026-12-27T13:00:50.245051+00:00",
+  "context_at": "2026-12-27T12:59:32.373310+00:00",
+  "onoff_at": "2026-12-27T13:04:11.897021+00:00",
+  "rotation_at": "2026-12-27T13:02:38.391649+00:00",
+  "features": {
+    "away": {
+      "ortg": 109.79661,
+      "drtg": 110.53870500000001,
+      "pace": 98.79538500000001
+    },
+    "home": {
+      "ortg": 109.40174,
+      "drtg": 109.63255500000001,
+      "pace": 98.18521000000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 31,
+      "recent": 10
+    },
+    "home": {
+      "season": 31,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 109.9355,
+      "home": 108.6129
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5493333333333333,
+    "points": {
+      "away": 107.4,
+      "home": 109.5
+    },
+    "total": 216.9,
+    "bins": [
+      2080,
+      1264,
+      1139,
+      801,
+      458,
+      258
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.0
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Diawara, Mohamed",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "McBride, Miles",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.14,
+          "points_opponent": -0.223,
+          "minutes": 17.4,
+          "presence": 0.502,
+          "on_off_net": -1.8
+        },
+        {
+          "player": "Shamet, Landry",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.297,
+          "points_opponent": 0.618,
+          "minutes": 28.7,
+          "presence": 0.747,
+          "on_off_net": 16.6
+        }
+      ],
+      "injury_points_own": -0.437,
+      "injury_points_opponent": 0.395,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.832
+    },
+    "points": {
+      "away": -0.105,
+      "home": 0.063
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5676666666666667,
+    "points": {
+      "away": 107.0,
+      "home": 109.8
+    },
+    "total": 216.8,
+    "bins": [
+      2102,
+      1270,
+      1133,
+      809,
+      436,
+      250
+    ]
+  },
+  "input_sha256": "147db0b7d3fda232fa9ac14156a8827f8a3156ed15be0a6c91500720eab1aac5"
+}

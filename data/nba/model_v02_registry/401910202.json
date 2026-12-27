@@ -1,0 +1,182 @@
+{
+  "game": {
+    "id": "401910202",
+    "date": "2026-12-27",
+    "start": "2026-12-28T00:00Z",
+    "teams": {
+      "away": "1",
+      "home": "24"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-27T17:00:36.134323+00:00",
+  "performance_at": "2026-12-27T13:00:50.245051+00:00",
+  "context_at": "2026-12-27T12:59:32.373310+00:00",
+  "onoff_at": "2026-12-27T13:04:11.897021+00:00",
+  "rotation_at": "2026-12-27T13:02:38.391649+00:00",
+  "features": {
+    "away": {
+      "ortg": 111.35807500000001,
+      "drtg": 109.80683,
+      "pace": 101.25878
+    },
+    "home": {
+      "ortg": 109.62741,
+      "drtg": 101.95209000000001,
+      "pace": 99.37529
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 30,
+      "recent": 10
+    },
+    "home": {
+      "season": 34,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 114.0,
+      "home": 113.9706
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.6346666666666667,
+    "points": {
+      "away": 106.4,
+      "home": 111.7
+    },
+    "total": 218.0,
+    "bins": [
+      1949,
+      1273,
+      1202,
+      831,
+      449,
+      296
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.85
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Fox, De'Aaron",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.631,
+          "points_opponent": 0.583,
+          "minutes": 29.3,
+          "presence": 0.462,
+          "on_off_net": 17.2
+        },
+        {
+          "player": "Johnson, Keldon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.293,
+          "points_opponent": 0.19,
+          "minutes": 23.3,
+          "presence": 0.449,
+          "on_off_net": -1.9
+        },
+        {
+          "player": "Quaintance, Jayden",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Wembanyama, Victor",
+          "status": "Doubtful",
+          "probability": 0.75,
+          "applied": true,
+          "reason": null,
+          "points_own": -1.71,
+          "points_opponent": 1.71,
+          "minutes": 32.1,
+          "presence": 0.906,
+          "on_off_net": 38.8
+        }
+      ],
+      "injury_points_own": -2.048,
+      "injury_points_opponent": 2.483,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -4.381
+    },
+    "points": {
+      "away": 1.983,
+      "home": -1.548
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.557,
+    "points": {
+      "away": 108.2,
+      "home": 110.2
+    },
+    "total": 218.4,
+    "bins": [
+      1968,
+      1241,
+      1123,
+      835,
+      508,
+      325
+    ]
+  },
+  "input_sha256": "21af76e4c7975585b1e18f2f1275f29ab0435d6ddca80fc163d62e8e5e544174"
+}

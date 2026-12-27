@@ -1,0 +1,188 @@
+{
+  "game": {
+    "id": "401910200",
+    "date": "2026-12-27",
+    "start": "2026-12-27T23:00Z",
+    "teams": {
+      "away": "26",
+      "home": "23"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-27T17:00:36.084230+00:00",
+  "performance_at": "2026-12-27T13:00:50.245051+00:00",
+  "context_at": "2026-12-27T12:59:32.373310+00:00",
+  "onoff_at": "2026-12-27T13:04:11.897021+00:00",
+  "rotation_at": "2026-12-27T13:02:38.391649+00:00",
+  "features": {
+    "away": {
+      "ortg": 110.35878500000001,
+      "drtg": 115.40234000000001,
+      "pace": 103.430985
+    },
+    "home": {
+      "ortg": 105.029605,
+      "drtg": 115.708695,
+      "pace": 101.89635000000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 32,
+      "recent": 10
+    },
+    "home": {
+      "season": 29,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 111.4375,
+      "home": 106.7931
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.487,
+    "points": {
+      "away": 115.2,
+      "home": 114.6
+    },
+    "total": 229.8,
+    "bins": [
+      848,
+      907,
+      1218,
+      1214,
+      959,
+      854
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.85
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Black, Leaky",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.401,
+          "points_opponent": 0.446,
+          "minutes": 16.7,
+          "presence": 0.848,
+          "on_off_net": 0.6
+        },
+        {
+          "player": "Mogbo, Jonathan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Murray, Keegan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.428,
+          "points_opponent": -0.713,
+          "minutes": 29.7,
+          "presence": 0.506,
+          "on_off_net": -3.5
+        },
+        {
+          "player": "Pedulla, Sean",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Simmons, Ben",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.027,
+      "injury_points_opponent": -0.267,
+      "rest_margin": 0.3,
+      "rest": {
+        "known": true,
+        "rest_days": 3,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": true
+      },
+      "margin": 0.54
+    },
+    "points": {
+      "away": -0.842,
+      "home": 0.548
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5266666666666666,
+    "points": {
+      "away": 114.4,
+      "home": 115.4
+    },
+    "total": 229.8,
+    "bins": [
+      857,
+      902,
+      1234,
+      1183,
+      941,
+      883
+    ]
+  },
+  "input_sha256": "fdebbba48c21489c1e144c9812a4c39f2f102321b677bd8def5717e9e74047e8"
+}

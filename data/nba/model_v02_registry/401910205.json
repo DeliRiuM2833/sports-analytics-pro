@@ -1,0 +1,158 @@
+{
+  "game": {
+    "id": "401910205",
+    "date": "2026-12-27",
+    "start": "2026-12-28T02:00Z",
+    "teams": {
+      "away": "20",
+      "home": "12"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-27T17:00:36.210374+00:00",
+  "performance_at": "2026-12-27T13:00:50.245051+00:00",
+  "context_at": "2026-12-27T12:59:32.373310+00:00",
+  "onoff_at": "2026-12-27T13:04:11.897021+00:00",
+  "rotation_at": "2026-12-27T13:02:38.391649+00:00",
+  "features": {
+    "away": {
+      "ortg": 109.286745,
+      "drtg": 113.111255,
+      "pace": 98.715725
+    },
+    "home": {
+      "ortg": 104.87357,
+      "drtg": 114.38057500000002,
+      "pace": 101.431815
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 31,
+      "recent": 10
+    },
+    "home": {
+      "season": 30,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 110.7742,
+      "home": 108.0667
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.49883333333333335,
+    "points": {
+      "away": 111.0,
+      "home": 110.9
+    },
+    "total": 221.9,
+    "bins": [
+      1515,
+      1184,
+      1254,
+      1022,
+      609,
+      416
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Embiid, Joel",
+          "status": "Doubtful",
+          "probability": 0.75,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.162,
+          "points_opponent": 0.191,
+          "minutes": 31.8,
+          "presence": 0.643,
+          "on_off_net": 4.4
+        },
+        {
+          "player": "Hukporti, Ariel",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.162,
+      "injury_points_opponent": 0.191,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.353
+    },
+    "home": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.0
+    },
+    "points": {
+      "away": 0.338,
+      "home": -0.309
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "not_submitted"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.47433333333333333,
+    "points": {
+      "away": 111.2,
+      "home": 110.3
+    },
+    "total": 221.5,
+    "bins": [
+      1624,
+      1138,
+      1212,
+      1025,
+      593,
+      408
+    ]
+  },
+  "input_sha256": "aabedf6540f96b8540ea29976608121d93e860476f2624814d986f751717871d"
+}
