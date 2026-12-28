@@ -1,0 +1,167 @@
+{
+  "game": {
+    "id": "401910209",
+    "date": "2026-12-28",
+    "start": "2026-12-29T02:00Z",
+    "teams": {
+      "away": "9",
+      "home": "21"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-28T17:02:15.702980+00:00",
+  "performance_at": "2026-12-28T13:01:16.467476+00:00",
+  "context_at": "2026-12-28T13:00:01.043303+00:00",
+  "onoff_at": "2026-12-28T13:04:51.608118+00:00",
+  "rotation_at": "2026-12-28T13:03:44.115378+00:00",
+  "features": {
+    "away": {
+      "ortg": 113.06079000000001,
+      "drtg": 113.61262,
+      "pace": 100.91082500000002
+    },
+    "home": {
+      "ortg": 112.52918000000001,
+      "drtg": 114.78973,
+      "pace": 98.960475
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 32,
+      "recent": 10
+    },
+    "home": {
+      "season": 31,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 112.8125,
+      "home": 111.9355
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5421666666666667,
+    "points": {
+      "away": 112.9,
+      "home": 114.5
+    },
+    "total": 227.3,
+    "bins": [
+      1046,
+      1008,
+      1268,
+      1133,
+      817,
+      728
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.4,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": true
+      },
+      "travel_margin": -0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.55
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Brooks, Dillon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.835,
+          "points_opponent": -0.759,
+          "minutes": 29.1,
+          "presence": 0.749,
+          "on_off_net": 0.7
+        },
+        {
+          "player": "Peat, Koa",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Williams, Mark",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.835,
+      "injury_points_opponent": -0.759,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.074
+    },
+    "points": {
+      "away": -1.609,
+      "home": 0.015
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5873333333333334,
+    "points": {
+      "away": 111.2,
+      "home": 114.7
+    },
+    "total": 225.9,
+    "bins": [
+      1159,
+      1053,
+      1255,
+      1090,
+      807,
+      636
+    ]
+  },
+  "input_sha256": "4c5f3f6b244b395a09b41dd522521508e7a273f82d4f41be531e358d0265f067"
+}
