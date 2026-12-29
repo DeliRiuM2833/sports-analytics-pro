@@ -1,0 +1,246 @@
+{
+  "game": {
+    "id": "401910217",
+    "date": "2026-12-29",
+    "start": "2026-12-30T03:00Z",
+    "teams": {
+      "away": "17",
+      "home": "22"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-29T17:01:10.336976+00:00",
+  "performance_at": "2026-12-29T13:01:04.583846+00:00",
+  "context_at": "2026-12-29T12:59:21.271682+00:00",
+  "onoff_at": "2026-12-29T13:04:37.630420+00:00",
+  "rotation_at": "2026-12-29T13:02:27.125829+00:00",
+  "features": {
+    "away": {
+      "ortg": 109.27527,
+      "drtg": 111.74429,
+      "pace": 98.722655
+    },
+    "home": {
+      "ortg": 105.58155000000001,
+      "drtg": 108.178145,
+      "pace": 101.734175
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 32,
+      "recent": 10
+    },
+    "home": {
+      "season": 32,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 109.8125,
+      "home": 112.375
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5596666666666666,
+    "points": {
+      "away": 108.0,
+      "home": 110.4
+    },
+    "total": 218.3,
+    "bins": [
+      1947,
+      1234,
+      1162,
+      853,
+      477,
+      327
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Johnson, Chaney",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.52,
+          "points_opponent": 0.484,
+          "minutes": 13.1,
+          "presence": 0.507,
+          "on_off_net": -2.9
+        },
+        {
+          "player": "Powell, Drake",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Saraf, Ben",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Traore, Nolan",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.336,
+          "points_opponent": -0.441,
+          "minutes": 22.3,
+          "presence": 0.438,
+          "on_off_net": -2.0
+        }
+      ],
+      "injury_points_own": 0.184,
+      "injury_points_opponent": 0.043,
+      "rest_margin": -0.4,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": true
+      },
+      "travel_margin": 0.45,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -3.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.191
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Clingan, Donovan",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.462,
+          "points_opponent": 0.137,
+          "minutes": 27.1,
+          "presence": 1.0,
+          "on_off_net": 8.5
+        },
+        {
+          "player": "Krejci, Vit",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Lillard, Damian",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Sharpe, Shaedon",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Tonje, John",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Yang, Hansen",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Youngblood, Chris",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.462,
+      "injury_points_opponent": 0.137,
+      "rest_margin": -0.4,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": true
+      },
+      "travel_margin": 0.45,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -3.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.549
+    },
+    "points": {
+      "away": 0.321,
+      "home": -0.419
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5263333333333333,
+    "points": {
+      "away": 108.3,
+      "home": 109.5
+    },
+    "total": 217.8,
+    "bins": [
+      1926,
+      1261,
+      1241,
+      845,
+      463,
+      264
+    ]
+  },
+  "input_sha256": "e7b612e8d34f19030f8f0cb597ed4ef8d46b8311a0a330478cbc9742cfb08123"
+}

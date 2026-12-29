@@ -1,0 +1,186 @@
+{
+  "game": {
+    "id": "401910219",
+    "date": "2026-12-29",
+    "start": "2026-12-30T03:30Z",
+    "teams": {
+      "away": "10",
+      "home": "13"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-29T17:01:10.408557+00:00",
+  "performance_at": "2026-12-29T13:01:04.583846+00:00",
+  "context_at": "2026-12-29T12:59:21.271682+00:00",
+  "onoff_at": "2026-12-29T13:04:37.630420+00:00",
+  "rotation_at": "2026-12-29T13:02:27.125829+00:00",
+  "features": {
+    "away": {
+      "ortg": 116.58340000000001,
+      "drtg": 109.23105500000001,
+      "pace": 100.54504
+    },
+    "home": {
+      "ortg": 114.26732000000001,
+      "drtg": 111.76459000000001,
+      "pace": 101.02283
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 31,
+      "recent": 10
+    },
+    "home": {
+      "season": 32,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 117.7097,
+      "home": 116.5
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5053333333333333,
+    "points": {
+      "away": 114.0,
+      "home": 114.3
+    },
+    "total": 228.4,
+    "bins": [
+      936,
+      994,
+      1208,
+      1214,
+      866,
+      782
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Copeland, Quadir",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Phillips, Julian",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Thornton, Bruce",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.3,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -2.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 0.3
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Carr, Cameron",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Doncic, Luka",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.843,
+          "points_opponent": 0.356,
+          "minutes": 35.9,
+          "presence": 0.655,
+          "on_off_net": 19.4
+        }
+      ],
+      "injury_points_own": -0.843,
+      "injury_points_opponent": 0.356,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.199
+    },
+    "points": {
+      "away": 0.506,
+      "home": -0.993
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.4483333333333333,
+    "points": {
+      "away": 114.8,
+      "home": 112.8
+    },
+    "total": 227.6,
+    "bins": [
+      984,
+      1048,
+      1211,
+      1196,
+      854,
+      707
+    ]
+  },
+  "input_sha256": "341cd142e80058ccfb22f02f5848deffdfc138a7625d81160b2b80f9b4204477"
+}
