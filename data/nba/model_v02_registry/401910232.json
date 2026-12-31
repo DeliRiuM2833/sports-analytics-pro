@@ -1,0 +1,146 @@
+{
+  "game": {
+    "id": "401910232",
+    "date": "2026-12-31",
+    "start": "2027-01-01T01:00Z",
+    "teams": {
+      "away": "13",
+      "home": "3"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2026-12-31T17:01:13.254739+00:00",
+  "performance_at": "2026-12-31T13:13:12.457244+00:00",
+  "context_at": "2026-12-31T13:03:28.785647+00:00",
+  "onoff_at": "2026-12-31T13:54:16.254863+00:00",
+  "rotation_at": "2026-12-31T13:49:38.058507+00:00",
+  "features": {
+    "away": {
+      "ortg": 115.18445,
+      "drtg": 111.82760000000002,
+      "pace": 100.98078000000001
+    },
+    "home": {
+      "ortg": 105.50733500000001,
+      "drtg": 112.51978500000001,
+      "pace": 101.361895
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 33,
+      "recent": 10
+    },
+    "home": {
+      "season": 35,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 116.9394,
+      "home": 111.3429
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.42783333333333334,
+    "points": {
+      "away": 114.3,
+      "home": 111.5
+    },
+    "total": 225.7,
+    "bins": [
+      1168,
+      1064,
+      1221,
+      1170,
+      750,
+      627
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Carr, Cameron",
+          "status": "Probable",
+          "probability": 0.15,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.3,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 2.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.3
+    },
+    "home": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.4,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": true
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.25
+    },
+    "points": {
+      "away": 0.475,
+      "home": -0.475
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "not_submitted"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.4145,
+    "points": {
+      "away": 114.5,
+      "home": 110.9
+    },
+    "total": 225.4,
+    "bins": [
+      1207,
+      1050,
+      1241,
+      1124,
+      789,
+      589
+    ]
+  },
+  "input_sha256": "ea4aef7e6d3b3de7e14bc314e0666db14a3930c48036166ab8ab3bf5419c1f1c"
+}
