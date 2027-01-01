@@ -1,0 +1,170 @@
+{
+  "game": {
+    "id": "401910238",
+    "date": "2027-01-01",
+    "start": "2027-01-02T01:00Z",
+    "teams": {
+      "away": "20",
+      "home": "15"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2027-01-01T17:01:58.824528+00:00",
+  "performance_at": "2027-01-01T13:00:28.113038+00:00",
+  "context_at": "2027-01-01T12:58:58.263084+00:00",
+  "onoff_at": "2027-01-01T13:03:01.284322+00:00",
+  "rotation_at": "2027-01-01T13:01:55.633082+00:00",
+  "features": {
+    "away": {
+      "ortg": 111.06473000000001,
+      "drtg": 112.96727,
+      "pace": 99.395655
+    },
+    "home": {
+      "ortg": 105.58623,
+      "drtg": 118.54333,
+      "pace": 100.79753
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 34,
+      "recent": 10
+    },
+    "home": {
+      "season": 35,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 111.7059,
+      "home": 108.6
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.41483333333333333,
+    "points": {
+      "away": 114.2,
+      "home": 111.0
+    },
+    "total": 225.2,
+    "bins": [
+      1186,
+      1091,
+      1287,
+      1133,
+      713,
+      590
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Caldwell-Pope, Kentavious",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.059,
+          "points_opponent": -0.136,
+          "minutes": 23.1,
+          "presence": 1.0,
+          "on_off_net": -3.2
+        },
+        {
+          "player": "Edgecombe, VJ",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.449,
+          "points_opponent": 0.388,
+          "minutes": 33.9,
+          "presence": 0.984,
+          "on_off_net": 9.6
+        },
+        {
+          "player": "Hukporti, Ariel",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.39,
+      "injury_points_opponent": 0.252,
+      "rest_margin": -0.4,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": true
+      },
+      "travel_margin": -0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.192
+    },
+    "home": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.4,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": true
+      },
+      "travel_margin": 0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": -1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.25
+    },
+    "points": {
+      "away": -0.04,
+      "home": -0.098
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "not_submitted"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.42983333333333335,
+    "points": {
+      "away": 113.9,
+      "home": 110.9
+    },
+    "total": 224.8,
+    "bins": [
+      1242,
+      1101,
+      1272,
+      1101,
+      714,
+      570
+    ]
+  },
+  "input_sha256": "b5d133ec1b2bc4bdc76be62177665e355a653f540c283ecd73ecb546cd4c89d7"
+}
