@@ -1,0 +1,227 @@
+{
+  "game": {
+    "id": "401910245",
+    "date": "2027-01-02",
+    "start": "2027-01-03T00:30Z",
+    "teams": {
+      "away": "6",
+      "home": "1"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2027-01-02T17:01:41.486117+00:00",
+  "performance_at": "2027-01-02T13:00:54.742723+00:00",
+  "context_at": "2027-01-02T12:59:46.386066+00:00",
+  "onoff_at": "2027-01-02T13:06:05.733516+00:00",
+  "rotation_at": "2027-01-02T13:03:09.606731+00:00",
+  "features": {
+    "away": {
+      "ortg": 118.16208500000002,
+      "drtg": 110.66411500000001,
+      "pace": 98.98033000000001
+    },
+    "home": {
+      "ortg": 111.20771500000001,
+      "drtg": 110.29820500000001,
+      "pace": 101.84646000000001
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 32,
+      "recent": 10
+    },
+    "home": {
+      "season": 33,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 114.4375,
+      "home": 113.8182
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.4703333333333333,
+    "points": {
+      "away": 113.9,
+      "home": 112.5
+    },
+    "total": 226.5,
+    "bins": [
+      1124,
+      982,
+      1237,
+      1221,
+      795,
+      641
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [],
+      "injury_points_own": 0.0,
+      "injury_points_opponent": 0.0,
+      "rest_margin": -1.0,
+      "rest": {
+        "known": true,
+        "rest_days": 0,
+        "back_to_back": true,
+        "three_in_four": false
+      },
+      "travel_margin": -0.15,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 1.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -1.15
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Castro, Rafael",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "minutos o partidos insuficientes (o ausencia ya reflejada en la base)",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Dennis, RayJ",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Gueye, Mouhamed",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Johnson, Jalen",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.35,
+          "points_opponent": -0.324,
+          "minutes": 33.0,
+          "presence": 0.395,
+          "on_off_net": -9.9
+        },
+        {
+          "player": "Landale, Jock",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.123,
+          "points_opponent": -0.788,
+          "minutes": 15.9,
+          "presence": 0.722,
+          "on_off_net": -15.2
+        },
+        {
+          "player": "Newell, Asa",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Veesaar, Henri",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "sin coincidencia verificable en on/off o rotación",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Wiggins, Aaron",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": 0.168,
+          "points_opponent": 0.112,
+          "minutes": 25.8,
+          "presence": 0.568,
+          "on_off_net": -0.7
+        },
+        {
+          "player": "Wilson, Jalen",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": 0.641,
+      "injury_points_opponent": -1.0,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": 1.641
+    },
+    "points": {
+      "away": -1.575,
+      "home": 1.216
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "not_submitted",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5476666666666666,
+    "points": {
+      "away": 112.1,
+      "home": 114.0
+    },
+    "total": 226.2,
+    "bins": [
+      1137,
+      1052,
+      1250,
+      1155,
+      775,
+      631
+    ]
+  },
+  "input_sha256": "99b14a491dac10db948473894a3fee8881cc3671949169d694102c48a46720e1"
+}

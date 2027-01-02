@@ -1,0 +1,201 @@
+{
+  "game": {
+    "id": "401910246",
+    "date": "2027-01-02",
+    "start": "2027-01-03T01:00Z",
+    "teams": {
+      "away": "13",
+      "home": "4"
+    },
+    "neutral": false,
+    "season_type": 2
+  },
+  "version": "nba-team-context-v0.2",
+  "base_version": "nba-team-pace-efficiency-v0.1",
+  "captured_at": "2027-01-02T17:01:41.527654+00:00",
+  "performance_at": "2027-01-02T13:00:54.742723+00:00",
+  "context_at": "2027-01-02T12:59:46.386066+00:00",
+  "onoff_at": "2027-01-02T13:06:05.733516+00:00",
+  "rotation_at": "2027-01-02T13:03:09.606731+00:00",
+  "features": {
+    "away": {
+      "ortg": 115.28709,
+      "drtg": 111.64991500000001,
+      "pace": 100.76644999999999
+    },
+    "home": {
+      "ortg": 111.56521500000001,
+      "drtg": 112.40397000000002,
+      "pace": 103.339905
+    }
+  },
+  "sample": {
+    "away": {
+      "season": 34,
+      "recent": 10
+    },
+    "home": {
+      "season": 33,
+      "recent": 10
+    }
+  },
+  "baseline": {
+    "home_win": 0.5,
+    "points": {
+      "away": 116.9118,
+      "home": 114.9394
+    }
+  },
+  "base_forecast": {
+    "simulations": 6000,
+    "home_win": 0.5031666666666667,
+    "points": {
+      "away": 115.4,
+      "home": 115.5
+    },
+    "total": 230.9,
+    "bins": [
+      731,
+      879,
+      1214,
+      1260,
+      953,
+      963
+    ]
+  },
+  "adjustments": {
+    "away": {
+      "injuries": [
+        {
+          "player": "Kessler, Walker",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.777,
+          "points_opponent": -0.189,
+          "minutes": 31.8,
+          "presence": 0.923,
+          "on_off_net": 7.5
+        }
+      ],
+      "injury_points_own": -0.777,
+      "injury_points_opponent": -0.189,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 1,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": -0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": false
+      },
+      "margin": -0.588
+    },
+    "home": {
+      "injuries": [
+        {
+          "player": "Awaka, Tobe",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Giddey, Josh",
+          "status": "Questionable",
+          "probability": 0.5,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.112,
+          "points_opponent": -0.768,
+          "minutes": 28.5,
+          "presence": 0.967,
+          "on_off_net": -9.0
+        },
+        {
+          "player": "Sellers, Jaylin",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        },
+        {
+          "player": "Smith, Jalen",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": true,
+          "reason": null,
+          "points_own": -0.11,
+          "points_opponent": -0.73,
+          "minutes": 25.5,
+          "presence": 0.58,
+          "on_off_net": -7.9
+        },
+        {
+          "player": "Swain, Dailyn",
+          "status": "Out",
+          "probability": 1.0,
+          "applied": false,
+          "reason": "posesiones on/off insuficientes",
+          "points_own": 0.0,
+          "points_opponent": 0.0
+        }
+      ],
+      "injury_points_own": -0.222,
+      "injury_points_opponent": -1.498,
+      "rest_margin": 0.0,
+      "rest": {
+        "known": true,
+        "rest_days": 2,
+        "back_to_back": false,
+        "three_in_four": false
+      },
+      "travel_margin": 0.0,
+      "travel": {
+        "known": true,
+        "timezone_change_hours": 0.0,
+        "absorbed_by_rest": true
+      },
+      "margin": 1.276
+    },
+    "points": {
+      "away": -2.275,
+      "home": -0.411
+    },
+    "coverage": {
+      "onoff": true,
+      "rotation": true,
+      "official": {
+        "away": "reported",
+        "home": "reported"
+      }
+    }
+  },
+  "forecast": {
+    "simulations": 6000,
+    "home_win": 0.5611666666666667,
+    "points": {
+      "away": 113.0,
+      "home": 115.1
+    },
+    "total": 228.1,
+    "bins": [
+      969,
+      999,
+      1217,
+      1208,
+      848,
+      759
+    ]
+  },
+  "input_sha256": "dc699aa19a590fefbf00a3bc07ce4da3a259ecbdc50febdb8f82cb5d1abc1aa8"
+}
